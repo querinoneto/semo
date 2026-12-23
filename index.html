@@ -604,13 +604,14 @@ const DR={
 /* na Memória só entram os desenhos inconfundíveis */
 const MEMO=new Set(['arb-ar-o','stel-ar-o','patr-in-o','lern-ant-o','kuir-ist-o','mar-ist-o','ŝip-ar-o','dom-ar-o','sun-flor-o','sen-sun-a','sun-um-i','flor-ist-o','flor-ar-o','kant-ist-o','mal-am-o','libr-ej-o','libr-ar-o','libr-ist-o','mal-san-ul-o','mal-lum-o','akv-um-i','dom-aĉ-o','pan-ist-o','pan-ej-o','lakt-ist-o','lakt-ej-o','manĝ-ej-o','manĝ-il-o','mal-amik-o','amik-ar-o','ge-patr-o-j','pord-ist-o','pord-eg-o','dorm-ej-o','ŝip-estr-o','vojaĝ-ant-o','sub-mar-a','mont-ar-o','skrib-il-o','parol-ant-o','kant-o','am-o','lern-ej-o','manĝ-aĵ-o','lud-o','danc-o','lud-il-o','rid-et-i','kuk-et-o','kuk-ist-o','kuk-ej-o','konstru-ist-o','konstru-aĵ-o','nub-ar-o']);
 /* em cima da planta vai sempre um símbolo, nunca uma pessoa ou um rosto, mesmo quando a palavra é uma ação humana */
+const tenis=(x,y,z,c)=>peca(fm('M4 8h12q3 7 12 9 8 1 8 8v3H2q-1-10 2-20Z',c)+fm('M1 26h36v5H1Z',BRC)+tr('M17 13l4-3M21 16l4-3',BRC,2.200),x,y,z);
 const SIM={
 kant:peca(I['kant-o'],-1,7,.72)+peca(I['kant-o'],20,0,.52),am:I['am-o'],
 lern:fm('M9 20h22v10q-11 7-22 0Z','#3d5a99')+fm('M20 5 39 15 20 25 1 15Z',NV)+tr('M35 17v10',AM,2.600),
-lud:fm('M11 10h18q8 0 10 13 1.500 10-4 10-4 0-7-6H12q-3 6-7 6-5.500 0-4-10Q3 10 11 10Z',RX)+tr('M12 14.500v8M8 18.500h8',BRC,3)+bo(26,21,2.400,AM)+bo(31,16.500,2.400,VM),danc:I['danc-o'],rid:balao('#fff')+`<text x="20" y="21.500" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="${VM}">haha</text>`,manĝ:TALHER,
-amik:peca(I['am-o'],-2,3,.72)+peca(I['am-o'],15,9,.62).replace(VM,AM),
+lud:fm('M11 10h18q8 0 10 13 1.500 10-4 10-4 0-7-6H12q-3 6-7 6-5.500 0-4-10Q3 10 11 10Z',RX)+tr('M12 14.500v8M8 18.500h8',BRC,3)+bo(26,21,2.400,AM)+bo(31,16.500,2.400,VM),danc:fm('M4 14q6 1 9 7 6 9 17 9 7 0 8 6H20Q12 34 8 25v12H4Z',VM)+peca(I['kant-o'],19,-2,.5),rid:I['rid-o'],manĝ:TALHER,
+amik:'<g fill="none" stroke-width="5.500"><circle cx="13.500" cy="20" r="10" stroke="'+AZ+'"/><circle cx="26.500" cy="20" r="10" stroke="'+AM+'"/><path d="M19.500 11.900A10 10 0 0 1 23 17" stroke="'+AZ+'"/></g>',
 infan:tr('M20 19v20',MR,2.800)+[VM,AM,AZ,VD].map((c,i)=>`<path d="M20 17V0q13 3 11 13Q28 17 20 17Z" fill="${c}" transform="rotate(${i*90} 20 17)"/>`).join('')+bo(20,17,2.800,BRC),patr:fm('M10 6 20 9l10-3 9 7-3 8-4-1v18H8V20l-4 1-3-8Z',AZ)+fm('M12 5l8 7 8-7 2 7-6 4-4-4-4 4-6-4Z',BRC)+fm('M17.500 13h5l-1 4 3 12-4.500 5-4.500-5 3-12Z',VM),
-frat:peca(fm('M13 4 3 10l4 9 5-2v20h16V17l5 2 4-9-10-6q-7 6-14 0Z','#12a594'),-3,1,.7)+peca(fm('M13 4 3 10l4 9 5-2v20h16V17l5 2 4-9-10-6q-7 6-14 0Z',AM),17,12,.56),
+frat:tenis(-6,9,.74,AZ)+tenis(22,17.500,.47,AM),
 dorm:peca(I.lun,-2,6,.8)+tr('M25 4h10l-10 11h10',RX,3.600),parol:fm('M6 2h19a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H14l-7 6v-6H6a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z',AZ)+tr('M8 9h15M8 14.500h9',BRC,2.400)+fm('M20 17h14a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5v5l-7-5h-7a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5Z',AM)+bo(21.500,25.500,1.900,PRT)+bo(27,25.500,1.900,PRT)+bo(32.500,25.500,1.900,PRT),esper:star(20,20,16,'#0f9d49')},
  gente=d=>/M8 39q0|#8a2433|#f2c199|#d99b6c|#a8683f|r="17" fill="#(ffd23f|b7d36b)"/.test(d);
 /* desenho de uma palavra, se houver */
@@ -625,7 +626,7 @@ const land=(g,sky)=>`${HILLS}<svg class="ceu" viewBox="0 0 400 200" preserveAspe
 const lf=(x,y,d,c)=>`<path d="M${x} ${y}q${d*8} -14 ${d*25} -9q${-d*5} 15 ${-d*25} 9Z" fill="${c}"/>`;
 const SOIL='<ellipse cx="50" cy="118" rx="34" ry="9" fill="#5b3420"/>';
 /* k: crescimento de 0 a 1; op: a flor já abriu? */
-const ANC={sun:[20,34],flor:[20,33],libr:[20,38],lern:[20,32],arb:[20,37],pan:[20,33],vent:[19,36],kuk:[20,35],nub:[20,31],bicikl:[20,27],stel:[20,30],esper:[20,29],vojaĝ:[20,30],kant:[20,33],amik:[20,33],patr:[20,38],frat:[20,34],dorm:[16,32],lud:[20,26],infan:[20,38],danc:[20,35],rid:[20,29],parol:[20,27],kuir:[20,38]};
+const ANC={sun:[20,34],flor:[20,33],libr:[20,38],lern:[20,32],arb:[20,37],pan:[20,33],vent:[19,36],kuk:[20,35],nub:[20,31],bicikl:[20,27],stel:[20,30],esper:[20,29],vojaĝ:[20,30],kant:[20,33],amik:[20,30],patr:[20,38],frat:[20,32],dorm:[16,32],lud:[20,26],infan:[20,38],danc:[20,34],rid:[20,37],parol:[20,27],kuir:[20,38]};
 function grow(r,k,op,cl='sway',w=''){const D=w&&DR[w]&&!gente(DR[w])&&DR[w],top=78-k*24,c=2+Math.round(k*3),[ax,ay]=!D&&ANC[r]||[20,36],L=[],z=D?1.200+k*.250:1+k*.35;
   for(let i=0;i<c;i++)L.push(lf(50,112-(i+.6)*(92-top)/c,i%2?1:-1,i%2?'#1f8a3b':'#2fa84a'));
   return `${SOIL}<g class="${cl}"><path d="M50 118V${top}" stroke="#2c7a37" stroke-width="5" stroke-linecap="round"/>${L.join('')}${op?D?`<g class="oi" transform="translate(${50-ax*z} ${top+1-ay*z}) scale(${z})"><g class="pop">${D}</g></g>`:`<g class="oi" transform="translate(${50-ax*z} ${top+1-ay*z}) scale(${z})"><g class="pop">${SIM[r]||I[r]}</g></g>`:`<path d="M50 ${top-24}q15 14 0 28-15-14 0-28Z" fill="#ff8fb3"/><path d="M38 ${top-6}q12 16 24 0-2 16-12 16t-12-16Z" fill="#2c7a37"/>`}</g>`}
