@@ -39,6 +39,7 @@ button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cur
 #hB{position:absolute;top:10px;left:max(8px,50% - 300px);z-index:2}#home{position:relative;min-height:100%;background:var(--sky);display:grid;grid-template-rows:1fr auto}
 .hl{position:relative;height:clamp(170px,calc(34*var(--h)),330px)}.hl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.lados{display:none}
 #pts{background:var(--card);border-radius:99px;padding:3px 15px}.kab{font:800 27px/1.2 "Baloo 2",sans-serif}.kabl p{margin:0}.kbt{font-size:16px}.kf{display:grid;gap:12px;justify-items:center;width:100%}.kf input{font:600 19px/1.4 "Baloo 2",sans-serif;text-align:center;padding:9px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%}.go.dgb{background:#a8321a}.go.dgb:disabled{opacity:.45}
+.kf label{justify-self:start;font-weight:700}.kf textarea{font:500 17px/1.4 "Baloo 2",sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%;resize:vertical;min-height:120px}.kf .mut{justify-self:start;font-size:15px;overflow-wrap:anywhere}#rE:empty{display:none}#rE{color:#a8321a;font-weight:700}
 .kabl{display:flex;align-items:center;justify-content:space-between;gap:12px}.kabl svg{width:84px;height:84px;flex:none;margin:-8px 0}.lac{display:inline-block;width:2.600em;border-bottom:.12em solid;border-radius:.06em;vertical-align:-.08em}
 .lg span{position:relative;display:inline-block}.lg svg{position:absolute;left:50%;width:.6em;height:.6em;bottom:.37em;transform:translateX(-50%);overflow:visible}.lg .gr{width:.15em;height:.2em;bottom:.33em}
 .hero{width:min(400px,100% - 40px);margin:auto;padding:36px 0 10px;display:grid;gap:14px}
@@ -72,6 +73,9 @@ body.out>main{display:none!important}
 .plot b{background:#fff0c2;border-radius:99px;padding:3px 13px;font-size:17px;margin-top:8px;min-height:32px;display:grid;place-items:center}
 .plot b svg{width:18px;height:20px}.plot:disabled{cursor:default}.plot:disabled b{background:#fbf3da}
 .plot.now b{background:var(--btn);color:#fffbe8}.tip{position:absolute;z-index:2;top:22px;left:0;background:#fffbe8;border-radius:12px;padding:5px 11px;font:700 15px/1.3 "Baloo 2",sans-serif;white-space:nowrap}.tip::after{content:"";position:absolute;left:38px;bottom:-7px;border:8px solid transparent;border-top-color:#fffbe8;border-bottom:0}.now .seed{animation:hop 1.4s infinite}@keyframes hop{50%{transform:translateY(-8px)}}
+.pg{width:15px!important;height:18px!important;flex:none;display:inline-block}.plot.sede b{display:flex;align-items:center;justify-content:center;gap:5px;background:#d3edfd;padding:3px 10px}.sede .tip{left:50%;translate:-50% 0;top:12px;padding:4px 10px;background:#fff;animation:hop 1.600s ease-in-out infinite}.sede .tip::after{left:calc(50% - 8px);border-top-color:#fff}
+.mole{transform-origin:50px 118px;animation:mole 3s ease-in-out infinite alternate}@keyframes mole{from{transform:rotate(-1deg)}to{transform:rotate(3deg)}}.gt{animation:gota 2.200s ease-in infinite}@keyframes gota{0%{opacity:0;transform:translateY(-3px)}25%{opacity:1}100%{opacity:0;transform:translateY(26px)}}
+#agua{justify-self:start;display:inline-flex;align-items:center;gap:8px;background:#d3edfd;border-radius:99px;padding:6px 16px;margin:2px 0 4px;font:700 16px/1.3 "Baloo 2",sans-serif;color:var(--ink)}.adeus svg{width:130px;height:200px;margin:-26px auto -8px;display:block}.rega{transform-origin:20px 20px;animation:rega 1.400s ease-in-out infinite alternate}@keyframes rega{from{transform:rotate(0)}to{transform:rotate(-16deg)}}
 .sway{transform-origin:50px 118px;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 .main:has(#gate[hidden]):has(#bGo[hidden]){display:none}.main{padding:12px 0 6px;display:grid;gap:10px;text-align:center}#bT{font-size:15px;line-height:1.2;margin:3px 0 5px}#rule1{font-size:16px;margin:0 0 4px}
 .ar{width:44px;height:44px;display:grid;place-items:center;flex:none}.ar svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}#pv,#nx{position:absolute;z-index:1;top:calc(clamp(80px,calc(25*var(--h)),230px) - 134px)}#pv{left:-10px}#nx{right:-10px}.head .ar{margin-left:-10px}
@@ -86,7 +90,7 @@ body.out>main{display:none!important}
   <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q110 0 230 50T400 20V200H0Z" fill="var(--hill)"/><path d="M0 110Q190 50 400 96V200H0Z" fill="var(--g)"/></svg>
   <div class="wrap"><div class="head"><div style="flex:1"><h1 class="lg" aria-label="Semo">Sem<span>o<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 33Q28 22 30 12" stroke="#1f7a33" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M29 24Q8 27 4 6 26 4 29 24Z" fill="#1f8a3b"/><path d="M31 17Q33-3 56 0 54 20 31 17Z" fill="#3fb950"/><path d="M31 17Q41 7 56 0 54 20 31 17Z" fill="#2f9e44"/></svg><svg class="gr" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 0q9 9 8 17a8 8 0 0 1-16 0Q1 9 10 0Z" fill="#d99a4e"/><path d="M10 0q9 9 8 17a8 8 0 0 1-8 8q4-12 0-25Z" fill="#a9682c"/></svg></span></h1><p id="bT"></p><div class="steps" id="steps" aria-hidden="true"></div></div><button class="rd" id="mapBtn" aria-label="Ver a trajetória"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15"/></svg></button><button class="rd" id="menuBtn" aria-label="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21q1-7 8-7t8 7"/></svg></button></div><div style="position:relative"><button class="ar" id="pv" aria-label="Canteiro anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar" id="nx" aria-label="Próximo canteiro"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div id="plots"></div></div></div></div>
   <div class="wrap"><div class="main"><p id="gate" hidden></p><button class="go" id="bGo"></button></div>
-  <div style="display:flex;align-items:center;margin-top:14px;font-size:21px"><h3 style="flex:1;font-size:21px">Para praticar</h3><b class="w" id="pts" role="img"></b></div><p id="rule1"></p><div id="games"></div></div>
+  <div style="display:flex;align-items:center;margin-top:14px;font-size:21px"><h3 style="flex:1;font-size:21px">Para praticar</h3><b class="w" id="pts" role="img"></b></div><p id="rule1"></p><button id="agua" hidden></button><div id="games"></div></div>
 </main>
 
 <style>
@@ -117,6 +121,7 @@ body.out>main{display:none!important}
 
 <style>
 #adm{min-height:100%;background:var(--g);padding-bottom:40px}#adm .top{background:var(--sky)}#aN{padding:18px 0 10px;font-size:18px}
+.abas{display:flex;gap:10px;padding-top:18px}.abas button{background:var(--card);border-radius:99px;padding:8px 20px;font:700 17px/1.3 "Baloo 2",sans-serif;color:var(--ink)}.abas [aria-selected=true]{background:var(--btn);color:#fffbe8}#aL .txt{white-space:pre-wrap;margin:4px 0}#aL .soft{justify-self:start;margin-top:8px;padding:8px 18px;font-size:16px}#aL .ok{opacity:.65}
 #aQ{font:500 17px/1.4 "Baloo 2",sans-serif;width:100%;padding:10px 16px;border:0;border-radius:99px;background:#fff;color:var(--ink)}
 #aL{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}#aL li{background:var(--card);border-radius:20px;padding:14px 18px;display:grid;gap:3px;overflow-wrap:anywhere}#aL b{font-size:19px;line-height:1.2}#aL small{font-size:15px;line-height:1.35;color:var(--mut)}
 #aL .bar i{display:block;height:100%;background:#1f7a33;border-radius:9px}#aL .bar{height:10px;margin:6px 0 4px;background:var(--line);flex:none}
@@ -124,7 +129,7 @@ body.out>main{display:none!important}
 </style>
 <main id="adm" hidden>
   <div class="top"><div class="wrap head"><button class="ar" id="aB" aria-label="Voltar ao jardim"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Área do admin</h2></div></div>
-  <div class="wrap"><p class="w" id="aN" role="status"></p><input id="aQ" type="search" placeholder="Buscar nome ou e-mail" aria-label="Buscar nome ou e-mail" hidden><ul id="aL"></ul></div>
+  <div class="wrap"><div class="abas" role="tablist"><button role="tab" id="abC" aria-controls="aL">Contas</button><button role="tab" id="abR" aria-controls="aL">Relatos</button></div><p class="w" id="aN" role="status"></p><input id="aQ" type="search" placeholder="Buscar nome ou e-mail" aria-label="Buscar nome ou e-mail" hidden><ul id="aL"></ul></div>
 </main>
 
 <style>
@@ -255,6 +260,7 @@ html.fixo{overflow:hidden}
 #lesson:has(.nova) #art{height:clamp(150px,calc(42*var(--h)),400px)}#lesson:has(.nova) #q{gap:clamp(8px,calc(2*var(--h)),18px)}#lesson:has(.nova) #q .w{font-size:clamp(44px,calc(8*var(--h)),68px);line-height:1.1}#lesson:has(.nova) #q .tr{font-size:26px}}
 @media(max-width:899.980px) and (min-height:661px){.achou.gr{gap:9px}.achou.gr div{flex-direction:column;justify-content:center;gap:1px;text-align:center;border-radius:16px;padding:5px 6px}.achou.gr svg{width:auto;height:clamp(34px,calc((100*var(--h) - 436px)/3 - 47px),96px);aspect-ratio:1}.achou.gr b{font-size:19px}.achou.gr small{font-size:15px}}
 @media(max-width:899.980px){#map{position:relative}#mapA{margin-top:-1px}#mapA svg{height:auto}#mapF{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 14px);margin:0 auto;padding:0}.mcard{width:min(100%,420px)}}
+@media(max-width:359px){.plot.sede b{padding:3px 7px;gap:3px}.sede .pg{width:12px!important;height:15px!important}}@media(min-width:900px){#agua{margin:0 0 16px 18px}.sede .tip{top:44px}}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -668,7 +674,11 @@ const ANC={sun:[20,33],flor:[20,33],bird:[16.500,35],kant:[18,34],am:[20,33],lib
 function grow(r,k,op,cl='sway',w=''){const D=w&&DR[w],top=78-k*24,c=2+Math.round(k*3),[ax,ay]=!D&&ANC[r]||[20,36],L=[],z=D?1.200+k*.250:1+k*.35;
   for(let i=0;i<c;i++)L.push(lf(50,112-(i+.6)*(92-top)/c,i%2?1:-1,i%2?'#1f8a3b':'#2fa84a'));
   return `${SOIL}<g class="${cl}"><path d="M50 118V${top}" stroke="#2c7a37" stroke-width="5" stroke-linecap="round"/>${L.join('')}${op?D?`<g class="oi" transform="translate(${50-ax*z} ${top+1-ay*z}) scale(${z})"><g class="pop">${D}</g></g>`:at(r,50-ax*z,top+1-ay*z,z,'pop'):`<path d="M50 ${top-24}q15 14 0 28-15-14 0-28Z" fill="#ff8fb3"/><path d="M38 ${top-6}q12 16 24 0-2 16-12 16t-12-16Z" fill="#2c7a37"/>`}</g>`}
+const GOTA='<path d="M10 1q8 10 6 16a6.500 6.500 0 0 1-12 0Q2 11 10 1Z" fill="#2196f3"/><path d="M6.500 14q.500 4 4 4.500" stroke="#fff" stroke-width="1.800" fill="none" stroke-linecap="round" opacity=".8"/>',PINGO=`<svg class="pg" viewBox="0 0 20 24" aria-hidden="true">${GOTA}</svg>`;
+/* planta com sede: caule caído, folhas secas, flor triste e terra rachada */
+const SECA=`<svg viewBox="8 0 84 130" aria-hidden="true"><ellipse cx="50" cy="118" rx="34" ry="9" fill="#a57a52"/><path d="M30 116l7 3-2 5M60 113l5 4 8-1M46 121l5-3" stroke="#6b4426" stroke-width="1.800" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="mole"><path d="M50 118Q45 84 48 62 52 40 66 46 74 50 73 60" stroke="#8d9440" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M48 98q-13-3-21 13 16 3 21-13ZM48 84q13-2 21 14-17 2-21-14Z" fill="#b59a45"/><path d="M48 98q-10 3-21 13M48 84q12 4 21 14" stroke="#8d7a30" stroke-width="1.300" fill="none"/><g transform="translate(52 52) rotate(14 20 20)">${petals(6,'#d9a0a6',6.300,8.500,11.500)}<circle cx="20" cy="20" r="10.500" fill="#e8c65a"/><path d="M12.500 15.500l4-2M27.500 15.500l-4-2M15.500 26.500q4.500-5 9 0" stroke="#4a3410" stroke-width="1.900" fill="none" stroke-linecap="round"/><circle cx="16" cy="19.500" r="1.800" fill="#3a2800"/><circle cx="24" cy="19.500" r="1.800" fill="#3a2800"/></g><path class="gt" d="M67 78q4.500 6 0 9-4.500-3 0-9Z" fill="#2196f3"/></g></svg>`;
 function plant(r,ok=1){
+  if(ok&&isDone(r)&&seca(r))return SECA;
   if(!ok)return `<svg viewBox="8 0 84 130" aria-hidden="true"><path d="M50 90q15 11 9 24H41q-6-13 9-24Z" fill="#e0a45a"/><path d="M50 90q15 11 9 24h-9q7-10 0-24Z" fill="#bf7d3a"/><path d="M16 122Q22 106 38 104 50 98 62 104 78 106 84 122 50 132 16 122Z" fill="#5b3420"/><path d="M28 113q8-6 15-6M58 107q9 1 14 6" stroke="#7a4a2e" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="36" cy="118" r="2" fill="#7a4a2e"/><circle cx="64" cy="119" r="2.200" fill="#7a4a2e"/><circle cx="50" cy="115" r="1.600" fill="#7a4a2e"/></svg>`;
   if(!S.p[r]?.l)return `<svg viewBox="8 0 84 130" aria-hidden="true">${SOIL}<g class="seed"><path d="M50 78q16 12 9 25-9 9-18 0-7-13 9-25Z" fill="#e0a45a"/><path d="M50 78q16 12 9 25-4 4-9 4 7-14 0-29Z" fill="#bf7d3a"/></g></svg>`;
   return `<svg viewBox="8 0 84 130" aria-hidden="true">${grow(r,W(r).filter(w=>S.w[w]).length/W(r).length,1).replace('class="pop"','')}</svg>`}
@@ -716,7 +726,7 @@ A=get('semoA')||{};
 const calm=()=>document.documentElement.classList.contains('calm');document.documentElement.classList.toggle('calm',!!get('semoC'));
 /* tela larga (computador): mapa, mesa e lições têm arranjo próprio */
 const WIDE=matchMedia('(min-width:900px)');
-const save=()=>{if(A[U]){A[U].S=S;A[U].d=(A[U].d||0)+1;put('semoA',A);clearTimeout(tick);tick=setTimeout(sync,1500)}};
+const save=()=>{if(A[U]){if(visto)S.u=Date.now();A[U].S=S;A[U].d=(A[U].d||0)+1;put('semoA',A);clearTimeout(tick);tick=setTimeout(sync,1500)}};
 let SE=get('semoT'),tick,busy=null,ref=null;
 const sess=t=>{SE=t&&{at:t.access_token,rt:t.refresh_token,x:Date.now()+t.expires_in*1e3,id:t.user?.id||SE?.id};put('semoT',SE)};
 async function api(path,{m='POST',b,at,h={},keep}={}){
@@ -731,17 +741,24 @@ const join=(a,b)=>{a={...fresh(),...a};b={...fresh(),...b};if((a.r||0)!==(b.r||0
   const o={...b,...a,p:{...b.p},w:{...b.w,...a.w},v:{...b.v}},won=x=>(x.s||0)+COST*((x.b||1)-1);
   for(const k in a.p)o.p[k]={l:Math.max(a.p[k].l||0,b.p[k]?.l||0)};for(const k in a.v||{})o.v[k]=Math.max(a.v[k],b.v?.[k]??-9);
   if(a.b||b.b){o.b=Math.max(a.b||1,b.b||1);o.s=Math.max(0,Math.max(won(a),won(b))-COST*(o.b-1))}else o.s=Math.max(a.s||0,b.s||0);
-  const f=[a.f,b.f].filter(Boolean).sort()[0];if(f)o.f=f;return o};
+  const f=[a.f,b.f].filter(Boolean).sort()[0];if(f)o.f=f;if(a.u||b.u)o.u=Math.max(a.u||0,b.u||0);
+  for(const c of['m','g'])if(a[c]||b[c]){o[c]={...b[c]};for(const k in a[c])o[c][k]=Math.max(a[c][k],b[c]?.[k]||0)}return o};
+/* depois de uma semana sem jogar, uma planta de cada canteiro já cultivado murcha, escolhida ao acaso.
+   u: última atividade; m: quando murchou; g: quando foi regada. Só se confere depois de baixar o progresso,
+   para não murchar o jardim de quem andou jogando em outro aparelho */
+const SEMANA=7*864e5,seca=(r,x=S)=>(x.m?.[r]||0)>(x.g?.[r]||0),secas=()=>IDS.filter(r=>isDone(r)&&seca(r));let visto=0;
+function murchar(x){const t=Date.now();let n=0;if(x.u&&t-x.u>SEMANA)for(const b of BEDS){const c=b.filter(r=>x.p[r]?.l);if(c.length&&!c.some(r=>seca(r,x))){(x.m??={})[mix(c)[0]]=t;n++}}
+  x.u=t;visto=1;return n}
 /* baixa, junta e envia. Sem internet, fica guardado aqui e segue na próxima vez */
 function sync(){if(busy)return busy;const u=U;if(!A[u])return Promise.resolve(false);clearTimeout(tick);
   return busy=(async()=>{const at=await token(),id=SE.id,[row]=await api('/rest/v1/progresso?select=estado&user_id=eq.'+id,{m:'GET',at});
-    if(U!==u||!A[u])return false;const m=join(S,row?.estado),n=A[u].d||0,own=JSON.stringify(S)!==JSON.stringify(m);
-    if(own){for(const k in S)delete S[k];Object.assign(S,m);A[u].S=S;put('semoA',A)}
+    if(U!==u||!A[u])return false;const m=join(S,row?.estado),n=A[u].d||0,own=JSON.stringify(S)!==JSON.stringify(m),sede=visto?0:murchar(m);
+    if(own||m.u!==S.u){for(const k in S)delete S[k];Object.assign(S,m);A[u].S=S;put('semoA',A)}
     await api('/rest/v1/progresso?on_conflict=user_id',{b:{user_id:id,estado:S},at,h:{Prefer:'resolution=merge-duplicates,return=minimal'}});
     if(A[u]&&(A[u].d||0)===n){A[u].d=0;put('semoA',A)}else if(A[u])tick=setTimeout(sync,1500);
-    if(own&&U===u&&!$('menu').hidden&&!$('dlg').open)menu();return true})().catch(e=>{
+    if((own||sede)&&U===u&&!$('menu').hidden&&!$('dlg').open)menu();if(sede&&U===u)avisar();return true})().catch(e=>{
       if(U===u&&/^(400|401|403)$/.test(e.st)&&e.c!=='42501'){put('semoT',SE=null);out('in',{e:u},'Entre de novo para continuar guardando seu progresso.')}return false}).finally(()=>busy=null)}
-addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(A[U]&&(!document.hidden||A[U].d))sync()});
+addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)visto=0;if(A[U]&&(!document.hidden||A[U].d))sync()});
 
 
 const learn=w=>{S.w[w]=1;save()},isDone=r=>!!S.p[r]?.l,done=()=>IDS.filter(isDone),COST=25,opened=()=>S.b||(S.b=done().length?curBed()+1:1),gated=()=>!full(9)&&curBed()>=opened(),nextRoot=()=>gated()?undefined:IDS.find(r=>!isDone(r)),full=i=>BEDS[i].every(isDone),curBed=()=>{const i=BEDS.findIndex(b=>!b.every(isDone));return i<0?9:i};
@@ -768,7 +785,7 @@ if(IOS){addEventListener('scroll',fundo,{passive:true});addEventListener('resize
 function menu(){bed=curBed();home()}
 function home(){
   const b=BEDS[bed],n=nextRoot(),cur=curBed(),nm=r=>flat(W(r)[0]);
-  $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;return `<button class="plot ${r===n?'now':''}" data-r="${r}" ${ok?'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${r===n&&!done().length?'<span class="tip">Toque aqui</span>':''}${plant(r,ok)}<b lang="eo">${ok?nm(r):LOCK}</b></button>`}).join('');
+  $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?`<span class="tip">Me regue!</span>`:r===n&&!done().length?'<span class="tip">Toque aqui</span>':''}${plant(r,ok)}<b lang="eo">${sd?PINGO:''}${ok?nm(r):LOCK}</b></button>`}).join('');
   $('bT').textContent=`Canteiro ${bed+1} de 10`;$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${full(i)?'on':i===cur?'cur':''}"></i>`).join('');
   $('pv').hidden=bed===0;$('nx').hidden=bed>=cur;
   const g=$('bGo'),lock=bed===cur&&gated(),miss=COST-(S.s||0),last=opened()>9;
@@ -779,15 +796,22 @@ function home(){
   /* as sementes servem para abrir canteiros; com todos abertos, saem da tela */
   $('pts').hidden=last;$('pts').innerHTML=sds(S.s||0);$('pts').setAttribute('aria-label',`${S.s||0} sementes`);
   const kn=known().length;$('rule1').innerHTML=last?`Com as ${kn} palavras que você já aprendeu.`:`4 plantas e ${sds(COST)} abrem o próximo canteiro.`;
+  const sc=secas(),fora=sc.filter(r=>!b.includes(r)),aq=$('agua');aq.hidden=!sc.length;$('rule1').hidden||=!!sc.length;aq.innerHTML=`${PINGO}<span>${sc.length===1?'1 planta com sede':sc.length+' plantas com sede'}</span>`;
   $('games').innerHTML=MENU.map(([k,t,c,x,v])=>`<button class="game" data-k="${k}" style="--c:${c};--d:${x}">${GI[k]}<span><b>${t}</b>${last?'':`<small>${sds('+'+v)}</small>`}</span></button>`).join('');
   screen('menu')}
+/* leva à próxima planta com sede; se ela já está à vista, abre a rega */
+const irAgua=()=>{const sc=secas();if(!sc.length)return;const v=[...Array(10)].map((_,i)=>(bed+1+i)%10).find(i=>BEDS[i].some(r=>sc.includes(r)));if(v===bed)play('cult',sc.find(r=>BEDS[bed].includes(r)));else{bed=v;home()}};
+$('agua').onclick=irAgua;
+function avisar(){const n=secas().length;if(!n||!$('lesson').hidden||$('menu').hidden||$('dlg').open)return;
+  box(`<div class="adeus">${SECA}</div><h2>${n>1?'Suas plantas estão':'Sua planta está'} com sede</h2><p>Você ficou mais de uma semana sem jogar, e ${n>1?n+' plantas murcharam':'uma planta murchou'}. ${n>1?'Cada rega é uma revisão':'Regar é fazer uma revisão'}${opened()<10?` e rende ${sds('+1')}`:''}.</p><button class="go" id="vS">${n>1?'Ver as plantas':'Ver a planta'}</button><button class="soft" data-x>Agora não</button>`);$('dlgB').style.textAlign='center';
+  $('vS').onclick=()=>{$('dlg').close();const i=BEDS.findIndex(b=>b.some(r=>isDone(r)&&seca(r)));if(i>=0){bed=i;home()}}}
 $('pv').onclick=()=>{if(bed>0){bed--;home()}};$('nx').onclick=()=>{if(bed<curBed()){bed++;home()}};
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)play(b.dataset.k)};
 $('plots').onclick=e=>{const b=e.target.closest('.plot');if(b)play('cult',b.dataset.r)};
 $('menuBtn').onclick=()=>{const n=IDS.flatMap(W).filter(w=>S.w[w]).length;
-  box(`<h2 id="mN"></h2><p>${n===1?'1 palavra aprendida':n+' palavras aprendidas'}</p><button class="go" id="mG" ${ADM?'':'hidden'}>Área do admin</button><button class="soft" id="mO">Sair da conta</button><button class="lnk" id="mA"></button><button class="lnk dg" id="mR">Apagar meu progresso</button><button class="lnk dg" id="mD">Apagar minha conta</button><p id="mE" role="alert"></p><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  box(`<h2 id="mN"></h2><p>${n===1?'1 palavra aprendida':n+' palavras aprendidas'}</p><button class="go" id="mG" ${ADM?'':'hidden'}>Área do admin</button><button class="soft" id="mO">Sair da conta</button><button class="lnk" id="mA"></button><button class="lnk" id="mP">Reportar um problema</button><button class="lnk dg" id="mR">Apagar meu progresso</button><button class="lnk dg" id="mD">Apagar minha conta</button><p id="mE" role="alert"></p><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
   $('mN').textContent=A[U]?.n||'';const lA=()=>$('mA').textContent=calm()?'Ligar animações':'Desligar animações';lA();$('mA').onclick=()=>{put('semoC',calm()?0:1);document.documentElement.classList.toggle('calm');lA()};$('mO').onclick=async e=>{e.target.disabled=true;await leave();$('dlg').close()};
-  $('mG').onclick=()=>{$('dlg').close();admin()};
+  $('mG').onclick=()=>{$('dlg').close();admin()};$('mP').onclick=()=>reportar(`Jardim, canteiro ${bed+1}`);
   $('mR').onclick=()=>{box(`<h2>Apagar meu progresso</h2><p>Suas plantas, palavras e sementes serão apagadas. A conta continua.</p><button class="go dgb" id="rS">Apagar progresso</button><button class="soft" data-x>Cancelar</button>`);
     $('rS').onclick=()=>{S={...fresh(),r:Date.now()};save();$('dlg').close();menu()}};
   $('mD').onclick=()=>{box(`<h2>Apagar minha conta</h2><p>Para confirmar, digite a frase:</p><div class="kabl"><div><p class="kab" lang="eo">mi volas kabei</p><p class="kbt">“Eu quero abandonar o movimento esperantista.”</p></div>${MURCHA}</div><form id="kF" class="kf"><input id="kI" aria-label="Digite a frase mi volas kabei" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="go dgb" disabled>Apagar conta</button></form><button class="soft" data-x>Cancelar</button><p id="mE" role="alert"></p>`);
@@ -892,7 +916,7 @@ function openMap(just=-1){
   $('mapA').innerHTML=`<svg viewBox="${w?'0 0 1280 560':`0 ${MT} 360 ${MH}`}"${w?'':` style="height:${alt}px"`} preserveAspectRatio="xMidYMax meet" role="group" aria-label="Mapa com 10 canteiros">${back}${PLANE(w?1.450:.86)}${deco}
   ${PT.slice(1).map((_,i)=>line(i,'#fffbe8',w?20:18)).join('')}${PT.slice(1).map((_,i)=>full(i)?line(i,'var(--trail)',w?9:8,i===just?'class="draw" pathLength="1"':''):'').join('')}
   <path d="${END10()}" stroke="#fffbe8" stroke-width="${w?20:18}" fill="none" stroke-linecap="round"/>${all?`<path d="${END10()}" stroke="var(--trail)" stroke-width="7" fill="none" stroke-linecap="round" ${just===9?'class="draw" pathLength="1"':''}/>`:''}<g id="tr" role="img" aria-label="Árvore do seu progresso" transform="${w?'translate(1050 258) scale(1.300)':`translate(${MX(TX)} ${TY})`}">${tree(just>=0?just*4/40:done().length/40)}</g>
-  ${PT.map(([x,y],i)=>{const f=full(i),c=i===cur&&!f,on=f||c;return `<g ${on?`pointer-events="all" class="nd" data-b="${i}" role="button" tabindex="0" aria-label="Canteiro ${i+1}${f?', completo':', atual'}"`:`aria-label="Canteiro ${i+1}, bloqueado" role="img"`}><g class="${i===just?'pop':i===just+1&&just>=0?'late':''}"><circle cx="${x}" cy="${y}" r="${on?R1+8:R0}" fill="none"/><circle cx="${x}" cy="${y}" r="${on?R1:R0}" fill="${f?'#8a5a38':c?'#1c5a35':'#dcebcb'}" stroke="${f||c?'#fff':'#a9c79b'}" stroke-width="4"/>${f?SPROUT(x,y,w?1.250:1.150):`<text x="${x}" y="${y+(c?9:7)*(w?1.250:1.220)}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${(c?26:19)*(w?1.250:1.220)}" fill="${c?'#fff':'#55704f'}">${i+1}</text>`}</g></g>`}).join('')}<g transform="${w?'translate(168 25) scale(1.350)':''}">${NOTE}<g id="dust"></g><g id="mt" role="button" tabindex="0" aria-label="Montanha">${MOUNT}</g></g></svg>`;egg();if(just>=0)growTree(just*4/40,(just*4+4)/40);
+  ${PT.map(([x,y],i)=>{const f=full(i),c=i===cur&&!f,on=f||c;return `<g ${on?`pointer-events="all" class="nd" data-b="${i}" role="button" tabindex="0" aria-label="Canteiro ${i+1}${f?', completo':', atual'}"`:`aria-label="Canteiro ${i+1}, bloqueado" role="img"`}><g class="${i===just?'pop':i===just+1&&just>=0?'late':''}"><circle cx="${x}" cy="${y}" r="${on?R1+8:R0}" fill="none"/><circle cx="${x}" cy="${y}" r="${on?R1:R0}" fill="${f?'#8a5a38':c?'#1c5a35':'#dcebcb'}" stroke="${f||c?'#fff':'#a9c79b'}" stroke-width="4"/>${f?SPROUT(x,y,w?1.250:1.150):`<text x="${x}" y="${y+(c?9:7)*(w?1.250:1.220)}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${(c?26:19)*(w?1.250:1.220)}" fill="${c?'#fff':'#55704f'}">${i+1}</text>`}${BEDS[i].some(q=>isDone(q)&&seca(q))?`<g transform="translate(${x+R1*.45} ${y-R1*1.350})"><circle cx="10" cy="12" r="14" fill="#fffbe8"/>${GOTA}</g>`:''}</g></g>`}).join('')}<g transform="${w?'translate(168 25) scale(1.350)':''}">${NOTE}<g id="dust"></g><g id="mt" role="button" tabindex="0" aria-label="Montanha">${MOUNT}</g></g></svg>`;egg();if(just>=0)growTree(just*4/40,(just*4+4)/40);
   const nD=BEDS[cur].filter(isDone).length;
   $('mapT').textContent=all?'Jardim completo!':just>=0?`Canteiro ${just+1} completo!`:`Canteiro ${cur+1}`;
   $('mapS').textContent=all?'Emitir certificado':just>=0?`Continuar no canteiro ${cur+1}`:nD?`${nD} de 4 plantas cultivadas`:'Voltar às atividades';$('mapG').onclick=all?openCert:menu;screen('map');fly2()}
@@ -984,8 +1008,8 @@ function play(g,r){
     const [a,...o]=W(r),n=[...o.filter(w=>!S.w[w]),...mix(o.filter(w=>S.w[w]))].slice(0,4),one=n.map((w,i)=>({k:i%2&&easy(w)?'build':'mean',w}));
     const two=mix(n.map((w,i)=>({k:one[i].k==='mean'&&easy(w)?'build':'rev',w}))).slice(0,3);
     Q=[...(isDone(r)?[]:[{k:'meet',w:a}]),{k:'rev',w:a},...one.slice(0,2),phrase(r,0),...one.slice(2),...two,{k:'fill',r,sub:rnd(2)},{k:'pair',ws:[a,...n].slice(0,4)},phrase(r,1+rnd(2))]}
-  else if(g==='mem'){const n=done().length>11?[8,10]:done().length>3?[6,8]:[6,6],a=deck(n[0]),b=deck(n[1],a);Q=[{k:'mem',ws:a},{k:'mem',ws:b}]}
-  else if(g==='pair'){const n=done().length>11?20:15,v=fresca(2),p=mix([...v,...choice(pool(),n-2)]);Q=[];while(p.length>3)Q.push({k:'pair',ws:p.splice(0,5)})}
+  else if(g==='mem')Q=[{k:'mem',ws:deck(done().length>11?10:done().length>3?8:6)}];/* uma partida só */
+  else if(g==='pair'){const v=fresca(1);Q=[{k:'pair',ws:mix([...v,...choice(pool().filter(w=>!v.includes(w)),5-v.length)])}]}/* um ciclo só */
   else if(g==='build')Q=choice(pool().filter(w=>w.split('-').length>2),done().length>11?8:done().length>3?6:4).map(w=>({k:'build',w}));
   else Q=choice(roots().flatMap(r=>[phrase(r,0),phrase(r,1+rnd(2)),{k:'fill',r},{k:'fill',r,sub:1}]),done().length>11?8:5,x=>x.r+x.k+(x.sub||0));
   total=Q.length;$('lesson').hidden=false;document.documentElement.style.overflow='hidden';step()}
@@ -1079,8 +1103,8 @@ const BACK=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V18" stro
 function finish(){
   let h='<h2>Muito bem!</h2>';const g=game,pay=opened()<10,rev=g==='cult'&&isDone(gr),pt=rev?1:WEIGHT[g];/* planta já cultivada vale só um ponto de revisão */if(pay)S.s=(S.s||0)+pt;save();
   if(g==='cult'){
-    const i=BEDS.findIndex(b=>b.includes(gr)),was=full(i);S.p[gr]={l:(S.p[gr]?.l||0)+1};save();const now=!was&&full(i);bed=i;
-    h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(125 0) scale(1.500)">${grow(gr,W(gr).filter(w=>S.w[w]).length/W(gr).length,1)}</g>`)}</div>${h}`;
+    const i=BEDS.findIndex(b=>b.includes(gr)),was=full(i);S.p[gr]={l:(S.p[gr]?.l||0)+1};const rega=seca(gr);if(rega)(S.g??={})[gr]=Date.now();save();const now=!was&&full(i);bed=i;
+    h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(125 0) scale(1.500)">${grow(gr,W(gr).filter(w=>S.w[w]).length/W(gr).length,1)}</g>${rega?`<g transform="translate(262 34) scale(1.700)"><g class="rega">${DR['akv-um-i']}</g></g>`:''}`)}</div>${rega?'<h2>Planta regada!</h2>':h}`;
     after=()=>now?openMap(i):menu()}
   else if(!miss)h+='<p>Você acertou tudo.</p>';
   if(full(9)&&!S.f){S.f=ymd();save()}
@@ -1098,17 +1122,26 @@ pair:{t:'Pares',x:'Arraste o dedo de uma palavra em Esperanto até a tradução 
 mem:{t:'Memória',x:'Vire duas cartas por vez. Cada par tem um desenho e a palavra em Esperanto para ele. As cartas certas saem da mesa.',e:[]}};
 $('ask').onclick=()=>{
   const k=cur.k,w=cur.w,rs=RULE[k]?[RULE[k]]:/phr|fill/.test(k)?[RULE.acc]:w.split('-').filter(p=>!R[p]).map(p=>piece(p,w));
-  box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b])=>`<li><b lang="eo">${a}</b> = ${b}</li>`).join('')}</ul>`:''}</div>`).join('')}<button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`)};
+  box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b])=>`<li><b lang="eo">${a}</b> = ${b}</li>`).join('')}</ul>`:''}</div>`).join('')}<button class="lnk" id="aP">Reportar um problema</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  $('aP').onclick=()=>reportar(onde())};
+/* onde a pessoa estava ao reportar: o tipo de exercício e a palavra ou frase */
+const onde=()=>{const c=cur||{},n={meet:'Palavra nova',mean:'O que significa',rev:'Como se diz',build:'Monte',phr:'O que a frase diz',fill:'Complete a frase',pair:'Pares',mem:'Memória'}[c.k]||'Jogo',x=c.w?`${flat(c.w)} (${mean(c.w)})`:c.r?`${cap(R[c.r][3].slice(0,3).join(' '))}n (${R[c.r][3][3]})`:c.ws?c.ws.map(flat).join(', '):'';return `${n}: ${x}`.slice(0,200)};
+function reportar(tela){
+  box(`<h2>Reportar um problema</h2><form id="rF" class="kf"><label for="rT">Conte o que aconteceu</label><textarea id="rT" maxlength="1000" rows="5" required></textarea><p class="mut" id="rO"></p><p id="rE" role="alert"></p><button class="go">Enviar</button></form><button class="soft" data-x>Cancelar</button>`);
+  $('rO').textContent='Vai junto: '+tela;
+  $('rF').onsubmit=async e=>{e.preventDefault();const t=$('rT').value.trim(),b=$('rF').querySelector('button');if(t.length<3){$('rE').textContent='Escreva um pouco mais.';return}b.disabled=true;$('rE').textContent='';
+    try{await api('/rest/v1/rpc/relatar',{b:{texto:t,tela},at:await token()});if($('rF')){box('<h2>Recebemos seu relato</h2><p>Obrigado por ajudar a melhorar o Semo.</p><button class="go" data-x>Fechar</button>');$('dlgB').style.textAlign='center'}}
+    catch(x){if(!$('rE'))return;b.disabled=false;$('rE').textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':x.msg==='limite diario'?'Você já enviou muitos relatos hoje. Tente de novo amanhã.':'Não foi possível enviar agora. Tente de novo.'}}}
 
 /* ---------- página inicial e conta ---------- */
-function enter(u){U=u;put('semoU',u);S={...fresh(),...A[u].S};$('home').hidden=true;document.body.classList.remove('out');menu();sync();
+function enter(u){U=u;visto=0;put('semoU',u);S={...fresh(),...A[u].S};$('home').hidden=true;document.body.classList.remove('out');menu();sync();
   /* quem decide se a conta é de admin é o servidor */
   ADM=0;token().then(at=>api('/rest/v1/rpc/sou_admin',{b:{},at})).then(x=>{if(U===u)ADM=x===true;if(ADM&&$('mG'))$('mG').hidden=false}).catch(()=>{})}
 /* área do admin: os dados vêm do servidor, que só os entrega à conta autorizada, e não ficam guardados no aparelho */
 async function admin(){
-  const L=$('aL'),N=$('aN'),Q=$('aQ'),me=U;L.replaceChildren();Q.value='';Q.hidden=true;N.textContent='Carregando…';screen('adm');
-  let d;try{d=await api('/rest/v1/rpc/admin_contas',{b:{},at:await token()})}catch(x){N.textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':'Não foi possível abrir as contas.';return}
-  if(U!==me||!Array.isArray(d))return;
+  const L=$('aL'),N=$('aN'),Q=$('aQ'),me=U,rpc=async(f,b={})=>api('/rest/v1/rpc/'+f,{b,at:await token()});L.replaceChildren();Q.value='';Q.hidden=true;$('abR').textContent='Relatos';for(const k of['abC','abR']){$(k).onclick=null;$(k).setAttribute('aria-selected',k==='abC')}N.textContent='Carregando…';screen('adm');
+  let d,P;try{[d,P]=await Promise.all([rpc('admin_contas'),rpc('admin_relatos')])}catch(x){N.textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':'Não foi possível abrir os dados.';return}
+  if(U!==me||!Array.isArray(d)||!Array.isArray(P))return;
   const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e},dt=x=>x?new Date(x).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'',pl=(n,a,b)=>`${n} ${n===1?a:b}`;
   const V=d.map(c=>{const e=c.estado||{},p=IDS.filter(r=>e.p?.[r]?.l),n=p.length,w=IDS.flatMap(W).filter(x=>e.w?.[x]).length,i=BEDS.findIndex(b=>!b.every(r=>p.includes(r))),li=document.createElement('li'),bar=el('div','','bar'),f=document.createElement('i');
     f.style.width=n/IDS.length*100+'%';bar.append(f);
@@ -1116,8 +1149,14 @@ async function admin(){
       el('small',`${pl(n,'planta','plantas')} de ${IDS.length} · ${pl(w,'palavra','palavras')} · ${pl(+e.s||0,'semente','sementes')}`),
       el('small',`Conta criada em ${dt(c.criada)}, com ${c.google?'Google':'e-mail e senha'}`),el('small',`Última atividade: ${dt(c.atividade)||'nenhuma'}`));
     return [li,((c.nome||'')+' '+(c.email||'')).toLowerCase()]});
+  const novos=()=>P.filter(x=>!x.resolvido).length,conta=()=>{const n=novos();$('abR').textContent=n?`Relatos (${n})`:'Relatos'};
+  const rel=()=>{N.textContent=!P.length?'Nenhum relato até agora.':novos()?pl(novos(),'relato para resolver','relatos para resolver'):'Tudo resolvido.';
+    L.replaceChildren(...[...P].sort((a,b)=>a.resolvido-b.resolvido).map(x=>{const li=document.createElement('li'),b=el('button',x.resolvido?'Reabrir':'Marcar como resolvido','soft');if(x.resolvido)li.className='ok';
+      b.onclick=async()=>{b.disabled=true;try{await rpc('admin_resolver',{relato:x.id,feito:!x.resolvido});x.resolvido=!x.resolvido;conta();if(aba==='abR')rel()}catch{b.disabled=false;b.textContent='Não deu certo. Tente de novo'}};
+      li.append(el('b',x.nome||'Sem nome'),el('span',x.email||''),el('p',x.texto,'txt'),el('small',x.tela),el('small',dt(x.criado)),b);return li}))};
+  let aba='abC';const abrir=k=>{aba=k;for(const c of['abC','abR'])$(c).setAttribute('aria-selected',c===k);Q.hidden=k!=='abC';k==='abC'?show():rel()};
   const show=()=>{const q=Q.value.trim().toLowerCase(),v=V.filter(x=>x[1].includes(q));L.replaceChildren(...v.map(x=>x[0]));N.textContent=q?pl(v.length,'conta encontrada','contas encontradas'):pl(V.length,'conta criada','contas criadas')};
-  Q.oninput=show;Q.hidden=false;show()}
+  Q.oninput=show;$('abC').onclick=()=>abrir('abC');$('abR').onclick=()=>abrir('abR');conta();abrir('abC')}
 $('aB').onclick=()=>menu();
 /* volta à página inicial, com a tela e o aviso pedidos */
 function out(v='',f={},t=''){clearTimeout(tick);U='';put('semoU','');S=fresh();if($('dlg').open){after=null;$('dlg').close()}$('lesson').hidden=true;document.documentElement.style.overflow='';$('home').hidden=false;document.body.classList.add('out');for(const k of['menu','map','cert','adm'])$(k).hidden=true;ADM=0;face(v,f);if(t&&$('er'))$('er').textContent=t}
@@ -1154,7 +1193,7 @@ const WHY=x=>x.off?'Sem internet. Confira a conexão e tente de novo.':/already|
 function start(t,n=''){sess(t);const u=t.user,e=u.email,o=A[e],g=get('semo1');A[e]={n:u.user_metadata?.nome||n||o?.n||'',S:o?.S||(!Object.keys(A).length&&g?.p?{...fresh(),...g}:fresh()),d:1};put('semoA',A);enter(e)}
 const HERE=()=>encodeURIComponent(location.origin+location.pathname);let link=null;
 /* versão dos termos aceita no cadastro; mude junto com a data em termos.html e privacidade.html */
-const TERMS='2.1 (2026-12-23)';
+const TERMS='2.2 (2026-12-23)';
 async function sign(ev){ev.preventDefault();const v=view,up=v==='up',e=$('fE')?.value.trim().toLowerCase(),pw=$('fP')?.value||'',n=up?$('fN').value.trim():'',er=t=>{if($('er'))$('er').textContent=t},b=$('fm').querySelector('.go');er('');
   if(up&&!n)return er('Escreva o seu nome.');
   if(v!=='nw'&&v!=='ok'&&!/^\S+@\S+\.\S+$/.test(e))return er('Confira o e-mail: falta algo nele.');
