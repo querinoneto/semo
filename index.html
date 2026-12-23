@@ -142,8 +142,8 @@ body.out>main{display:none!important}
 #art.no{display:none}
 .liga{position:relative;display:grid;grid-template-columns:1fr 1.120fr;column-gap:clamp(58px,19vw,96px);touch-action:none;user-select:none;-webkit-user-select:none}.liga>div{display:grid;gap:11px}
 .cipo{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}.cipo path{fill:none;stroke:#1f7a33;stroke-width:6;stroke-linecap:round}.cipo .fo{fill:#2fa84a;stroke:none;animation:pop .35s .25s backwards;transform-box:fill-box;transform-origin:center}.cipo .nao{stroke:#c2521a;stroke-dasharray:9 11;animation:treme .3s 2}.cipo .ponta{fill:#c98235}.cresce{animation:cresce .45s}@keyframes cresce{from{stroke-dashoffset:var(--t)}to{stroke-dashoffset:0}}.flo>g{animation:pop .45s .3s backwards}
-.tag{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;padding:6px 14px;font-size:18px;line-height:1.150;cursor:grab;touch-action:none}.tag[data-m]{justify-content:flex-start;padding-left:20px;text-align:left}.tag svg{width:32px;height:32px;flex:none}.tag span{overflow-wrap:anywhere}.tag svg+span{font-size:min(1em,calc(min(35vw,170px)/var(--l)))}
-@media(max-width:430px){.liga{column-gap:16vw}.tag{font-size:17px;padding:6px 10px}.tag[data-m]{padding-left:17px;padding-right:6px}.tag svg{width:28px;height:28px}}@media(max-width:350px){.tag{font-size:15px}.tag svg{width:23px;height:23px}.tag[data-m]{gap:5px}}
+.tag{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;padding:6px 14px;font-size:18px;line-height:1.150;cursor:grab;touch-action:none}.tag span{overflow-wrap:anywhere}
+@media(max-width:430px){.liga{column-gap:16vw}.tag{font-size:17px;padding:6px 10px}}@media(max-width:350px){.tag{font-size:15px}}
 .tag::after{content:"";position:absolute;top:50%;right:-10px;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#c98235}.tag[data-m]::after{right:auto;left:-10px}.tag.good::after{background:#1f7a33}
 .tag.near{border-color:var(--ink);transform:scale(1.040)}.tag.bad{animation:treme .3s 2}.tag:disabled{cursor:default}@keyframes treme{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .pan{position:relative;height:190px;margin:-24px -24px 0;background:var(--sky);overflow:hidden}.pan svg{position:absolute;inset:0;width:100%;height:100%}
@@ -154,9 +154,11 @@ dialog:focus{outline:none}.cx{position:absolute;top:12px;right:12px;width:44px;h
 @media(min-width:900px){
 :root{--side:max(40px,calc((100vw - 1640px)/2))}
 .head{padding:20px 0}.head .rd{width:54px;height:54px}.head .rd svg{width:28px;height:28px}
+/* só o essencial tem fundo: respostas, jogos e botões principais */
+.rd,.plot:not(.now) b,.plot:disabled b{background:none}.head .rd svg,.lt .rd svg{stroke-width:2.600}.plot:not(.now) b{padding-inline:6px}.plot:disabled b svg{filter:brightness(.5)}.mcard{background:none;padding:6px 0;width:auto!important;margin-left:auto}#mapF{width:auto!important}
 /* página inicial: entrada à esquerda, broto à direita */
 #home{grid-template:1fr/46% 54%;overflow:hidden}.hero{position:relative;z-index:1;width:min(420px,100% - 40px)}.hero h1{font-size:128px}.hero>p{font-size:26px}
-.hero:has(form){width:min(560px,100% - 60px)}.hero:has(form) h1{font-size:60px}.hero form{grid-template-columns:1fr 1fr;column-gap:16px!important;padding:22px 26px!important}.hero form>:not(label){grid-column:1/-1}.hero form>label:only-of-type{grid-column:1/-1}.hero .lnk{background:var(--card);border-radius:99px;padding:4px 20px;margin-top:8px}
+.hero:has(form){width:min(560px,100% - 60px)}.hero:has(form) h1{font-size:60px}.hero form{grid-template-columns:1fr 1fr;column-gap:16px!important;padding:22px 26px!important}.hero form>:not(label){grid-column:1/-1}.hero form>label:only-of-type{grid-column:1/-1}.hero:has(form){align-self:start;margin-top:clamp(14px,calc(5*var(--h)),100px)}
 .hl{position:absolute;inset:0;height:auto}.hl svg:first-child{top:auto;height:40%}.hl svg:last-child{inset:auto 0 0 44%;width:56%;height:82%}#hB{left:28px;top:22px}
 /* jardim: canteiro à esquerda, práticas à direita */
 #menu:not([hidden]){position:relative;display:grid;grid-template:auto 1fr/minmax(0,1.450fr) minmax(370px,1fr);column-gap:clamp(28px,4vw,72px);padding:0 var(--side) 28px;background:var(--sky);overflow:hidden}
@@ -164,7 +166,7 @@ dialog:focus{outline:none}.cx{position:absolute;top:12px;right:12px;width:44px;h
 #menu .head{grid-column:1/-1;position:relative}#menu .head h1{font-size:58px}#bT{font-size:19px;margin:6px 0 7px}.steps{width:260px;gap:5px}.steps i{height:8px;border-radius:5px}
 #menu .head+div{align-self:center;padding:0 54px}#pv,#nx{top:46%}#pv{left:-6px}#nx{right:-6px}.ar svg{width:34px;height:34px}
 #plots{padding-top:clamp(20px,calc(9*var(--h)),90px)}#plots::before{bottom:52px;height:84px;border-radius:34px;inset-inline:-22px}.plot b{font-size:22px;padding:5px 20px;min-height:40px;margin-top:12px}.plot>svg{max-height:calc(46*var(--h))}.tip{font-size:17px;top:6px}
-#menu>.wrap{position:relative;align-self:center;width:100%;margin:0;background:var(--card);border-radius:30px;padding:24px 26px 26px}
+#menu>.wrap{position:relative;align-self:center;width:100%;margin:0}
 #menu>.wrap>div[style]{margin-top:0!important}#menu h3{font-size:28px!important}#pts{font-size:25px}#rule1{font-size:18px;margin:4px 0 14px}.main{padding:0 0 20px}
 #games{gap:16px;padding:0}.game{min-height:clamp(104px,calc(18*var(--h)),150px);border-radius:24px}.game>svg{min-height:100%}.game b{font-size:23px}.game small{font-size:17px}
 /* mapa: a trilha ocupa a tela, e o cartão do canteiro fica no alto */
@@ -176,24 +178,23 @@ dialog:focus{outline:none}.cx{position:absolute;top:12px;right:12px;width:44px;h
 /* lições: ilustração de um lado, pergunta do outro */
 #lesson:not([hidden]){display:grid;grid-template:auto 1fr auto auto 1fr/minmax(0,1fr) minmax(0,1fr)}#ctl{grid-column:1/-1}.lt{width:auto;margin:0 40px;padding:16px 0;gap:22px}.lt .rd{width:54px;height:54px}.bar{height:18px}
 #top{grid-area:2/1/6/3}#art,#art.sm{position:sticky;top:86px;height:calc(100*var(--h) - 86px)!important}#art svg:last-child{width:50%;height:94%}
-#lesson:not(:has(#art.no))::before{content:"";grid-area:2/2/6/3;z-index:1;background:var(--card);border-radius:32px;margin:14px 40px 26px}
-#q,#foot{z-index:2}#q{grid-area:3/2;width:min(540px,100% - 130px);gap:20px;padding:34px 0 8px}#foot{grid-area:4/2;position:static;background:none;padding-bottom:46px}#foot .wrap{width:min(540px,100% - 130px)}
-.opt,.tile,.tag{border:3px solid var(--line)}
+#foot.fd .wrap,#foot.bad .wrap{background:none;padding:0;text-align:center}#foot.fd h3{color:#14532b}#foot.bad h3{color:#8f2a12}
+#q,#foot{z-index:2}#q{grid-area:3/2;width:min(560px,100% - 90px);gap:20px;padding:24px 0 8px}#foot{grid-area:4/2;position:static;background:none;padding-bottom:46px}#foot .wrap{width:min(540px,100% - 130px)}
 h2{font-size:32px}#q .w{font-size:68px}#q .tr{font-size:29px}.opts{width:min(100%,420px);gap:14px}.opt{font-size:23px;min-height:66px}.tile{font-size:31px;padding:11px 21px}.tile small{font-size:17px}.sent{font-size:32px}.gl{font-size:18px}.two .opt{font-size:21px;min-height:78px}.go{font-size:21px;padding:12px 34px}
-.liga{column-gap:clamp(90px,9vw,150px)}.liga>div{gap:14px}.tag{font-size:21px;min-height:62px}.tag svg{width:40px;height:40px}.tag svg+span{font-size:min(1em,calc(230px/var(--l)))}
+.liga{column-gap:clamp(90px,9vw,150px)}.liga>div{gap:14px}.tag{font-size:21px;min-height:62px}
 #lesson:has(#art.no) #top{display:none}#lesson:has(#art.no) #q{grid-area:3/1/4/3;width:min(1060px,100% - 80px);gap:16px;padding:12px 0 0}#lesson:has(#art.no) #foot{grid-area:4/1/5/3}#lesson:has(#art.no) .mc{border:0}
 .mesa{padding:18px 26px;margin:0 auto;max-width:100%}.memo{gap:10px 18px}.mc{height:min(210px,calc((100*var(--h) - 272px)/var(--r) - 10px))}.fr b{font-size:min(30px,calc(clamp(70px,(100*var(--h) - 272px)/var(--r)*.66,136px)/var(--l)*1.500))}
 .achou{grid-template-columns:repeat(4,minmax(170px,1fr));gap:12px}.achou div{padding:10px 14px}.achou svg{width:44px;height:44px}.achou b{font-size:20px}.achou small{font-size:16px}
 }
-@media(min-width:900px) and (max-width:1240px){.game b{font-size:18px}.game small{font-size:15px}#q,#foot .wrap,.x{width:calc(100% - 120px)}.liga{column-gap:58px}.tag{font-size:17px;padding:6px 9px}.tag[data-m]{padding-left:17px}.tag svg{width:28px;height:28px}.tag svg+span{font-size:min(1em,calc(138px/var(--l)))}}
-@media(min-width:900px) and (max-height:760px){#q{gap:14px;padding:22px 0 4px}#foot{padding:8px 0 32px}#foot.fd .wrap{padding:10px 18px 12px}#fb h3{display:inline}#q .w{font-size:58px}.opt{min-height:60px}.liga>div{gap:10px}.tag{min-height:56px}}
+@media(min-width:900px) and (max-width:1240px){.game b{font-size:18px}.game small{font-size:15px}#q,#foot .wrap,.x{width:calc(100% - 120px)}.liga{column-gap:58px}.tag{font-size:17px;padding:6px 9px}}
+@media(min-width:900px) and (max-height:760px){#q{gap:14px;padding:22px 0 4px}#foot{padding:8px 0 32px}#fb h3{display:inline}#q .w{font-size:58px}.opt{min-height:60px}.liga>div{gap:10px}.tag{min-height:56px}}
 @media(min-width:1500px) and (min-height:800px){
 .hero{width:min(520px,100% - 40px)}.hero h1{font-size:170px}.hero>p{font-size:33px}#hv>.go,#hv>.soft{width:250px;font-size:25px;padding:14px}.hero:has(form){width:min(660px,100% - 60px)}.hero:has(form) h1{font-size:80px}.hero label{font-size:19px}.hero input:not([type=checkbox]){font-size:19px;padding:12px 16px!important}
 #menu .head h1{font-size:74px}#bT{font-size:23px}.steps{width:340px;height:10px}.steps i{height:10px}.head .rd,.lt .rd{width:66px;height:66px}.head .rd svg,.lt .rd svg{width:34px;height:34px}
-.plot b{font-size:27px;padding:7px 26px}#plots::before{height:108px;bottom:62px}#menu>.wrap{padding:34px 36px 38px}#menu h3{font-size:36px!important}#pts{font-size:31px}#rule1{font-size:22px;margin-bottom:20px}#games{gap:22px}.game{min-height:clamp(150px,calc(21*var(--h)),230px)}.game b{font-size:30px}.game small{font-size:21px}
+.plot b{font-size:27px;padding:7px 26px}#plots::before{height:108px;bottom:62px}#menu h3{font-size:36px!important}#pts{font-size:31px}#rule1{font-size:22px;margin-bottom:20px}#games{gap:22px}.game{min-height:clamp(150px,calc(21*var(--h)),230px)}.game b{font-size:30px}.game small{font-size:21px}
 #map h2,#cert h2{font-size:46px}#mapF{width:420px}.mcard{width:100%;grid-template-columns:62px 1fr 48px}.mi{width:62px;height:62px}.mt b{font-size:24px}.mt small{font-size:18px}.mg{width:48px;height:48px}#cert .top+.wrap{grid-template-columns:minmax(0,1fr) 420px}#cert label,#cN{font-size:22px}
 #art,#art.sm{top:98px;height:calc(100*var(--h) - 98px)!important}#q,#foot .wrap{width:min(700px,100% - 150px)}#q{gap:28px}h2{font-size:40px}#q .w{font-size:92px}#q .tr{font-size:36px}.opts{width:min(100%,540px);gap:18px}.opt{font-size:29px;min-height:84px;border-radius:24px}.tile{font-size:39px;padding:14px 26px;border-radius:22px}.tile small{font-size:20px}.sent{font-size:41px}.gl{font-size:22px}.two .opt{font-size:26px;min-height:100px}.go{font-size:26px;padding:14px 44px}#foot h3{font-size:29px}#fb p{font-size:21px}
-.liga>div{gap:18px}.tag{font-size:26px;min-height:78px}.tag svg{width:52px;height:52px}.tag svg+span{font-size:min(1em,calc(290px/var(--l)))}
+.liga>div{gap:18px}.tag{font-size:26px;min-height:78px}
 dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
 }
 /* ---------- reações ao mouse: só onde existe mouse ---------- */
@@ -204,15 +205,15 @@ dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
 .ar:hover{scale:1.250}#pv:hover,#hB:hover,#mB:hover,#cB:hover{translate:-4px 0}#nx:hover{translate:4px 0}.cx:hover,.px:hover{rotate:90deg}
 /* plantas do canteiro */
 .plot:not(:disabled):hover .sway{animation:danca .42s ease-in-out infinite alternate}@keyframes danca{from{transform:rotate(-8deg) scaleY(1.040)}to{transform:rotate(8deg) scaleY(.98)}}
-.plot:not(:disabled):hover b{background:#ffd23f;color:var(--ink);translate:0 -3px}.plot.now:hover b{background:#2b8a4e;color:#fffbe8}.now:hover .seed{animation:hop .5s infinite}
+.plot:not(:disabled):hover b{color:#14602f;scale:1.150;translate:0 -3px}.plot.now:hover b{background:#2b8a4e;color:#fffbe8}.now:hover .seed{animation:hop .5s infinite}
 .plot:disabled:hover b{animation:treme .3s 2}
 /* práticas: o cartão sobe e o desenho se mexe */
 .game:hover{translate:0 -6px;scale:1.030}.game:hover>svg>g,.game:hover>svg>path:nth-of-type(n+2){animation:pula .4s ease-in-out infinite alternate}.game:hover>svg>g:nth-of-type(2n){animation-delay:-.2s}.game:hover>svg>g:nth-of-type(3n){animation-delay:-.3s}.game:hover small .sd{animation:hop .5s infinite}@keyframes pula{from{translate:0 3px}to{translate:0 -7px}}
 /* mapa */
-.nd>g{transform-box:fill-box;transform-origin:center}.nd>g{transition:scale .18s}.nd:hover>g{scale:1.180}.nd{cursor:pointer}.mcard:hover{background:#ffeaa0;translate:0 -3px}.mcard:hover .mg{translate:4px 0;background:#2b8a4e}
+.nd>g{transform-box:fill-box;transform-origin:center}.nd>g{transition:scale .18s}.nd:hover>g{scale:1.180}.nd{cursor:pointer}.mcard:hover b{color:#14602f}.mcard:hover .mg{translate:4px 0;background:#2b8a4e}
 .oi:hover{animation:pula .3s ease-in-out 4 alternate}#mt:hover{filter:brightness(1.080)}
 /* lições */
-.opt:not(:disabled):not(.sel):not(.good):not(.bad):hover{background:#f0ffe2;border-color:#7cc873;translate:0 -2px}.tile:not(:disabled):hover{background:#ffeaa0;border-color:#f3b61f;translate:0 -5px}.tag:not(:disabled):hover::after{scale:1.350;background:#1f7a33}
+#lesson:not(:has(#foot.fd)) .opt:not(:disabled):not(.sel):not(.good):not(.bad):hover{background:#f0ffe2;border-color:#7cc873;translate:0 -2px}.tile:not(:disabled):hover{background:#ffeaa0;border-color:#f3b61f;translate:0 -5px}.tag:not(:disabled):hover::after{scale:1.350;background:#1f7a33}
 .mc:not(.up):not(.gone):hover{translate:0 -7px;z-index:1}.mc{transition:translate .18s}.mc:not(.up):hover .bk{background:#2b8a4e}.achou div:hover svg{animation:pula .3s infinite alternate}
 #cI{transition:scale .25s}#cI:hover{scale:1.015}
 }
@@ -600,7 +601,7 @@ const NOTE='<g id="nt" aria-label="Papel dobrado" role="button" aria-hidden="tru
 const daisy=(x,y,z,c)=>`<g class="oi" transform="translate(${x} ${y}) scale(${z})"><path d="M0 0V26" stroke="#2c7a37" stroke-width="3" stroke-linecap="round"/><path d="M0 20Q-12 20-13 9-1 9 0 20ZM0 24Q11 23 12 13 1 14 0 24Z" fill="#2fa84a"/><g transform="translate(-20 -20)">${petals(6,c,5.6,8,10)}<circle cx="20" cy="20" r="6" fill="${c==='#ffd23f'?'#ff9130':'#ffd23f'}"/></g></g>`;
 const PK='#ff5c8d',YL='#ffd23f',WH='#fff',LL='#c9b5fb';
 const GARDEN=[[30,436,.6,PK],[344,436,.58,YL],[16,326,.55,YL],[178,328,.52,PK],[336,322,.55,LL],[340,238,.5,WH],[34,232,.55,LL],[104,540,.56,WH],[262,540,.56,PK]].sort((a,b)=>a[1]-b[1]).map(a=>daisy(...a)).join('');
-const GARDENW=[[60,420,.8,PK],[255,452,.75,WH],[498,533,.8,YL],[745,535,.75,PK],[985,510,.8,LL],[1190,470,.85,YL],[965,418,.72,WH],[730,322,.68,PK],[470,340,.7,LL],[200,322,.7,YL],[905,312,.7,YL],[1215,268,.7,PK],[640,226,.6,WH],[415,232,.6,PK]].sort((a,b)=>a[1]-b[1]).map(a=>daisy(...a)).join('');
+const GARDENW=[[60,420,.8,PK],[255,452,.75,WH],[498,533,.8,YL],[745,535,.75,PK],[985,510,.8,LL],[1190,470,.85,YL],[965,418,.72,WH],[730,322,.68,PK],[470,340,.7,LL],[200,322,.7,YL],[905,312,.7,YL],[1215,268,.7,PK],[640,238,.6,WH],[446,236,.6,PK]].sort((a,b)=>a[1]-b[1]).map(a=>daisy(...a)).join('');
 /* árvore da trajetória: t vai de 0 (semente) a 1 (árvore adulta e florida) */
 const SPROUT=(x,y,z=1)=>`<path transform="translate(${x} ${y}) scale(${z})" d="M0-15Q14-3 9 9 0 18-9 9-14-3 0-15Z" fill="#f3c987"/>`;
 const TX=268,TY=190;
@@ -638,13 +639,13 @@ function openMap(just=-1){
   PT=WIDE.matches?PTW:PTM;const w=PT===PTW,cur=curBed(),all=full(9),R1=w?34:27,R0=w?27:20,
    deco=w?GARDENW+at('arb',192,376,1.500)+at('arb',452,404,1.250)+at('dom',712,398,1.400)+at('arb',1170,330,1.700)+at('bird',668,300,1.150)+at('arb',30,300,1.300)
     :GARDEN+at('arb',110,430,1.100)+at('dom',224,414,1.100)+at('arb',100,308,1.150)+at('bird',318,170,.95),
-   back=w?`<path d="M-3000 260Q-700 110 130 205T900 196Q1500 150 4000 260V3000H-3000Z" fill="var(--hill)"/><path d="M-3000 400Q-500 290 420 334T1400 322Q2300 290 4000 400V3000H-3000Z" fill="#a3dd90"/><path d="M-3000 520Q-500 410 500 440T1500 428Q2500 400 4000 520V3000H-3000Z" fill="var(--g)"/><circle cx="600" cy="96" r="42" fill="#ffd23f"/><g fill="#fff"><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(-20 -8)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(300 40) scale(.85)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(-380 6) scale(.9)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(700 10)"/></g>`
-    :`<path d="M-600 150Q-200 90 60 140T360 120 960 140V560H-600Z" fill="var(--hill)"/><path d="M-600 330Q0 280 180 318T960 320V560H-600Z" fill="#a3dd90"/><path d="M-600 450Q80 416 200 440T960 440V562H-600Z" fill="var(--g)"/><circle cx="140" cy="62" r="25" fill="#ffd23f"/><path d="M22 58q7-19 26-14 10-15 28-4 19-3 19 18z" fill="#fff"/>`;
+   back=w?`<path d="M-3000 260C-1200 130-300 196 130 208 500 218 700 248 900 238 1100 228 1220 200 1500 192 2300 172 3200 200 4000 260V3000H-3000Z" fill="var(--hill)"/><path d="M-3000 400Q-500 290 420 334T1400 322Q2300 290 4000 400V3000H-3000Z" fill="#a3dd90"/><path d="M-3000 520Q-500 410 500 440T1500 428Q2500 400 4000 520V3000H-3000Z" fill="var(--g)"/><circle cx="600" cy="96" r="42" fill="#ffd23f"/><g fill="#fff"><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(-20 -8)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(300 40) scale(.85)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(-380 6) scale(.9)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(700 10)"/></g>`
+    :`<path d="M-600 150Q-200 90 60 140C160 159 260 150 360 132 560 96 760 110 960 140V560H-600Z" fill="var(--hill)"/><path d="M-600 330Q0 280 180 318T960 320V560H-600Z" fill="#a3dd90"/><path d="M-600 450Q80 416 200 440T960 440V562H-600Z" fill="var(--g)"/><circle cx="140" cy="62" r="25" fill="#ffd23f"/><path d="M22 58q7-19 26-14 10-15 28-4 19-3 19 18z" fill="#fff"/>`;
   const line=(i,c,w,x='')=>`<path d="${seg(i)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" ${x}/>`;
   $('mapA').innerHTML=`<svg viewBox="${w?'0 0 1280 560':'0 0 360 560'}" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Mapa com 10 canteiros">${back}${PLANE(w?1.450:.86)}${deco}
   ${PT.slice(1).map((_,i)=>line(i,'#fffbe8',w?20:15)).join('')}${PT.slice(1).map((_,i)=>full(i)?line(i,'var(--trail)',w?9:7,i===just?'class="draw" pathLength="1"':''):'').join('')}
   <path d="${END10()}" stroke="#fffbe8" stroke-width="${w?20:15}" fill="none" stroke-linecap="round"/>${all?`<path d="${END10()}" stroke="var(--trail)" stroke-width="7" fill="none" stroke-linecap="round" ${just===9?'class="draw" pathLength="1"':''}/>`:''}<g id="tr" role="img" aria-label="Árvore do seu progresso" transform="${w?'translate(1050 258) scale(1.300)':`translate(${TX} ${TY})`}">${tree(just>=0?just*4/40:done().length/40)}</g>
-  ${PT.map(([x,y],i)=>{const f=full(i),c=i===cur&&!f,on=f||c;return `<g ${on?`pointer-events="all" class="nd" data-b="${i}" role="button" tabindex="0" aria-label="Canteiro ${i+1}${f?', completo':', atual'}"`:`aria-label="Canteiro ${i+1}, bloqueado" role="img"`}><g class="${i===just?'pop':i===just+1&&just>=0?'late':''}"><circle cx="${x}" cy="${y}" r="${on?R1+8:R0}" fill="none"/><circle cx="${x}" cy="${y}" r="${on?R1:R0}" fill="${f?'#8a5a38':c?'#1c5a35':'#dcebcb'}" stroke="${f||c?'#fff':'#a9c79b'}" stroke-width="4"/>${f?SPROUT(x,y,w?1.250:1):`<text x="${x}" y="${y+(c?9:7)*(w?1.250:1)}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${(c?26:19)*(w?1.250:1)}" fill="${c?'#fff':'#55704f'}">${i+1}</text>`}</g></g>`}).join('')}<g transform="${w?'translate(168 -4) scale(1.350)':''}">${NOTE}<g id="dust"></g><g id="mt" role="button" tabindex="0" aria-label="Montanha">${at('mont',20,84,2.100)+at('mont',86,104,1.600)}</g></g></svg>`;egg();if(just>=0)growTree(just*4/40,(just*4+4)/40);
+  ${PT.map(([x,y],i)=>{const f=full(i),c=i===cur&&!f,on=f||c;return `<g ${on?`pointer-events="all" class="nd" data-b="${i}" role="button" tabindex="0" aria-label="Canteiro ${i+1}${f?', completo':', atual'}"`:`aria-label="Canteiro ${i+1}, bloqueado" role="img"`}><g class="${i===just?'pop':i===just+1&&just>=0?'late':''}"><circle cx="${x}" cy="${y}" r="${on?R1+8:R0}" fill="none"/><circle cx="${x}" cy="${y}" r="${on?R1:R0}" fill="${f?'#8a5a38':c?'#1c5a35':'#dcebcb'}" stroke="${f||c?'#fff':'#a9c79b'}" stroke-width="4"/>${f?SPROUT(x,y,w?1.250:1):`<text x="${x}" y="${y+(c?9:7)*(w?1.250:1)}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${(c?26:19)*(w?1.250:1)}" fill="${c?'#fff':'#55704f'}">${i+1}</text>`}</g></g>`}).join('')}<g transform="${w?'translate(168 25) scale(1.350)':''}">${NOTE}<g id="dust"></g><g id="mt" role="button" tabindex="0" aria-label="Montanha">${at('mont',20,84,2.100)+at('mont',86,104,1.600)}</g></g></svg>`;egg();if(just>=0)growTree(just*4/40,(just*4+4)/40);
   const nD=BEDS[cur].filter(isDone).length;
   $('mapT').textContent=all?'Jardim completo!':just>=0?`Canteiro ${just+1} completo!`:`Canteiro ${cur+1}`;
   $('mapS').textContent=all?'Emitir certificado':just>=0?`Continuar no canteiro ${cur+1}`:nD?`${nD} de 4 plantas cultivadas`:'Voltar às atividades';$('mapG').onclick=all?openCert:menu;screen('map');fly2()}
@@ -775,7 +776,7 @@ fill(){const [s,v,o,pt]=R[cur.r][3],x=cur.sub?s:o,f=cur.sub?cap:y=>y;
   $('q').innerHTML=`<h2>Complete a frase</h2><p class="tr">${pt}</p><p class="sent" lang="eo">${cur.sub?`_____ ${v} ${o}n.`:`${cap(s)} ${v} _____.`}</p>`;
   choose([f(x),f(x+'n')],f(cur.sub?x:x+'n'),whyN(s,v,o),1)},
 pair(){const P=cur.ws,L=mix(P),M=mix(P),COR=['#ff5c8d','#ffb020','#7b5be0','#2d8fdd','#e8641c'],NS='http://www.w3.org/2000/svg';let sel=null,drag=null,n=0;const done=[];
-  const tag=(w,m)=>`<button class="opt tag" data-w="${w}" ${m?'data-m="1"':'lang="eo"'}>${m&&pic(w)?`<svg viewBox="0 0 40 40" aria-hidden="true">${pic(w)}</svg>`:''}<span style="--l:${Math.max(...(m?mean(w):flat(w)).split(/[ -]/).map(x=>x.length))}">${m?mean(w):flat(w)}</span></button>`;
+  const tag=(w,m)=>`<button class="opt tag" data-w="${w}" ${m?'data-m="1"':'lang="eo"'}><span>${m?mean(w):flat(w)}</span></button>`;
   $('q').innerHTML=`<h2>Puxe o cipó até o par</h2><div class="liga"><svg class="cipo" aria-hidden="true"></svg><div>${L.map(w=>tag(w)).join('')}</div><div>${M.map(w=>tag(w,1)).join('')}</div></div>`;
   const G=$('q').querySelector('.liga'),V=G.querySelector('.cipo');
   const pt=b=>{const g=G.getBoundingClientRect(),r=b.getBoundingClientRect();return [(b.dataset.m?r.left:r.right)-g.left,r.top+r.height/2-g.top]};
