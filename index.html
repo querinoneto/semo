@@ -42,8 +42,9 @@ button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cur
 .hero form{display:grid;gap:10px;background:var(--card);border-radius:26px;padding:20px}.hero label{font-weight:700;display:grid;gap:3px}
 .hero input{font:16px/1.4 "Atkinson Hyperlegible",sans-serif;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:100%}
 .pw{position:relative;display:block}.pw input{padding-right:52px}#sP{position:absolute;right:2px;top:2px;width:46px;height:44px;display:grid;place-items:center}#sP svg{width:24px;height:24px;fill:none;stroke:var(--mut);stroke-width:2}#sP[aria-pressed=true] svg{stroke:var(--btn);stroke-width:2.800}.lnk{text-decoration:underline;font-size:16px}#er,#mE{color:#a8321a;font-weight:700}#er:empty,#mE:empty{display:none}
+#gB{display:grid;justify-content:center;min-height:44px}#gB[hidden]{display:none}.or{text-align:center;font-size:15px;color:var(--mut)}
 .leg{display:flex;justify-content:center;gap:22px;font-size:15px}.leg a{color:inherit;display:grid;place-items:center;min-height:44px}
-.hero .ck{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.4}.hero .ck input{width:24px;height:24px;margin:0;padding:0;accent-color:var(--btn)}.hero .ck label{display:block;font-weight:400}.ck a{color:inherit}
+.hero .ck{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.4}.hero .ck input[type=checkbox]{width:24px;height:24px;margin:0;padding:0;accent-color:var(--btn)}.hero .ck label{display:block;font-weight:400}.ck a{color:inherit}
 body.out>main{display:none!important}
 </style>
 <section id="home" hidden>
@@ -347,7 +348,7 @@ const fresh=()=>({p:{},w:{}});
 let S=fresh(),bed=0;
 /* Contas e progresso ficam no Supabase; o navegador guarda uma cópia para jogar sem internet.
    A chave abaixo é pública por natureza: quem protege os dados são as regras em banco/01-progresso.sql. */
-const API={url:'https://pxnztbxmgfixhxekggvt.supabase.co',key:'sb_publishable_85XkoLwxSBRJAVE40w45tg_xE4L_YkY',mail:false};
+const API={url:'https://pxnztbxmgfixhxekggvt.supabase.co',key:'sb_publishable_85XkoLwxSBRJAVE40w45tg_xE4L_YkY',mail:false,google:'624157188286-ti16ahsm89k06cmabq3futalun8r074j.apps.googleusercontent.com'};
 let A={},U='';
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return 1}catch{return 0}};
 A=get('semoA')||{};
@@ -668,11 +669,27 @@ function out(v='',f={},t=''){clearTimeout(tick);U='';put('semoU','');S=fresh();i
 /* ao sair, envia o que falta; se não der, a cópia fica aqui e segue no próximo acesso */
 async function leave(){const u=U;if(busy)await busy;if(A[u]?.d)await sync();if(A[u]&&!A[u].d){delete A[u];put('semoA',A)}const t=SE?.at;put('semoT',SE=null);out();if(t)api('/auth/v1/logout?scope=local',{at:t}).catch(()=>{})}
 let view='';
-const EYE='<button type="button" id="sP" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>',LB={up:'Criar conta',in:'Entrar',re:'Enviar link',nw:'Guardar senha'};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const EYE='<button type="button" id="sP" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>',LB={up:'Criar conta',in:'Entrar',re:'Enviar link',nw:'Guardar senha',ok:'Continuar'},
+AGE='<label>Data de nascimento<input id="fB" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10" aria-describedby="fBh"></label><p class="mut" id="fBh" style="font-size:14px">Só para conferir se você tem 18 anos. Não guardamos a data.</p><div class="ck"><input type="checkbox" id="fT"><label for="fT">Aceito os <a href="termos.html" target="_blank">Termos</a> e li a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label></div>';
+/* devolve o que falta para aceitar o cadastro, ou nada. A data não sai do aparelho */
+const YOUNG='Para criar a conta é preciso ter 18 anos ou mais. Você pode jogar na conta de um responsável.';
+function ageErr(){const m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec($('fB').value.trim());if(!m)return 'Escreva a data de nascimento no formato dd/mm/aaaa.';const [,d,mo,y]=m.map(Number),b=new Date(y,mo-1,d),n=new Date;
+  if(b.getDate()!==d||b.getMonth()!==mo-1||y<1900||b>n)return 'Confira a data de nascimento.';
+  if(new Date(y+18,mo-1,d)>n)return YOUNG;return $('fT').checked?'':'Marque que você aceita os Termos e leu a Política de Privacidade.'}
+/* entrada com Google: o programa do Google só é carregado nas telas de entrar e criar conta */
+let gLoad=null,ses=null;
+const gsi=()=>gLoad||=new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=ok;x.onerror=()=>{gLoad=null;no()};document.head.append(x)});
+async function gBtn(v){const el=$('gB');if(!el)return;try{await gsi();if($('gB')!==el)return;const raw=hex(crypto.getRandomValues(new Uint8Array(16))),h=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)));if($('gB')!==el)return;
+    google.accounts.id.initialize({client_id:API.google,nonce:h,ux_mode:'popup',auto_select:false,callback:c=>gIn(c.credential,raw)});
+    google.accounts.id.renderButton(el,{type:'standard',theme:'outline',size:'large',shape:'pill',text:v==='up'?'signup_with':'signin_with',locale:'pt-BR',width:Math.min(300,el.clientWidth)})}
+  catch{el.hidden=true;if($('gO'))$('gO').hidden=true}}
+async function gIn(id_token,nonce){if($('er'))$('er').textContent='';try{const t=await api('/auth/v1/token?grant_type=id_token',{b:{provider:'google',id_token,nonce}});if(t.user.user_metadata?.termos)return start(t);ses=t;face('ok')}
+  catch(x){if($('er'))$('er').textContent=x.off?WHY(x):'Não foi possível entrar com o Google. Tente de novo.'}}
 /* up: criar conta; in: entrar; re: pedir nova senha; nw: escolher nova senha */
 function face(v,f={}){view=v;const up=v==='up';
-  $('hv').innerHTML=!v?'<button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p>':`<form id="fm" novalidate aria-label="${LB[v]}">${up?'<label>Nome<input id="fN" autocomplete="given-name" maxlength="40"></label>':''}${v==='nw'?'':'<label>E-mail<input id="fE" type="email" autocomplete="email" autocapitalize="none"></label>'}${v==='re'?'':`<label>${v==='nw'?'Nova senha':'Senha'}<span class="pw"><input id="fP" type="password" autocomplete="${v==='in'?'current':'new'}-password">${EYE}</span></label>`}${up?'<div class="ck"><input type="checkbox" id="fT"><label for="fT">Tenho 18 anos ou mais e aceito os <a href="termos.html" target="_blank">Termos</a> e li a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label></div>':''}<p id="er" role="alert"></p><button class="go">${LB[v]}</button>${up?'<p class="mut" style="font-size:14px">Menores de 18 anos podem jogar na conta de um responsável.</p>':''}</form>${v==='in'&&API.mail?'<button class="lnk" data-v="re">Esqueci a senha</button>':''}<button class="lnk" data-v="${v==='in'?'up':'in'}">${up?'Já tenho conta':v==='in'?'Ainda não tenho conta':'Voltar'}</button>`;
-  if(!v)return;if(f.n&&up)$('fN').value=f.n;if(f.e&&$('fE'))$('fE').value=f.e;$('fm').onsubmit=sign;if($('sP'))$('sP').onclick=e=>{e.preventDefault();const f=$('fP'),v=f.type==='password';f.type=v?'text':'password';$('sP').setAttribute('aria-pressed',v)}}
+  $('hv').innerHTML=!v?'<button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p>':`<form id="fm" novalidate aria-label="${LB[v]}">${(up||v==='in')&&API.google?'<div id="gB"></div><p class="or" id="gO">ou</p>':''}${v==='ok'?'<p><b>Falta só isto para criar a sua conta.</b></p>':''}${up?'<label>Nome<input id="fN" autocomplete="given-name" maxlength="40"></label>':''}${v==='nw'||v==='ok'?'':'<label>E-mail<input id="fE" type="email" autocomplete="email" autocapitalize="none"></label>'}${v==='re'||v==='ok'?'':`<label>${v==='nw'?'Nova senha':'Senha'}<span class="pw"><input id="fP" type="password" autocomplete="${v==='in'?'current':'new'}-password">${EYE}</span></label>`}${up||v==='ok'?AGE:''}<p id="er" role="alert"></p><button class="go">${LB[v]}</button></form>${v==='in'&&API.mail?'<button class="lnk" data-v="re">Esqueci a senha</button>':''}<button class="lnk" data-v="${v==='in'?'up':'in'}">${up?'Já tenho conta':v==='in'?'Ainda não tenho conta':'Voltar'}</button>`;
+  if(!v)return;gBtn(v);if($('fB'))$('fB').oninput=e=>{if(/^delete/.test(e.inputType))return;const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.slice(0,2)+(d.length>1?'/':'')+d.slice(2,4)+(d.length>3?'/':'')+d.slice(4)};if(f.n&&up)$('fN').value=f.n;if(f.e&&$('fE'))$('fE').value=f.e;$('fm').onsubmit=sign;if($('sP'))$('sP').onclick=e=>{e.preventDefault();const f=$('fP'),v=f.type==='password';f.type=v?'text':'password';$('sP').setAttribute('aria-pressed',v)}}
 $('hv').onclick=e=>{const b=e.target.closest('[data-v]');if(b)face(b.dataset.v,{e:$('fE')?.value,n:$('fN')?.value})};
 const WHY=x=>x.off?'Sem internet. Confira a conexão e tente de novo.':/already|exists/.test(x.c+x.msg)?'Já existe uma conta com este e-mail. Toque em “Já tenho conta”.':/invalid_cred|invalid_grant/.test(x.c)?'E-mail ou senha incorretos.':/weak/.test(x.c)?'Escolha uma senha mais difícil de adivinhar.':/same_password/.test(x.c)?'Escolha uma senha diferente da anterior.':/not_confirmed/.test(x.c)?'Abra o link que enviamos ao seu e-mail e depois entre.':/email.*invalid|validation/.test(x.c)?'Confira o e-mail: ele não foi aceito.':x.st===429?'Muitas tentativas seguidas. Espere um pouco e tente de novo.':'Algo deu errado. Tente de novo daqui a pouco.';
 /* guarda a sessão e junta o que já existia neste navegador */
@@ -682,13 +699,14 @@ const HERE=()=>encodeURIComponent(location.origin+location.pathname);let link=nu
 const TERMS='2026-12-23';
 async function sign(ev){ev.preventDefault();const v=view,up=v==='up',e=$('fE')?.value.trim().toLowerCase(),pw=$('fP')?.value||'',n=up?$('fN').value.trim():'',er=t=>{if($('er'))$('er').textContent=t},b=$('fm').querySelector('.go');er('');
   if(up&&!n)return er('Escreva o seu nome.');
-  if(v!=='nw'&&!/^\S+@\S+\.\S+$/.test(e))return er('Confira o e-mail: falta algo nele.');
-  if(v!=='re'&&!pw)return er('Escreva a senha.');
+  if(v!=='nw'&&v!=='ok'&&!/^\S+@\S+\.\S+$/.test(e))return er('Confira o e-mail: falta algo nele.');
+  if(v!=='re'&&v!=='ok'&&!pw)return er('Escreva a senha.');
   if((up||v==='nw')&&pw.length<8)return er('A senha precisa de pelo menos 8 caracteres.');
-  if(up&&!$('fT').checked)return er('Para criar a conta, marque que você tem 18 anos ou mais e aceita os termos.');
+  if(up||v==='ok'){const w=ageErr();if(w&&v==='ok'&&w===YOUNG){b.disabled=true;try{await api('/rest/v1/rpc/apagar_minha_conta',{b:{},at:ses.access_token})}catch{}ses=null;face('in');return er(YOUNG+' Os dados recebidos do Google foram apagados.')}if(w)return er(w)}
   b.disabled=true;
   try{
     if(v==='re'){await api('/auth/v1/recover?redirect_to='+HERE(),{b:{email:e}});face('in',{e});return er('Se houver uma conta com este e-mail, o link para criar outra senha chega em instantes.')}
+    if(v==='ok'){const m=ses.user.user_metadata||{},u=await api('/auth/v1/user',{m:'PUT',b:{data:{nome:(m.full_name||m.name||'').slice(0,40),termos:TERMS}},at:ses.access_token}),t={...ses,user:u};ses=null;return start(t)}
     if(v==='nw'){const u=await api('/auth/v1/user',{m:'PUT',b:{password:pw},at:link.access_token});return start({...link,user:u})}
     const t=await api(up?'/auth/v1/signup?redirect_to='+HERE():'/auth/v1/token?grant_type=password',{b:up?{email:e,password:pw,data:{nome:n,termos:TERMS}}:{email:e,password:pw}});
     if(t.access_token)return start(t,n);

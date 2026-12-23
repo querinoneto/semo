@@ -12,7 +12,7 @@ Cada raiz do idioma é uma semente. A pessoa cultiva 40 plantas em 10 canteiros,
 
 ## Contas e privacidade
 
-As contas usam o Supabase Auth, com nome, e-mail e senha. O progresso fica na tabela `progresso`, e as regras do banco (`banco/01-progresso.sql`) só deixam cada pessoa ler e gravar a própria linha. O site não recebe nem guarda a senha: ela vai direto ao Supabase, que armazena só o hash.
+As contas usam o Supabase Auth, com e-mail e senha ou com a conta Google. O progresso fica na tabela `progresso`, e as regras do banco (`banco/01-progresso.sql`) só deixam cada pessoa ler e gravar a própria linha. O site não recebe nem guarda a senha: ela vai direto ao Supabase, que armazena só o hash.
 
 O navegador mantém uma cópia do progresso para dar para jogar sem internet. Quando a conexão volta, as duas versões são juntadas. A pessoa pode apagar o progresso ou a conta inteira no próprio jogo.
 
@@ -30,4 +30,4 @@ O trecho de *La Vojo*, de L. L. Zamenhof (1896), está em domínio público.
 
 ## Autoria
 
-José Querino de Macêdo Neto, fundador do Semo.
+Projeto mantido pela Liga Brasileira de Esperanto (BEL). Criado por José Querino de Macêdo Neto, fundador do Semo.
