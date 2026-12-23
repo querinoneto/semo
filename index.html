@@ -7,6 +7,7 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="Semo: aprenda Esperanto brincando">
 <meta property="og:description" content="Cultive palavras em dez canteiros, pratique e ganhe seu certificado."><meta property="og:image" content="https://querinoneto.github.io/semo/og.png"><meta property="og:url" content="https://querinoneto.github.io/semo/">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#a5e2f7">
+<link rel="canonical" href="https://querinoneto.github.io/semo/">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fonts/fonts.css">
@@ -41,10 +42,12 @@ button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cur
 .hero form{display:grid;gap:10px;background:var(--card);border-radius:26px;padding:20px}.hero label{font-weight:700;display:grid;gap:3px}
 .hero input{font:16px/1.4 "Atkinson Hyperlegible",sans-serif;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:100%}
 .pw{position:relative;display:block}.pw input{padding-right:52px}#sP{position:absolute;right:2px;top:2px;width:46px;height:44px;display:grid;place-items:center}#sP svg{width:24px;height:24px;fill:none;stroke:var(--mut);stroke-width:2}#sP[aria-pressed=true] svg{stroke:var(--btn);stroke-width:2.800}.lnk{text-decoration:underline;font-size:16px}#er,#mE{color:#a8321a;font-weight:700}#er:empty,#mE:empty{display:none}
+.leg{display:flex;justify-content:center;gap:22px;font-size:15px}.leg a{color:inherit;display:grid;place-items:center;min-height:44px}
+.hero .ck{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.4}.hero .ck input{width:24px;height:24px;margin:0;padding:0;accent-color:var(--btn)}.hero .ck label{display:block;font-weight:400}.ck a{color:inherit}
 body.out>main{display:none!important}
 </style>
 <section id="home" hidden>
-  <div class="hero"><h1>Semo</h1><p>Aprenda Esperanto brincando.</p><div id="hv" style="display:grid;gap:14px"><button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button></div></div>
+  <div class="hero"><h1>Semo</h1><p>Aprenda Esperanto brincando.</p><div id="hv" style="display:grid;gap:14px"><button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p></div></div>
   <div class="hl"><svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 112Q110 64 230 106T400 84V200H0Z" fill="var(--hill)"/><path d="M0 132Q200 84 400 132V200H0Z" fill="var(--g)"/><path d="M0 160Q200 122 400 160V200H0Z" fill="var(--soil)"/></svg><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="318" cy="44" r="27" fill="#ffd23f"/><g fill="#fff"><path d="M36 60q7-20 28-15 12-18 31-5 22-3 22 20z"/></g>
   <path d="M200 146Q194 90 200 44" stroke="#1f7a33" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M198 92Q142 100 132 50 188 44 198 92Z" fill="#1f8a3b"/><path d="M201 72Q208 18 266 22 262 76 201 72Z" fill="#3fb950"/><path d="M201 72Q222 44 266 22 262 76 201 72Z" fill="#2f9e44"/>
   <path d="M200 124q30 22 17 46-17 16-34 0-13-24 17-46Z" fill="#d99a4e"/><path d="M200 124q30 22 17 46-7 8-17 8 13-26 0-54Z" fill="#a9682c"/>
@@ -408,7 +411,7 @@ $('pv').onclick=()=>{if(bed>0){bed--;home()}};$('nx').onclick=()=>{if(bed<curBed
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)play(b.dataset.k)};
 $('plots').onclick=e=>{const b=e.target.closest('.plot');if(b)play('cult',b.dataset.r)};
 $('menuBtn').onclick=()=>{const n=IDS.flatMap(W).filter(w=>S.w[w]).length;
-  box(`<h2 id="mN"></h2><p>${n===1?'1 palavra aprendida':n+' palavras aprendidas'}</p><button class="soft" id="mO">Sair da conta</button><button class="lnk dg" id="mR">Apagar meu progresso</button><button class="lnk dg" id="mD">Apagar minha conta</button><p id="mE" role="alert"></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  box(`<h2 id="mN"></h2><p>${n===1?'1 palavra aprendida':n+' palavras aprendidas'}</p><button class="soft" id="mO">Sair da conta</button><button class="lnk dg" id="mR">Apagar meu progresso</button><button class="lnk dg" id="mD">Apagar minha conta</button><p id="mE" role="alert"></p><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
   $('mN').textContent=A[U]?.n||'';$('mO').onclick=async e=>{e.target.disabled=true;await leave();$('dlg').close()};
   $('mR').onclick=e=>{if(e.target.dataset.s){S={...fresh(),r:Date.now()};save();$('dlg').close();menu()}else{e.target.dataset.s=1;e.target.textContent='Toque de novo para apagar tudo'}};
   $('mD').onclick=async e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textContent='Toque de novo para apagar a conta';return}
@@ -668,23 +671,26 @@ let view='';
 const EYE='<button type="button" id="sP" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>',LB={up:'Criar conta',in:'Entrar',re:'Enviar link',nw:'Guardar senha'};
 /* up: criar conta; in: entrar; re: pedir nova senha; nw: escolher nova senha */
 function face(v,f={}){view=v;const up=v==='up';
-  $('hv').innerHTML=!v?'<button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button>':`<form id="fm" novalidate aria-label="${LB[v]}">${up?'<label>Nome<input id="fN" autocomplete="given-name" maxlength="40"></label>':''}${v==='nw'?'':'<label>E-mail<input id="fE" type="email" autocomplete="email" autocapitalize="none"></label>'}${v==='re'?'':`<label>${v==='nw'?'Nova senha':'Senha'}<span class="pw"><input id="fP" type="password" autocomplete="${v==='in'?'current':'new'}-password">${EYE}</span></label>`}<p id="er" role="alert"></p><button class="go">${LB[v]}</button>${up?'<p class="mut" style="font-size:14px">Guardamos seu nome, e-mail e progresso para você jogar em qualquer aparelho. Você pode apagar a conta quando quiser.</p>':''}</form>${v==='in'&&API.mail?'<button class="lnk" data-v="re">Esqueci a senha</button>':''}<button class="lnk" data-v="${v==='in'?'up':'in'}">${up?'Já tenho conta':v==='in'?'Ainda não tenho conta':'Voltar'}</button>`;
+  $('hv').innerHTML=!v?'<button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p>':`<form id="fm" novalidate aria-label="${LB[v]}">${up?'<label>Nome<input id="fN" autocomplete="given-name" maxlength="40"></label>':''}${v==='nw'?'':'<label>E-mail<input id="fE" type="email" autocomplete="email" autocapitalize="none"></label>'}${v==='re'?'':`<label>${v==='nw'?'Nova senha':'Senha'}<span class="pw"><input id="fP" type="password" autocomplete="${v==='in'?'current':'new'}-password">${EYE}</span></label>`}${up?'<div class="ck"><input type="checkbox" id="fT"><label for="fT">Tenho 18 anos ou mais e aceito os <a href="termos.html" target="_blank">Termos</a> e li a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label></div>':''}<p id="er" role="alert"></p><button class="go">${LB[v]}</button>${up?'<p class="mut" style="font-size:14px">Menores de 18 anos podem jogar na conta de um responsável.</p>':''}</form>${v==='in'&&API.mail?'<button class="lnk" data-v="re">Esqueci a senha</button>':''}<button class="lnk" data-v="${v==='in'?'up':'in'}">${up?'Já tenho conta':v==='in'?'Ainda não tenho conta':'Voltar'}</button>`;
   if(!v)return;if(f.n&&up)$('fN').value=f.n;if(f.e&&$('fE'))$('fE').value=f.e;$('fm').onsubmit=sign;if($('sP'))$('sP').onclick=e=>{e.preventDefault();const f=$('fP'),v=f.type==='password';f.type=v?'text':'password';$('sP').setAttribute('aria-pressed',v)}}
 $('hv').onclick=e=>{const b=e.target.closest('[data-v]');if(b)face(b.dataset.v,{e:$('fE')?.value,n:$('fN')?.value})};
 const WHY=x=>x.off?'Sem internet. Confira a conexão e tente de novo.':/already|exists/.test(x.c+x.msg)?'Já existe uma conta com este e-mail. Toque em “Já tenho conta”.':/invalid_cred|invalid_grant/.test(x.c)?'E-mail ou senha incorretos.':/weak/.test(x.c)?'Escolha uma senha mais difícil de adivinhar.':/same_password/.test(x.c)?'Escolha uma senha diferente da anterior.':/not_confirmed/.test(x.c)?'Abra o link que enviamos ao seu e-mail e depois entre.':/email.*invalid|validation/.test(x.c)?'Confira o e-mail: ele não foi aceito.':x.st===429?'Muitas tentativas seguidas. Espere um pouco e tente de novo.':'Algo deu errado. Tente de novo daqui a pouco.';
 /* guarda a sessão e junta o que já existia neste navegador */
 function start(t,n=''){sess(t);const u=t.user,e=u.email,o=A[e],g=get('semo1');A[e]={n:u.user_metadata?.nome||n||o?.n||'',S:o?.S||(!Object.keys(A).length&&g?.p?{...fresh(),...g}:fresh()),d:1};put('semoA',A);enter(e)}
 const HERE=()=>encodeURIComponent(location.origin+location.pathname);let link=null;
+/* versão dos termos aceita no cadastro; mude junto com a data em termos.html e privacidade.html */
+const TERMS='2026-12-23';
 async function sign(ev){ev.preventDefault();const v=view,up=v==='up',e=$('fE')?.value.trim().toLowerCase(),pw=$('fP')?.value||'',n=up?$('fN').value.trim():'',er=t=>{if($('er'))$('er').textContent=t},b=$('fm').querySelector('.go');er('');
   if(up&&!n)return er('Escreva o seu nome.');
   if(v!=='nw'&&!/^\S+@\S+\.\S+$/.test(e))return er('Confira o e-mail: falta algo nele.');
   if(v!=='re'&&!pw)return er('Escreva a senha.');
   if((up||v==='nw')&&pw.length<8)return er('A senha precisa de pelo menos 8 caracteres.');
+  if(up&&!$('fT').checked)return er('Para criar a conta, marque que você tem 18 anos ou mais e aceita os termos.');
   b.disabled=true;
   try{
     if(v==='re'){await api('/auth/v1/recover?redirect_to='+HERE(),{b:{email:e}});face('in',{e});return er('Se houver uma conta com este e-mail, o link para criar outra senha chega em instantes.')}
     if(v==='nw'){const u=await api('/auth/v1/user',{m:'PUT',b:{password:pw},at:link.access_token});return start({...link,user:u})}
-    const t=await api(up?'/auth/v1/signup?redirect_to='+HERE():'/auth/v1/token?grant_type=password',{b:up?{email:e,password:pw,data:{nome:n}}:{email:e,password:pw}});
+    const t=await api(up?'/auth/v1/signup?redirect_to='+HERE():'/auth/v1/token?grant_type=password',{b:up?{email:e,password:pw,data:{nome:n,termos:TERMS}}:{email:e,password:pw}});
     if(t.access_token)return start(t,n);
     if(t.identities&&!t.identities.length)throw {c:'user_already_exists'};
     face('in',{e});er('Enviamos um link ao seu e-mail. Abra-o para ativar a conta.')

@@ -18,6 +18,8 @@ O navegador mantém uma cópia do progresso para dar para jogar sem internet. Qu
 
 A chave que aparece em `index.html` é a pública (`sb_publishable_`), feita para ficar no navegador.
 
+A [Política de Privacidade](privacidade.html), os [Termos de Uso](termos.html) e a página [Excluir conta](excluir-conta.html) fazem parte do site. Ao mudar a política ou os termos, atualize a data nas páginas e a constante `TERMS` em `index.html`.
+
 ## Código
 
 É uma página estática, sem etapa de compilação: basta abrir `index.html` por um servidor web.

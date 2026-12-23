@@ -1,0 +1,20 @@
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#d3f3c6;color:#17301f;font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,.logo,.go{font-family:"Baloo 2","Trebuchet MS",sans-serif;line-height:1.15}
+header{background:#a5e2f7}
+header>div,main,footer>div{width:min(680px,100% - 40px);margin:auto}
+header>div{padding:14px 0 26px}
+.logo{display:inline-flex;align-items:center;min-height:44px;font-size:26px;font-weight:800;text-decoration:none}
+h1{font-size:clamp(32px,8vw,42px);font-weight:800;margin:14px 0 6px}
+header p{margin:0}
+main{padding:26px 0 40px}
+h2{font-size:25px;font-weight:800;margin:38px 0 8px}
+h3{font-size:20px;font-weight:700;margin:22px 0 4px}
+p{margin:0 0 14px}ul,ol{margin:0 0 14px;padding-left:22px}li{margin-bottom:7px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid #17301f;outline-offset:2px}
+.sum{background:#fffbe8;border-radius:22px;padding:20px 22px 12px}.sum h2{margin-top:0}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:8px 28px;border-radius:99px;background:#1c5a35;color:#fffbe8;font-size:19px;font-weight:700;text-decoration:none}
+footer{background:#8fd685}footer>div{display:flex;flex-wrap:wrap;gap:0 24px;padding:14px 0}footer a{display:inline-flex;align-items:center;min-height:44px}
+main>h2:first-child{margin-top:0}
