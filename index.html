@@ -223,7 +223,10 @@ dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
 }
 /* celular: a cena fica inteira em cima e o formulário é uma folha embaixo, sem cobrir desenhos; --bar é a faixa atrás da barra do navegador */
 :root{--bar:0px}@supports(height:1lvh){:root{--bar:calc(100lvh - 100svh)}}
-@media(max-width:899.980px){#home,#menu,#map,#cert{min-height:calc(100*var(--h) + var(--bar))}
+/* no iPhone a tela ainda aparece uns 52px abaixo de 100lvh */
+@supports(height:1lvh) and (-webkit-touch-callout:none){:root{--bar:calc(100lvh - 100svh + 60px)}}
+@media(max-width:899.980px){.hero:not(:has(form)){height:100%;margin:0 auto;padding:clamp(28px,calc(11*var(--h)),110px) 0 calc(1.500*var(--h));gap:0;grid-template-rows:auto auto 1fr}.hero:not(:has(form))>p{font-size:18px;line-height:1.2;margin:2px 0 24px}.hero:not(:has(form)) #hv{align-self:end}
+#home,#menu,#map,#cert{min-height:calc(100*var(--h) + var(--bar))}
 .hl{margin-bottom:var(--bar)}.hl::after{content:"";position:absolute;top:calc(100% - 1px);left:0;right:0;height:calc(var(--bar) + 1px);background:var(--soil)}
 #home:has(form){--tp:clamp(128px,calc(25*var(--h)),230px);grid-template-rows:1fr;overflow:hidden}#home:has(form):not(:has(#fB)){--tp:clamp(170px,calc(34*var(--h)),300px)}
 #home:has(form) .hl{position:absolute;inset:0 0 auto;margin:0;height:calc(var(--tp) + 30px)}#home:has(form) .hl::after,#home:has(form) :is(.meio,.solo){display:none}#home:has(form) .hl svg{inset:auto 0 0;height:min(100%,235px)}
