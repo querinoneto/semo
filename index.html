@@ -18,7 +18,7 @@
 :root{--h:1vh}@supports(height:1svh){:root{--h:1svh}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,button,.w{font-family:"Semo Titulo","Baloo 2","Trebuchet MS",sans-serif}
 h1,h2,h3,p{margin:0}h2{font-size:28px;line-height:1.15}
 button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0;touch-action:manipulation}
@@ -38,8 +38,8 @@ button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cur
 <style>
 #hB{position:absolute;top:10px;left:max(8px,50% - 300px);z-index:1}#home{position:relative;min-height:100%;background:var(--sky);display:grid;grid-template-rows:1fr auto}
 .hl{position:relative;height:clamp(170px,calc(34*var(--h)),330px)}.hl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.lados{display:none}
-#pts{background:var(--card);border-radius:99px;padding:3px 15px}.kab{font:800 27px/1.2 "Baloo 2",sans-serif}.kbt{margin-top:-10px;font-size:16px}.kf{display:grid;gap:12px;justify-items:center;width:100%}.kf input{font:600 19px/1.4 "Baloo 2",sans-serif;text-align:center;padding:9px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%}.go.dgb{background:#a8321a}.go.dgb:disabled{opacity:.45}
-.lac{display:inline-block;width:2.600em;border-bottom:.12em solid;border-radius:.06em;vertical-align:-.08em}
+#pts{background:var(--card);border-radius:99px;padding:3px 15px}.kab{font:800 27px/1.2 "Baloo 2",sans-serif}.kabl p{margin:0}.kbt{font-size:16px}.kf{display:grid;gap:12px;justify-items:center;width:100%}.kf input{font:600 19px/1.4 "Baloo 2",sans-serif;text-align:center;padding:9px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%}.go.dgb{background:#a8321a}.go.dgb:disabled{opacity:.45}
+.kabl{display:flex;align-items:center;justify-content:space-between;gap:12px}.kabl svg{width:84px;height:84px;flex:none;margin:-8px 0}.lac{display:inline-block;width:2.600em;border-bottom:.12em solid;border-radius:.06em;vertical-align:-.08em}
 .lg span{position:relative;display:inline-block}.lg svg{position:absolute;left:50%;width:.6em;height:.6em;bottom:.37em;transform:translateX(-50%);overflow:visible}.lg .gr{width:.15em;height:.2em;bottom:.33em}
 .hero{width:min(400px,100% - 40px);margin:auto;padding:36px 0 10px;display:grid;gap:14px}
 .hero h1{font-size:84px;font-weight:800;line-height:.9;text-align:center}.hero>p{font-size:21px;text-align:center;margin-bottom:10px}
@@ -221,6 +221,8 @@ dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
 .mc:not(.up):not(.gone):hover{translate:0 -7px;z-index:1}.mc{transition:translate .18s}.mc:not(.up):hover .bk{background:#2b8a4e}.achou div:hover svg{animation:pula .3s infinite alternate}
 #cI{transition:scale .25s}#cI:hover{scale:1.015}
 }
+@media(max-width:899.980px){#home:has(form){min-height:100svh;grid-template-rows:1fr;align-items:center;overflow:hidden}.hero:has(form){position:relative;z-index:1;margin:0 auto;padding:18px 0;gap:24px}.hero:has(form) h1{font-size:54px}.hero:has(form) #hv{gap:12px!important}#home:has(form) .hl{position:absolute;inset:auto 0 0}#hv>.lnk{background:var(--card);border-radius:99px;padding:7px 20px}}
+@media(max-width:899.980px) and (max-height:720px){.hero:has(form){gap:12px;padding:10px 0}.hero:has(form) h1{font-size:44px}.hero:has(form) #hv{gap:8px!important}.hero:has(form) form{padding:14px 20px}}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -321,7 +323,10 @@ for(const [r,w] of Object.entries({kant:'kant-o',am:'am-o',lern:'lern-ej-o',san:
 delete R.bird[2]['bird-et-o'];delete R.hund[2]['hund-et-o'];delete R.manĝ[2]['manĝ-o'];
 const BASE={lern:'lern-i',manĝ:'manĝ-i',kuir:'kuir-i',skrib:'skrib-i',ŝlos:'ŝlos-i'};
 /* explicações próprias, quando a soma das peças não basta */
+/* derivadas que só aparecem nas práticas; não entram na conta de palavras aprendidas */
+const DV={'sun-flor-o':'girassol','flor-ar-o':'conjunto de flores','libr-ist-o':'livreiro','hund-ar-o':'matilha','pan-ej-o':'padaria','manĝ-il-o':'talher','urb-estr-o':'prefeito'};
 const LIT={
+'sun-flor-o':'São duas raízes: <b>sun-</b> (sol) e <b>flor-</b> (flor). A última manda no sentido: é uma flor, a do sol.',
 'esper-ant-o':'<b>-ant-</b> indica quem faz a ação. Doktoro Esperanto, “doutor que tem esperança”, foi o pseudônimo de Zamenhof. O apelido virou o nome da língua.',
 'sub-skrib-i':'<b>sub-</b> é “embaixo” e <b>skribi</b> é “escrever”. Quem assina escreve o nome embaixo do texto.',
 'mal-san-ul-ej-o':'Peça por peça: o contrário (<b>mal-</b>) de saudável (<b>san-</b>), a pessoa (<b>-ul-</b>) e o lugar (<b>-ej-</b>). É o lugar das pessoas doentes.',
@@ -344,7 +349,7 @@ const LIT={
 'ek-am-i':'<b>ek-</b> mostra o começo. Começar a amar é apaixonar-se.'};
 const T={'la suno':'o sol','la domo':'a casa','la birdo':'o pássaro','la floro':'a flor','la luno':'a lua','la lernanto':'o aluno','la kanto':'a canção','la kato':'o gato','la arbo':'a árvore','la akvo':'a água','la arbaro':'a floresta',kanto:'uma canção',libro:'um livro','la hundo':'o cachorro','la fiŝo':'o peixe','la ĉevalo':'o cavalo','la pano':'o pão','la pomo':'a maçã','la lakto':'o leite','la amiko':'o amigo','la infano':'a criança','la libro':'o livro','la patro':'o pai','la frato':'o irmão','la pordo':'a porta','la urbo':'a cidade','la biciklo':'a bicicleta','la ŝipo':'o navio','la vojaĝo':'a viagem','la maro':'o mar','la monto':'a montanha','la stelo':'a estrela','la neĝo':'a neve','la letero':'a carta',Esperanto:'Esperanto','la mondo':'o mundo','la espero':'a esperança',
 lumigas:'ilumina',amas:'ama',vidas:'vê',kantas:'canta',legas:'lê',lernas:'aprende',sanigas:'cura',akvumas:'rega','serĉas':'procura',trinkas:'bebe','manĝas':'come',salutas:'cumprimenta',malfermas:'abre','ŝlosas':'tranca',vekas:'acorda',kuiras:'cozinha',riparas:'conserta',planas:'planeja',traversas:'atravessa',kovras:'cobre',skribas:'escreve',parolas:'fala'};
-const IDS=Object.keys(R),BEDS=Array.from({length:10},(_,i)=>IDS.slice(i*4,i*4+4)),W=r=>Object.keys(R[r][2]),root=w=>w.split('-').find(p=>R[p]),mean=w=>X[w]?X[w][0]:R[root(w)][2][w],flat=w=>w.replaceAll('-','');
+const IDS=Object.keys(R),BEDS=Array.from({length:10},(_,i)=>IDS.slice(i*4,i*4+4)),W=r=>Object.keys(R[r][2]),root=w=>w.split('-').find(p=>R[p]),mean=w=>X[w]?X[w][0]:R[root(w)][2][w]||DV[w],flat=w=>w.replaceAll('-','');
 const easy=w=>w.split('-').length>2&&!w.includes('-um-');
 /* por que a palavra significa isso */
 function why(w){
@@ -447,6 +452,61 @@ const DR={
 'ŝip-ar-o':sm('ŝip',0,0,.5)+sm('ŝip',20,3,.5)+sm('ŝip',7,18,.55),
 'dom-ar-o':sm('dom',-1,4,.5)+sm('dom',20,3,.5)+sm('dom',8,16,.58),
 'bird-ar-o':sm('bird',0,0,.5)+sm('bird',20,5,.5)+sm('bird',5,19,.5)};
+/* peças comuns: quem trabalha com algo, o lugar de algo, o pequeno ao lado do normal, o filhote no cesto */
+{const quem=(k,a,b,c,l)=>man(-4,1,.92,a,b,c,l)+sm(k,19,18,.52),
+ lugar=(k,c)=>`<path d="M4 13h32v25H4Z" fill="#fff2d6"/><path d="M2 14 6 4h28l4 10q-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0Z" fill="${c}"/>${sm(k,9,16,.55)}`,
+ fraco=(k,x,y,z)=>`<g opacity=".28">${sm(k,x,y,z)}</g>`,
+ cesto='<path d="M5 25h30l-4 13H9Z" fill="#c98b4a"/><path d="M5 25h30l-1 4H6Z" fill="#a9682c"/><path d="M13 30v7M20 30v7M27 30v7" stroke="#a9682c" stroke-width="1.500"/>',
+ laco='<path d="M20 8 12 3v10ZM20 8l8-5v10Z" fill="#e5254f"/><circle cx="20" cy="8" r="2.500" fill="#b01c3c"/>',
+ S1='#d99b6c',S2='#a8683f',S3='#f2c199',H1='#33302f',H2='#7a3a1c';
+Object.assign(DR,{
+'sun-flor-o':'<path d="M20 20v19" stroke="#2c7a37" stroke-width="3" stroke-linecap="round"/><path d="M20 36Q8 36 7 26q12 0 13 10ZM20 37q11-1 12-10-11 0-12 10Z" fill="#2fa84a"/><g transform="translate(4 -1) scale(.8)">'+petals(12,'#ffc21a',3.200,6,13)+'<circle cx="20" cy="20" r="9" fill="#7a4a2a"/><path d="M16 17h.1M20 15h.1M24 17h.1M15 21h.1M20 20h.1M25 21h.1M18 25h.1M22 25h.1" stroke="#c98b4a" stroke-width="2" stroke-linecap="round"/></g>',
+'sen-sun-a':sm('sun',10,-1,.72)+'<path d="M8 36a8 8 0 0 1-1-16q2-8 11-8 8 0 10 7 9 0 9 8.500 0 8.500-8 8.500Z" fill="#8a9aa5"/>',
+'sun-um-i':sm('sun',19,-2,.52)+man(-1,6,.85,S1,H2,'#12a594')+'<path d="M8 18h7v4q-3.500 2-7 0ZM17 18h7v4q-3.500 2-7 0ZM14 19h4" fill="#222" stroke="#222" stroke-width="1.200"/>',
+'flor-ist-o':quem('flor',S1,H1,'#3fb950'),
+'flor-ar-o':'<path d="M20 38 11 20M20 38V16M20 38l9-18" stroke="#2c7a37" stroke-width="2.500"/>'+sm('flor',-1,4,.5)+sm('flor',21,4,.5)+sm('flor',10,-3,.5)+'<path d="M12 27h16l-5 12h-6Z" fill="#7b5be0"/>',
+'flor-et-o':fraco('flor',0,0,.8)+sm('flor',21,21,.46),
+'bird-id-o':sm('bird',8,1,.66)+'<path d="M7 23l4 3 4-3 5 3 5-3 4 3 4-3q0 15-13 15T7 23Z" fill="#fff6e0" stroke="#d9b27a" stroke-width="1.500" stroke-linejoin="round"/>',
+'bird-ej-o':'<path d="M6 16q0-13 14-13t14 13v20H6Z" fill="#fff6d6"/>'+sm('bird',9,12,.58)+'<path d="M6 16q0-13 14-13t14 13v20H6ZM13 5v31M20 3v33M27 5v31" fill="none" stroke="#b8862e" stroke-width="1.600"/><path d="M4 35h32v4H4Z" fill="#8a5a38"/>',
+'bird-eg-o':sm('bird',4,-4,1)+sm('dom',0,26,.32),
+'kant-ist-o':man(-3,2,.92,S2,'#1d120c','#7b3fc4')+'<path d="M22 27l6-7" stroke="#333" stroke-width="3" stroke-linecap="round"/><circle cx="29" cy="19" r="3.500" fill="#8a9aa5"/>'+sm('kant',24,-1,.42),
+'mal-am-o':I.am+'<path d="M20 12l-4 6 6 4-5 6 3 7" stroke="#fffdf4" stroke-width="3" fill="none" stroke-linejoin="round"/>',
+'libr-ej-o':lugar('libr','#2d8fdd'),
+'libr-ar-o':'<path d="M3 3h34v35H3Z" fill="#a86a3d"/><path d="M6 6h28v13H6ZM6 22h28v13H6Z" fill="#6b3d25"/><path d="M8 8h4v11H8ZM22 9h4v10h-4ZM14 24h4v11h-4ZM28 25h4v10h-4Z" fill="#e5254f"/><path d="M12 10h4v9h-4ZM26 8h5v11h-5ZM8 25h5v10H8Z" fill="#ffc21a"/><path d="M17 7h4v12h-4ZM19 25h4v10h-4ZM24 23h4v12h-4Z" fill="#58b8e8"/>',
+'libr-ist-o':quem('libr',S3,'#8a4a1f','#2d8fdd'),
+'libr-eg-o':sm('libr',0,-6,1)+man(14,25,.36,S1,H1,'#3fb950'),
+'arb-et-o':fraco('arb',0,-1,.95)+sm('arb',22,21,.45),
+'mal-san-ul-o':man(0,2,.95,'#dbe3a8',H2,'#8fb7cc')+'<path d="M22 22l10-5" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/><path d="M22 22l6-3" stroke="#e5254f" stroke-width="1.700" stroke-linecap="round"/><path d="M8 8q11-6 22 0l-1 4q-10-4-20 0Z" fill="#58b8e8"/>',
+'mal-lum-o':'<rect x="2" y="2" width="36" height="36" rx="8" fill="#1d2440"/><ellipse cx="14" cy="21" rx="4.500" ry="5.500" fill="#fff"/><ellipse cx="26" cy="21" rx="4.500" ry="5.500" fill="#fff"/><circle cx="15" cy="22" r="2.300" fill="#1d2440"/><circle cx="25" cy="22" r="2.300" fill="#1d2440"/>',
+'akv-um-i':'<path d="M27 17q9-3 8 6t-8 9" fill="none" stroke="#1f7a33" stroke-width="3"/><path d="M12 14h17v22H12Z" fill="#3fb950"/><path d="M12 28 4 13" stroke="#3fb950" stroke-width="4"/><path d="M1 14l7-4" stroke="#1f7a33" stroke-width="3.500" stroke-linecap="round"/><path d="M12 14h17v4H12Z" fill="#1f7a33"/><path d="M2 19v4M5 23v5M1 28v4" stroke="#2196f3" stroke-width="2.200" stroke-linecap="round"/>',
+'dom-eg-o':sm('dom',0,-3,1)+sm('arb',-1,24,.36)+sm('arb',28,24,.36),
+'dom-aĉ-o':'<g transform="rotate(-5 20 20)"><path d="M8 18h24v18H8Z" fill="#c9bfae"/><path d="M4 20 20 6l5 5-2 4 5-1 8 6Z" fill="#8a7a6a"/><path d="M17 25h7v11h-7Z" fill="#5b4636"/><path d="M26 23h4v4h-4ZM10 23h4v4h-4Z" fill="#3a4148"/><path d="M9 22l6 6M15 22l-6 6M27 29l-2 3 3 1-2 3" stroke="#7a5a3a" stroke-width="1.600" fill="none"/></g>',
+'kat-in-o':I.kat+laco,'hund-in-o':I.hund+laco,
+'kat-id-o':sm('kat',7,3,.66)+cesto,'hund-id-o':sm('hund',7,3,.66)+cesto,
+'hund-ej-o':'<path d="M6 17h28v21H6Z" fill="#e8743b"/><path d="M2 19 20 3l18 16Z" fill="#a82c1b"/><path d="M10 38V27a10 10 0 0 1 20 0v11Z" fill="#4b2816"/>'+sm('hund',10,18,.5),
+'hund-ar-o':sm('hund',-1,0,.52)+sm('hund',20,1,.52)+sm('hund',9,18,.55),
+'fiŝ-ist-o':man(-4,3,.9,S3,'#8a4a1f','#ffb020')+'<path d="M22 32 33 4q4 1 3 12" stroke="#7a4a2a" stroke-width="1.800" fill="none"/>'+sm('fiŝ',26,16,.36),
+'ĉeval-ej-o':'<path d="M4 15 20 3l16 12v23H4Z" fill="#c4472b"/><path d="M2 16 20 3l18 13" fill="none" stroke="#7a2415" stroke-width="3" stroke-linejoin="round"/><path d="M10 17h20v21H10Z" fill="#fff2d6"/>'+sm('ĉeval',10,15,.52)+'<path d="M10 29h20v9H10Z" fill="#8a4a1f"/><path d="M10 29l20 9M30 29l-20 9" stroke="#5b3420" stroke-width="1.500"/>',
+'ĉeval-id-o':fraco('ĉeval',-3,-2,1)+sm('ĉeval',20,18,.52),
+'pan-ist-o':quem('pan',S1,H1,'#8fb7cc')+'<path d="M7 9Q3 1 10 2q5-4 9 0 7-1 3 7Z" fill="#fff" stroke="#cbd8de" stroke-width="1"/>','pan-ej-o':lugar('pan','#c07a35'),
+'pom-arb-ar-o':[[-2,1],[19,0],[8,15]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.58)">${I.arb}<g fill="#e02f3c"><circle cx="13" cy="13" r="3.500"/><circle cx="25" cy="11" r="3.500"/><circle cx="20" cy="21" r="3.500"/></g></g>`).join(''),
+'lakt-ist-o':quem('lakt',S2,'#1d120c','#155a96'),'lakt-ej-o':lugar('lakt','#58b8e8'),
+'manĝ-ej-o':lugar('manĝ','#e5254f'),'manĝ-il-o':'<path d="M9 3v9q0 5 4 5v20M17 3v9q0 5-4 5M13 3v12" stroke="#5b6b75" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 37V3q7 4 6 18h-6" stroke="#5b6b75" stroke-width="3" fill="#cbd8de" stroke-linejoin="round" stroke-linecap="round"/>',
+'amik-in-o':man(-3,7,.8,S3,'#8a4a1f','#e5254f',1)+man(13,7,.8,'#7a4a2e','#1d120c','#ffb020',1),
+'mal-amik-o':man(-5,9,.72,S3,'#8a4a1f','#2d8fdd')+man(17,9,.72,'#7a4a2e','#1d120c','#ffb020')+'<path d="M22 1l-6 8h5l-4 8 9-10h-5l4-6Z" fill="#e5254f"/>',
+'amik-ar-o':man(-5,1,.62,S3,'#8a4a1f','#2d8fdd')+man(20,1,.62,S2,'#1d120c','#e5254f',1)+man(-2,16,.6,'#7a4a2e','#1d120c','#ffb020',1)+man(18,16,.6,S1,H1,'#3fb950'),
+'ge-patr-o-j':man(-4,6,.82,S1,H1,'#155a96')+man(12,6,.82,S1,H2,'#e5254f',1)+'<path d="M20 9q-6-4-3-7 2-1 3 1 1-2 3-1 3 3-3 7Z" fill="#e5254f"/>',
+'pord-ist-o':'<path d="M19 3h19v35H19Z" fill="#7a4a2a"/><path d="M22 6h13v32H22Z" fill="#c4472b"/><circle cx="32" cy="22" r="1.500" fill="#ffd23f"/>'+man(-5,3,.9,S2,'#1d120c','#24324a')+'<path d="M4 13q9-5 18 0V7Q13 2 4 7Z" fill="#24324a"/>',
+'pord-eg-o':'<path d="M2 38V12Q20-6 38 12v26Z" fill="#8a9aa5"/><path d="M6 38V14Q20 0 34 14v24Z" fill="#7a4a2a"/><path d="M20 7v31M6 20h28M6 30h28" stroke="#4b2816" stroke-width="2"/><circle cx="17" cy="25" r="1.800" fill="#ffd23f"/><circle cx="23" cy="25" r="1.800" fill="#ffd23f"/>',
+'ŝlos-il-ar-o':'<circle cx="20" cy="10" r="7.500" fill="none" stroke="#8a9aa5" stroke-width="2.600"/>'+[[-32,'#ffc21a'],[0,'#e8743b'],[32,'#58b8e8']].map(([a,c])=>`<g transform="rotate(${a} 20 10)"><circle cx="20" cy="20" r="4.500" fill="${c}"/><circle cx="20" cy="19" r="1.500" fill="#fffdf4"/><path d="M18.500 23h3v14h-3ZM21 29h4v2.500h-4ZM21 33.500h4V36h-4Z" fill="${c}"/></g>`).join(''),
+'dorm-ej-o':lugar('dorm','#7b5be0'),
+'urb-estr-o':man(0,2,.95,S1,H1,'#24324a')+'<path d="M10 28 26 39h-7L8 32Z" fill="#ffc21a"/>'+sm('urb',26,1,.36),
+'ŝip-estr-o':man(0,3,.95,S3,'#b9b2a6','#24324a')+'<path d="M8 11Q6 2 19 2t11 9Z" fill="#fff"/><path d="M8 10h22v4H8Z" fill="#24324a"/><circle cx="19" cy="7" r="2" fill="#ffc21a"/><path d="M11 22q0 8 8 8t8-8q-3 3-8 3t-8-3Z" fill="#b9b2a6"/>',
+'vojaĝ-ant-o':quem('vojaĝ',S2,'#1d120c','#12a594'),
+'sub-mar-a':'<rect x="1" y="2" width="38" height="36" rx="8" fill="#8fd6f5"/><path d="M19 15V7h6" stroke="#b8862e" stroke-width="2.500" fill="none"/><path d="M14 14h11v7H14Z" fill="#ffb020"/><rect x="5" y="18" width="28" height="14" rx="7" fill="#ffc21a"/><path d="M32 25l5-5v10Z" fill="#e8743b"/><g fill="#fff" stroke="#b8862e" stroke-width="1.500"><circle cx="12" cy="25" r="2.500"/><circle cx="19" cy="25" r="2.500"/><circle cx="26" cy="25" r="2.500"/></g>',
+'mont-ar-o':sm('mont',-3,2,.6)+sm('mont',18,1,.6)+sm('mont',5,12,.72),
+'skrib-il-o':'<g transform="rotate(40 20 20)"><path d="M16 5h8v24h-8Z" fill="#ffc21a"/><path d="M21 5h3v24h-3Z" fill="#e89a10"/><path d="M16 1h8v5h-8Z" fill="#ff8fb3"/><path d="M16 29h8l-4 10Z" fill="#f7d79c"/><path d="M18.600 35.500h2.800L20 39Z" fill="#222"/></g>',
+'parol-ant-o':man(-4,5,.88,S3,'#8a4a1f','#7b5be0')+sm('parol',21,0,.46)})}
 /* desenho de uma palavra, se houver */
 const pic=w=>X[w]?X[w][2]:DR[w]||(w===W(root(w))[0]||w===MW[root(w)]?I[root(w)]:'');
 /* as palavras extras chegam aos poucos: oito no começo e mais duas a cada planta */
@@ -562,7 +622,7 @@ $('menuBtn').onclick=()=>{const n=IDS.flatMap(W).filter(w=>S.w[w]).length;
   $('mN').textContent=A[U]?.n||'';const lA=()=>$('mA').textContent=calm()?'Ligar animações':'Desligar animações';lA();$('mA').onclick=()=>{put('semoC',calm()?0:1);document.documentElement.classList.toggle('calm');lA()};$('mO').onclick=async e=>{e.target.disabled=true;await leave();$('dlg').close()};
   $('mR').onclick=()=>{box(`<h2>Apagar meu progresso</h2><p>Suas plantas, palavras e sementes serão apagadas. A conta continua.</p><button class="go dgb" id="rS">Apagar progresso</button><button class="soft" data-x>Cancelar</button>`);
     $('rS').onclick=()=>{S={...fresh(),r:Date.now()};save();$('dlg').close();menu()}};
-  $('mD').onclick=()=>{box(`<h2>Apagar minha conta</h2><p>Para confirmar, digite a frase:</p><p class="kab" lang="eo">mi volas kabei</p><p class="kbt">“Eu quero abandonar o movimento esperantista.”</p><form id="kF" class="kf"><input id="kI" aria-label="Digite a frase mi volas kabei" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="go dgb" disabled>Apagar conta</button></form><button class="soft" data-x>Cancelar</button><p id="mE" role="alert"></p>`);
+  $('mD').onclick=()=>{box(`<h2>Apagar minha conta</h2><p>Para confirmar, digite a frase:</p><div class="kabl"><div><p class="kab" lang="eo">mi volas kabei</p><p class="kbt">“Eu quero abandonar o movimento esperantista.”</p></div>${MURCHA}</div><form id="kF" class="kf"><input id="kI" aria-label="Digite a frase mi volas kabei" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="go dgb" disabled>Apagar conta</button></form><button class="soft" data-x>Cancelar</button><p id="mE" role="alert"></p>`);
     const b=$('kF').querySelector('button'),ok=()=>$('kI').value.toLowerCase().replace(/[^a-z]+/g,' ').trim()==='mi volas kabei';$('kI').oninput=()=>{b.disabled=!ok()};
     $('kF').onsubmit=async e=>{e.preventDefault();if(b.disabled||!ok())return;b.disabled=true;$('mE').textContent='';try{await api('/rest/v1/rpc/apagar_minha_conta',{b:{},at:await token()});delete A[U];put('semoA',A);put('semoT',SE=null);out();$('dlg').close()}
     catch(x){b.disabled=false;$('mE').textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':'Não foi possível apagar agora. Tente de novo.'}}}};
@@ -727,16 +787,22 @@ const phrase=(r,ord=mix([0,0,1,2])[0])=>({k:'phr',r,ord});
 /* Práticas cumulativas: tudo o que já foi cultivado, do primeiro canteiro ao atual.
    S.v conta quantas vezes cada item foi praticado; os menos vistos e os errados voltam antes. */
 const known=()=>done().flatMap(r=>W(r).filter(w=>S.w[w]));
-/* quem está começando pratica com os substantivos do primeiro canteiro */
-const roots=()=>{const d=done();return d.length>3?d:[...new Set([...d,...BEDS[0]])]},
- words=()=>done().length>3?known():[...new Set([...known(),...BEDS[0].map(r=>W(r)[0])])];
-/* cartas da memória: metade do que a pessoa cultivou, metade de palavras novas; cabem até 9 letras */
-const deck=(n,not=[])=>{const ok=w=>pic(w)&&flat(w).length<10&&!not.includes(w),uni=l=>{const h=new Set;return l.filter(w=>{const k=X[w]?w:root(w);return !h.has(k)&&h.add(k)})};
-  const a=choice(uni(mix([...roots().map(r=>MW[r]&&S.w[MW[r]]?MW[r]:W(r)[0]),...known().filter(w=>DR[w])]).filter(ok)),Math.ceil(n/2)),b=choice(extras().filter(ok),n-a.length);return mix([...a,...b])};
+/* quem está começando pratica com as raízes do primeiro canteiro */
+const roots=()=>{const d=done();return d.length>3?d:[...new Set([...d,...BEDS[0]])]},DVK=Object.keys(DV),
+ /* o que se pratica: as palavras da raiz e as derivadas dela */
+ pool=()=>roots().flatMap(r=>[...W(r),...DVK.filter(w=>root(w)===r)]),
+ /* raízes do canteiro em que a pessoa está; se ela mal começou, vale também o anterior */
+ focus=()=>{if(full(9))return [];const c=curBed(),d=c?BEDS[c].filter(isDone):BEDS[0];return d.length>1?d:[...d,...BEDS[c-1]]},
+ /* novidades, uma ou outra: primeiro o que está por plantar no canteiro atual, depois as palavras extras */
+ fresca=(n,ok=()=>1)=>{const c=curBed(),a=c&&!gated()?BEDS[c].filter(r=>!isDone(r)).map(r=>W(r)[0]).filter(ok):[],p=mix(a).slice(0,n);return [...p,...choice(extras().filter(ok),n-p.length)]};
+/* cartas da memória: uma novidade por rodada; o resto sai das raízes cultivadas, com preferência pelas derivadas; cabem até 9 letras */
+const deck=(n,not=[])=>{const ok=w=>pic(w)&&flat(w).length<10&&!not.includes(w),nb=w=>w===W(root(w))[0],P=pool().filter(ok),
+  v=fresca(1,ok),d=choice(P.filter(w=>!nb(w)),Math.ceil((n-1)*.65)),b=choice(P.filter(nb),n-1-d.length),a=[...v,...d,...b],l=()=>n-a.length;
+  if(l()>0)a.push(...choice(P.filter(w=>!a.includes(w)),l()));if(l()>0)a.push(...choice(extras().filter(w=>ok(w)&&!a.includes(w)),l()));return mix(a)};
 const seen=(x,n)=>{S.v=S.v||{};S.v[x]=Math.max(-2,(S.v[x]||0)+n);save()};
 function choice(list,n,key=x=>x){
-  const last=done().slice(-3),of=x=>x.r||(R[x]?x:root(x)),rank=a=>mix(a).map(x=>[(S.v?.[key(x)]||0)+Math.random()*1.5,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  const a=rank(list.filter(x=>last.includes(of(x)))).slice(0,Math.ceil(n/3)),b=rank(list.filter(x=>!a.includes(x))).slice(0,n-a.length);return mix([...a,...b])}
+  const last=focus(),of=x=>x.r||(R[x]?x:root(x)),rank=a=>mix(a).map(x=>[(S.v?.[key(x)]||0)+Math.random()*1.5+(typeof x==='string'&&!X[x]&&!S.w[x]?.6:0),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const a=rank(list.filter(x=>last.includes(of(x)))).slice(0,Math.ceil(n/2)),b=rank(list.filter(x=>!a.includes(x))).slice(0,n-a.length);return mix([...a,...b])}
 function play(g,r){
   game=g;gr=r;miss=0;
   if(g==='cult'){
@@ -745,8 +811,8 @@ function play(g,r){
     const two=mix(n.map((w,i)=>({k:one[i].k==='mean'&&easy(w)?'build':'rev',w}))).slice(0,3);
     Q=[...(isDone(r)?[]:[{k:'meet',w:a}]),{k:'rev',w:a},...one.slice(0,2),phrase(r,0),...one.slice(2),...two,{k:'fill',r,sub:rnd(2)},{k:'pair',ws:[a,...n].slice(0,4)},phrase(r,1+rnd(2))]}
   else if(g==='mem'){const n=done().length>11?[8,10]:done().length>3?[6,8]:[6,6],a=deck(n[0]),b=deck(n[1],a);Q=[{k:'mem',ws:a},{k:'mem',ws:b}]}
-  else if(g==='pair'){const n=done().length>11?20:15,a=choice(words(),Math.min(words().length,Math.round(n*.6))),p=mix([...a,...choice(extras(),n-a.length)]);Q=[];while(p.length>3)Q.push({k:'pair',ws:p.splice(0,5)})}
-  else if(g==='build')Q=choice(words(),words().length>39?8:words().length>11?6:4).map(w=>({k:'build',w}));
+  else if(g==='pair'){const n=done().length>11?20:15,v=fresca(2),p=mix([...v,...choice(pool(),n-2)]);Q=[];while(p.length>3)Q.push({k:'pair',ws:p.splice(0,5)})}
+  else if(g==='build')Q=choice(pool().filter(w=>w.split('-').length>2),done().length>11?8:done().length>3?6:4).map(w=>({k:'build',w}));
   else Q=choice(roots().flatMap(r=>[phrase(r,0),phrase(r,1+rnd(2)),{k:'fill',r},{k:'fill',r,sub:1}]),done().length>11?8:5,x=>x.r+x.k+(x.sub||0));
   total=Q.length;$('lesson').hidden=false;document.body.style.overflow='hidden';step()}
 function stop(){$('lesson').hidden=true;document.body.style.overflow='';game==='cult'?home():menu()}
@@ -767,6 +833,8 @@ function choose(o,right,t,eo){
 const sent=(s,v,o,ord)=>{const a=[[s,s],[v,v],[o,o+'n']];return [a,[a[2],a[1],a[0]],[a[2],a[0],a[1]]][ord]};
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 const whyN=(s,v,o)=>`O <b>-n</b> de <b lang="eo">${o}n</b> marca quem recebe a ação. <b lang="eo">${cap(s)}</b> não tem -n: é quem ${T[v]}.`;
+/* flor murcha e chorosa, na despedida de quem apaga a conta */
+const MURCHA=`<svg viewBox="0 0 60 60" role="img" aria-label="Flor triste"><path d="M46 56Q51 22 38 11 30 5 24 15" stroke="#2c7a37" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M47 44q12-2 11 10-10 2-11-10Z" fill="#2fa84a"/><path d="M34 57h24" stroke="#8a5a38" stroke-width="4" stroke-linecap="round"/><g transform="translate(-1 8) rotate(-12 20 20)">${petals(6,'#ff8fb3',6.500,8.500,11.500)}<circle cx="20" cy="20" r="10" fill="#ffd23f"/><path d="M13.500 15.500l3.500-1.500M26.500 15.500 23 14M16 26q4-4.500 8 0" stroke="#5b3f00" stroke-width="1.700" fill="none" stroke-linecap="round"/><circle cx="16" cy="19" r="1.600" fill="#3a2800"/><circle cx="24" cy="19" r="1.600" fill="#3a2800"/></g><path d="M15 32q4 5 0 7.500-4-2.500 0-7.500Z" fill="#2196f3"/><path d="M12 45q3.500 4.500 0 6.500-3.500-2 0-6.500Z" fill="#2196f3"/></svg>`;
 const LAC='<span class="lac" role="img" aria-label="lacuna"></span>';
 const K={
 meet(){$('q').innerHTML=`<p class="mut nova">Palavra nova</p><div class="w nova" lang="eo">${flat(cur.w)}</div><p class="tr">${mean(cur.w)}</p>`},
@@ -835,14 +903,14 @@ mem(){const P=cur.ws,n=P.length,C=mix(P.flatMap(w=>[[w,0],[w,1]])),cols=WIDE.mat
 const MW={esper:'esper-ant-o'};
 const BACK=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V18" stroke="#c9f2bd" stroke-width="3.500" stroke-linecap="round"/><path d="M20 25Q8 26 7 13q13-1 13 12ZM20 19q1-13 14-13 0 13-14 13Z" fill="#c9f2bd"/></svg>`;
 function finish(){
-  let h='<h2>Muito bem!</h2>';const g=game,pay=opened()<10;if(pay)S.s=(S.s||0)+WEIGHT[g];save();
+  let h='<h2>Muito bem!</h2>';const g=game,pay=opened()<10,rev=g==='cult'&&isDone(gr),pt=rev?1:WEIGHT[g];/* planta já cultivada vale só um ponto de revisão */if(pay)S.s=(S.s||0)+pt;save();
   if(g==='cult'){
     const i=BEDS.findIndex(b=>b.includes(gr)),was=full(i);S.p[gr]={l:(S.p[gr]?.l||0)+1};save();const now=!was&&full(i);bed=i;
     h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(125 0) scale(1.500)">${grow(gr,W(gr).filter(w=>S.w[w]).length/W(gr).length,1)}</g>`)}</div>${h}`;
     after=()=>now?openMap(i):menu()}
   else if(!miss)h+='<p>Você acertou tudo.</p>';
   if(full(9)&&!S.f){S.f=ymd();save()}
-  if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+WEIGHT[g])}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
+  if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
   $('lesson').hidden=true;document.body.style.overflow='';if(g==='cult')home();else menu();
   box(`${h}<button class="go" data-x>Continuar</button>${g==='cult'?'':'<button class="soft" id="ag">Jogar de novo</button>'}`);
   $('dlgB').style.textAlign='center';if($('ag'))$('ag').onclick=()=>{$('dlg').close();play(g)}}
@@ -875,7 +943,7 @@ function ageErr(){const m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec($('fB').value.trim())
   if(new Date(y+18,mo-1,d)>n)return YOUNG;return $('fT').checked?'':'Marque que você aceita os Termos e leu a Política de Privacidade.'}
 /* entrada com Google: o programa do Google só é carregado nas telas de entrar e criar conta */
 let gLoad=null,ses=null;
-const gsi=()=>gLoad||=new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=ok;x.onerror=()=>{gLoad=null;no()};document.head.append(x)});
+const gsi=()=>gLoad||=new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client?hl=pt-BR';x.async=true;x.onload=ok;x.onerror=()=>{gLoad=null;no()};document.head.append(x)});
 async function gBtn(v){const el=$('gB');if(!el)return;try{await gsi();if($('gB')!==el)return;const raw=hex(crypto.getRandomValues(new Uint8Array(16))),h=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)));if($('gB')!==el)return;
     google.accounts.id.initialize({client_id:API.google,nonce:h,ux_mode:'popup',auto_select:false,callback:c=>gIn(c.credential,raw)});
     google.accounts.id.renderButton(el,{type:'standard',theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:'pt-BR',width:Math.min(300,el.clientWidth)})}
