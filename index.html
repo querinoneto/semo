@@ -279,6 +279,9 @@ html.fixo{overflow:hidden}
 .sw{margin-left:auto;width:46px;height:28px;border-radius:99px;background:#cfd8cb;position:relative;transition:background-color .2s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:translate .2s}[aria-checked=true] .sw{background:#3fa757}[aria-checked=true] .sw::after{translate:18px 0}
 @media(max-width:899.980px){#art.ax{height:clamp(96px,calc(100*var(--h) - 470px),300px)!important}#q:has(.pecas){gap:12px;padding-top:12px}#q:has(.pecas) .som{font-size:16px;padding:5px 14px}}
 #cred{pointer-events:none}#cred text{fill:#fff;font-family:"Baloo 2",sans-serif;font-weight:600;text-anchor:end}#home:has(form) #cred{display:none}
+#mV{position:relative;width:62px;height:62px;flex:none;border-radius:50%}#mV>svg{width:62px;height:62px}.lp{position:absolute;right:-3px;bottom:-3px;width:26px;height:26px;border-radius:50%;background:var(--btn);border:2px solid var(--card);display:grid;place-items:center}.lp svg{width:14px;height:14px;fill:none;stroke:#fffbe8;stroke-width:2.600;stroke-linejoin:round}
+.avs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.avs button{border-radius:50%;padding:0;aspect-ratio:1;outline-offset:3px}.avs svg{width:100%;height:100%;display:block}.avs [aria-pressed=true]{outline:3px solid var(--btn)}.avs button:hover{scale:1.080}
+#menuBtn{overflow:hidden}#menuBtn svg{width:100%;height:100%;fill:initial;stroke:none;stroke-width:initial}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -313,7 +316,6 @@ iĝ:['tornar-se','<b>-iĝ-</b> quer dizer “tornar-se”','Quer dizer “tornar
 ant:['quem faz','<b>-ant-</b> indica quem está fazendo a ação','Indica quem está fazendo a ação, como em “estudante”.'],
 em:['gosta de','<b>-em-</b> indica gosto ou tendência','Indica inclinação ou costume.'],
 ind:['merece','<b>-ind-</b> indica o que merece aquilo','Quer dizer “digno de”.'],
-id:['filhote','<b>-id-</b> indica o filhote','Indica filhote ou descendente.'],
 um:['ligado a','<b>-um-</b> não tem sentido fixo: cria uma palavra ligada à raiz','Não tem sentido fixo. São poucas palavras, e cada uma se aprende à parte.'],
 er:['pedacinho','<b>-er-</b> indica um pedacinho do todo','Indica uma partícula, uma unidade do todo.'],
 aĉ:['ruim','<b>-aĉ-</b> mostra que a coisa é ruim','Indica que a coisa é ruim ou malfeita.'],
@@ -333,76 +335,75 @@ const PRE=['mal','ek','re','sen','ge','bo','sub','tut'],END=['o','a','i','e','j'
    As outras nascem dela, na ordem em que os afixos são apresentados.
    raiz: [sentido, parentes em português, palavras, frase do vento [sujeito,verbo,objeto,tradução,inversa]] */
 const R={
-sun:['sol','Parente do inglês “sun” e do alemão “Sonne”.',{'sun-o':'sol','sun-a':'ensolarado, solar','sen-sun-a':'sem sol','sun-um-i':'tomar sol'},['la suno','vekas','la birdo','O sol acorda o pássaro.','O pássaro acorda o sol.']],
-flor:['flor','Quase igual a “flor”.',{'flor-o':'flor','flor-i':'florescer','flor-et-o':'florzinha','flor-a':'floral, florido','flor-ist-o':'florista','ek-flor-i':'começar a florir'},['la birdo','amas','la floro','O pássaro ama a flor.','A flor ama o pássaro.']],
-bird:['pássaro','Parente do inglês “bird”.',{'bird-o':'pássaro','bird-eg-o':'pássaro enorme','bird-id-o':'filhote de pássaro','bird-ar-o':'bando de pássaros','bird-ej-o':'aviário'},['la floro','vidas','la birdo','A flor vê o pássaro.','O pássaro vê a flor.']],
-kant:['cantar','Lembra “cantar” e “cântico”.',{'kant-i':'cantar','kant-o':'canto, canção','kant-et-i':'cantarolar','kant-ist-o':'cantor','ek-kant-i':'começar a cantar','kant-ist-in-o':'cantora'},['la birdo','kantas','kanto','O pássaro canta uma canção.','Uma canção canta o pássaro.']],
+sun:['sol','Parente do inglês “sun” e do alemão “Sonne”.',{'sun-o':'sol','sun-a':'ensolarado, solar','sen-sun-a':'sem sol','sun-um-i':'tomar sol'},['la suno','vekas','la infano','O sol acorda a criança.','A criança acorda o sol.']],
+flor:['flor','Quase igual a “flor”.',{'flor-o':'flor','flor-i':'florescer','flor-et-o':'florzinha','flor-a':'floral, florido','flor-ist-o':'florista','ek-flor-i':'começar a florir'},['la infano','amas','la floro','A criança ama a flor.','A flor ama a criança.']],
+nub:['nuvem','Lembra “nublado”.',{'nub-o':'nuvem','nub-et-o':'nuvenzinha','nub-eg-o':'nuvem enorme','nub-a':'nublado','sen-nub-a':'sem nuvens','nub-ar-o':'conjunto de nuvens'},['la nubo','kovras','la suno','A nuvem cobre o sol.','O sol cobre a nuvem.']],
+kant:['cantar','Lembra “cantar” e “cântico”.',{'kant-i':'cantar','kant-o':'canto, canção','kant-et-i':'cantarolar','kant-ist-o':'cantor','ek-kant-i':'começar a cantar','kant-ist-in-o':'cantora'},['la infano','kantas','kanto','A criança canta uma canção.','Uma canção canta a criança.']],
 am:['amar','Lembra “amar” e “amável”.',{'am-i':'amar','am-o':'amor','mal-am-i':'odiar','mal-am-o':'ódio','ek-am-i':'apaixonar-se por','am-eg-i':'amar intensamente','am-e':'com amor','am-ind-a':'adorável, digno de amor'},['la suno','amas','la luno','O sol ama a lua.','A lua ama o sol.']],
 libr:['livro','Lembra “livro” e “libreto”.',{'libr-o':'livro','libr-et-o':'livrinho','libr-eg-o':'livrão','libr-ar-o':'coleção de livros','libr-ej-o':'livraria'},['la patro','legas','la libro','O pai lê o livro.','O livro lê o pai.']],
-lern:['aprender','Parente do inglês “learn” e do alemão “lernen”.',{'lern-i':'aprender','ek-lern-i':'começar a aprender','lern-ej-o':'escola','lern-ant-o':'aluno','lern-ant-in-o':'aluna','lern-ej-a':'escolar','lern-em-a':'estudioso'},['la birdo','lernas','la kanto','O pássaro aprende a canção.','A canção aprende o pássaro.']],
-arb:['árvore','Lembra “arbóreo” e “arborizar”.',{'arb-o':'árvore','arb-ar-o':'floresta','arb-et-o':'arvorezinha','arb-eg-o':'árvore enorme','arb-ar-et-o':'bosque','arb-ar-a':'florestal'},['la kato','vidas','la arbo','O gato vê a árvore.','A árvore vê o gato.']],
+lern:['aprender','Parente do inglês “learn” e do alemão “lernen”.',{'lern-i':'aprender','ek-lern-i':'começar a aprender','lern-ej-o':'escola','lern-ant-o':'aluno','lern-ant-in-o':'aluna','lern-ej-a':'escolar','lern-em-a':'estudioso'},['la amiko','lernas','la kanto','O amigo aprende a canção.','A canção aprende o amigo.']],
+arb:['árvore','Lembra “arbóreo” e “arborizar”.',{'arb-o':'árvore','arb-ar-o':'floresta','arb-et-o':'arvorezinha','arb-eg-o':'árvore enorme','arb-ar-et-o':'bosque','arb-ar-a':'florestal'},['la patro','plantas','la arbo','O pai planta a árvore.','A árvore planta o pai.']],
 san:['saúde','Lembra “são”, “sanar” e “sanidade”.',{'san-o':'saúde','san-a':'saudável','mal-san-a':'doente','mal-san-ul-o':'pessoa doente','mal-san-ul-ej-o':'hospital','san-ig-i':'curar','mal-san-o':'doença','mal-san-iĝ-i':'adoecer','re-san-iĝ-i':'recuperar a saúde'},['la akvo','donas','sano','A água dá saúde.','A saúde dá água.']],
 lum:['luz','Lembra “lume” e “luminoso”.',{'lum-o':'luz','lum-i':'brilhar','mal-lum-o':'escuridão','lum-ig-i':'iluminar','ek-lum-i':'acender-se','mal-lum-a':'escuro','lum-et-o':'luzinha'},['la suno','donas','lumo','O sol dá luz.','A luz dá sol.']],
 akv:['água','Lembra “aquático” e “aquário”.',{'akv-o':'água','akv-a':'aquático','sen-akv-a':'sem água','akv-er-o':'gota d’água','akv-um-i':'regar'},['la floro','trinkas','la akvo','A flor bebe a água.','A água bebe a flor.']],
-dom:['casa','Lembra “domicílio” e “doméstico”.',{'dom-o':'casa','dom-et-o':'casinha','dom-eg-o':'casarão','dom-aĉ-o':'casebre em mau estado','sen-dom-a':'sem casa','dom-ar-o':'casario'},['la birdo','serĉas','la domo','O pássaro procura a casa.','A casa procura o pássaro.']]};
+dom:['casa','Lembra “domicílio” e “doméstico”.',{'dom-o':'casa','dom-et-o':'casinha','dom-eg-o':'casarão','dom-aĉ-o':'casebre em mau estado','sen-dom-a':'sem casa','dom-ar-o':'casario'},['la amiko','serĉas','la domo','O amigo procura a casa.','A casa procura o amigo.']]};
 
 
 Object.assign(R,{
-kat:['gato','Parente do inglês “cat”.',{'kat-o':'gato','kat-in-o':'gata','kat-id-o':'filhote de gato','kat-a':'felino'},['la kato','vidas','la birdo','O gato vê o pássaro.','O pássaro vê o gato.']],
-hund:['cachorro','Parente do alemão “Hund” e do inglês “hound”.',{'hund-o':'cachorro','hund-in-o':'cadela','hund-ej-o':'canil','hund-id-o':'filhote de cachorro'},['la hundo','amas','la kato','O cachorro ama o gato.','O gato ama o cachorro.']],
-fiŝ:['peixe','Parente do inglês “fish” e do alemão “Fisch”.',{'fiŝ-o':'peixe','fiŝ-et-o':'peixinho','fiŝ-ar-o':'cardume','fiŝ-ist-o':'pescador'},['la kato','serĉas','la fiŝo','O gato procura o peixe.','O peixe procura o gato.']],
-ĉeval:['cavalo','Lembra o francês “cheval” e o nosso “cavalo”.',{'ĉeval-o':'cavalo','ĉeval-in-o':'égua','ĉeval-ej-o':'estábulo','ĉeval-id-o':'potro'},['la ĉevalo','trinkas','la akvo','O cavalo bebe a água.','A água bebe o cavalo.']],
-pan:['pão','Lembra “pão” e “panificadora”.',{'pan-o':'pão','pan-et-o':'pãozinho','pan-ist-o':'padeiro','pan-er-o':'migalha de pão'},['la birdo','manĝas','la pano','O pássaro come o pão.','O pão come o pássaro.']],
-pom:['maçã','Lembra o francês “pomme” e o nosso “pomar”.',{'pom-o':'maçã','pom-et-o':'maçãzinha','pom-arb-o':'macieira','pom-arb-ar-o':'pomar de macieiras'},['la ĉevalo','manĝas','la pomo','O cavalo come a maçã.','A maçã come o cavalo.']],
-lakt:['leite','Lembra “lácteo” e “lactose”.',{'lakt-o':'leite','lakt-a':'lácteo, de leite','lakt-ist-o':'leiteiro','lakt-ej-o':'leiteria'},['la kato','trinkas','la lakto','O gato bebe o leite.','O leite bebe o gato.']],
-manĝ:['comer','Lembra o francês “manger” e o nosso “manjar”.',{'manĝ-i':'comer','manĝ-ej-o':'refeitório','manĝ-aĵ-o':'comida','manĝ-ebl-a':'comestível'},['la hundo','manĝas','la fiŝo','O cachorro come o peixe.','O peixe come o cachorro.']],
-amik:['amigo','Lembra “amigo” e “amicável”.',{'amik-o':'amigo','amik-in-o':'amiga','mal-amik-o':'inimigo','amik-ar-o':'grupo de amigos','amik-ec-o':'amizade'},['la amiko','vidas','la hundo','O amigo vê o cachorro.','O cachorro vê o amigo.']],
+lud:['brincar','Lembra “lúdico”.',{'lud-i':'brincar, jogar','lud-o':'jogo, brincadeira','lud-il-o':'brinquedo','lud-ant-o':'jogador','lud-ej-o':'lugar de brincar','lud-em-a':'brincalhão'},['la infano','amas','la ludo','A criança ama o jogo.','O jogo ama a criança.']],
+danc:['dançar','Lembra “dança”.',{'danc-i':'dançar','danc-o':'dança','danc-ist-o':'dançarino','danc-ist-in-o':'dançarina','ek-danc-i':'começar a dançar','danc-ej-o':'salão de dança'},['la amiko','lernas','la danco','O amigo aprende a dança.','A dança aprende o amigo.']],
+rid:['rir','Lembra “ridículo” e “sorridente”.',{'rid-i':'rir','rid-o':'riso','rid-et-i':'sorrir','rid-eg-i':'gargalhar','rid-ind-a':'ridículo, digno de riso','ek-rid-i':'começar a rir'},['la patro','aŭdas','la rido','O pai ouve o riso.','O riso ouve o pai.']],
+donac:['presente','Lembra “doar” e “donativo”.',{'donac-o':'presente','donac-i':'presentear','donac-et-o':'lembrancinha','donac-ant-o':'quem dá o presente'},['la amiko','donas','la donaco','O amigo dá o presente.','O presente dá o amigo.']],
+pan:['pão','Lembra “pão” e “panificadora”.',{'pan-o':'pão','pan-et-o':'pãozinho','pan-ist-o':'padeiro','pan-er-o':'migalha de pão'},['la infano','manĝas','la pano','A criança come o pão.','O pão come a criança.']],
+kuk:['bolo','Parente do inglês “cake” e do alemão “Kuchen”.',{'kuk-o':'bolo','kuk-et-o':'bolinho','kuk-ist-o':'confeiteiro','kuk-ej-o':'confeitaria'},['la amiko','manĝas','la kuko','O amigo come o bolo.','O bolo come o amigo.']],
+lakt:['leite','Lembra “lácteo” e “lactose”.',{'lakt-o':'leite','lakt-a':'lácteo, de leite','lakt-ist-o':'leiteiro','lakt-ej-o':'leiteria'},['la infano','trinkas','la lakto','A criança bebe o leite.','O leite bebe a criança.']],
+manĝ:['comer','Lembra o francês “manger” e o nosso “manjar”.',{'manĝ-i':'comer','manĝ-ej-o':'refeitório','manĝ-aĵ-o':'comida','manĝ-ebl-a':'comestível'},['la patro','manĝas','la pano','O pai come o pão.','O pão come o pai.']],
+amik:['amigo','Lembra “amigo” e “amicável”.',{'amik-o':'amigo','amik-in-o':'amiga','mal-amik-o':'inimigo','amik-ar-o':'grupo de amigos','amik-ec-o':'amizade'},['la amiko','salutas','la frato','O amigo cumprimenta o irmão.','O irmão cumprimenta o amigo.']],
 infan:['criança','Lembra “infantil” e “infância”.',{'infan-o':'criança','infan-et-o':'criancinha','infan-a':'infantil','infan-ec-o':'infância'},['la infano','legas','la libro','A criança lê o livro.','O livro lê a criança.']],
 patr:['pai','Lembra “paterno” e “patrono”.',{'patr-o':'pai','patr-in-o':'mãe','ge-patr-o-j':'pai e mãe','bo-patr-o':'sogro','bo-patr-in-o':'sogra'},['la patro','amas','la infano','O pai ama a criança.','A criança ama o pai.']],
 frat:['irmão','Lembra “fraterno” e “fraternidade”.',{'frat-o':'irmão','frat-in-o':'irmã','ge-frat-o-j':'irmãos e irmãs','bo-frat-o':'cunhado','bo-frat-in-o':'cunhada'},['la frato','salutas','la patro','O irmão cumprimenta o pai.','O pai cumprimenta o irmão.']],
 pord:['porta','Lembra “porta” e “portão”.',{'pord-o':'porta','pord-et-o':'portinha','pord-eg-o':'portão','pord-ist-o':'porteiro'},['la infano','puŝas','la pordo','A criança empurra a porta.','A porta empurra a criança.']],
-ŝlos:['trancar','Parente do alemão “schließen”, fechar.',{'ŝlos-i':'trancar','mal-ŝlos-i':'destrancar','ŝlos-il-o':'chave','ŝlos-il-ar-o':'molho de chaves'},['la patro','ŝlosas','la pordo','O pai tranca a porta.','A porta tranca o pai.']],
-dorm:['dormir','Quase igual a “dormir”.',{'dorm-i':'dormir','dorm-o':'sono','dorm-et-i':'cochilar','dorm-ej-o':'dormitório','dorm-em-a':'sonolento'},['la kato','vekas','la hundo','O gato acorda o cachorro.','O cachorro acorda o gato.']],
-kuir:['cozinhar','Parente do francês “cuire”, cozinhar.',{'kuir-i':'cozinhar','kuir-ej-o':'cozinha','kuir-ist-o':'cozinheiro','kuir-ist-in-o':'cozinheira'},['la patro','kuiras','la fiŝo','O pai cozinha o peixe.','O peixe cozinha o pai.']],
+konstru:['construir','Lembra “construir” e “construção”.',{'konstru-i':'construir','konstru-ist-o':'construtor','konstru-aĵ-o':'construção, prédio','re-konstru-i':'reconstruir','mal-konstru-i':'demolir'},['la frato','konstruas','la domo','O irmão constrói a casa.','A casa constrói o irmão.']],
+dorm:['dormir','Quase igual a “dormir”.',{'dorm-i':'dormir','dorm-o':'sono','dorm-et-i':'cochilar','dorm-ej-o':'dormitório','dorm-em-a':'sonolento'},['la patro','vekas','la frato','O pai acorda o irmão.','O irmão acorda o pai.']],
+kuir:['cozinhar','Parente do francês “cuire”, cozinhar.',{'kuir-i':'cozinhar','kuir-ej-o':'cozinha','kuir-ist-o':'cozinheiro','kuir-ist-in-o':'cozinheira'},['la patro','kuiras','la ovo','O pai cozinha o ovo.','O ovo cozinha o pai.']],
 urb:['cidade','Lembra “urbano” e “urbanismo”.',{'urb-o':'cidade','urb-a':'urbano','urb-et-o':'cidadezinha','urb-eg-o':'metrópole','urb-an-o':'morador da cidade'},['la patro','serĉas','la urbo','O pai procura a cidade.','A cidade procura o pai.']],
 bicikl:['bicicleta','Quase igual a “bicicleta”.',{'bicikl-o':'bicicleta','bicikl-i':'andar de bicicleta','bicikl-ist-o':'ciclista','bicikl-ej-o':'bicicletário'},['la frato','riparas','la biciklo','O irmão conserta a bicicleta.','A bicicleta conserta o irmão.']],
 ŝip:['navio','Parente do inglês “ship” e do alemão “Schiff”.',{'ŝip-o':'navio','ŝip-et-o':'barquinho','ŝip-ar-o':'frota','ŝip-an-o':'tripulante','ŝip-estr-o':'capitão'},['la infano','vidas','la ŝipo','A criança vê o navio.','O navio vê a criança.']],
 vojaĝ:['viajar','Lembra o francês “voyage” e o nosso “viagem”.',{'vojaĝ-i':'viajar','vojaĝ-o':'viagem','vojaĝ-ant-o':'viajante','vojaĝ-em-a':'que gosta de viajar'},['la amiko','planas','la vojaĝo','O amigo planeja a viagem.','A viagem planeja o amigo.']],
 mar:['mar','Igual ao nosso “mar”.',{'mar-o':'mar','mar-a':'marinho','mar-ist-o':'marinheiro','sub-mar-a':'submarino'},['la ŝipo','traversas','la maro','O navio atravessa o mar.','O mar atravessa o navio.']],
-mont:['montanha','Lembra “monte” e “montanha”.',{'mont-o':'montanha','mont-et-o':'colina','mont-ar-o':'cordilheira','mont-an-o':'montanhês'},['la birdo','vidas','la monto','O pássaro vê a montanha.','A montanha vê o pássaro.']],
+mont:['montanha','Lembra “monte” e “montanha”.',{'mont-o':'montanha','mont-et-o':'colina','mont-ar-o':'cordilheira','mont-an-o':'montanhês'},['la amiko','vidas','la monto','O amigo vê a montanha.','A montanha vê o amigo.']],
 stel:['estrela','Lembra “estelar” e “constelação”.',{'stel-o':'estrela','stel-a':'estelar','stel-ar-o':'constelação','stel-et-o':'estrelinha'},['la infano','vidas','la stelo','A criança vê a estrela.','A estrela vê a criança.']],
-neĝ:['neve','Lembra o francês “neige” e o nosso “neve”.',{'neĝ-o':'neve','neĝ-i':'nevar','neĝ-er-o':'floco de neve','ek-neĝ-i':'começar a nevar'},['la neĝo','kovras','la monto','A neve cobre a montanha.','A montanha cobre a neve.']],
+vent:['vento','Quase igual a “vento”.',{'vent-o':'vento','vent-et-o':'brisa','vent-eg-o':'ventania','vent-a':'ventoso','sen-vent-a':'sem vento'},['la vento','puŝas','la ŝipo','O vento empurra o navio.','O navio empurra o vento.']],
 skrib:['escrever','Lembra “escriba” e o alemão “schreiben”.',{'skrib-i':'escrever','skrib-il-o':'instrumento de escrita','skrib-aĵ-o':'texto escrito','sub-skrib-i':'assinar','re-skrib-i':'escrever de novo'},['la amiko','skribas','la letero','O amigo escreve a carta.','A carta escreve o amigo.']],
 parol:['falar','Lembra “palavra”, “parlamento” e o francês “parole”.',{'parol-i':'falar','parol-o':'fala','ek-parol-i':'começar a falar','parol-ant-o':'falante','parol-em-a':'tagarela'},['la infano','parolas','Esperanto','A criança fala Esperanto.','O Esperanto fala a criança.']],
 mond:['mundo','Lembra “mundo” e “mundial”.',{'mond-o':'mundo','mond-a':'mundial','tut-mond-a':'do mundo todo','mond-et-o':'mundinho'},['la suno','vekas','la mondo','O sol acorda o mundo.','O mundo acorda o sol.']],
 esper:['ter esperança','Lembra “esperar” e “esperança”.',{'esper-i':'ter esperança','esper-o':'esperança','mal-esper-o':'desespero','esper-ant-o':'quem tem esperança'},['la mondo','serĉas','la espero','O mundo procura a esperança.','A esperança procura o mundo.']]});
 /* explicações próprias, quando a soma das peças não basta */
 /* derivadas que só aparecem nas práticas; não entram na conta de palavras aprendidas */
-const DV={'sun-flor-o':'girassol','flor-ar-o':'conjunto de flores','libr-ist-o':'livreiro','hund-ar-o':'matilha','pan-ej-o':'padaria','manĝ-il-o':'talher','urb-estr-o':'prefeito'};
+const DV={'sun-flor-o':'girassol','flor-ar-o':'conjunto de flores','libr-ist-o':'livreiro','pan-ej-o':'padaria','manĝ-il-o':'talher','urb-estr-o':'prefeito'};
 const LIT={
 'sun-flor-o':'São duas raízes: <b>sun-</b> (sol) e <b>flor-</b> (flor). A última manda no sentido: é uma flor, a do sol.',
 'esper-ant-o':'<b>-ant-</b> indica quem faz a ação. Doktoro Esperanto, “doutor que tem esperança”, foi o pseudônimo de Zamenhof. O apelido virou o nome da língua.',
 'sub-skrib-i':'<b>sub-</b> é “embaixo” e <b>skribi</b> é “escrever”. Quem assina escreve o nome embaixo do texto.',
 'mal-san-ul-ej-o':'Peça por peça: o contrário (<b>mal-</b>) de saudável (<b>san-</b>), a pessoa (<b>-ul-</b>) e o lugar (<b>-ej-</b>). É o lugar das pessoas doentes.',
 'mal-san-ul-o':'<b>malsana</b> é “doente”. Com <b>-ul-</b>, passa a ser a pessoa que está doente.',
-'pom-arb-o':'São duas raízes: <b>pom-</b> (maçã) e <b>arb-</b> (árvore). A última manda no sentido: é uma árvore, a que dá maçãs.',
-'pom-arb-ar-o':'<b>pomarbo</b> é a macieira. Com <b>-ar-</b>, que reúne coisas iguais, vira um pomar inteiro.',
 'ge-patr-o-j':'<b>ge-</b> junta homem e mulher, e o <b>-j</b> faz o plural. De “pai”, chegamos a “pai e mãe”.',
 'ge-frat-o-j':'<b>ge-</b> junta homens e mulheres, e o <b>-j</b> faz o plural. De “irmão”, chegamos a “irmãos e irmãs”.',
 'sun-um-i':'<b>-um-</b> não tem sentido fixo: só avisa que a ação tem a ver com o sol. O final <b>-i</b> mostra que é uma ação.',
-'ŝlos-il-o':'A raiz <b>ŝlos-</b> é “trancar”, e <b>-il-</b> indica a ferramenta. A chave é a ferramenta de trancar.',
 'lern-ej-o':'<b>lerni</b> é “aprender”, e <b>-ej-</b> indica o lugar. A escola é o lugar de aprender.',
 'kuir-ej-o':'<b>kuiri</b> é “cozinhar”, e <b>-ej-</b> indica o lugar. A cozinha é o lugar de cozinhar.',
 'manĝ-aĵ-o':'<b>manĝi</b> é “comer”, e <b>-aĵ-</b> indica uma coisa concreta. Comida é a coisa que se come.',
 'skrib-aĵ-o':'<b>skribi</b> é “escrever”, e <b>-aĵ-</b> indica uma coisa concreta. É a coisa que alguém escreveu.',
 'arb-ar-o':'<b>-ar-</b> reúne várias coisas iguais. Muitas árvores juntas formam uma floresta.',
 'stel-ar-o':'<b>-ar-</b> reúne várias coisas iguais. Várias estrelas juntas formam uma constelação.',
-'neĝ-er-o':'<b>-er-</b> indica um pedacinho do todo. Um pedacinho da neve é um floco.',
 'patr-in-o':'<b>-in-</b> indica o feminino. Em Esperanto, “mãe” nasce da mesma raiz de “pai”.',
 'am-ind-a':'<b>-ind-</b> indica o que merece aquilo. Quem merece amor é adorável.',
-'ek-am-i':'<b>ek-</b> mostra o começo. Começar a amar é apaixonar-se.'};
-const T={'la suno':'o sol','la domo':'a casa','la birdo':'o pássaro','la floro':'a flor','la luno':'a lua','la kanto':'a canção','la kato':'o gato','la arbo':'a árvore','la akvo':'a água',sano:'saúde',lumo:'luz',kanto:'uma canção','la hundo':'o cachorro','la fiŝo':'o peixe','la ĉevalo':'o cavalo','la pano':'o pão','la pomo':'a maçã','la lakto':'o leite','la amiko':'o amigo','la infano':'a criança','la libro':'o livro','la patro':'o pai','la frato':'o irmão','la pordo':'a porta','la urbo':'a cidade','la biciklo':'a bicicleta','la ŝipo':'o navio','la vojaĝo':'a viagem','la maro':'o mar','la monto':'a montanha','la stelo':'a estrela','la neĝo':'a neve','la letero':'a carta',Esperanto:'Esperanto','la mondo':'o mundo','la espero':'a esperança',
-amas:'ama',vidas:'vê',kantas:'canta',legas:'lê',lernas:'aprende',donas:'dá','puŝas':'empurra','serĉas':'procura',trinkas:'bebe','manĝas':'come',salutas:'cumprimenta','ŝlosas':'tranca',vekas:'acorda',kuiras:'cozinha',riparas:'conserta',planas:'planeja',traversas:'atravessa',kovras:'cobre',skribas:'escreve',parolas:'fala'};
+'ek-am-i':'<b>ek-</b> mostra o começo. Começar a amar é apaixonar-se.',
+'rid-ind-a':'<b>-ind-</b> indica o que merece aquilo. O que merece riso é ridículo.',
+'lud-il-o':'<b>-il-</b> indica a ferramenta. O brinquedo é a ferramenta de brincar.',
+'mal-konstru-i':'<b>mal-</b> dá o sentido contrário. O contrário de construir é demolir.'};
+const T={'la nubo':'a nuvem','la ludo':'o jogo','la danco':'a dança','la rido':'o riso','la donaco':'o presente','la kuko':'o bolo','la ovo':'o ovo','la vento':'o vento','la suno':'o sol','la domo':'a casa','la floro':'a flor','la luno':'a lua','la kanto':'a canção','la arbo':'a árvore','la akvo':'a água',sano:'saúde',lumo:'luz',kanto:'uma canção','la pano':'o pão','la lakto':'o leite','la amiko':'o amigo','la infano':'a criança','la libro':'o livro','la patro':'o pai','la frato':'o irmão','la pordo':'a porta','la urbo':'a cidade','la biciklo':'a bicicleta','la ŝipo':'o navio','la vojaĝo':'a viagem','la maro':'o mar','la monto':'a montanha','la stelo':'a estrela','la letero':'a carta',Esperanto:'Esperanto','la mondo':'o mundo','la espero':'a esperança',
+amas:'ama',plantas:'planta',aŭdas:'ouve',konstruas:'constrói',vidas:'vê',kantas:'canta',legas:'lê',lernas:'aprende',donas:'dá','puŝas':'empurra','serĉas':'procura',trinkas:'bebe','manĝas':'come',salutas:'cumprimenta',vekas:'acorda',kuiras:'cozinha',riparas:'conserta',planas:'planeja',traversas:'atravessa',kovras:'cobre',skribas:'escreve',parolas:'fala'};
 const IDS=Object.keys(R),BEDS=Array.from({length:10},(_,i)=>IDS.slice(i*4,i*4+4)),W=r=>Object.keys(R[r][2]),root=w=>w.split('-').find(p=>R[p]),mean=w=>X[w]?X[w][0]:R[root(w)][2][w]||DV[w],flat=w=>w.replaceAll('-','');
 const easy=w=>w.split('-').length>2&&!w.includes('-um-');
 /* peças (afixos e finais) que já apareceram nas palavras aprendidas */
@@ -424,7 +425,6 @@ const petals=(n,c,rx,ry,d)=>Array.from({length:n},(_,i)=>`<ellipse cx="20" cy="$
 const I={
 sun:petals(10,'#ff9f1c',2.6,5,14)+'<circle cx="20" cy="20" r="11" fill="#ffd23f"/><path d="M11 26a11 11 0 0 0 18 0 14 14 0 0 1-18 0" fill="#ff9f1c" opacity=".6"/>',
 flor:petals(6,'#ff5c8d',5.6,8,10)+'<circle cx="20" cy="20" r="6" fill="#ffd23f"/>',
-bird:'<path d="M6 25Q4 13 16 11q9-1 11 7l7 2-7 3q-2 11-13 10Q8 32 6 25Z" fill="#2d8fdd"/><path d="M10 22q8-3 12 3-5 7-12 3Z" fill="#155a96"/><circle cx="21" cy="16.500" r="1.900" fill="#fff"/><circle cx="21.500" cy="16.500" r="1" fill="#111"/><path d="m27 18 8 2-8 3Z" fill="#ff9f1c"/><path d="M14 33v4M18 33v4" stroke="#ff9f1c" stroke-width="1.800"/>',
 kant:'<path d="M22.500 31V5q1 6 6.500 9 5 3.500 2 11 0-7-8.500-9" fill="#7b3fc4" stroke="#7b3fc4" stroke-width="3" stroke-linejoin="round"/><ellipse cx="17" cy="30.500" rx="7.500" ry="6" transform="rotate(-18 17 30.500)" fill="#a56be8"/>',
 am:'<path d="M20 35C4 24 4 8 13 8q5 0 7 6 2-6 7-6c9 0 9 16-7 27Z" fill="#e5254f"/><path d="M9 17q0-5 4-5" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round" opacity=".7"/>',
 libr:'<path d="M20 11Q12 6 4 9v22q8-3 16 2 8-5 16-2V9q-8-3-16 2Z" fill="#c4472b"/><path d="M20 12Q13 8 7 10v18q7-1 13 3 6-4 13-3V10q-6-2-13 2Z" fill="#fff8e6"/><path d="M20 12v19M10 15l7 1M10 20l7 1M23 16l7-1M23 21l7-1" stroke="#a98d62" stroke-width="1.400"/>',
@@ -436,16 +436,13 @@ akv:'<path d="M20 4c8 10 12 15 12 21a12 12 0 0 1-24 0C8 19 12 14 20 4Z" fill="#2
 dom:'<path d="M8 18h24v18H8Z" fill="#ffe0b0"/><path d="M20 18h12v18H20Z" fill="#f2c27e"/><path d="M4 20 20 5l16 15Z" fill="#d6412b"/><path d="M17 25h7v11h-7Z" fill="#7a4a2a"/><path d="M26 23h4v4h-4ZM10 23h4v4h-4Z" fill="#58b8e8"/>'};
 
 I.lun='<path d="M26 4a16 16 0 1 0 10 25A14 14 0 0 1 26 4Z" fill="#fff2a8"/><circle cx="17" cy="20" r="2.500" fill="#e6cf68"/><circle cx="22" cy="28" r="1.800" fill="#e6cf68"/>';
-I.kat='<path d="M10 5l7 6h6l7-6 2 14a12 11 0 0 1-24 0Z" fill="#ff9f43"/><path d="M12 28h16l3 9H9Z" fill="#ff9f43"/><path d="M31 36q8-3 5-12" stroke="#e07b1c" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="16" cy="18" r="1.900"/><circle cx="24" cy="18" r="1.900"/><path d="m18.500 22 1.500 1.500 1.500-1.500Z" fill="#d81b60"/><path d="M6 21h6M28 21h6" stroke="#8a4a10" stroke-width="1"/>';
-const man=(x,y,z,skin,hair,shirt,long)=>`<g transform="translate(${x} ${y}) scale(${z})">${long?`<path d="M9 14q0-13 11-13t11 13v13H9Z" fill="${hair}"/>`:''}<path d="M8 39q0-14 12-14t12 14Z" fill="${shirt}"/><circle cx="20" cy="16" r="9" fill="${skin}"/><path d="M10 16q0-13 10-13t10 13q-5-6-10-6t-10 6Z" fill="${hair}"/><circle cx="16.500" cy="17" r="1.300"/><circle cx="23.500" cy="17" r="1.300"/><path d="M16.500 20.500q3.500 3 7 0" stroke="#2b1a12" stroke-width="1.300" fill="none" stroke-linecap="round"/></g>`;
+/* pessoa: a boca é uma só, escolhida aqui, e nunca se desenha outra por cima. 'canta': olhos fechados e boca aberta; 'aberta': só a boca */
+const BOCA='<path d="M16.200 18.900h7.600q.2 4.700-3.800 4.700t-3.800-4.700Z" fill="#8a2433"/><path d="M17.900 22.500q2.100-1.700 4.200 0-2.100 2-4.200 0Z" fill="#ff8fa3"/>',
+ man=(x,y,z,skin,hair,shirt,long,boca)=>`<g transform="translate(${x} ${y}) scale(${z})">${long?`<path d="M9 14q0-13 11-13t11 13v13H9Z" fill="${hair}"/>`:''}<path d="M8 39q0-13 12-13t12 13Z" fill="${shirt}"/><path d="M17 22h6v4.500a3 2.500 0 0 1-6 0Z" fill="${skin}"/><circle cx="20" cy="16" r="9" fill="${skin}"/><path d="M11 15.500Q11 4 20 4t9 11.500Q25 10 20 10t-9 5.500Z" fill="${hair}" stroke="${hair}" stroke-width="1.400" stroke-linejoin="round"/><g fill="#ff6b6b" opacity=".3"><circle cx="13.800" cy="19.500" r="1.700"/><circle cx="26.200" cy="19.500" r="1.700"/></g>${boca==='canta'?'<path d="M14.800 16.300q1.700-2 3.400 0M21.800 16.300q1.700-2 3.400 0" stroke="#2b1a12" stroke-width="1.300" fill="none" stroke-linecap="round"/>':'<circle cx="16.500" cy="16.500" r="1.300"/><circle cx="23.500" cy="16.500" r="1.300"/>'}${boca?BOCA:'<path d="M16.500 20q3.500 3 7 0" stroke="#2b1a12" stroke-width="1.300" fill="none" stroke-linecap="round"/>'}</g>`;
 const star=(x,y,q,c)=>`<path d="${Array.from({length:10},(_,i)=>{const a=Math.PI*(i/5-.5),d=i%2?q*.42:q;return (i?'L':'M')+(x+d*Math.cos(a)).toFixed(1)+' '+(y+d*Math.sin(a)).toFixed(1)}).join('')}Z" fill="${c}" stroke="${c}" stroke-width="1.500" stroke-linejoin="round"/>`;
 Object.assign(I,{
 stud:man(0,0,1,'#a8683f','#2b1a12','#7b5be0'),
-hund:'<path d="M12 27h16l3 11H9Z" fill="#a86a3d"/><ellipse cx="20" cy="17" rx="11" ry="11" fill="#c98b55"/><path d="M10 9Q2 10 5 22q6 1 7-9ZM30 9q8 1 5 13-6 1-7-9Z" fill="#7a4524"/><ellipse cx="20" cy="22" rx="6" ry="5" fill="#f6dfc2"/><ellipse cx="20" cy="19.500" rx="2.600" ry="1.900"/><circle cx="15" cy="14" r="1.700"/><circle cx="25" cy="14" r="1.700"/><path d="M18.500 25h3v3q-1.500 2-3 0Z" fill="#ff5c8d"/>',
-fiŝ:'<path d="M27 20 38 11v18Z" fill="#e8641c"/><path d="M3 20Q12 6 29 20 12 34 3 20Z" fill="#ff9130"/><path d="M14 12q5-6 9 2ZM15 28q4 5 7-1Z" fill="#e8641c"/><path d="M16 14q5 6 0 12" stroke="#ffd9a8" stroke-width="2" fill="none"/><circle cx="9.500" cy="18" r="2.300" fill="#fff"/><circle cx="9" cy="18" r="1.200"/>',
-ĉeval:'<path d="M14 5l3 5 4-6 3 8q9 6 9 27H15q3-8-1-13l-6 3q-5-1-4-6L13 12Z" fill="#9c5a34"/><path d="M21 4l3 8q9 6 9 27h-6q0-18-8-28Z" fill="#4b2816"/><circle cx="15.500" cy="15" r="1.500"/><circle cx="7" cy="24" r="1"/>',
 pan:'<path d="M5 18Q3 8 13 9h14q10-1 8 9l-2 2v13H7V20Z" fill="#c07a35"/><path d="M8.500 17q-1-5 5-5h13q6 0 5 5l-2 2v11h-19V19Z" fill="#f7d79c"/><path d="M14 18v5M20 18v5M26 18v5" stroke="#d9a65e" stroke-width="2" stroke-linecap="round"/>',
-pom:'<path d="M20 13q-4-5-10-2-7 4-4 15 4 11 10 11l4-1 4 1q6 0 10-11 3-11-4-15-6-3-10 2Z" fill="#e02f3c"/><path d="M29 11q8 4 5 15-4 11-10 11l-2-.6Q32 28 29 11Z" fill="#b01c2c"/><path d="M20 14q0-6 3-10" stroke="#6b3d25" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M22 8q5-6 11-3-3 6-11 3Z" fill="#3fb950"/><path d="M10 18q0-4 3-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
 lakt:'<path d="M15 3h10v7l4 6v22H11V16l4-6Z" fill="#fff" stroke="#8fb7cc" stroke-width="1.500"/><path d="M14 3h12v5H14Z" fill="#2d8fdd"/><path d="M11.700 21h16.600v11H11.700Z" fill="#8fd0f5"/><path d="M16 27q0-3 4-5 4 2 4 5a4 4 0 0 1-8 0Z" fill="#fff"/>',
 manĝ:'<circle cx="20" cy="21" r="13" fill="#fff"/><circle cx="20" cy="21" r="8.500" fill="#e4eef2"/><path d="M15 22q5-7 10 0-1 4-5 4t-5-4Z" fill="#e8641c"/><circle cx="23" cy="18" r="2.200" fill="#3fb950"/><path d="M4 7v7q0 3 1.500 3V35M1.800 7v7M6.300 7v7M1.800 14q0 3 2.700 3" stroke="#5b6b75" stroke-width="1.700" fill="none" stroke-linecap="round"/><path d="M36 35V7q-4 3-3 14h3" fill="#8a9aa5" stroke="#5b6b75" stroke-width="1.700" stroke-linejoin="round"/>',
 amik:man(-3,7,.8,'#f2c199','#8a4a1f','#2d8fdd')+man(13,7,.8,'#7a4a2e','#1d120c','#ffb020'),
@@ -453,7 +450,6 @@ infan:'<path d="M33 14v22" stroke="#667" stroke-width="1"/><ellipse cx="33" cy="
 patr:man(0,0,1,'#d99b6c','#33302f','#155a96')+'<path d="M12 18q0 9 8 9t8-9q-2 3-8 3t-8-3Z" fill="#33302f"/><path d="M17 21.500q3 2 6 0" stroke="#fff" stroke-width="1.300" fill="none"/>',
 frat:man(-2,2,.92,'#a8683f','#1d120c','#12a594')+man(16,15,.62,'#a8683f','#1d120c','#ff8fb3',1),
 pord:'<path d="M8 4h24v34H8Z" fill="#7a4a2a"/><path d="M11 7h18v31H11Z" fill="#c4472b"/><path d="M14 10h5v9h-5ZM21 10h5v9h-5ZM14 23h5v11h-5ZM21 23h5v11h-5Z" fill="#9c3420"/><circle cx="26.500" cy="21" r="1.700" fill="#ffd23f"/><path d="M5 37h30v2H5Z" fill="#8a9aa5"/>',
-ŝlos:'<g transform="rotate(-40 20 20)"><circle cx="10" cy="20" r="8" fill="#ffc21a"/><circle cx="8.500" cy="20" r="3" fill="#8a5a00"/><path d="M17 18h20v9h-4v-4h-3v3h-4v-3h-9Z" fill="#ffc21a"/><path d="M17 21h20v2H17Z" fill="#d99a00"/></g>',
 dorm:'<path d="M3 13h4v24H3ZM33 22h4v15h-4Z" fill="#7a4a2a"/><path d="M5 27h30v7H5Z" fill="#fff"/><path d="M8 21h9q3 0 3 6H7Z" fill="#cfe3ff"/><path d="M16 27q1-7 9-7t9 7v5H16Z" fill="#7b5be0"/><path d="M22 4h7l-6 7h7M31 12h4l-4 4h5" stroke="#155a96" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
 kuir:'<path d="M14 9q-3-3 0-6M20 9q-3-3 0-6M26 9q-3-3 0-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M2 19h5v4H2ZM33 19h5v4h-5Z" fill="#44525c"/><path d="M6 16h28v15q0 6-6 6H12q-6 0-6-6Z" fill="#d6412b"/><path d="M26 16h8v15q0 6-6 6h-5q3-9 3-21Z" fill="#a82c1b"/><path d="M4 12h32v4H4Z" fill="#6b7a85"/><circle cx="20" cy="11" r="2" fill="#44525c"/>',
 urb:'<path d="M3 17h10v21H3Z" fill="#f08a5d"/><path d="M13 5h13v33H13Z" fill="#4f7fd9"/><path d="M26 13h11v25H26Z" fill="#b83b6b"/><path d="M5 20h2.500v3H5ZM9 20h2v3H9ZM5 26h2.500v3H5ZM9 26h2v3H9ZM16 9h3v3h-3ZM21 9h3v3h-3ZM16 15h3v3h-3ZM21 15h3v3h-3ZM16 21h3v3h-3ZM21 21h3v3h-3ZM29 17h2.500v3H29ZM33 17h2v3h-2ZM29 23h2.500v3H29ZM33 23h2v3h-2Z" fill="#ffe88a"/><path d="M17.500 30h4v8h-4Z" fill="#203a70"/>',
@@ -463,7 +459,6 @@ vojaĝ:'<path d="M14 11V6h12v5" fill="none" stroke="#5b3420" stroke-width="3"/><
 mar:'<path d="M2 14q6-7 12 0t12 0 12 0v24H2Z" fill="#5ec4f2"/><path d="M2 22q6-7 12 0t12 0 12 0v16H2Z" fill="#2a95dd"/><path d="M2 30q6-7 12 0t12 0 12 0v8H2Z" fill="#155fa8"/><path d="M5 13q4-4 8 0M29 13q4-4 7 0" stroke="#fff" stroke-width="1.700" fill="none" stroke-linecap="round"/>',
 mont:'<path d="M15 37 27 14l12 23Z" fill="#6f7f8f"/><path d="M1 37 15 7l14 30Z" fill="#8c9cab"/><path d="m15 7 14 30H18q3-14-3-30Z" fill="#6a7988"/><path d="m15 7 5.500 12-3-1.500-2.500 3-3-3-2.600 1.500Z" fill="#fff"/><path d="m27 14 3.500 7-2-1-2 2-2.500-2.500Z" fill="#fff"/>',
 stel:star(20,21,17,'#ffcf24')+'<circle cx="16" cy="20" r="1.500"/><circle cx="24" cy="20" r="1.500"/><path d="M17 24q3 3 6 0" stroke="#5b3f00" stroke-width="1.500" fill="none" stroke-linecap="round"/>',
-neĝ:'<circle cx="20" cy="20" r="18" fill="#3a8fd6"/><g stroke="#fff" stroke-width="2.200" stroke-linecap="round">'+[0,60,120,180,240,300].map(a=>`<path fill="none" transform="rotate(${a} 20 20)" d="M20 20V6M16 9l4 4 4-4"/>`).join('')+'</g>',
 skrib:'<path d="M3 13h30v22H3Z" fill="#fff"/><path d="M3 13l15 13 15-13Z" fill="#ffd9e4"/><path d="M3 13l15 13 15-13M3 35V13h30v22Z" stroke="#d81b60" stroke-width="1.700" fill="none" stroke-linejoin="round"/><path d="m22 27 3-6L36 4l4 3-11 17Z" fill="#155a96"/><path d="m22 27 3-6 4 3Z" fill="#ffd23f"/>',
 parol:'<path d="M7 4h26a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H20l-9 9v-9H7a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Z" fill="#7b5be0"/><circle cx="12" cy="16" r="2.700" fill="#fff"/><circle cx="20" cy="16" r="2.700" fill="#fff"/><circle cx="28" cy="16" r="2.700" fill="#fff"/>',
 mond:'<circle cx="20" cy="20" r="17" fill="#2d9be8"/><path d="M9 8q8-3 9 2 0 4-5 5l-2 6q-5 0-7-5 1-5 5-8ZM22 17q8-3 12 1 2 5-2 11-5 6-8 0 1-5-3-7ZM12 27q5 1 4 8-5-2-7-6Z" fill="#3fb950"/><path d="M9 12q4-6 9-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>',
@@ -472,52 +467,59 @@ esper:'<path d="M5 3v27" stroke="#7a4a2a" stroke-width="3" stroke-linecap="round
 const X={
 'lun-o':['lua','Lembra “lunar”.',I.lun],
 'ov-o':['ovo','Lembra “ovo” e “oval”.','<path d="M20 3c8 0 13 13 13 21a13 13 0 0 1-26 0C7 16 12 3 20 3Z" fill="#fff6e0" stroke="#e2c999" stroke-width="1.500"/><path d="M13 14q2-5 5-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#d9b27a"><circle cx="24" cy="15" r="1.500"/><circle cx="15" cy="24" r="1.800"/><circle cx="25" cy="27" r="2"/><circle cx="19" cy="32" r="1.300"/></g>'],
-'nub-o':['nuvem','Lembra “nublado”.','<path d="M9 31a7.500 7.500 0 0 1-1-15q2-9 11-9 8 0 10 7 9 0 9 8.500 0 8.500-8 8.500Z" fill="#fff" stroke="#8fc3e0" stroke-width="1.800"/><path d="M12 25q3 3 7 1" stroke="#bfe0f0" stroke-width="2" fill="none" stroke-linecap="round"/>'],
 'kaf-o':['café','Quase igual a “café”.','<path d="M14 10q-3-3 0-7M21 10q-3-3 0-7" stroke="#a98d72" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M28 17h4a5 5 0 0 1 0 11h-4" stroke="#2d8fdd" stroke-width="3" fill="none"/><path d="M6 13h23v12a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9Z" fill="#2d8fdd"/><path d="M8 15h19v4H8Z" fill="#5b3420"/><path d="M4 35h28v3H4Z" fill="#155a96"/>'],
 'pilk-o':['bola','Parente do polonês “piłka”.','<circle cx="20" cy="20" r="16" fill="#e5254f"/><path d="M20 4q-9 7-9 16t9 16q9-7 9-16T20 4Z" fill="#fff"/><path d="M20 4q-3 7-3 16t3 16q3-7 3-16T20 4Z" fill="#2d8fdd"/><circle cx="20" cy="5.500" r="2.500" fill="#ffd23f"/>'],
 'foli-o':['folha','Lembra “folha” e “folhagem”.','<path d="M7 33Q2 10 34 5q3 30-22 28Z" fill="#3fb950"/><path d="M7 33Q10 14 34 5q3 30-22 28Z" fill="#2f9e44"/><path d="M4 37Q14 20 27 12M14 25l-2-7M19 19.500l-1-6M15 24l8 1M20 18.500l8 0" stroke="#d9f7a8" stroke-width="1.700" fill="none" stroke-linecap="round"/>'],
-'papili-o':['borboleta','Parente do francês “papillon”.','<path d="M19 18Q6 0 3 11q-1 10 15 11ZM21 18Q34 0 37 11q1 10-15 11Z" fill="#ff8a1c"/><path d="M19 21Q4 22 8 31q6 6 11-6ZM21 21q15 1 11 10-6 6-11-6Z" fill="#ffc21a"/><circle cx="9" cy="12" r="2.300" fill="#fff"/><circle cx="31" cy="12" r="2.300" fill="#fff"/><circle cx="13" cy="28" r="1.700" fill="#e5254f"/><circle cx="27" cy="28" r="1.700" fill="#e5254f"/><path d="M20 13v17" stroke="#3a2418" stroke-width="3.500" stroke-linecap="round"/><path d="M20 12q-1-6-5-7M20 12q1-6 5-7" stroke="#3a2418" stroke-width="1.500" fill="none" stroke-linecap="round"/>'],
-'kuk-o':['bolo','Parente do inglês “cake” e do alemão “Kuchen”.','<path d="M20 9V3" stroke="#2d8fdd" stroke-width="2.500" stroke-linecap="round"/><path d="M20 0q3 3 0 5-3-2 0-5Z" fill="#ff9f1c"/><path d="M6 17q0-7 14-7t14 7v17H6Z" fill="#c07a35"/><path d="M6 17q0-7 14-7t14 7v4q-2 4-4.500 0-2.500 5-5 0-2 4-4.500 0-2.500 5-5 0-2 4-4.500 0-2.500 4-4.500 0Z" fill="#ff8fb3"/><path d="M6 28h28v3H6Z" fill="#fff0c2"/><path d="M2 34h36v3H2Z" fill="#8a9aa5"/>'],
 'ĉapel-o':['chapéu','Parente do francês “chapeau”.','<ellipse cx="20" cy="28" rx="18" ry="6" fill="#d9a441"/><path d="M9 27q0-19 11-19t11 19q-11 5-22 0Z" fill="#f0c063"/><path d="M9 25q0-3 .5-5 10.500 4 21 0 .5 2 .5 5-11 5-22 0Z" fill="#e5254f"/>'],
 'aŭt-o':['carro','Lembra “automóvel”.','<path d="M9 19 13 10h13l6 9Z" fill="#8fd6f5"/><path d="M9 19 13 10h13l6 9h-3l-5-6.500H15L12 19Z" fill="#a82c1b"/><path d="M19 11h2v9h-2Z" fill="#a82c1b"/><path d="M2 19h33q4 1 4 6v5H2Z" fill="#d6412b"/><circle cx="11" cy="30" r="5" fill="#333"/><circle cx="29" cy="30" r="5" fill="#333"/><circle cx="11" cy="30" r="2" fill="#cfd8dd"/><circle cx="29" cy="30" r="2" fill="#cfd8dd"/><circle cx="36.500" cy="23.500" r="1.800" fill="#ffe14d"/>'],
 'banan-o':['banana','Quase igual a “banana”.','<path d="M29 4q5 18-7 26Q12 36 4 30q14-1 18-12 2-6 3-13Z" fill="#ffd23f"/><path d="M29 4q5 18-7 26Q12 36 4 30q16 3 22-11 3-7 1-15Z" fill="#f3b61f"/><path d="M24.500 2h5l0 4h-4.500Z" fill="#7a4a2a"/><path d="m3 29 3 .5-.5 2.500Z" fill="#5b3420"/>'],
 'fung-o':['cogumelo','Lembra “fungo”.','<path d="M14 21h12l2 14q-8 4-16 0Z" fill="#fff0d6"/><path d="M3 22Q3 5 20 5t17 17q-17 6-34 0Z" fill="#e02f3c"/><circle cx="13" cy="14" r="3" fill="#fff"/><circle cx="24" cy="11" r="2.500" fill="#fff"/><circle cx="29" cy="18" r="2.500" fill="#fff"/><circle cx="19" cy="19" r="2" fill="#fff"/>'],
 'krajon-o':['lápis','Parente do francês “crayon”.','<g transform="rotate(45 20 20)"><path d="M15 2h10v6H15Z" fill="#ff8fb3"/><path d="M15 7h10v3H15Z" fill="#8a9aa5"/><path d="M15 10h10v18H15Z" fill="#ffc21a"/><path d="M18.300 10h3.400v18h-3.400Z" fill="#f09f00"/><path d="M15 28h10l-5 10Z" fill="#f6dfc2"/><path d="m18 34 2 4 2-4Z" fill="#333"/></g>'],
-'abel-o':['abelha','Quase igual a “abelha”.','<path d="M17 15Q8 0 20 5q4 3 2 10ZM23 15q0-14 10-9 5 6-6 10Z" fill="#cfeefb" stroke="#7fc4e2" stroke-width="1.200"/><ellipse cx="21" cy="23" rx="14" ry="9.500" fill="#ffc21a"/><path d="M17 14.200q-3 9 0 17.600h4.500q-3-9 0-18.300ZM26 14.500q-2 9 0 17l4-2q-2-6 0-13Z" fill="#3a2418"/><circle cx="11" cy="21" r="1.700"/><path d="M34.500 21l5 2-5 2Z" fill="#3a2418"/><path d="M10 15q-1-5-5-5" stroke="#3a2418" stroke-width="1.500" fill="none" stroke-linecap="round"/>'],
 'ombrel-o':['guarda-chuva','Parente do inglês “umbrella”.','<path d="M20 18v15q0 4-4 4t-4-4" stroke="#7a4a2a" stroke-width="2.700" fill="none" stroke-linecap="round"/><path d="M2 21Q3 5 20 4q17 1 18 17-3-3-6 0-3-3-6 0-3-3-6 0-3-3-6 0-3-3-6 0-3-3-6 0Z" fill="#7b5be0"/><path d="M14 21Q14 9 20 4q6 5 6 17-3-3-6 0-3-3-6 0Z" fill="#c9b5fb"/><path d="M20 1v3" stroke="#7a4a2a" stroke-width="2" stroke-linecap="round"/>'],
 'fromaĝ-o':['queijo','Parente do francês “fromage”.','<path d="M2 20 27 7q10 3 11 13Z" fill="#ffe48a"/><path d="M2 20h36v14H2Z" fill="#ffc933"/><g fill="#e09a00"><circle cx="11" cy="27" r="3"/><circle cx="22" cy="30" r="2.200"/><circle cx="30" cy="25" r="3"/></g><circle cx="26" cy="15" r="2" fill="#f3b61f"/>'],
 'karot-o':['cenoura','Parente do inglês “carrot”.','<path d="M22 14Q18 3 22 1q4 4 2 12 5-9 10-8 0 5-8 10Z" fill="#3fb950"/><path d="M15 13q8-3 13 5 2 6-6 12-10 7-19 8 3-16 12-25Z" fill="#ff8a1c"/><path d="m13 18 5 3M20 25l5 2M9 27l4 2" stroke="#d9641c" stroke-width="1.800" stroke-linecap="round"/>'],
 'horloĝ-o':['relógio','Parente do francês “horloge”.','<circle cx="20" cy="20" r="17" fill="#155a96"/><circle cx="20" cy="20" r="13.500" fill="#fff"/><path d="M20 8.500v3M20 28.500v3M8.500 20h3M28.500 20h3" stroke="#155a96" stroke-width="2" stroke-linecap="round"/><path d="M20 12v8l6 4" stroke="#e5254f" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="1.800"/>'],
-'ran-o':['rã','Quase igual a “rã”.','<path d="M7 27q-6 4-3 9h10ZM33 27q6 4 3 9H26Z" fill="#2f9e44"/><ellipse cx="20" cy="25" rx="15" ry="11.500" fill="#4cc05a"/><circle cx="12" cy="12" r="6" fill="#4cc05a"/><circle cx="28" cy="12" r="6" fill="#4cc05a"/><circle cx="12" cy="11.500" r="3.500" fill="#fff"/><circle cx="28" cy="11.500" r="3.500" fill="#fff"/><circle cx="12" cy="12" r="1.700"/><circle cx="28" cy="12" r="1.700"/><path d="M10 24q10 8 20 0" stroke="#1f6a2c" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="33" rx="8" ry="3.500" fill="#d9f7a8"/>'],
 'seĝ-o':['cadeira','Parente do francês “siège”.','<path d="M8 3h5v35H8Z" fill="#8a4a1f"/><path d="M11 5h16v14H11Z" fill="#d9813a"/><path d="M15 5h2.500v14H15ZM21 5h2.500v14H21Z" fill="#8a4a1f"/><path d="M27 5h4v17h-4Z" fill="#8a4a1f"/><path d="M7 21h28v5H7Z" fill="#e5254f"/><path d="M30 26h5v12h-5Z" fill="#8a4a1f"/>'],
-'donac-o':['presente','Lembra “doar” e “donativo”.','<path d="M20 11Q8 9 9 4q5-4 11 7 6-11 11-7 1 5-11 7Z" fill="#ffd23f"/><path d="M4 11h32v8H4Z" fill="#a56be8"/><path d="M6 19h28v18H6Z" fill="#7b3fc4"/><path d="M17 11h6v26h-6Z" fill="#ffd23f"/>'],
 'fajr-o':['fogo','Parente do inglês “fire”.','<path d="M21 2q1 7 7 12t6 12a14 13 0 0 1-28 0q0-7 5-11 0 4 3 5 0-11 7-18Z" fill="#f0531c"/><path d="M20 16q1 4 5 7t2 8a7 7 0 0 1-14 0q0-4 3-6 1 2 2 2 0-6 2-11Z" fill="#ffc21a"/>'],
 'balon-o':['balão','Lembra “balão” e “balonismo”.','<path d="M20 30q-4 4 0 8" stroke="#667" stroke-width="1.500" fill="none"/><path d="M20 2q12 0 12 13 0 9-12 14Q8 24 8 15 8 2 20 2Z" fill="#e5254f"/><path d="m17 31 3-3 3 3Z" fill="#b01c3c"/><path d="M13 12q1-5 5-6" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round"/>'],
 'tambur-o':['tambor','Lembra “tambor” e “tamborim”.','<path d="M4 4l13 11M36 4 23 15" stroke="#8a4a1f" stroke-width="2.500" stroke-linecap="round"/><path d="M5 18h30v14q-15 8-30 0Z" fill="#e5254f"/><path d="m5 21 7 14 8-13 8 13 7-14" stroke="#ffd23f" stroke-width="2" fill="none" stroke-linejoin="round"/><ellipse cx="20" cy="18" rx="15" ry="5" fill="#fff6e0" stroke="#ffd23f" stroke-width="2"/>'],
 'lit-o':['cama','Parente do francês “lit”.','<path d="M3 9h4v28H3ZM34 20h4v17h-4Z" fill="#8a4a1f"/><path d="M5 25h31v8H5Z" fill="#fff"/><path d="M8 18h9q3 0 3 7H7Z" fill="#fff" stroke="#b8cfe0" stroke-width="1.300"/><path d="M17 25q0-5 6-5h8q5 0 5 5v6H17Z" fill="#2d8fdd"/><path d="M22 20h3v11h-3ZM29 20h3v11h-3Z" fill="#8fd0f5"/>'],
 'telefon-o':['telefone','Quase igual a “telefone”.','<rect x="10" y="2" width="20" height="36" rx="4" fill="#33424c"/><path d="M12.500 7h15v23h-15Z" fill="#8fd6f5"/><circle cx="20" cy="34" r="1.900" fill="#fff"/><path d="M15 14h10v7h-5l-3 3v-3h-2Z" fill="#fff"/>']};
 /* desenhos de palavras derivadas, usados quando a pessoa já aprendeu a palavra */
+/* desenhos das plantas nuvem, brincar, dançar, rir, presente, bolo, construir e vento */
+const peca=(d,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})">${d}</g>`,bola=X['pilk-o'][2],
+ dado=(x,y,z,c,p)=>`<g transform="translate(${x} ${y}) scale(${z}) rotate(${p[0]})"><rect width="20" height="20" rx="5" fill="${c}"/>${p[1].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2" fill="#fff"/>`).join('')}</g>`,
+ riso=(o,b)=>`<circle cx="20" cy="21" r="17" fill="#ffd23f"/>${o}${b}`,
+ OLHO='<path d="M9 17q3.500-4.500 7 0M24 17q3.500-4.500 7 0" stroke="#5b3f00" stroke-width="2.600" fill="none" stroke-linecap="round"/>',PONTO='<circle cx="13" cy="17" r="2.300" fill="#5b3f00"/><circle cx="27" cy="17" r="2.300" fill="#5b3f00"/>',
+ capacete=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M9 13q0-11 11-11t11 11Z" fill="#ffc21a"/><path d="M17.500 2.200h5V13h-5Z" fill="#f09f00"/><path d="M6 12.500h28v3H6Z" fill="#f09f00"/></g>`,
+ tijolos=(x,y,a)=>a.map(([i,j,w=1])=>`<rect x="${x+i*9}" y="${y+j*6.500}" width="${w*9-1}" height="5.500" rx="1" fill="${(i*2+j)%3?'#d9653b':'#c4472b'}"/>`).join('');
+Object.assign(I,{
+nub:`<path d="M9 31a7.500 7.500 0 0 1-1-15q2-9 11-9 8 0 10 7 9 0 9 8.500 0 8.500-8 8.500Z" fill="#fff" stroke="#8fc3e0" stroke-width="1.800"/><path d="M12 25q3 3 7 1" stroke="#bfe0f0" stroke-width="2" fill="none" stroke-linecap="round"/>`,kuk:`<path d="M20 9V3" stroke="#2d8fdd" stroke-width="2.500" stroke-linecap="round"/><path d="M20 0q3 3 0 5-3-2 0-5Z" fill="#ff9f1c"/><path d="M6 17q0-7 14-7t14 7v17H6Z" fill="#c07a35"/><path d="M6 17q0-7 14-7t14 7v4q-2 4-4.500 0-2.500 5-5 0-2 4-4.500 0-2.500 5-5 0-2 4-4.500 0-2.500 4-4.500 0Z" fill="#ff8fb3"/><path d="M6 28h28v3H6Z" fill="#fff0c2"/><path d="M2 34h36v3H2Z" fill="#8a9aa5"/>`,donac:`<path d="M20 11Q8 9 9 4q5-4 11 7 6-11 11-7 1 5-11 7Z" fill="#ffd23f"/><path d="M4 11h32v8H4Z" fill="#a56be8"/><path d="M6 19h28v18H6Z" fill="#7b3fc4"/><path d="M17 11h6v26h-6Z" fill="#ffd23f"/>`,
+lud:man(-4,0,.9,'#a8683f','#1d120c','#ffb020')+peca(bola,20,20,.48),
+danc:'<path d="M10 28 3 18M28 28l8-9" stroke="#a8683f" stroke-width="4.500" stroke-linecap="round"/>'+man(1,3,.9,'#a8683f','#1d120c','#e5254f',1)+peca(I.kant,-3,-3,.36)+peca(I.kant,28,-3,.36),
+rid:riso(OLHO,'<path d="M9 23h22q0 11-11 11T9 23Z" fill="#7a1024"/><path d="M11 23h18v3H11Z" fill="#fff"/><path d="M14 31q6-4 12 0-6 5-12 0Z" fill="#ff5c8d"/>'),
+konstru:tijolos(3,18,[[0,2],[1,2],[2,2],[3,2],[0,1,.5],[.5,1],[1.500,1],[2.500,1],[0,0],[1,0]])+'<g transform="translate(20 1) rotate(18)"><path d="M0 8 14 2l-3 14Z" fill="#8a9aa5"/><path d="M13 9l6 2" stroke="#5b6b75" stroke-width="2.500"/><path d="M18 9.500l8 2.500-1.200 4-8-2.500Z" fill="#7a4a2a"/></g><path d="M3 37h36" stroke="#8a5a38" stroke-width="2.500" stroke-linecap="round"/>',
+vent:'<g fill="none" stroke="#2d8fdd" stroke-width="3.600" stroke-linecap="round"><path d="M3 14h21q6 0 6-5t-5-5q-4 0-4.500 4"/><path d="M3 21h29q5 0 5 5t-5 5q-4 0-4-4" stroke="#58b8e8"/><path d="M6 28h12q5 0 5 4.500T18.500 37q-3.500 0-3.500-3"/></g>'});
+I['lud-o']=dado(3,12,1,'#e5254f',[-10,[[5,5],[15,5],[10,10],[5,15],[15,15]]])+dado(22,4,.8,'#2d8fdd',[14,[[5,5],[10,10],[15,15]]]);
+I['danc-o']='<path d="M20 0v5" stroke="#5b6b75" stroke-width="2"/><circle cx="20" cy="20" r="15" fill="#a56be8"/><path d="M5 20h30M7.500 12h25M7.500 28h25M20 5v30M20 5q-14 15 0 30M20 5q14 15 0 30" stroke="#fff" stroke-width="1.300" fill="none" opacity=".8"/><path d="M13 12h7v8h-8ZM27 20h7l-2 8h-6Z" fill="#ffd23f"/>'+star(4,5,4,'#ffc21a')+star(36,34,4,'#ff5c8d');
+I['rid-o']='<path d="M9 4h22a7 7 0 0 1 7 7v11a7 7 0 0 1-7 7H18l-8 8v-8H9a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7Z" fill="#fff" stroke="#f3b61f" stroke-width="2"/><text x="20" y="21.500" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="#c4472b">haha</text>';
+I['ov-o']=X['ov-o'][2];
 const sm=(k,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})">${I[k]}</g>`;
 const DR={
 'arb-ar-o':sm('arb',-2,2,.55)+sm('arb',19,2,.55)+sm('arb',8,13,.65),
 'stel-ar-o':'<circle cx="20" cy="20" r="18" fill="#203a70"/><path d="M9 25 16 12l10 5 5 10" stroke="#8fb7ff" stroke-width="1.300" fill="none"/>'+star(9,25,3.500,'#ffcf24')+star(16,12,4.500,'#ffcf24')+star(26,17,3.500,'#ffcf24')+star(31,27,4,'#ffcf24'),
-'pom-arb-o':I.arb+'<g fill="#e02f3c"><circle cx="12" cy="18" r="2.500"/><circle cx="20" cy="9" r="2.500"/><circle cx="28" cy="19" r="2.500"/><circle cx="20" cy="20" r="2.500"/></g>',
-'fiŝ-ar-o':sm('fiŝ',1,-2,.5)+sm('fiŝ',19,7,.5)+sm('fiŝ',3,17,.5),
 'patr-in-o':man(0,0,1,'#d99b6c','#7a3a1c','#e5254f',1),
 'frat-in-o':man(0,0,1,'#a8683f','#1d120c','#ff8fb3',1),
 'lern-ant-o':I.stud,
 'kuir-ist-o':man(0,3,.95,'#f2c199','#8a4a1f','#fff')+'<path d="M11 13q-5-1-4-6 2-4 6-3 2-4 7-4t7 4q4-1 6 3 1 5-4 6Z" fill="#fff" stroke="#b8cfe0" stroke-width="1.300"/>',
 'mar-ist-o':man(0,3,.95,'#d99b6c','#4a2a17','#2d8fdd')+'<path d="M10 11q0-7 10-7t10 7Z" fill="#fff" stroke="#8fb7cc" stroke-width="1.300"/><path d="M9 10h22v3H9Z" fill="#155a96"/>',
 'ŝip-ar-o':sm('ŝip',0,0,.5)+sm('ŝip',20,3,.5)+sm('ŝip',7,18,.55),
-'dom-ar-o':sm('dom',-1,4,.5)+sm('dom',20,3,.5)+sm('dom',8,16,.58),
-'bird-ar-o':sm('bird',0,0,.5)+sm('bird',20,5,.5)+sm('bird',5,19,.5)};
+'dom-ar-o':sm('dom',-1,4,.5)+sm('dom',20,3,.5)+sm('dom',8,16,.58)};
 let MEMO;
-/* peças comuns: quem trabalha com algo, o lugar de algo, o pequeno ao lado do normal, o filhote no cesto */
+/* peças comuns: quem trabalha com algo, o lugar de algo, o pequeno ao lado do normal */
 {const quem=(k,a,b,c,l)=>man(-4,1,.92,a,b,c,l)+sm(k,19,18,.52),
  lugar=(k,c)=>`<path d="M4 13h32v25H4Z" fill="#fff2d6"/><path d="M2 14 6 4h28l4 10q-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0Z" fill="${c}"/>${sm(k,9,16,.55)}`,
  fraco=(k,x,y,z)=>`<g opacity=".28">${sm(k,x,y,z)}</g>`,
- cesto='<path d="M5 25h30l-4 13H9Z" fill="#c98b4a"/><path d="M5 25h30l-1 4H6Z" fill="#a9682c"/><path d="M13 30v7M20 30v7M27 30v7" stroke="#a9682c" stroke-width="1.500"/>',
- laco='<path d="M20 8 12 3v10ZM20 8l8-5v10Z" fill="#e5254f"/><circle cx="20" cy="8" r="2.500" fill="#b01c3c"/>',
  S1='#d99b6c',S2='#a8683f',S3='#f2c199',H1='#33302f',H2='#7a3a1c';
 Object.assign(DR,{
 'sun-flor-o':'<path d="M20 20v19" stroke="#2c7a37" stroke-width="3" stroke-linecap="round"/><path d="M20 36Q8 36 7 26q12 0 13 10ZM20 37q11-1 12-10-11 0-12 10Z" fill="#2fa84a"/><g transform="translate(4 -1) scale(.8)">'+petals(12,'#ffc21a',3.200,6,13)+'<circle cx="20" cy="20" r="9" fill="#7a4a2a"/><path d="M16 17h.1M20 15h.1M24 17h.1M15 21h.1M20 20h.1M25 21h.1M18 25h.1M22 25h.1" stroke="#c98b4a" stroke-width="2" stroke-linecap="round"/></g>',
@@ -526,9 +528,6 @@ Object.assign(DR,{
 'flor-ist-o':quem('flor',S1,H1,'#3fb950'),
 'flor-ar-o':'<path d="M20 38 11 20M20 38V16M20 38l9-18" stroke="#2c7a37" stroke-width="2.500"/>'+sm('flor',-1,4,.5)+sm('flor',21,4,.5)+sm('flor',10,-3,.5)+'<path d="M12 27h16l-5 12h-6Z" fill="#7b5be0"/>',
 'flor-et-o':fraco('flor',0,0,.8)+sm('flor',21,21,.46),
-'bird-id-o':sm('bird',8,1,.66)+'<path d="M7 23l4 3 4-3 5 3 5-3 4 3 4-3q0 15-13 15T7 23Z" fill="#fff6e0" stroke="#d9b27a" stroke-width="1.500" stroke-linejoin="round"/>',
-'bird-ej-o':'<path d="M6 16q0-13 14-13t14 13v20H6Z" fill="#fff6d6"/>'+sm('bird',9,12,.58)+'<path d="M6 16q0-13 14-13t14 13v20H6ZM13 5v31M20 3v33M27 5v31" fill="none" stroke="#b8862e" stroke-width="1.600"/><path d="M4 35h32v4H4Z" fill="#8a5a38"/>',
-'bird-eg-o':sm('bird',4,-4,1)+sm('dom',0,26,.32),
 'kant-ist-o':man(-3,2,.92,S2,'#1d120c','#7b3fc4')+'<path d="M22 27l6-7" stroke="#333" stroke-width="3" stroke-linecap="round"/><circle cx="29" cy="19" r="3.500" fill="#8a9aa5"/>'+sm('kant',24,-1,.42),
 'mal-am-o':I.am+'<path d="M20 12l-4 6 6 4-5 6 3 7" stroke="#fffdf4" stroke-width="3" fill="none" stroke-linejoin="round"/>',
 'libr-ej-o':lugar('libr','#2d8fdd'),
@@ -541,15 +540,7 @@ Object.assign(DR,{
 'akv-um-i':'<path d="M27 17q9-3 8 6t-8 9" fill="none" stroke="#1f7a33" stroke-width="3"/><path d="M12 14h17v22H12Z" fill="#3fb950"/><path d="M12 28 4 13" stroke="#3fb950" stroke-width="4"/><path d="M1 14l7-4" stroke="#1f7a33" stroke-width="3.500" stroke-linecap="round"/><path d="M12 14h17v4H12Z" fill="#1f7a33"/><path d="M2 19v4M5 23v5M1 28v4" stroke="#2196f3" stroke-width="2.200" stroke-linecap="round"/>',
 'dom-eg-o':sm('dom',0,-3,1)+sm('arb',-1,24,.36)+sm('arb',28,24,.36),
 'dom-aĉ-o':'<g transform="rotate(-5 20 20)"><path d="M8 18h24v18H8Z" fill="#c9bfae"/><path d="M4 20 20 6l5 5-2 4 5-1 8 6Z" fill="#8a7a6a"/><path d="M17 25h7v11h-7Z" fill="#5b4636"/><path d="M26 23h4v4h-4ZM10 23h4v4h-4Z" fill="#3a4148"/><path d="M9 22l6 6M15 22l-6 6M27 29l-2 3 3 1-2 3" stroke="#7a5a3a" stroke-width="1.600" fill="none"/></g>',
-'kat-in-o':I.kat+laco,'hund-in-o':I.hund+laco,
-'kat-id-o':sm('kat',7,3,.66)+cesto,'hund-id-o':sm('hund',7,3,.66)+cesto,
-'hund-ej-o':'<path d="M6 17h28v21H6Z" fill="#e8743b"/><path d="M2 19 20 3l18 16Z" fill="#a82c1b"/><path d="M10 38V27a10 10 0 0 1 20 0v11Z" fill="#4b2816"/>'+sm('hund',10,18,.5),
-'hund-ar-o':sm('hund',-1,0,.52)+sm('hund',20,1,.52)+sm('hund',9,18,.55),
-'fiŝ-ist-o':man(-4,3,.9,S3,'#8a4a1f','#ffb020')+'<path d="M22 32 33 4q4 1 3 12" stroke="#7a4a2a" stroke-width="1.800" fill="none"/>'+sm('fiŝ',26,16,.36),
-'ĉeval-ej-o':'<path d="M4 15 20 3l16 12v23H4Z" fill="#c4472b"/><path d="M2 16 20 3l18 13" fill="none" stroke="#7a2415" stroke-width="3" stroke-linejoin="round"/><path d="M10 17h20v21H10Z" fill="#fff2d6"/>'+sm('ĉeval',10,15,.52)+'<path d="M10 29h20v9H10Z" fill="#8a4a1f"/><path d="M10 29l20 9M30 29l-20 9" stroke="#5b3420" stroke-width="1.500"/>',
-'ĉeval-id-o':fraco('ĉeval',-3,-2,1)+sm('ĉeval',20,18,.52),
 'pan-ist-o':quem('pan',S1,H1,'#8fb7cc')+'<path d="M7 9Q3 1 10 2q5-4 9 0 7-1 3 7Z" fill="#fff" stroke="#cbd8de" stroke-width="1"/>','pan-ej-o':lugar('pan','#c07a35'),
-'pom-arb-ar-o':[[-2,1],[19,0],[8,15]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.58)">${I.arb}<g fill="#e02f3c"><circle cx="13" cy="13" r="3.500"/><circle cx="25" cy="11" r="3.500"/><circle cx="20" cy="21" r="3.500"/></g></g>`).join(''),
 'lakt-ist-o':quem('lakt',S2,'#1d120c','#155a96'),'lakt-ej-o':lugar('lakt','#58b8e8'),
 'manĝ-ej-o':lugar('manĝ','#e5254f'),'manĝ-il-o':'<path d="M9 3v9q0 5 4 5v20M17 3v9q0 5-4 5M13 3v12" stroke="#5b6b75" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 37V3q7 4 6 18h-6" stroke="#5b6b75" stroke-width="3" fill="#cbd8de" stroke-linejoin="round" stroke-linecap="round"/>',
 'amik-in-o':man(-3,7,.8,S3,'#8a4a1f','#e5254f',1)+man(13,7,.8,'#7a4a2e','#1d120c','#ffb020',1),
@@ -558,7 +549,6 @@ Object.assign(DR,{
 'ge-patr-o-j':man(-4,6,.82,S1,H1,'#155a96')+man(12,6,.82,S1,H2,'#e5254f',1)+'<path d="M20 9q-6-4-3-7 2-1 3 1 1-2 3-1 3 3-3 7Z" fill="#e5254f"/>',
 'pord-ist-o':'<path d="M19 3h19v35H19Z" fill="#7a4a2a"/><path d="M22 6h13v32H22Z" fill="#c4472b"/><circle cx="32" cy="22" r="1.500" fill="#ffd23f"/>'+man(-5,3,.9,S2,'#1d120c','#24324a')+'<path d="M4 13q9-5 18 0V7Q13 2 4 7Z" fill="#24324a"/>',
 'pord-eg-o':'<path d="M2 38V12Q20-6 38 12v26Z" fill="#8a9aa5"/><path d="M6 38V14Q20 0 34 14v24Z" fill="#7a4a2a"/><path d="M20 7v31M6 20h28M6 30h28" stroke="#4b2816" stroke-width="2"/><circle cx="17" cy="25" r="1.800" fill="#ffd23f"/><circle cx="23" cy="25" r="1.800" fill="#ffd23f"/>',
-'ŝlos-il-ar-o':'<circle cx="20" cy="10" r="7.500" fill="none" stroke="#8a9aa5" stroke-width="2.600"/>'+[[-32,'#ffc21a'],[0,'#e8743b'],[32,'#58b8e8']].map(([a,c])=>`<g transform="rotate(${a} 20 10)"><circle cx="20" cy="20" r="4.500" fill="${c}"/><circle cx="20" cy="19" r="1.500" fill="#fffdf4"/><path d="M18.500 23h3v14h-3ZM21 29h4v2.500h-4ZM21 33.500h4V36h-4Z" fill="${c}"/></g>`).join(''),
 'dorm-ej-o':lugar('dorm','#7b5be0'),
 'urb-estr-o':man(0,2,.95,S1,H1,'#24324a')+'<path d="M10 28 26 39h-7L8 32Z" fill="#ffc21a"/>'+sm('urb',26,1,.36),
 'ŝip-estr-o':man(0,3,.95,S3,'#b9b2a6','#24324a')+'<path d="M8 11Q6 2 19 2t11 9Z" fill="#fff"/><path d="M8 10h22v4H8Z" fill="#24324a"/><circle cx="19" cy="7" r="2" fill="#ffc21a"/><path d="M11 22q0 8 8 8t8-8q-3 3-8 3t-8-3Z" fill="#b9b2a6"/>',
@@ -577,10 +567,8 @@ const vc='stroke-linecap="round" stroke-linejoin="round" fill="none"',
  papel='<path d="M7 3h20l7 7v27H7Z" fill="#fff" stroke="#b8cfe0" stroke-width="1.500"/><path d="M27 3v7h7" fill="#dbe9f2" stroke="#b8cfe0" stroke-width="1.500"/>',
  lapis=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})">${DR['skrib-il-o']}</g>`,
  nuvem='<path d="M9 23a7 7 0 0 1-1-14q2-7 11-7 8 0 10 6 9 0 9 7.500 0 7.500-8 7.500Z" fill="#fff" stroke="#8fc3e0" stroke-width="1.600"/>',
- floco=(x,y,q)=>`<path d="M${x-q} ${y}h${2*q}M${x-q/2} ${y-q*.87}l${q} ${q*1.74}M${x+q/2} ${y-q*.87}l${-q} ${q*1.74}" stroke="#58b8e8" stroke-width="1.800" stroke-linecap="round"/>`,
  anel='<g transform="translate(24 21)"><circle cx="5" cy="10" r="5.500" fill="none" stroke="#e89a10" stroke-width="2.400"/><circle cx="11" cy="10" r="5.500" fill="none" stroke="#ffc21a" stroke-width="2.400"/><path d="M2 2.500h6l-3 3.500Z" fill="#58b8e8"/></g>',
  seta=(x,y,c,d)=>`<path d="M${x} ${y+(d?0:12)}V${y+(d?12:0)}M${x-5} ${y+(d?7:5)}l5 ${d?5:-5} 5 ${d?-5:5}" stroke="${c}" stroke-width="3.400" ${vc}/>`,
- cad=o=>`<path d="${o?'M12 18V12a8 8 0 0 1 15-4':'M12 18v-5a8 8 0 0 1 16 0v5'}" stroke="#8a9aa5" stroke-width="4" ${vc}/><rect x="7" y="17" width="26" height="20" rx="5" fill="#ffc21a"/><path d="M7 30h26v2a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5Z" fill="#e89a10"/><circle cx="20" cy="25" r="3" fill="#5b3f00"/><path d="M20 25v6" stroke="#5b3f00" stroke-width="2.600" stroke-linecap="round"/>`,
  vela='<path d="M14 20h12v18H14Z" fill="#fff6e0"/><path d="M14 20h12v4q-2 5-4 0-2 3-4 0-2 4-4 0Z" fill="#f2d9a8"/><path d="M20 20v-4" stroke="#5b3f00" stroke-width="1.600"/><path d="M20 3q7 8 0 14-7-6 0-14Z" fill="#ff9f1c"/><path d="M20 9q3 4 0 7-3-3 0-7Z" fill="#ffe27a"/>',
  balao=(x,y,w,h,t)=>`<path d="M${x} ${y}h${w}v${h}h${-w+7}l-5 5v-5h-2Z" fill="#fff" stroke="#7b5be0" stroke-width="1.700" stroke-linejoin="round"/>${t}`,
  fala=man(-5,7,.84,S3,'#8a4a1f','#7b5be0');
@@ -589,12 +577,12 @@ Object.assign(DR,{
 'flor-i':'<path d="M20 38V18" stroke="#2c7a37" stroke-width="3.500" stroke-linecap="round"/><path d="M20 35Q7 35 6 24q13 0 14 11ZM20 37q12-1 13-11-12 0-13 11Z" fill="#2fa84a"/>'+sm('flor',4,-5,.8),
 'ek-flor-i':'<path d="M20 38V19" stroke="#2c7a37" stroke-width="3.500" stroke-linecap="round"/><path d="M20 35Q7 35 6 24q13 0 14 11ZM20 37q12-1 13-11-12 0-13 11Z" fill="#2fa84a"/><path d="M20 3q-9 7-6 14 6 5 12 0 3-7-6-14Z" fill="#ff5c8d"/><path d="M20 3q-4 7-1 15h3q2-8-2-15Z" fill="#ff8fb3"/><path d="M12 13q8 6 16 0-1 9-8 9t-8-9Z" fill="#2c7a37"/>',
 'flor-a':'<path d="M13 4 3 10l4 9 5-2v20h16V17l5 2 4-9-10-6q-7 6-14 0Z" fill="#fff" stroke="#c9b5fb" stroke-width="1.600" stroke-linejoin="round"/>'+sm('flor',11,10,.26)+sm('flor',20,17,.26)+sm('flor',12,25,.26),
-'kant-i':man(-5,3,.9,S3,'#8a4a1f','#e5254f')+'<ellipse cx="13" cy="21.500" rx="2.600" ry="3" fill="#7a1024"/>'+nota(18,-2,.5)+nota(24,14,.4),
+'kant-i':man(-5,3,.9,S3,'#8a4a1f','#e5254f',0,'canta')+nota(18,-2,.5)+nota(24,14,.4),
 'kant-ist-in-o':man(-4,2,.92,S2,'#1d120c','#e5254f',1)+'<path d="M21 28l6-7" stroke="#333" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="20" r="3.500" fill="#8a9aa5"/>'+nota(24,-1,.4),
 'kant-et-i':man(-5,3,.9,S1,H1,'#3fb950')+nota(21,4,.28)+nota(28,-1,.24)+nota(27,14,.24),
-'ek-kant-i':sm('bird',-3,7,.85)+nota(23,-3,.42),
+'ek-kant-i':man(-4,3,.92,S2,'#1d120c','#ffb020',1,'aberta')+nota(23,-1,.42),
 'am-i':par(cor(13,-3,.36)),'mal-am-i':par(`<g transform="translate(12 -3) scale(.4)">${DR['mal-am-o']}</g>`),
-'am-ind-a':sm('kat',2,4,.9)+cor(-1,-2,.32)+cor(28,-2,.32)+cor(14,-6,.26),
+'am-ind-a':sm('infan',2,4,.9)+cor(-1,-2,.32)+cor(28,-2,.32)+cor(14,-6,.26),
 'ek-am-i':cor(1,1,.95)+'<path d="M4 34 36 6" stroke="#7a4a2a" stroke-width="2.400" stroke-linecap="round"/><path d="M37 5l-8 1 6 6Z" fill="#8a9aa5"/><path d="M3 35l1-6 5 5Z" fill="#ffc21a"/>',
 'am-eg-i':cor(4,4,.82)+cor(-1,-2,.32)+cor(28,-3,.34)+cor(-2,27,.28)+cor(30,26,.3)+cor(14,-6,.24),
 'am-e':'<path d="M4 16h32v21H4Z" fill="#7b5be0"/><path d="M2 11h36v8H2Z" fill="#9a7cf0"/><path d="M17 11h6v26h-6Z" fill="#ffd23f"/><path d="M20 11Q8 9 11 3q6-2 9 8 3-10 9-8 3 6-9 8Z" fill="#ffd23f"/>'+cor(11,19,.44),
@@ -619,29 +607,24 @@ Object.assign(DR,{
 'mal-lum-a':'<rect x="2" y="2" width="36" height="36" rx="8" fill="#1d2440"/><path d="M29 6a8 8 0 1 0 4 11 7 7 0 0 1-4-11Z" fill="#ffe27a"/><path d="M8 24l8-7 8 7v10H8Z" fill="#3b466e"/><path d="M13 27h5v7h-5Z" fill="#1d2440"/>'+star(10,9,1.600,'#fff')+star(17,13,1.200,'#fff'),
 'lum-et-o':vela,
 'ek-lum-i':`<g opacity=".3">${sm('lum',-3,2,.8)}</g>`+'<path d="M17 20h6" stroke="#2f9e44" stroke-width="2.600" stroke-linecap="round"/>'+sm('lum',17,8,.62)+'<path d="M29.500 6V2M21 9l-2-3M38 9l2-3" stroke="#ff9f1c" stroke-width="2.300" stroke-linecap="round"/>',
-'akv-a':'<rect x="2" y="3" width="36" height="34" rx="9" fill="#8fd6f5"/><path d="M2 14q6-5 12 0t12 0 12 0v-3a9 8 0 0 0-9-8H11a9 8 0 0 0-9 8Z" fill="#d9f2fc"/>'+sm('fiŝ',10,15,.52)+'<circle cx="9" cy="21" r="1.500" fill="#fff"/><circle cx="12" cy="17.500" r="1" fill="#fff"/>',
+'akv-a':'<rect x="2" y="3" width="36" height="34" rx="9" fill="#8fd6f5"/><path d="M2 14q6-5 12 0t12 0 12 0v-3a9 8 0 0 0-9-8H11a9 8 0 0 0-9 8Z" fill="#d9f2fc"/>'+'<path d="M13 34q-4-6 0-10t0-9M22 34q4-5 0-9t1-7M30 34q-3-5 0-9" stroke="#2f9e44" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M3 31q17-5 34 0v2a5 5 0 0 1-5 4H8a5 5 0 0 1-5-4Z" fill="#f2d9a8"/>'+'<circle cx="9" cy="21" r="1.500" fill="#fff"/><circle cx="12" cy="17.500" r="1" fill="#fff"/>',
 'akv-er-o':sm('akv',12,-1,.42)+'<ellipse cx="20" cy="32" rx="16" ry="5" fill="#8fd6f5"/><ellipse cx="20" cy="32" rx="9" ry="2.600" fill="#58b8e8"/><path d="M12 24l-2-4M28 24l2-4" stroke="#58b8e8" stroke-width="2.200" stroke-linecap="round"/>',
 'sen-akv-a':'<rect x="2" y="24" width="36" height="13" rx="4" fill="#e8b46a"/><path d="M8 24l3 6-3 7M20 24l-2 5 4 4-1 4M31 24l-2 6 3 7" stroke="#a9682c" stroke-width="1.500" fill="none"/><path d="M13 25V8M13 18H7v-5M13 15h6V9" stroke="#2f9e44" stroke-width="4.200" '+vc+'/><circle cx="31" cy="9" r="6" fill="#ffc21a"/>',
 'dom-et-o':fraco('dom',-2,-2,.9)+sm('dom',22,22,.42),
 'sen-dom-a':'<path d="M9 19v17h24V19M4 21 21 6l17 15" stroke="#8a9aa5" stroke-width="2.200" stroke-dasharray="4 4" '+vc+'/>'+man(9,15,.6,S1,H1,'#a86a3d'),
-'kat-a':'<ellipse cx="20" cy="27" rx="10" ry="8.500" fill="#e8743b"/><ellipse cx="8" cy="17" rx="4" ry="5.500" transform="rotate(-20 8 17)" fill="#e8743b"/><ellipse cx="16" cy="10" rx="4" ry="5.800" fill="#e8743b"/><ellipse cx="25" cy="10" rx="4" ry="5.800" fill="#e8743b"/><ellipse cx="33" cy="17" rx="4" ry="5.500" transform="rotate(20 33 17)" fill="#e8743b"/><ellipse cx="20" cy="28" rx="5" ry="4" fill="#ffb27a"/>',
-'fiŝ-et-o':fraco('fiŝ',-1,-4,.9)+sm('fiŝ',20,20,.46),
-'ĉeval-in-o':I.ĉeval+`<g transform="translate(15 -2) scale(.62)">${laco}</g>`,
 'pan-et-o':fraco('pan',-1,-3,.88)+sm('pan',20,20,.48),
 'pan-er-o':sm('pan',-1,-4,.8)+'<g fill="#c07a35"><circle cx="27" cy="31" r="3"/><circle cx="34" cy="26" r="1.700"/><circle cx="20" cy="35" r="2"/><circle cx="35" cy="35" r="2.200"/><circle cx="12" cy="33" r="1.400"/></g>',
-'pom-et-o':fraco('pom',-2,-3,.88)+sm('pom',21,20,.48),
 'lakt-a':'<path d="M3 24 32 8q5 5 5 14v2Z" fill="#ffe27a"/><path d="M3 24h34v11H3Z" fill="#ffc21a"/><g fill="#e89a10"><circle cx="12" cy="29" r="2.600"/><circle cx="25" cy="31" r="2"/><circle cx="31" cy="27" r="1.600"/></g><circle cx="27" cy="18" r="2" fill="#ffc21a"/>',
-'manĝ-i':man(-5,2,.9,S3,'#8a4a1f','#3fb950')+'<ellipse cx="13" cy="20.500" rx="3" ry="2.600" fill="#7a1024"/><path d="M33 38V20M29.500 8v7q0 5 3.500 5t3.500-5V8M33 8v8" stroke="#5b6b75" stroke-width="2.300" '+vc+'/>',
-'manĝ-ebl-a':sm('pom',-1,1,.86)+'<circle cx="30" cy="29" r="9" fill="#2f9e44"/><path d="m25.500 29 3.500 3.500 6-7" stroke="#fff" stroke-width="2.800" '+vc+'/>',
+'manĝ-i':man(-5,2,.9,S3,'#8a4a1f','#3fb950',0,'aberta')+'<path d="M33 38V20M29.500 8v7q0 5 3.500 5t3.500-5V8M33 8v8" stroke="#5b6b75" stroke-width="2.300" '+vc+'/>',
+'manĝ-ebl-a':`<g transform="translate(-1 1) scale(.86)">${X['banan-o'][2]}</g>`+'<circle cx="30" cy="29" r="9" fill="#2f9e44"/><path d="m25.500 29 3.500 3.500 6-7" stroke="#fff" stroke-width="2.800" '+vc+'/>',
 'amik-ec-o':par('')+'<path d="M13 34q7 5 14 0" stroke="'+S1+'" stroke-width="4" '+vc+'/>'+star(20,5,5,'#ffc21a'),
 'infan-a':'<circle cx="10" cy="8" r="5" fill="#a86a3d"/><circle cx="30" cy="8" r="5" fill="#a86a3d"/><ellipse cx="20" cy="31" rx="11" ry="8" fill="#a86a3d"/><circle cx="20" cy="15" r="11" fill="#c98b55"/><ellipse cx="20" cy="19" rx="5" ry="4" fill="#f6dfc2"/><circle cx="16" cy="13" r="1.500"/><circle cx="24" cy="13" r="1.500"/><path d="M18.500 17.500h3L20 19.500Z"/><ellipse cx="20" cy="32" rx="6" ry="5" fill="#f6dfc2"/>',
-'infan-ec-o':sm('infan',-4,10,.74)+'<path d="M29 2l8 9-8 12-8-12Z" fill="#e5254f"/><path d="M29 2v21M21 11h16" stroke="#fff" stroke-width="1.400"/><path d="M29 23q3 5-3 7t-6 4" stroke="#7b5be0" stroke-width="1.800" fill="none"/>',
+'infan-ec-o':man(-4,13,.68,S1,H2,'#3fb950')+'<path d="M29 2l8 9-8 12-8-12Z" fill="#e5254f"/><path d="M29 2v21M21 11h16" stroke="#fff" stroke-width="1.400"/><path d="M29 23q3 5-3 7t-6 4" stroke="#7b5be0" stroke-width="1.800" fill="none"/>',
 'infan-et-o':'<path d="M7 38q0-11 13-11t13 11Z" fill="#8fd6f5"/><circle cx="20" cy="17" r="12" fill="'+S3+'"/><path d="M18 5q5-1 4 4" stroke="#8a4a1f" stroke-width="2" '+vc+'/><circle cx="15" cy="16" r="1.500"/><circle cx="25" cy="16" r="1.500"/><circle cx="20" cy="22" r="4" fill="#ff8fb3"/><circle cx="20" cy="22" r="1.800" fill="#fff"/>',
 'bo-patr-o':man(-4,2,.92,S1,'#b9b2a6','#155a96')+anel,'bo-patr-in-o':man(-4,2,.92,S1,'#b9b2a6','#e5254f',1)+anel,
 'bo-frat-o':man(-4,2,.92,S3,'#8a4a1f','#3fb950')+anel,'bo-frat-in-o':man(-4,2,.92,S2,'#1d120c','#ff8fb3',1)+anel,
 'ge-frat-o-j':man(-4,8,.78,S2,'#1d120c','#3fb950')+man(14,8,.78,S2,'#1d120c','#ff8fb3',1),
 'pord-et-o':fraco('pord',-2,-1,.95)+sm('pord',21,20,.48),
-'ŝlos-i':cad(0),'mal-ŝlos-i':cad(1),
 'dorm-i':rosto(S3,'<path d="M4 19Q5 4 20 5t16 14q-8-7-16-7T4 19Z" fill="#8a4a1f"/><path d="M11 22q3 3 6 0M23 22q3 3 6 0" stroke="#2b1a12" stroke-width="2" '+vc+'/><circle cx="20" cy="29" r="2.200" fill="#7a1024"/><path d="M29 2h6l-6 6h6M35 10h4l-4 4h4" stroke="#7b5be0" stroke-width="2" '+vc+'/>'),
 'dorm-et-i':'<path d="M6 12q0-5 5-5h18q5 0 5 5v14H6Z" fill="#7b5be0"/><path d="M2 21q5-2 6 4h24q1-6 6-4v14H2Z" fill="#9a7cf0"/>'+man(8,4,.6,S1,H1,'#3fb950')+'<path d="M16 14.500h2.600M22 14.500h2.600" stroke="'+S1+'" stroke-width="2.600"/><path d="M15.500 14.500q1.500 1.500 3 0M21.500 14.500q1.500 1.500 3 0" stroke="#2b1a12" stroke-width="1.200" '+vc+'/><path d="M30 2h4l-4 4h4" stroke="#155a96" stroke-width="1.700" '+vc+'/>',
 'dorm-em-a':rosto(S1,'<path d="M4 19Q5 4 20 5t16 14q-8-7-16-7T4 19Z" fill="'+H1+'"/><path d="M11 21h6M23 21h6" stroke="#2b1a12" stroke-width="2.200" stroke-linecap="round"/><ellipse cx="20" cy="30" rx="4" ry="5" fill="#7a1024"/><path d="M12 25q2 1 4 0M24 25q2 1 4 0" stroke="#a8683f" stroke-width="1.500" '+vc+'/>'),
@@ -659,13 +642,10 @@ Object.assign(DR,{
 'vojaĝ-i':'<path d="M3 34q6-14 13-12" stroke="#8fb7cc" stroke-width="2.400" stroke-dasharray="3 4" '+vc+'/><g transform="rotate(-32 23 17)"><path d="M8 15h22q7 1 8 3-2 3-8 3H12Z" fill="#fff" stroke="#8fb7cc" stroke-width="1.300"/><path d="M8 15 5 7h5l4 8ZM19 18l-6 11h5l9-11Z" fill="#e5254f"/><path d="M21 15 17 7h4l7 8Z" fill="#b01c3c"/><path d="M31 15.500h3l2 2h-5Z" fill="#58b8e8"/></g>',
 'vojaĝ-em-a':man(-4,2,.92,S3,'#8a4a1f','#12a594')+sm('mond',19,17,.52)+cor(27,1,.3),
 'mar-a':'<path d="M2 28q9-6 18 0t18 0v9H2Z" fill="#f2d9a8"/>'+star(14,17,11,'#ff8a5c')+'<g fill="#c4472b"><circle cx="14" cy="16" r="1.200"/><circle cx="14" cy="10" r="1"/><circle cx="19" cy="15" r="1"/><circle cx="9" cy="15" r="1"/></g><path d="M22 34q-1-13 8-13t8 13q-8 4-16 0Z" fill="#ff8fb3"/><path d="M30 21v14M26 23l2 12M34 23l-2 12" stroke="#d9487a" stroke-width="1.300"/>',
-'mont-et-o':fraco('mont',-2,-6,1)+'<path d="M2 38q9-18 18-18t18 18Z" fill="#3fb950"/><path d="M20 20q9 0 18 18H22q4-9-2-18Z" fill="#2f9e44"/>','lern-ant-o':I.stud+'<path d="M20 1 36 7 20 13 4 7Z" fill="#24324a"/><path d="M12 10v4q8 4 16 0v-4l-8 3Z" fill="#33456b"/><path d="M34 8v7" stroke="#ffc21a" stroke-width="1.800" stroke-linecap="round"/><circle cx="34" cy="16" r="1.800" fill="#ffc21a"/>',
+'mont-et-o':fraco('mont',-2,-6,1)+'<path d="M2 38q9-18 18-18t18 18Z" fill="#3fb950"/><path d="M20 20q9 0 18 18H22q4-9-2-18Z" fill="#2f9e44"/>','lern-ant-o':man(0,2,.95,'#a8683f','#2b1a12','#7b5be0')+'<g transform="translate(2.200 -2.600) scale(.86)"><path d="M20 1 36 7 20 13 4 7Z" fill="#24324a"/><path d="M12 10v4q8 4 16 0v-4l-8 3Z" fill="#33456b"/><path d="M34 8v7" stroke="#ffc21a" stroke-width="1.800" stroke-linecap="round"/><circle cx="34" cy="16" r="1.800" fill="#ffc21a"/></g>',
 'mont-an-o':man(-4,4,.9,S1,H2,'#e8743b')+'<path d="M3 13h22q-1 3-11 3T3 13Z" fill="#7a4a2a"/><path d="M8 13q0-8 6-8t6 8Z" fill="#a86a3d"/>'+sm('mont',18,15,.55),
 'stel-a':'<rect x="2" y="2" width="36" height="36" rx="8" fill="#203a70"/><path d="M27 7q7 6 2 15l-6 6-7-7 5-7q3-5 6-7Z" fill="#fff"/><circle cx="25" cy="15" r="2.600" fill="#58b8e8"/><path d="M17 20l-6 2 4-7 5-2ZM24 27l-2 6 7-4 1-6Z" fill="#e5254f"/><path d="M16 24q-5 1-6 7 6-1 7-5Z" fill="#ff9f1c"/>'+star(9,9,2,'#ffcf24')+star(33,31,1.800,'#ffcf24'),
 'stel-et-o':fraco('stel',-2,-3,.9)+sm('stel',21,20,.48),
-'neĝ-i':nuvem+floco(10,31,3.500)+floco(20,34,3.500)+floco(30,30,3.500),
-'ek-neĝ-i':nuvem+floco(20,32,4.500),
-'neĝ-er-o':'<circle cx="20" cy="20" r="18" fill="#2d8fdd"/>'+floco(20,20,12).replace(/#58b8e8/g,'#fff').replace('1.800','3'),
 'skrib-i':papel+'<path d="M12 15h12M12 21h9" stroke="#8fb7cc" stroke-width="2.200" stroke-linecap="round"/>'+lapis(14,12,.68),
 'sub-skrib-i':papel+'<path d="M12 11h11M12 16h16" stroke="#cbd8de" stroke-width="2" stroke-linecap="round"/><path d="M12 31h17" stroke="#8a9aa5" stroke-width="1.300"/><path d="M12 29q4-9 6-6t-2 6q5-6 6-3t5 1" stroke="#155a96" stroke-width="1.900" '+vc+'/>',
 're-skrib-i':papel+'<path d="M27 16a8.500 8.500 0 1 0 2 8" stroke="#2f9e44" stroke-width="3" '+vc+'/><path d="M29 10v8h-8Z" fill="#2f9e44"/>'+lapis(21,20,.48),
@@ -677,16 +657,43 @@ Object.assign(DR,{
 'mond-et-o':fraco('mond',-2,-3,.9)+sm('mond',21,20,.48),
 'esper-i':man(-4,5,.86,S2,'#1d120c','#3fb950')+star(31,8,7,'#3fb950')+'<path d="M22 14l2-2M19 9l3-1M27 18l1-2" stroke="#2f9e44" stroke-width="1.800" stroke-linecap="round"/>',
 'esper-ant-o':man(0,2,.95,S1,H1,'#2f9e44')+star(19,33,5,'#fff'),
-'mal-esper-o':nuvem.replace('#fff','#8a9aa5').replace('#8fc3e0','#5b6b75')+'<path d="M11 26l-2 5M19 26l-2 5M27 26l-2 5" stroke="#2d8fdd" stroke-width="2.400" stroke-linecap="round"/>'+man(14,21,.46,S1,H1,'#5b6b75')
+'mal-esper-o':nuvem.replace('#fff','#8a9aa5').replace('#8fc3e0','#5b6b75')+'<path d="M11 26l-2 5M19 26l-2 5M27 26l-2 5" stroke="#2d8fdd" stroke-width="2.400" stroke-linecap="round"/>'+man(14,21,.46,S1,H1,'#5b6b75'),
+'nub-et-o':fraco('nub',-2,-6,.9)+sm('nub',19,18,.5),'nub-eg-o':sm('nub',-3,-9,1.150)+sm('dom',14,27,.3),
+'nub-a':sm('sun',12,-3,.72)+sm('nub',-1,5,.95),'sen-nub-a':'<rect x="1" y="2" width="38" height="36" rx="9" fill="#7cc8fa"/>'+sm('sun',8,8,.6),
+'nub-ar-o':sm('nub',-2,-4,.6)+sm('nub',18,3,.56)+sm('nub',2,16,.66),
+'lud-o':I['lud-o'],'lud-il-o':'<path d="M3 21h16v16H3Z" fill="#e5254f"/><path d="M21 21h16v16H21Z" fill="#2d8fdd"/><path d="M12 4h16v16H12Z" fill="#ffc21a"/><g fill="#fff" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" text-anchor="middle"><text x="11" y="33.500">B</text><text x="29" y="33.500">C</text><text x="20" y="16.500">A</text></g>',
+'lud-ant-o':man(-4,1,.92,S3,'#8a4a1f','#2d8fdd')+peca(I['lud-o'],17,18,.56),
+'lud-ej-o':'<path d="M0 38q20-6 40 0Z" fill="#6cc25a"/><path d="M8 36V9M15 36V9M8 16h7M8 23h7M8 30h7" stroke="#e5254f" stroke-width="2.600" '+vc+'/><path d="M14 10q6 0 9 11t13 14" stroke="#ffc21a" stroke-width="5" '+vc+'/><path d="M4 10 11.500 3 19 10Z" fill="#2d8fdd"/>',
+'lud-em-a':man(-2,6,.88,S3,'#8a4a1f','#ffb020',0,'aberta')+'<path d="M8 13q1-9 8-9t8 9Z" fill="#3fb950"/><path d="M16 4V1" stroke="#5b6b75" stroke-width="1.600"/><path d="M8 1.500h16" stroke="#e5254f" stroke-width="2.800" stroke-linecap="round"/>'+peca(bola,27,24,.34),
+'danc-o':I['danc-o'],'danc-ist-o':'<path d="M9 28 2 19M27 28l9-7" stroke="'+S3+'" stroke-width="4.500" stroke-linecap="round"/>'+man(0,4,.9,S3,'#8a4a1f','#24324a')+'<path d="M10 12h16V5H10Z" fill="#24324a"/><path d="M6 11h24v3H6Z" fill="#24324a"/><path d="M10 9h16v2H10Z" fill="#e5254f"/>'+nota(28,-2,.34),
+'danc-ist-in-o':'<path d="M10 27 6 12M27 27l4-15" stroke="'+S1+'" stroke-width="4" stroke-linecap="round"/>'+man(1,1,.86,S1,H2,'#ff8fb3',1)+'<path d="M8 32h21l8 7H0Z" fill="#ffc2d6"/>'+sm('flor',21,-1,.28),
+'ek-danc-i':'<path d="M9 30 3 26M26 29l9-11" stroke="'+S2+'" stroke-width="4.500" stroke-linecap="round"/>'+man(-1,4,.9,S2,'#1d120c','#12a594')+nota(26,-3,.4),
+'danc-ej-o':'<path d="M4 13h32v25H4Z" fill="#fff2d6"/><path d="M2 14 6 4h28l4 10q-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0Z" fill="#7b3fc4"/>'+peca(I['danc-o'],9,16,.55),
+'rid-o':I['rid-o'],'rid-et-i':riso(PONTO,'<path d="M12 25q8 7 16 0" stroke="#5b3f00" stroke-width="2.600" '+vc+'/>'),
+'rid-eg-i':riso('<path d="M9 13l6 3.500L9 20M31 13l-6 3.500 6 3.500" stroke="#5b3f00" stroke-width="2.600" '+vc+'/>','<path d="M7 22h26q0 14-13 14T7 22Z" fill="#7a1024"/><path d="M9 22h22v3.500H9Z" fill="#fff"/><path d="M13 33q7-5 14 0-7 5-14 0Z" fill="#ff5c8d"/><path d="M4 19q5 7 0 11-5-4 0-11ZM36 19q5 7 0 11-5-4 0-11Z" fill="#58b8e8"/>'),
+'rid-ind-a':riso(PONTO,'<path d="M10 26q10 9 20 0" stroke="#5b3f00" stroke-width="2.600" '+vc+'/><circle cx="20" cy="22" r="4" fill="#e5254f"/><path d="M12 7 21-3l6 10Z" fill="#7b5be0"/><circle cx="21" cy="-1" r="2.500" fill="#ff5c8d"/>'),
+'ek-rid-i':riso(PONTO,'<path d="M14 25h12q0 6-6 6t-6-6Z" fill="#7a1024"/>')+'<path d="M34 5l3-3M37 11l3-1M28 2l1-3" stroke="#e8743b" stroke-width="2.200" stroke-linecap="round"/>',
+'donac-i':man(-6,8,.72,S1,H1,'#2d8fdd')+man(17,8,.72,S2,'#1d120c','#ffb020',1)+sm('donac',13,21,.36),
+'donac-et-o':fraco('donac',-2,-4,.86)+sm('donac',21,20,.46),'donac-ant-o':quem('donac',S3,'#8a4a1f','#12a594'),
+'kuk-et-o':'<path d="M8 21h24l-4 17H12Z" fill="#58b8e8"/><path d="M14 22l2 15M20 22v15M26 22l-2 15" stroke="#2d8fdd" stroke-width="1.600"/><path d="M7 22q-4-7 4-9 1-8 9-8t9 8q8 2 4 9Z" fill="#ff8fb3"/><circle cx="20" cy="5" r="3.500" fill="#e5254f"/>',
+'kuk-ist-o':man(-4,3,.92,S1,H1,'#fff')+'<path d="M6 13q-5-1-4-6 2-4 6-3 2-4 6-4t6 4q4-1 6 3 1 5-4 6Z" fill="#fff" stroke="#b8cfe0" stroke-width="1.300"/>'+sm('kuk',19,18,.52),'kuk-ej-o':lugar('kuk','#ff5c8d'),
+'konstru-ist-o':man(-1,3,.93,S2,'#1d120c','#e8743b')+capacete(-1.500,-.8,.95)+'<path d="M30 38V22" stroke="#7a4a2a" stroke-width="3" stroke-linecap="round"/><path d="M24 17h13v7H24Z" fill="#8a9aa5"/>',
+'konstru-aĵ-o':'<path d="M4 14h15v24H4Z" fill="#4f7fd9"/><path d="M19 22h17v16H19Z" fill="#f08a5d"/><path d="M7 18h3v4H7ZM13 18h3v4h-3ZM7 25h3v4H7ZM13 25h3v4h-3ZM7 32h3v4H7ZM22 26h4v4h-4ZM29 26h4v4h-4ZM22 33h4v5h-4Z" fill="#fff2a8"/><path d="M27 22V3H9M27 3h11M12 3v5" stroke="#ffb020" stroke-width="2.400" '+vc+'/><path d="M10 8h4v3h-4Z" fill="#5b6b75"/>',
+'re-konstru-i':tijolos(2,19,[[0,2],[1,2],[2,2],[0,1,.5],[.5,1],[1.500,1],[0,0],[1,0]])+'<path d="M37 12a9 9 0 1 1-4-6M34 1v6h-6" stroke="#2f9e44" stroke-width="3.200" '+vc+'/>',
+'mal-konstru-i':tijolos(1,19,[[0,2],[1,2],[2,2],[0,1,.5],[.5,1],[0,0]])+'<path d="M38 0 27 16" stroke="#5b6b75" stroke-width="2.200"/><circle cx="25" cy="19" r="7" fill="#33424c"/><path d="M14 13l-3-4M17 9l-1-5M31 31l4 3" stroke="#ff9f1c" stroke-width="2.400" stroke-linecap="round"/><rect x="31" y="35" width="6" height="4" rx="1" fill="#c4472b" transform="rotate(14 34 37)"/>',
+'vent-et-o':'<g fill="none" stroke="#8fd0f5" stroke-width="3.200" stroke-linecap="round"><path d="M3 24h16q5 0 5-4.500T19.500 15q-3.500 0-3.500 3"/><path d="M8 31h14"/></g>'+peca(X['foli-o'][2],22,5,.4),
+'vent-eg-o':'<g fill="none" stroke="#6b7c8a" stroke-width="4.500" stroke-linecap="round"><path d="M4 5h32M8 12h26M13 19h17M15 26h11M17 33h6"/></g><path d="M31 26l6 3-5 4Z" fill="#c4472b"/><path d="M3 21l6 2-4 4Z" fill="#2f9e44"/>',
+'vent-a':'<path d="M12 38q0-13 7-20" stroke="#7a4a2a" stroke-width="4" '+vc+'/><path d="M15 21Q12 8 24 8q12-1 14 4-6 1-8 5t-9 5Z" fill="#2f9e44"/><path d="M1 12h9M0 19h11M3 26h6" stroke="#58b8e8" stroke-width="2.600" stroke-linecap="round"/><path d="M4 38h30" stroke="#6cc25a" stroke-width="3" stroke-linecap="round"/>',
+'sen-vent-a':'<path d="M9 38V4" stroke="#7a4a2a" stroke-width="3" stroke-linecap="round"/><circle cx="9" cy="3.500" r="2.500" fill="#ffc21a"/><path d="M10 6q9 2 10 8t-1 17q-4-2-5 1-2-3-4-1Z" fill="#e5254f"/><path d="M15 9q3 8 0 21" stroke="#a31236" stroke-width="1.500" fill="none"/><path d="M3 38h32" stroke="#6cc25a" stroke-width="3" stroke-linecap="round"/>'
 })}
 /* nas plantas que são verbos, o desenho da planta é o da ação; o antigo fica com o substantivo */
-for(const w of['kant-o','am-o','lern-ej-o','manĝ-aĵ-o','ŝlos-il-o','dorm-o','kuir-ej-o','vojaĝ-o','skrib-aĵ-o','parol-o','esper-o']){const r=w.split('-')[0],v=r+'-i';I[w]=DR[w]=I[r];I[r]=DR[v];delete DR[v]}
-for(const w of['kant-o','am-o','lern-ej-o','manĝ-aĵ-o','ŝlos-il-o'])MEMO.add(w);
+for(const w of['kant-o','am-o','lern-ej-o','manĝ-aĵ-o','dorm-o','kuir-ej-o','vojaĝ-o','skrib-aĵ-o','parol-o','esper-o']){const r=w.split('-')[0],v=r+'-i';I[w]=DR[w]=I[r];I[r]=DR[v];delete DR[v]}
+for(const w of['kant-o','am-o','lern-ej-o','manĝ-aĵ-o','lud-o','danc-o','lud-il-o','rid-et-i','kuk-et-o','kuk-ist-o','kuk-ej-o','konstru-ist-o','konstru-aĵ-o','nub-ar-o'])MEMO.add(w);
 /* desenho de uma palavra, se houver */
 const pic=w=>X[w]?X[w][2]:DR[w]||(w===W(root(w))[0]?I[root(w)]:'');
 /* as palavras extras chegam aos poucos: oito no começo e mais duas a cada planta */
 const extras=()=>Object.keys(X).slice(0,8+2*done().length);
-const PIC=Object.fromEntries(IDS.map(r=>['la '+flat(W(r).find(w=>/^[^-]+-o$/.test(w))||W(r)[0]),r]));Object.assign(PIC,{'la luno':'lun','la kanto':'kant-o',kanto:'kant-o',sano:'san',lumo:'lum','la vojaĝo':'vojaĝ-o','la espero':'esper-o','la letero':'skrib-aĵ-o',Esperanto:'esper-o'});
+const PIC=Object.fromEntries(IDS.map(r=>['la '+flat(W(r).find(w=>/^[^-]+-o$/.test(w))||W(r)[0]),r]));Object.assign(PIC,{'la luno':'lun','la kanto':'kant-o',kanto:'kant-o',sano:'san',lumo:'lum','la ludo':'lud-o','la danco':'danc-o','la rido':'rid-o','la ovo':'ov-o','la vojaĝo':'vojaĝ-o','la espero':'esper-o','la letero':'skrib-aĵ-o',Esperanto:'esper-o'});
 const at=(k,x,y,z,c='')=>`<g class="oi" transform="translate(${x} ${y}) scale(${z})"><g class="${c}">${I[k]}</g></g>`;
 const HILLS='<svg viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 92Q110 40 230 84T400 62V200H0Z" fill="var(--hill)"/><path d="M0 152Q200 110 400 146V201H0Z" fill="var(--g)"/></svg>';
 const CLOUD='<path d="M20 42q7-20 27-15 12-17 30-4 20-3 20 19z" fill="#fff"/>',SUN='<circle cx="352" cy="32" r="22" fill="#ffd23f"/>';
@@ -694,8 +701,10 @@ const land=(g,sky)=>`${HILLS}<svg class="ceu" viewBox="0 0 400 200" preserveAspe
 const lf=(x,y,d,c)=>`<path d="M${x} ${y}q${d*8} -14 ${d*25} -9q${-d*5} 15 ${-d*25} 9Z" fill="${c}"/>`;
 const SOIL='<ellipse cx="50" cy="118" rx="34" ry="9" fill="#5b3420"/>';
 /* k: crescimento de 0 a 1; op: a flor já abriu? */
-const ANC={sun:[20,33],flor:[20,33],bird:[16.500,35],libr:[20,31],arb:[20,36],kat:[20,36],fiŝ:[17,28],ĉeval:[24,37],pan:[20,32],pom:[20,36],amik:[21,37],infan:[16,37],frat:[21,37],dorm:[15,33],bicikl:[20,27],stel:[20,28],};
-function grow(r,k,op,cl='sway',w=''){const D=w&&DR[w],top=78-k*24,c=2+Math.round(k*3),[ax,ay]=!D&&ANC[r]||[20,36],L=[],z=D?1.200+k*.250:1+k*.35;
+const ANC={sun:[20,33],flor:[20,33],libr:[20,31],arb:[20,36],pan:[20,32],rid:[20,37],vent:[19,36],konstru:[20,38],kuk:[20,34],nub:[20,31],donac:[20,36],amik:[21,37],infan:[16,37],frat:[21,37],dorm:[15,33],bicikl:[20,27],stel:[20,28],};
+/* quando o desenho é uma pessoa com um objeto ao lado, o caule sai do meio do corpo dela */
+const corpo=d=>{const m=/^<g transform="translate\((-?[\d.]+) (-?[\d.]+)\) scale\(([\d.]+)\)">(?:<path d="M9 14[^>]*>)?<path d="M8 39/.exec(d);return m&&d.split('<path d="M8 39').length===2?[+m[1]+20*m[3],+m[2]+37*m[3]]:null};
+function grow(r,k,op,cl='sway',w=''){const D=w&&DR[w],top=78-k*24,c=2+Math.round(k*3),[ax,ay]=!D&&ANC[r]||corpo(D||I[r])||[20,36],L=[],z=D?1.200+k*.250:1+k*.35;
   for(let i=0;i<c;i++)L.push(lf(50,112-(i+.6)*(92-top)/c,i%2?1:-1,i%2?'#1f8a3b':'#2fa84a'));
   return `${SOIL}<g class="${cl}"><path d="M50 118V${top}" stroke="#2c7a37" stroke-width="5" stroke-linecap="round"/>${L.join('')}${op?D?`<g class="oi" transform="translate(${50-ax*z} ${top+1-ay*z}) scale(${z})"><g class="pop">${D}</g></g>`:at(r,50-ax*z,top+1-ay*z,z,'pop'):`<path d="M50 ${top-24}q15 14 0 28-15-14 0-28Z" fill="#ff8fb3"/><path d="M38 ${top-6}q12 16 24 0-2 16-12 16t-12-16Z" fill="#2c7a37"/>`}</g>`}
 const GOTA='<path d="M10 1q8 10 6 16a6.500 6.500 0 0 1-12 0Q2 11 10 1Z" fill="#2196f3"/><path d="M6.500 14q.500 4 4 4.500" stroke="#fff" stroke-width="1.800" fill="none" stroke-linecap="round" opacity=".8"/>',PINGO=`<svg class="pg" viewBox="0 0 20 24" aria-hidden="true">${GOTA}</svg>`;
@@ -711,11 +720,11 @@ const VB=(()=>{const g=(d,c='#155a96',w=3)=>`<path d="${d}" stroke="${c}" stroke
 amas:e('am-o'),vidas:'<path d="M3 20q17-22 34 0-17 22-34 0Z" fill="#fff" stroke="#155a96" stroke-width="2.600"/><circle cx="20" cy="20" r="6.500" fill="#2d8fdd"/><circle cx="20" cy="20" r="3"/>',
 kantas:'<rect x="13" y="3" width="14" height="20" rx="7" fill="#7b5be0"/>'+g('M8 17q0 11 12 11t12-11M20 28v8M13 36h14','#33302f'),
 legas:'<g fill="#d9f2fc" stroke="#33302f" stroke-width="2.800"><circle cx="10.500" cy="21" r="7.500"/><circle cx="29.500" cy="21" r="7.500"/></g>'+g('M18 20q2-2 4 0','#33302f',2.800),
-lernas:m('lern'),donas:`<g transform="translate(4 4) scale(.8)">${X['donac-o'][2]}</g>`,'puŝas':g('M4 20h20M17 12l8 8-8 8','#155a96',4)+'<path d="M30 4h6v32h-6Z" fill="#c4472b"/>',
+lernas:m('lern'),donas:g('M4 20h27M21 10l11 10-11 10','#2f9e44',4.500),plantas:'<path d="M20 30V16" stroke="#1f7a33" stroke-width="4" stroke-linecap="round"/><path d="M20 20Q6 21 5 9q14-1 15 11ZM20 17Q21 4 35 4q0 13-15 13Z" fill="#3fb950"/><path d="M4 36q16-12 32 0Z" fill="#8a5a38"/>',aŭdas:'<path d="M10 18Q10 3 22 4t12 13q0 6-5 9t-5 8q-1 4-5 4-6 0-6-6" fill="#f2c199" stroke="#a8683f" stroke-width="2.600" stroke-linecap="round"/><path d="M16 18q0-8 6-8t6 7q0 4-4 5" stroke="#a8683f" stroke-width="2.400" fill="none" stroke-linecap="round"/>',konstruas:m('konstru'),'puŝas':g('M4 20h20M17 12l8 8-8 8','#155a96',4)+'<path d="M30 4h6v32h-6Z" fill="#c4472b"/>',
 'serĉas':'<circle cx="17" cy="16" r="10.500" fill="#d9f2fc" stroke="#155a96" stroke-width="3.400"/>'+g('M25 24l10 11','#7a4a2a',5),
 trinkas:'<path d="M9 13h22l-3 24H12Z" fill="#d9f2fc" stroke="#58b8e8" stroke-width="2"/><path d="M10.500 21h19l-2 14H12.500Z" fill="#58b8e8"/>'+g('M20 32 24 6l6-3','#e5254f',2.800),
 'manĝas':e('manĝ-il-o',.85),salutas:'<path d="M12 38q-7-9-9-15-1-3 2-3l5 5V9q0-3 2.500-3T15 9v9-12q0-3 2.500-3T20 6v12-10q0-3 2.500-3T25 8v11-7q0-3 2.500-3t2.500 3v14q0 7-5 12Z" fill="#ffc21a" stroke="#b8720a" stroke-width="1.500" stroke-linejoin="round"/>'+g('M34 6q3 3 3 7M36 1q3 2 4 5','#155a96',2),
-'ŝlosas':m('ŝlos'),
+
 vekas:g('M9 35l-3 3M31 35l3 3','#33302f')+'<circle cx="9" cy="8" r="5" fill="#e5254f"/><circle cx="31" cy="8" r="5" fill="#e5254f"/><circle cx="20" cy="22" r="14.500" fill="#fff" stroke="#e5254f" stroke-width="3.500"/>'+g('M20 13v9l6 4','#33302f',2.600),
 kuiras:m('kuir'),riparas:'<g transform="rotate(45 20 20)"><path d="M16 14h8v23q-4 3-8 0Z" fill="#8a9aa5"/><path d="M12 2v8l4 5h8l4-5V2l-5 2v5h-6V4Z" fill="#5b6b75"/></g>',
 planas:'<rect x="4" y="7" width="32" height="30" rx="5" fill="#fff" stroke="#b8cfe0" stroke-width="1.500"/><path d="M4 12a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v4H4Z" fill="#e5254f"/>'+g('M12 4v6M28 4v6','#33302f')+g('m13 26 5 5 9-9','#2f9e44',3.400),
@@ -724,7 +733,7 @@ skribas:e('skrib-il-o'),parolas:e('parol-o')}})();
 /* ilustração no alto de cada pergunta */
 function art(){
   const k=cur.k,f=(total-Q.length)/total;$('art').className=k==='mem'?'no':k==='pair'?'sm':k==='afx'?'ax':'';let g='',sky=CLOUD;
-  if(/pair|mem/.test(k))sky+=SUN,g+=at('flor',70,96,1.500)+at('bird',178,76,1.700)+at('arb',270,70,2.200);
+  if(/pair|mem/.test(k))sky+=SUN,g+=at('flor',70,96,1.500)+at('lum',178,74,1.700)+at('arb',270,70,2.200);
   else if(k==='phr'||k==='fill'){const [s,v,o]=R[cur.r][3];g=at(PIC[s],46,46,3)+`<g transform="translate(200 104)"><circle r="27" fill="#fffbe8"/><g transform="translate(-19 -19) scale(.95)">${VB[v]||''}</g></g>`+at(PIC[o],236,46,3)}
   else{const x=root(cur.w),big=k==='meet'&&cur.w===W(x)[0];sky+=big||x==='sun'?'':SUN;g+=big?at(x,110,6,4.500,'pop'):`<g transform="translate(125 0) scale(1.500)">${grow(x,Math.max(f,.25),1,'sway',cur.w)}</g>`}
   $('art').innerHTML=land(g,sky)}
@@ -733,9 +742,9 @@ const card=(x,y,a,c,k)=>`<g transform="rotate(${a} ${x+24} ${y+32})"><rect x="${
 const cube=(x,y,c,d,t)=>`<path d="M${x} ${y}l8-8h34l-8 8Z" fill="#fff" opacity=".55"/><path d="M${x+34} ${y}l8-8v34l-8 8Z" fill="${d}"/><rect x="${x}" y="${y}" width="34" height="34" fill="${c}"/><text x="${x+17}" y="${y+24}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="19" fill="#17301f">${t}</text>`;
 const GI={
 mem:gs(card(14,24,-6,'#fffbe8','flor')+`<g transform="rotate(5 116 56)"><rect x="90" y="24" width="48" height="64" rx="9" fill="#1f7a33"/><path d="M114 74V54M114 62q-13 0-14-13 14 0 14 13ZM114 56q1-13 14-13-1 13-14 13Z" fill="#c9f2bd" stroke="#c9f2bd" stroke-width="3"/></g>`),
-pair:gs(card(34,24,-10,'#fffbe8','bird')+card(78,24,9,'#ffd84d','bird')),
+pair:gs(card(34,24,-10,'#fffbe8','stel')+card(78,24,9,'#8fd0f5','stel')),
 build:gs('<path d="M0 94h160v16H0Z" fill="#e0688d"/>'+cube(26,60,'#ffd84d','#d9a514','mal')+cube(64,60,'#7fdc74','#3fa344','san')+cube(102,60,'#7cc8fa','#3a8fc9','a')+cube(82,24,'#ffa552','#d97a20','ul')),
-phr:gs(`<path d="M0 96Q80 84 160 96V110H0Z" fill="#7a5fd0"/>${at('bird',16,40,1.500)}${at('flor',104,46,1.300)}<path d="M66 12h52a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9H84L70 52V42h-4a9 9 0 0 1-9-9V21a9 9 0 0 1 9-9Z" fill="#fffbe8"/><g transform="translate(80 15) scale(.6)">${DR['am-o']}</g>`)};
+phr:gs(`<path d="M0 96Q80 84 160 96V110H0Z" fill="#7a5fd0"/>${at('infan',10,34,1.500)}${at('flor',104,46,1.300)}<path d="M66 12h52a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9H84L70 52V42h-4a9 9 0 0 1-9-9V21a9 9 0 0 1 9-9Z" fill="#fffbe8"/><g transform="translate(80 15) scale(.6)">${DR['am-o']}</g>`)};
 
 /* ---------- estado ---------- */
 const fresh=()=>({p:{},w:{}});
@@ -765,7 +774,7 @@ const join=(a,b)=>{a={...fresh(),...a};b={...fresh(),...b};if((a.r||0)!==(b.r||0
   const o={...b,...a,p:{...b.p},w:{...b.w,...a.w},v:{...b.v}},won=x=>(x.s||0)+COST*((x.b||1)-1);
   for(const k in a.p)o.p[k]={l:Math.max(a.p[k].l||0,b.p[k]?.l||0)};for(const k in a.v||{})o.v[k]=Math.max(a.v[k],b.v?.[k]??-9);
   if(a.b||b.b){o.b=Math.max(a.b||1,b.b||1);o.s=Math.max(0,Math.max(won(a),won(b))-COST*(o.b-1))}else o.s=Math.max(a.s||0,b.s||0);
-  const f=[a.f,b.f].filter(Boolean).sort()[0];if(f)o.f=f;if(a.u||b.u)o.u=Math.max(a.u||0,b.u||0);
+  const f=[a.f,b.f].filter(Boolean).sort()[0];if(f)o.f=f;const av=(a.av?.[1]||0)>=(b.av?.[1]||0)?a.av:b.av;if(av)o.av=av;if(a.u||b.u)o.u=Math.max(a.u||0,b.u||0);
   for(const c of['m','g','j'])if(a[c]||b[c]){o[c]={...b[c]};for(const k in a[c])o[c][k]=Math.max(a[c][k],b[c]?.[k]||0)}return o};
 /* depois de uma semana sem jogar, uma planta de cada canteiro já cultivado murcha, escolhida ao acaso.
    u: última atividade; m: quando murchou; g: quando foi regada. Só se confere depois de baixar o progresso,
@@ -823,7 +832,7 @@ function home(){
   const kn=known().length;$('rule1').innerHTML=last?`Com as ${kn} palavras que você já aprendeu.`:`4 plantas e ${sds(COST)} abrem o próximo canteiro.`;
   const sc=secas(),fora=sc.filter(r=>!b.includes(r)),aq=$('agua');aq.hidden=!sc.length;$('rule1').hidden||=!!sc.length;aq.innerHTML=`${PINGO}<span>${sc.length===1?'1 planta com sede':sc.length+' plantas com sede'}</span>`;
   $('games').innerHTML=MENU.map(([k,t,c,x,v])=>`<button class="game" data-k="${k}" style="--c:${c};--d:${x}">${GI[k]}<span><b>${t}</b>${last?'':`<small>${sds('+'+v)}</small>`}</span></button>`).join('');
-  screen('menu')}
+  $('menuBtn').innerHTML=avatar();screen('menu')}
 /* leva à próxima planta com sede; se ela já está à vista, abre a rega */
 const irAgua=()=>{const sc=secas();if(!sc.length)return;const v=[...Array(10)].map((_,i)=>(bed+1+i)%10).find(i=>BEDS[i].some(r=>sc.includes(r)));if(v===bed)play('cult',sc.find(r=>BEDS[bed].includes(r)));else{bed=v;home()}};
 $('agua').onclick=irAgua;
@@ -833,16 +842,21 @@ function avisar(){const n=secas().length;if(!n||!$('lesson').hidden||$('menu').h
 $('pv').onclick=()=>{if(bed>0){bed--;home()}};$('nx').onclick=()=>{if(bed<curBed()){bed++;home()}};
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)play(b.dataset.k)};
 $('plots').onclick=e=>{const b=e.target.closest('.plot');if(b)play('cult',b.dataset.r)};
+/* avatar: um desenho do jogo, guardado com o progresso como [desenho, quando mudou] */
+const AVS=['','sun','flor','nub','stel','lum','arb','libr','kuk','donac','mond','ŝip','bicikl','rid','infan','frat','patr','X:pilk-o','X:balon-o','X:tambur-o','X:fung-o','X:banan-o','X:ĉapel-o','X:aŭt-o','X:krajon-o'],COR=['#ffe794','#cbe8fd','#ffd3e0','#e3d8ff','#cdeec4'],
+ avatar=(k=S.av?.[0]||'')=>{const i=AVS.indexOf(k),d=i>0?k[1]===':'?X[k.slice(2)]?.[2]:I[k]:'';return d?`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="${COR[i%5]}"/><g transform="translate(8 8) scale(.8)">${d}</g></svg>`:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#cdeec4"/><path d="M24 38V23" stroke="#1f7a33" stroke-width="4" stroke-linecap="round"/><path d="M24 27Q9 28 8 15 23 14 24 27Z" fill="#1f8a3b"/><path d="M24 23Q25 9 40 9 40 23 24 23Z" fill="#3fb950"/></svg>'};
+function avatares(){box(`<h2>Escolha seu avatar</h2><div class="avs">${AVS.map((k,i)=>`<button data-k="${k}" aria-label="Avatar: ${!i?'broto':k[1]===':'?X[k.slice(2)][0]:R[k][0]}" aria-pressed="${k===(S.av?.[0]||'')}">${avatar(k)}</button>`).join('')}</div>`);
+  $('dlgB').querySelector('.avs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.av=[b.dataset.k,Date.now()];save();$('menuBtn').innerHTML=avatar();$('menuBtn').click()}}
 /* linha do menu da conta: ícone em círculo claro e texto curto */
 const linha=(id,t,cor,ic,x='<svg class="ir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',a='')=>`<button class="ln" id="${id}" ${a}><span style="background:${cor}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic}"/></svg></span>${t}${x}</button>`;
 $('menuBtn').onclick=()=>{const n=IDS.flatMap(W).filter(w=>S.w[w]).length;
-  box(`<div class="eu"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#cdeec4"/><path d="M24 38V23" stroke="#1f7a33" stroke-width="4" stroke-linecap="round"/><path d="M24 27Q9 28 8 15 23 14 24 27Z" fill="#1f8a3b"/><path d="M24 23Q25 9 40 9 40 23 24 23Z" fill="#3fb950"/></svg><div><h2 id="mN"></h2><p>${n===1?'1 palavra':n+' palavras'}</p></div></div>
+  box(`<div class="eu"><button id="mV" aria-label="Mudar avatar">${avatar()}<span class="lp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18Z"/></svg></span></button><div><h2 id="mN"></h2><p>${n===1?'1 palavra':n+' palavras'}</p></div></div>
   <div class="gp">${linha('mG','Admin','#ffe794','M5 20V11M12 20V4M19 20v-6',undefined,ADM?'':'hidden')}${linha('mA','Animações','#cbe8fd','M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2','<i class="sw"></i>','role="switch"')}${linha('mP','Reportar problema','#e3d8ff','M5 5h14v11h-8l-4 4v-4H5Z')}${linha('mO','Sair','#d8f0cf','M14 4H5v16h9M10 12h10M16 8l4 4-4 4')}</div>
   <div class="gp">${linha('mR','Apagar progresso','#ffdcd3','M5 12a7 7 0 1 1 2 5M5 7v5h5')}${linha('mD','Apagar conta','#ffdcd3','M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13')}</div><p id="mE" role="alert"></p><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
   $('mN').textContent=A[U]?.n||'';const lA=()=>$('mA').setAttribute('aria-checked',!calm());lA();$('mA').onclick=()=>{put('semoC',calm()?0:1);document.documentElement.classList.toggle('calm');lA()};$('mO').onclick=async()=>{$('mO').disabled=true;await leave();$('dlg').close()};
-  $('mG').onclick=()=>{$('dlg').close();admin()};$('mP').onclick=reportar;
+  $('mG').onclick=()=>{$('dlg').close();admin()};$('mV').onclick=avatares;$('mP').onclick=reportar;
   $('mR').onclick=()=>{box(`<h2>Apagar meu progresso</h2><p>Suas plantas, palavras e sementes serão apagadas. A conta continua.</p><button class="go dgb" id="rS">Apagar progresso</button><button class="soft" data-x>Cancelar</button>`);
-    $('rS').onclick=()=>{S={...fresh(),r:Date.now()};save();$('dlg').close();menu()}};
+    $('rS').onclick=()=>{S={...fresh(),...S.av&&{av:S.av},r:Date.now()};save();$('dlg').close();menu()}};
   $('mD').onclick=()=>{box(`<h2>Apagar minha conta</h2><p>Para confirmar, digite a frase:</p><div class="kabl"><div><p class="kab" lang="eo">mi volas kabei</p><p class="kbt">“Eu quero abandonar o movimento esperantista.”</p></div>${MURCHA}</div><form id="kF" class="kf"><input id="kI" aria-label="Digite a frase mi volas kabei" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="go dgb" disabled>Apagar conta</button></form><button class="soft" data-x>Cancelar</button><p id="mE" role="alert"></p>`);
     const b=$('kF').querySelector('button'),ok=()=>$('kI').value.toLowerCase().replace(/[^a-z]+/g,' ').trim()==='mi volas kabei';$('kI').oninput=()=>{b.disabled=!ok()};
     $('kF').onsubmit=async e=>{e.preventDefault();if(b.disabled||!ok())return;b.disabled=true;$('mE').textContent='';try{await api('/rest/v1/rpc/apagar_minha_conta',{b:{},at:await token()});delete A[U];put('semoA',A);put('semoT',SE=null);out();$('dlg').close()}
@@ -900,9 +914,9 @@ const GARDENW=[[60,420,.8,PK],[255,452,.75,WH],[498,533,.8,YL],[745,535,.75,PK],
 $('cena').innerHTML=`<circle cx="1200" cy="170" r="62" fill="#ffd23f"/>${nv(330,140,2)}<g class="lados">${nv(60,40,2.200)}${nv(1370,60,1.900)}</g>
 <path d="M-900 420C-400 330 200 330 640 390 1000 440 1250 340 1700 360 2100 378 2300 400 2500 420V640H-900Z" fill="var(--hill)"/><path d="M-900 470C-300 400 400 400 900 440 1300 470 1700 410 2500 460V640H-900Z" fill="var(--g)"/><path d="M-900 560C-300 510 400 505 900 535 1300 558 1700 515 2500 555V640H-900Z" fill="var(--soil)" class="solo"/>
 ${[[60,455,2,YL],[425,440,2.900,PK],[545,476,1.700,WH],[655,494,1.500,LL],[950,490,1.600,PK],[1060,452,2.700,YL],[1165,484,1.700,WH],[1560,446,2.100,LL]].map(a=>daisy(...a)).join('')}<g class="meio">${br(800,2.500)}</g><g class="lados">${br(235,2.050)}${daisy(1270,420,3.900,YL)}${daisy(1470,432,3.500,WH)}${daisy(1372,362,5.600,PK)}</g>`}
-/* assinatura: segue o contorno do gramado, à direita; no celular, em duas linhas para não tocar o broto */
-{const C=$('cred'),F=()=>{const w=C.clientWidth,h=C.clientHeight;if(!w||!h)return;const z=Math.max(w/1600,h/600),L=WIDE.matches,t=(L?15:h<200?11:12.5)/z,fim=L?1185:800+(w/2-14)/z;
-  C.innerHTML=`<path id="crP" d="M640 390C1000 440 1250 340 1700 360" fill="none"/>${(L?['Desenvolvido por Querino Neto']:['Desenvolvido por','Querino Neto']).map((x,i,a)=>`<text font-size="${t}" dy="${-t*(.6+(a.length-1-i)*1.15)}"><textPath href="#crP">${x}</textPath></text>`).join('')}`;
+/* assinatura: segue o contorno do gramado, à direita, sempre em uma linha: no celular, a letra se ajusta ao espaço entre o broto e a borda */
+{const C=$('cred'),F=()=>{const w=C.clientWidth,h=C.clientHeight;if(!w||!h)return;const z=Math.max(w/1600,h/600),L=WIDE.matches,t=(L?15:Math.min(14,(w/2-28)/13.9))/z,fim=L?1185:800+(w/2-14)/z;
+  C.innerHTML=`<path id="crP" d="M640 390C1000 440 1250 340 1700 360" fill="none"/><text font-size="${t}" dy="${-t*.6}"><textPath href="#crP">Desenvolvido por Querino Neto</textPath></text>`;
   const p=$('crP');let a=0,b=p.getTotalLength();for(let i=0;i<20;i++){const m=(a+b)/2;p.getPointAtLength(m).x<fim?a=m:b=m}
   for(const e of C.querySelectorAll('textPath'))e.setAttribute('startOffset',a)};new ResizeObserver(F).observe(C)}
 {const n=c=>`<svg class="n ${c}" viewBox="0 0 82 38"><path d="M0 38q7-20 28-15 12-18 31-5 22-3 22 20z" fill="#fff"/></svg>`;
@@ -942,8 +956,8 @@ function fly2(){
   let last=0;const go=n=>{if(!c.isConnected||$('map').hidden)return;if(n-last>45){last=n;c.innerHTML=cloth(n/1000)}requestAnimationFrame(go)};requestAnimationFrame(go)}
 function openMap(just=-1){
   const alt=fit();PT=WIDE.matches?PTW:PTM;const w=PT===PTW,cur=curBed(),all=full(9),R1=w?34:31,R0=w?27:25,
-   deco=w?GARDENW+at('arb',192,376,1.500)+at('arb',452,404,1.250)+at('dom',712,398,1.400)+at('arb',1170,330,1.700)+at('bird',668,300,1.150)+at('arb',30,300,1.300)
-    :GARDEN()+at('arb',100,MY(452)-26,1.300)+at('dom',214,MY(440)-26,1.300)+at('arb',92,MY(336)-28,1.350)+at('bird',28,MY(250)-34,1.100),
+   deco=w?GARDENW+at('arb',192,376,1.500)+at('arb',452,404,1.250)+at('dom',712,398,1.400)+at('arb',1170,330,1.700)+at('arb',30,300,1.300)
+    :GARDEN()+at('arb',100,MY(452)-26,1.300)+at('dom',214,MY(440)-26,1.300)+at('arb',92,MY(336)-28,1.350),
    back=w?`<path d="M-3000 260C-1200 130-300 196 130 208 500 218 700 248 900 238 1100 228 1220 200 1500 192 2300 172 3200 200 4000 260V3000H-3000Z" fill="var(--hill)"/><path d="M-3000 400Q-500 290 420 334T1400 322Q2300 290 4000 400V3000H-3000Z" fill="#a3dd90"/><path d="M-3000 520Q-500 410 500 440T1500 428Q2500 400 4000 520V3000H-3000Z" fill="var(--g)"/><circle cx="600" cy="96" r="42" fill="#ffd23f"/><g fill="#fff"><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(-20 -8)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(300 40) scale(.85)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(-380 6) scale(.9)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(700 10)"/></g>`
     :`<g transform="translate(0 ${200*(1-KY)}) scale(1 ${KY})"><path d="M-600 150Q-200 90 60 140C160 159 260 150 360 132 560 96 760 110 960 140V560H-600Z" fill="var(--hill)"/><path d="M-600 330Q0 280 180 318T960 320V560H-600Z" fill="#a3dd90"/><path d="M-600 450Q80 416 200 440T960 440V900H-600Z" fill="var(--g)"/></g><circle cx="140" cy="62" r="25" fill="#ffd23f"/><path d="M22 58q7-19 26-14 10-15 28-4 19-3 19 18z" fill="#fff"/>`;
   const line=(i,c,w,x='')=>`<path d="${seg(i)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" ${x}/>`;
@@ -982,7 +996,7 @@ const CERT=()=>{
   ${two('<path d="M0 720Q260 660 520 800T800 880V1130H0Z" fill="#b6e59a"/>')}<path d="M0 960Q800 700 1600 960V1130H0Z" fill="#8fd685"/>
   ${two(vine+grass)}
   <g transform="translate(798 214) scale(1.600)"><path d="M0 4V-38" stroke="#1f7a33" stroke-width="7" stroke-linecap="round"/><path d="M0-14Q-44-12-46-52-4-52 0-14Z" fill="#1f8a3b"/><path d="M0-22Q4-66 50-66 48-22 0-22Z" fill="#2fa84a"/><path d="M0-4Q26 16 15 40 0 54-15 40-26 16 0-4Z" fill="#b87333"/></g>
-  ${two('<path d="M330 330H480V440H330L372 385Z" fill="#a31249"/><path d="M420 420H480V440Z" fill="#700b31"/>')}<path d="M420 300H1180V420H420Z" fill="#d81b60"/>${at('bird',1084,212,2.350)}
+  ${two('<path d="M330 330H480V440H330L372 385Z" fill="#a31249"/><path d="M420 420H480V440Z" fill="#700b31"/>')}<path d="M420 300H1180V420H420Z" fill="#d81b60"/>${at('stel',1090,206,2.100)}
   </g><rect x="38" y="38" width="1524" height="1054" rx="58" fill="none" stroke="#1f7a33" stroke-width="9"/>
   <path transform="translate(627 828) scale(.735)" d="${RUB}" fill="#173a7a" stroke="#173a7a" stroke-width="1.600" stroke-linejoin="round"/>
   <path d="M590 938H1010" stroke="#1f7a33" stroke-width="4" stroke-linecap="round"/></svg>`};
@@ -1159,7 +1173,7 @@ function finish(){
 const hl=(w,p)=>w.split('-').map(x=>x===p?`<mark>${x}</mark>`:x).join('');
 const piece=(p,skip)=>{const ex=IDS.flatMap(W).filter(w=>w!==skip&&w.split('-').includes(p)),kn=ex.filter(w=>S.w[w]);return {t:`${nomeP(p)}: ${AF[p][0]}`,x:AF[p][2],e:[...mix(kn),...mix(ex.filter(w=>!S.w[w]))].slice(0,2).map(w=>[hl(w,p),mean(w)])}};
 const RULE={
-acc:{t:'O final -n',x:'Quem recebe a ação ganha <span class="nb">-n</span> no fim. É o acusativo. Por isso a ordem das palavras pode mudar sem mudar o sentido.',e:[['La birdo amas la floro<mark>n</mark>','O pássaro ama a flor'],['La floro<mark>n</mark> amas la birdo','O pássaro ama a flor']]},
+acc:{t:'O final -n',x:'Quem recebe a ação ganha <span class="nb">-n</span> no fim. É o acusativo. Por isso a ordem das palavras pode mudar sem mudar o sentido.',e:[['La infano amas la floro<mark>n</mark>','A criança ama a flor'],['La floro<mark>n</mark> amas la infano','A criança ama a flor']]},
 pair:{t:'Pares',x:'Arraste o dedo de uma palavra em Esperanto até a tradução dela. Se preferir, toque em uma e depois na outra. Se errar, é só tentar de novo.',e:[]},
 mem:{t:'Memória',x:'Vire duas cartas por vez. Cada par tem um desenho e a palavra em Esperanto para ele. As cartas certas saem da mesa.',e:[]}};
 $('ask').onclick=()=>{
@@ -1204,7 +1218,7 @@ async function admin(){
    jog=[['cult','Cultivar plantas'],['pair','Pares'],['mem','Memória'],['build','Montar'],['phr','Frases']].map(([k,t])=>[t,C.reduce((a,c)=>a+(+c.j[k]||0),0)]).sort((a,b)=>b[1]-a[1]),
    alc=[['Criaram a conta',T],['Cultivaram a 1ª planta',C.filter(c=>c.n>0).length],['Completaram o 1º canteiro',C.filter(c=>c.bed>0).length],['Chegaram à metade',C.filter(c=>c.bed>=5).length],['Concluíram o curso',C.filter(c=>c.bed===10).length]].map(([t,n])=>[t,n,`${n} (${pc(n)})`]),
    cant=[...Array(10)].map((_,i)=>C.filter(c=>c.ini&&c.bed===i).length);
-  const nums=el('div','','nms');nums.append(num(T,T===1?'conta':'contas',`+${novas} na semana`,'#ffd84d',at0('flor')),num(em(1),em(1)===1?'jogou hoje':'jogaram hoje',pc(em(1))+' das contas','#7cc8fa',at0('sun')),num(em(7),em(7)===1?'jogou na semana':'jogaram na semana',pc(em(7))+' das contas','#ffa3c0',at0('bird')),num(volta,volta===1?'voltou outro dia':'voltaram outro dia',pc(volta)+' das contas','#c9b5fb',at0('arb')));
+  const nums=el('div','','nms');nums.append(num(T,T===1?'conta':'contas',`+${novas} na semana`,'#ffd84d',at0('flor')),num(em(1),em(1)===1?'jogou hoje':'jogaram hoje',pc(em(1))+' das contas','#7cc8fa',at0('sun')),num(em(7),em(7)===1?'jogou na semana':'jogaram na semana',pc(em(7))+' das contas','#ffa3c0',at0('stel')),num(volta,volta===1?'voltou outro dia':'voltaram outro dia',pc(volta)+' das contas','#c9b5fb',at0('arb')));
   G.append(nums,bloco('Quem jogou, dia a dia',col(ativ,rot,k=>`${quando(k)}: ${pl(ativ[k],'pessoa','pessoas')}`,13)),bloco('Contas novas, dia a dia',col(cri,rot,k=>`${quando(k)}: ${pl(cri[k],'conta','contas')}`,13)),
    bloco('Até onde chegaram',lin(alc,T)),bloco('Canteiro atual de cada pessoa',col(cant,k=>k+1,k=>`Canteiro ${k+1}: ${pl(cant[k],'pessoa','pessoas')}`,Math.max(0,cant.indexOf(Math.max(...cant))))),
    bloco('O que mais jogam',jog.some(x=>x[1])?lin(jog.map(([t,n])=>[t,n,pl(n,'partida','partidas')])):el('p','As partidas passam a ser contadas a partir de agora.','w1')));
