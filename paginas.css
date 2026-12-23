@@ -1,6 +1,6 @@
 :root{color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#17301f;font:15px/1.65 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:break-word}
+body{margin:0;background:#fff;color:#17301f;font:500 15px/1.65 "Baloo 2",system-ui,sans-serif;overflow-wrap:break-word}
 h1,h2,.logo,.go{font-family:"Baloo 2","Trebuchet MS",sans-serif;line-height:1.25}
 header,main,footer{width:min(560px,100% - 48px);margin:auto}
 header{text-align:center;padding:28px 0 8px}

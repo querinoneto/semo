@@ -24,7 +24,7 @@ A [Política de Privacidade](privacidade.html), os [Termos de Uso](termos.html) 
 
 É uma página estática, sem etapa de compilação: basta abrir `index.html` por um servidor web.
 
-As fontes Baloo 2 e Atkinson Hyperlegible têm licenças próprias, na pasta `fonts`.
+As fontes Baloo 2 têm licenças próprias, na pasta `fonts`.
 
 O trecho de *La Vojo*, de L. L. Zamenhof (1896), está em domínio público.
 
