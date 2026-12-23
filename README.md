@@ -30,4 +30,4 @@ O trecho de *La Vojo*, de L. L. Zamenhof (1896), está em domínio público.
 
 ## Autoria
 
-Projeto mantido pela Liga Brasileira de Esperanto (BEL). Criado por José Querino de Macêdo Neto, fundador do Semo.
+Projeto criado e mantido por José Querino de Macêdo Neto.

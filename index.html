@@ -36,7 +36,7 @@ button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cur
 <body class="out">
 
 <style>
-#hB{position:absolute;top:10px;left:max(8px,50% - 300px);z-index:1}#home{position:relative;min-height:100%;background:var(--sky);display:grid;grid-template-rows:1fr auto}
+#hB{position:absolute;top:10px;left:max(8px,50% - 300px);z-index:2}#home{position:relative;min-height:100%;background:var(--sky);display:grid;grid-template-rows:1fr auto}
 .hl{position:relative;height:clamp(170px,calc(34*var(--h)),330px)}.hl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.lados{display:none}
 #pts{background:var(--card);border-radius:99px;padding:3px 15px}.kab{font:800 27px/1.2 "Baloo 2",sans-serif}.kabl p{margin:0}.kbt{font-size:16px}.kf{display:grid;gap:12px;justify-items:center;width:100%}.kf input{font:600 19px/1.4 "Baloo 2",sans-serif;text-align:center;padding:9px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%}.go.dgb{background:#a8321a}.go.dgb:disabled{opacity:.45}
 .kabl{display:flex;align-items:center;justify-content:space-between;gap:12px}.kabl svg{width:84px;height:84px;flex:none;margin:-8px 0}.lac{display:inline-block;width:2.600em;border-bottom:.12em solid;border-radius:.06em;vertical-align:-.08em}
@@ -221,8 +221,15 @@ dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
 .mc:not(.up):not(.gone):hover{translate:0 -7px;z-index:1}.mc{transition:translate .18s}.mc:not(.up):hover .bk{background:#2b8a4e}.achou div:hover svg{animation:pula .3s infinite alternate}
 #cI{transition:scale .25s}#cI:hover{scale:1.015}
 }
-@media(max-width:899.980px){#home:has(form){min-height:100svh;grid-template-rows:1fr;align-items:center;overflow:hidden}.hero:has(form){position:relative;z-index:1;margin:0 auto;padding:18px 0;gap:24px}.hero:has(form) h1{font-size:54px}.hero:has(form) #hv{gap:12px!important}#home:has(form) .hl{position:absolute;inset:auto 0 0}#hv>.lnk{background:var(--card);border-radius:99px;padding:7px 20px}}
-@media(max-width:899.980px) and (max-height:720px){.hero:has(form){gap:12px;padding:10px 0}.hero:has(form) h1{font-size:44px}.hero:has(form) #hv{gap:8px!important}.hero:has(form) form{padding:14px 20px}}
+/* celular: a cena fica inteira em cima e o formulário é uma folha embaixo, sem cobrir desenhos; --bar é a faixa atrás da barra do navegador */
+:root{--bar:0px}@supports(height:1lvh){:root{--bar:calc(100lvh - 100svh)}}
+@media(max-width:899.980px){#home,#menu,#map,#cert{min-height:calc(100*var(--h) + var(--bar))}
+.hl{margin-bottom:var(--bar)}.hl::after{content:"";position:absolute;top:calc(100% - 1px);left:0;right:0;height:calc(var(--bar) + 1px);background:var(--soil)}
+#home:has(form){--tp:clamp(128px,calc(25*var(--h)),230px);grid-template-rows:1fr;overflow:hidden}#home:has(form):not(:has(#fB)){--tp:clamp(170px,calc(34*var(--h)),300px)}
+#home:has(form) .hl{position:absolute;inset:0 0 auto;margin:0;height:calc(var(--tp) + 30px)}#home:has(form) .hl::after,#home:has(form) :is(.meio,.solo){display:none}#home:has(form) .hl svg{inset:auto 0 0;height:min(100%,235px)}
+.hero:has(form){position:relative;z-index:1;width:100%;margin:0;padding:0;gap:0;grid-template-rows:var(--tp) 1fr}.hero:has(form) h1{font-size:clamp(46px,calc(8*var(--h)),72px);align-self:start;padding-top:calc(var(--tp)*.19)}
+.hero:has(form) #hv{background:var(--card);border-radius:30px 30px 0 0;padding:22px max(24px,50% - 200px) calc(18px + var(--bar));align-content:start;gap:12px!important}.hero:has(form) form{padding:0;background:none;border-radius:0;gap:10px}.hero:has(form) input:not([type=checkbox]){background:#fff}}
+@media(max-width:899.980px) and (max-height:720px){#home:has(#fB){--tp:122px}.hero:has(form) #hv{padding-top:14px;gap:4px!important}.hero:has(form) form{gap:6px}.hero:has(form) input:not([type=checkbox]){padding:6px 14px}}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -674,7 +681,7 @@ const GARDENW=[[60,420,.8,PK],[255,452,.75,WH],[498,533,.8,YL],[745,535,.75,PK],
 {const nv=(x,y,z)=>`<path transform="translate(${x} ${y}) scale(${z})" d="M0 38q7-20 28-15 12-18 31-5 22-3 22 20z" fill="#fff"/>`,
  br=(x,z)=>`<g transform="translate(${x-200*z} ${588-176*z}) scale(${z})"><path d="M200 146Q194 90 200 44" stroke="#1f7a33" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M198 92Q142 100 132 50 188 44 198 92Z" fill="#1f8a3b"/><path d="M201 72Q208 18 266 22 262 76 201 72Z" fill="#3fb950"/><path d="M201 72Q222 44 266 22 262 76 201 72Z" fill="#2f9e44"/><path d="M200 124q30 22 17 46-17 16-34 0-13-24 17-46Z" fill="#d99a4e"/><path d="M200 124q30 22 17 46-7 8-17 8 13-26 0-54Z" fill="#a9682c"/></g>`;
 $('cena').innerHTML=`<circle cx="1200" cy="170" r="62" fill="#ffd23f"/>${nv(330,140,2)}<g class="lados">${nv(60,40,2.200)}${nv(1370,60,1.900)}</g>
-<path d="M-900 420C-400 330 200 330 640 390 1000 440 1250 340 1700 360 2100 378 2300 400 2500 420V640H-900Z" fill="var(--hill)"/><path d="M-900 470C-300 400 400 400 900 440 1300 470 1700 410 2500 460V640H-900Z" fill="var(--g)"/><path d="M-900 560C-300 510 400 505 900 535 1300 558 1700 515 2500 555V640H-900Z" fill="var(--soil)"/>
+<path d="M-900 420C-400 330 200 330 640 390 1000 440 1250 340 1700 360 2100 378 2300 400 2500 420V640H-900Z" fill="var(--hill)"/><path d="M-900 470C-300 400 400 400 900 440 1300 470 1700 410 2500 460V640H-900Z" fill="var(--g)"/><path d="M-900 560C-300 510 400 505 900 535 1300 558 1700 515 2500 555V640H-900Z" fill="var(--soil)" class="solo"/>
 ${[[60,455,2,YL],[425,440,2.900,PK],[545,476,1.700,WH],[655,494,1.500,LL],[950,490,1.600,PK],[1060,452,2.700,YL],[1165,484,1.700,WH],[1560,446,2.100,LL]].map(a=>daisy(...a)).join('')}<g class="meio">${br(800,2.500)}</g><g class="lados">${br(235,2.050)}${daisy(1270,420,3.900,YL)}${daisy(1470,432,3.500,WH)}${daisy(1372,362,5.600,PK)}</g>`}
 /* árvore da trajetória: t vai de 0 (semente) a 1 (árvore adulta e florida) */
 const SPROUT=(x,y,z=1)=>`<path transform="translate(${x} ${y}) scale(${z})" d="M0-15Q14-3 9 9 0 18-9 9-14-3 0-15Z" fill="#f3c987"/>`;
@@ -963,7 +970,7 @@ const WHY=x=>x.off?'Sem internet. Confira a conexão e tente de novo.':/already|
 function start(t,n=''){sess(t);const u=t.user,e=u.email,o=A[e],g=get('semo1');A[e]={n:u.user_metadata?.nome||n||o?.n||'',S:o?.S||(!Object.keys(A).length&&g?.p?{...fresh(),...g}:fresh()),d:1};put('semoA',A);enter(e)}
 const HERE=()=>encodeURIComponent(location.origin+location.pathname);let link=null;
 /* versão dos termos aceita no cadastro; mude junto com a data em termos.html e privacidade.html */
-const TERMS='2.0 (2026-12-23)';
+const TERMS='2.1 (2026-12-23)';
 async function sign(ev){ev.preventDefault();const v=view,up=v==='up',e=$('fE')?.value.trim().toLowerCase(),pw=$('fP')?.value||'',n=up?$('fN').value.trim():'',er=t=>{if($('er'))$('er').textContent=t},b=$('fm').querySelector('.go');er('');
   if(up&&!n)return er('Escreva o seu nome.');
   if(v!=='nw'&&v!=='ok'&&!/^\S+@\S+\.\S+$/.test(e))return er('Confira o e-mail: falta algo nele.');
