@@ -223,8 +223,11 @@ dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
 }
 /* celular: a cena fica inteira em cima e o formulário é uma folha embaixo, sem cobrir desenhos; --bar é a faixa atrás da barra do navegador */
 :root{--bar:0px}@supports(height:1lvh){:root{--bar:calc(100lvh - 100svh)}}
-/* no iPhone a tela ainda aparece uns 52px abaixo de 100lvh */
-@supports(height:1lvh) and (-webkit-touch-callout:none){:root{--bar:calc(100lvh - 100svh + 60px)}}
+/* no iPhone sobra uma faixa abaixo do fim da página, atrás da barra do Safari. Dois elementos fixos dão a ela a cor do chão:
+   um atrás de tudo, que aparece onde a página termina, e um fio na borda, de onde o Safari tira a cor da faixa */
+@supports(-webkit-touch-callout:none){@media(max-width:899.980px){body{--chao:var(--g)}body:has(#home:not([hidden])){--chao:var(--soil)}body:has(#home:not([hidden]) form){--chao:var(--g)}
+body::before,body::after{content:"";position:fixed;left:0;right:0;background:var(--chao)}body::before{top:60%;bottom:-240px;z-index:-1}body::after{bottom:0;height:12px;z-index:1}@media(max-height:600px){body::after{display:none}}#home:not(:has(form)) .hl{margin-bottom:calc(var(--bar) + 14px)!important}#home:not(:has(form)) .hl::after{height:calc(var(--bar) + 15px)!important}}}
+@supports(height:1lvh) and (-webkit-touch-callout:none){:root{--bar:calc(100lvh - 100svh)}}
 @media(max-width:899.980px){.hero:not(:has(form)){height:100%;margin:0 auto;padding:calc(4*var(--h)) 0 calc(1.500*var(--h));gap:0;grid-template-rows:1.200fr auto auto 1fr auto}.hero:not(:has(form)) h1{grid-row:2;font-size:min(33vw,calc(18*var(--h)),190px)}.hero:not(:has(form)) #hv{grid-row:5}.hero:not(:has(form))>p{grid-row:3;font-size:19px;line-height:1.2;margin:4px 0 14px}.hero:not(:has(form)) #hv{align-self:end}
 #home,#menu,#map,#cert{min-height:calc(100*var(--h) + var(--bar))}
 .hl{margin-bottom:var(--bar)}.hl::after{content:"";position:absolute;top:calc(100% - 1px);left:0;right:0;height:calc(var(--bar) + 1px);background:var(--soil)}
