@@ -117,7 +117,7 @@ body.out>main{display:none!important}
 
 <style>
 #lesson{position:fixed;inset:0;background:var(--g);z-index:10;overflow:auto;display:flex;flex-direction:column}
-#top{background:var(--sky)}#ctl{position:sticky;top:0;z-index:3;background:var(--sky)}@media(max-height:640px){#art{height:calc(20*var(--h))!important}#art.sm{height:calc(12*var(--h))!important}}.lt{display:flex;gap:12px;align-items:center;padding:12px 0}#art{position:relative;height:clamp(140px,calc(29*var(--h)),270px)}#art.sm{height:clamp(84px,calc(15*var(--h)),130px)}#art svg{position:absolute;inset:0;width:100%;height:100%}.pop{animation:pop .45s;transform-box:fill-box;transform-origin:center}@keyframes pop{from{transform:scale(.5)}65%{transform:scale(1.12)}}.lt #quit{font-size:28px;line-height:1}
+#top{background:var(--sky)}#ctl{position:sticky;top:0;z-index:3;background:var(--sky)}@media(max-height:640px){.tag{min-height:48px}#art{height:calc(20*var(--h))!important}#art.sm{height:calc(12*var(--h))!important}}.lt{display:flex;gap:12px;align-items:center;padding:12px 0}#art{position:relative;height:clamp(140px,calc(29*var(--h)),270px)}#art.sm{height:clamp(84px,calc(15*var(--h)),130px)}#art svg{position:absolute;inset:0;width:100%;height:100%}.pop{animation:pop .45s;transform-box:fill-box;transform-origin:center}@keyframes pop{from{transform:scale(.5)}65%{transform:scale(1.12)}}.lt #quit{font-size:28px;line-height:1}
 .bar{flex:1;height:14px;border-radius:9px;background:#ffffff8c;overflow:hidden}.bar b{display:block;height:100%;background:#1f7a33;border-radius:9px;transition:width .4s}
 #q{flex:none;margin:0 auto;padding:clamp(10px,calc(2.500*var(--h)),26px) 0 6px;display:flex;flex-direction:column;gap:14px;text-align:center}
 #q .w{font-size:clamp(36px,11vw,50px);line-height:1.1;overflow-wrap:anywhere}
@@ -131,7 +131,21 @@ body.out>main{display:none!important}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.two .opt{font-size:18px;line-height:1.2;padding:8px;min-height:66px}
 /* o botão vem logo depois do conteúdo e só gruda embaixo quando o conteúdo não cabe */
 #foot{position:sticky;bottom:0;background:var(--g);padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px))}#foot .wrap{display:grid;gap:10px}#foot.fd .wrap{background:#d9f7a8;border-radius:22px;padding:14px 18px 16px}#foot.bad .wrap{background:#ffe0c4}#fb:empty{display:none}#fb b{white-space:nowrap}#foot h3{font-size:23px;line-height:1.2}#foot .lnk{justify-self:start}
-.memo{display:grid;gap:10px}.mc{aspect-ratio:1/1.080;max-height:calc(15*var(--h));width:100%;border-radius:16px;background:#1f7a33;padding:4px;display:grid;place-items:center;overflow:hidden}.mc svg{width:78%;height:auto;max-height:calc(12*var(--h))}.mc.up{background:var(--card)}.mc.ok{background:#e9ffdf;outline:3px solid #1f7a33}.mc b{font-size:clamp(12px,3.900vw,21px);line-height:1.1}
+.mesa{background:repeating-linear-gradient(#cd9155 0 62px,#b97c42 62px 64px);border-radius:22px;border-bottom:10px solid #9a6331;padding:12px;margin:0 -6px;overflow:hidden}
+.memo{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:8px 11px}
+.mc{height:min(calc((min(480px,100vw - 32px) - 45px)/4*1.400),calc((100*var(--h) - 238px)/var(--r) - 8px));min-height:60px;aspect-ratio:5/7;perspective:600px;transform:rotate(var(--a));animation:dar .4s var(--d) backwards}@keyframes dar{from{transform:translate(var(--x),var(--y)) rotate(25deg);opacity:0}}
+.in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}.up .in{transform:rotateY(180deg)}
+.bk,.fr{position:absolute;inset:0;border-radius:10px;display:grid;place-items:center;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk{background:#1f7a33;border:4px solid #fffbe8}.bk svg{width:74%}.fr{background:#fffdf4;border:2px solid #e6d3a6;transform:rotateY(180deg)}.fr svg{width:82%}.fr b{font:800 min(25px,calc(min(19vw,92px)/var(--l)*1.350))/1 "Semo Titulo","Baloo 2",sans-serif}
+.mc.gone{animation:sai .55s forwards;pointer-events:none}@keyframes sai{35%{transform:scale(1.160) rotate(0)}to{transform:translateY(-40px) scale(0) rotate(20deg);visibility:hidden}}
+.achou{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.achou div{display:flex;align-items:center;gap:9px;text-align:left;background:#fffdf4;border-radius:12px;padding:6px 9px;animation:pop .4s var(--d) backwards}.achou svg{width:34px;height:34px;flex:none}.achou b,.achou small{display:block;line-height:1.2}.achou b{font-family:"Semo Titulo","Baloo 2",sans-serif}.achou small{font-size:14px}
+#art.no{display:none}
+.liga{position:relative;display:grid;grid-template-columns:1fr 1.120fr;column-gap:clamp(58px,19vw,96px);touch-action:none;user-select:none;-webkit-user-select:none}.liga>div{display:grid;gap:11px}
+.cipo{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}.cipo path{fill:none;stroke:#1f7a33;stroke-width:6;stroke-linecap:round}.cipo .fo{fill:#2fa84a;stroke:none;animation:pop .35s .25s backwards;transform-box:fill-box;transform-origin:center}.cipo .nao{stroke:#c2521a;stroke-dasharray:9 11;animation:treme .3s 2}.cipo .ponta{fill:#c98235}.cresce{animation:cresce .45s}@keyframes cresce{from{stroke-dashoffset:var(--t)}to{stroke-dashoffset:0}}.flo>g{animation:pop .45s .3s backwards}
+.tag{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;padding:6px 14px;font-size:18px;line-height:1.150;cursor:grab;touch-action:none}.tag[data-m]{justify-content:flex-start;padding-left:20px;text-align:left}.tag svg{width:32px;height:32px;flex:none}.tag span{overflow-wrap:anywhere}.tag svg+span{font-size:min(1em,calc(min(35vw,170px)/var(--l)))}
+@media(max-width:430px){.liga{column-gap:16vw}.tag{font-size:17px;padding:6px 10px}.tag[data-m]{padding-left:17px;padding-right:6px}.tag svg{width:28px;height:28px}}@media(max-width:350px){.tag{font-size:15px}.tag svg{width:23px;height:23px}.tag[data-m]{gap:5px}}
+.tag::after{content:"";position:absolute;top:50%;right:-10px;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#c98235}.tag[data-m]::after{right:auto;left:-10px}.tag.good::after{background:#1f7a33}
+.tag.near{border-color:var(--ink);transform:scale(1.040)}.tag.bad{animation:treme .3s 2}.tag:disabled{cursor:default}@keyframes treme{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .pan{position:relative;height:190px;margin:-24px -24px 0;background:var(--sky);overflow:hidden}.pan svg{position:absolute;inset:0;width:100%;height:100%}
 dialog:focus{outline:none}.cx{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center}#dlgB>.cx svg,.cx svg{width:20px;height:20px;margin:0;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}.dg{color:#a8321a}dialog{border:0;border-radius:28px;background:var(--card);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:24px;max-height:calc(100dvh - 32px);overflow:auto}dialog::backdrop{background:#17301f99}
 .col{display:grid;gap:14px}#dlgB>svg{width:130px;height:150px;margin:auto}
@@ -259,10 +273,11 @@ const LIT={
 'ek-am-i':'<b>ek-</b> mostra o começo. Começar a amar é apaixonar-se.'};
 const T={'la suno':'o sol','la domo':'a casa','la birdo':'o pássaro','la floro':'a flor','la luno':'a lua','la lernanto':'o aluno','la kanto':'a canção','la kato':'o gato','la arbo':'a árvore','la akvo':'a água','la arbaro':'a floresta',kanto:'uma canção',libro:'um livro','la hundo':'o cachorro','la fiŝo':'o peixe','la ĉevalo':'o cavalo','la pano':'o pão','la pomo':'a maçã','la lakto':'o leite','la amiko':'o amigo','la infano':'a criança','la libro':'o livro','la patro':'o pai','la frato':'o irmão','la pordo':'a porta','la urbo':'a cidade','la biciklo':'a bicicleta','la ŝipo':'o navio','la vojaĝo':'a viagem','la maro':'o mar','la monto':'a montanha','la stelo':'a estrela','la neĝo':'a neve','la letero':'a carta',Esperanto:'Esperanto','la mondo':'o mundo','la espero':'a esperança',
 lumigas:'ilumina',amas:'ama',vidas:'vê',kantas:'canta',legas:'lê',lernas:'aprende',sanigas:'cura',akvumas:'rega','serĉas':'procura',trinkas:'bebe','manĝas':'come',salutas:'cumprimenta',malfermas:'abre','ŝlosas':'tranca',vekas:'acorda',kuiras:'cozinha',riparas:'conserta',planas:'planeja',traversas:'atravessa',kovras:'cobre',skribas:'escreve',parolas:'fala'};
-const IDS=Object.keys(R),BEDS=Array.from({length:10},(_,i)=>IDS.slice(i*4,i*4+4)),W=r=>Object.keys(R[r][2]),root=w=>w.split('-').find(p=>R[p]),mean=w=>R[root(w)][2][w],flat=w=>w.replaceAll('-','');
+const IDS=Object.keys(R),BEDS=Array.from({length:10},(_,i)=>IDS.slice(i*4,i*4+4)),W=r=>Object.keys(R[r][2]),root=w=>w.split('-').find(p=>R[p]),mean=w=>X[w]?X[w][0]:R[root(w)][2][w],flat=w=>w.replaceAll('-','');
 const easy=w=>w.split('-').length>2&&!w.includes('-um-');
 /* por que a palavra significa isso */
 function why(w){
+  if(X[w])return `${X[w][1]} ${AF.o[1]}.`;
   if(LIT[w])return LIT[w];
   const r=root(w),P=w.split('-'),b=BASE[r]||W(r)[0],s=P.filter(p=>!R[p]).map(p=>AF[p][1]);
   if(w===b)return `${R[r][1]} ${s.join('. ')}.`;
@@ -316,6 +331,55 @@ skrib:'<path d="M3 13h30v22H3Z" fill="#fff"/><path d="M3 13l15 13 15-13Z" fill="
 parol:'<path d="M7 4h26a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H20l-9 9v-9H7a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Z" fill="#7b5be0"/><circle cx="12" cy="16" r="2.700" fill="#fff"/><circle cx="20" cy="16" r="2.700" fill="#fff"/><circle cx="28" cy="16" r="2.700" fill="#fff"/>',
 mond:'<circle cx="20" cy="20" r="17" fill="#2d9be8"/><path d="M9 8q8-3 9 2 0 4-5 5l-2 6q-5 0-7-5 1-5 5-8ZM22 17q8-3 12 1 2 5-2 11-5 6-8 0 1-5-3-7ZM12 27q5 1 4 8-5-2-7-6Z" fill="#3fb950"/><path d="M9 12q4-6 9-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>',
 esper:'<path d="M5 3v27" stroke="#7a4a2a" stroke-width="3" stroke-linecap="round"/><path d="M6 5q8-4 16 0t16 0v21q-8 4-16 0t-16 0Z" fill="#0f9d49"/><path d="M6 5q6-3 12-1.500V16H6Z" fill="#fff"/>'+star(12,10,4.500,'#0f9d49')});
+/* palavras simples só para as práticas: [tradução, parentesco, desenho]. Não contam nas palavras do certificado */
+const X={
+'lun-o':['lua','Lembra “lunar”.',I.lun],
+'ov-o':['ovo','Lembra “ovo” e “oval”.','<path d="M20 3c8 0 13 13 13 21a13 13 0 0 1-26 0C7 16 12 3 20 3Z" fill="#fff6e0" stroke="#e2c999" stroke-width="1.500"/><path d="M13 14q2-5 5-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#d9b27a"><circle cx="24" cy="15" r="1.500"/><circle cx="15" cy="24" r="1.800"/><circle cx="25" cy="27" r="2"/><circle cx="19" cy="32" r="1.300"/></g>'],
+'nub-o':['nuvem','Lembra “nublado”.','<path d="M9 31a7.500 7.500 0 0 1-1-15q2-9 11-9 8 0 10 7 9 0 9 8.500 0 8.500-8 8.500Z" fill="#fff" stroke="#8fc3e0" stroke-width="1.800"/><path d="M12 25q3 3 7 1" stroke="#bfe0f0" stroke-width="2" fill="none" stroke-linecap="round"/>'],
+'kaf-o':['café','Quase igual a “café”.','<path d="M14 10q-3-3 0-7M21 10q-3-3 0-7" stroke="#a98d72" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M28 17h4a5 5 0 0 1 0 11h-4" stroke="#2d8fdd" stroke-width="3" fill="none"/><path d="M6 13h23v12a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9Z" fill="#2d8fdd"/><path d="M8 15h19v4H8Z" fill="#5b3420"/><path d="M4 35h28v3H4Z" fill="#155a96"/>'],
+'pilk-o':['bola','Parente do polonês “piłka”.','<circle cx="20" cy="20" r="16" fill="#e5254f"/><path d="M20 4q-9 7-9 16t9 16q9-7 9-16T20 4Z" fill="#fff"/><path d="M20 4q-3 7-3 16t3 16q3-7 3-16T20 4Z" fill="#2d8fdd"/><circle cx="20" cy="5.500" r="2.500" fill="#ffd23f"/>'],
+'foli-o':['folha','Lembra “folha” e “folhagem”.','<path d="M7 33Q2 10 34 5q3 30-22 28Z" fill="#3fb950"/><path d="M7 33Q10 14 34 5q3 30-22 28Z" fill="#2f9e44"/><path d="M4 37Q14 20 27 12M14 25l-2-7M19 19.500l-1-6M15 24l8 1M20 18.500l8 0" stroke="#d9f7a8" stroke-width="1.700" fill="none" stroke-linecap="round"/>'],
+'papili-o':['borboleta','Parente do francês “papillon”.','<path d="M19 18Q6 0 3 11q-1 10 15 11ZM21 18Q34 0 37 11q1 10-15 11Z" fill="#ff8a1c"/><path d="M19 21Q4 22 8 31q6 6 11-6ZM21 21q15 1 11 10-6 6-11-6Z" fill="#ffc21a"/><circle cx="9" cy="12" r="2.300" fill="#fff"/><circle cx="31" cy="12" r="2.300" fill="#fff"/><circle cx="13" cy="28" r="1.700" fill="#e5254f"/><circle cx="27" cy="28" r="1.700" fill="#e5254f"/><path d="M20 13v17" stroke="#3a2418" stroke-width="3.500" stroke-linecap="round"/><path d="M20 12q-1-6-5-7M20 12q1-6 5-7" stroke="#3a2418" stroke-width="1.500" fill="none" stroke-linecap="round"/>'],
+'kuk-o':['bolo','Parente do inglês “cake” e do alemão “Kuchen”.','<path d="M20 9V3" stroke="#2d8fdd" stroke-width="2.500" stroke-linecap="round"/><path d="M20 0q3 3 0 5-3-2 0-5Z" fill="#ff9f1c"/><path d="M6 17q0-7 14-7t14 7v17H6Z" fill="#c07a35"/><path d="M6 17q0-7 14-7t14 7v4q-2 4-4.500 0-2.500 5-5 0-2 4-4.500 0-2.500 5-5 0-2 4-4.500 0-2.500 4-4.500 0Z" fill="#ff8fb3"/><path d="M6 28h28v3H6Z" fill="#fff0c2"/><path d="M2 34h36v3H2Z" fill="#8a9aa5"/>'],
+'ĉapel-o':['chapéu','Parente do francês “chapeau”.','<ellipse cx="20" cy="28" rx="18" ry="6" fill="#d9a441"/><path d="M9 27q0-19 11-19t11 19q-11 5-22 0Z" fill="#f0c063"/><path d="M9 25q0-3 .5-5 10.500 4 21 0 .5 2 .5 5-11 5-22 0Z" fill="#e5254f"/>'],
+'aŭt-o':['carro','Lembra “automóvel”.','<path d="M9 19 13 10h13l6 9Z" fill="#8fd6f5"/><path d="M9 19 13 10h13l6 9h-3l-5-6.500H15L12 19Z" fill="#a82c1b"/><path d="M19 11h2v9h-2Z" fill="#a82c1b"/><path d="M2 19h33q4 1 4 6v5H2Z" fill="#d6412b"/><circle cx="11" cy="30" r="5" fill="#333"/><circle cx="29" cy="30" r="5" fill="#333"/><circle cx="11" cy="30" r="2" fill="#cfd8dd"/><circle cx="29" cy="30" r="2" fill="#cfd8dd"/><circle cx="36.500" cy="23.500" r="1.800" fill="#ffe14d"/>'],
+'banan-o':['banana','Quase igual a “banana”.','<path d="M29 4q5 18-7 26Q12 36 4 30q14-1 18-12 2-6 3-13Z" fill="#ffd23f"/><path d="M29 4q5 18-7 26Q12 36 4 30q16 3 22-11 3-7 1-15Z" fill="#f3b61f"/><path d="M24.500 2h5l0 4h-4.500Z" fill="#7a4a2a"/><path d="m3 29 3 .5-.5 2.500Z" fill="#5b3420"/>'],
+'fung-o':['cogumelo','Lembra “fungo”.','<path d="M14 21h12l2 14q-8 4-16 0Z" fill="#fff0d6"/><path d="M3 22Q3 5 20 5t17 17q-17 6-34 0Z" fill="#e02f3c"/><circle cx="13" cy="14" r="3" fill="#fff"/><circle cx="24" cy="11" r="2.500" fill="#fff"/><circle cx="29" cy="18" r="2.500" fill="#fff"/><circle cx="19" cy="19" r="2" fill="#fff"/>'],
+'krajon-o':['lápis','Parente do francês “crayon”.','<g transform="rotate(45 20 20)"><path d="M15 2h10v6H15Z" fill="#ff8fb3"/><path d="M15 7h10v3H15Z" fill="#8a9aa5"/><path d="M15 10h10v18H15Z" fill="#ffc21a"/><path d="M18.300 10h3.400v18h-3.400Z" fill="#f09f00"/><path d="M15 28h10l-5 10Z" fill="#f6dfc2"/><path d="m18 34 2 4 2-4Z" fill="#333"/></g>'],
+'abel-o':['abelha','Quase igual a “abelha”.','<path d="M17 15Q8 0 20 5q4 3 2 10ZM23 15q0-14 10-9 5 6-6 10Z" fill="#cfeefb" stroke="#7fc4e2" stroke-width="1.200"/><ellipse cx="21" cy="23" rx="14" ry="9.500" fill="#ffc21a"/><path d="M17 14.200q-3 9 0 17.600h4.500q-3-9 0-18.300ZM26 14.500q-2 9 0 17l4-2q-2-6 0-13Z" fill="#3a2418"/><circle cx="11" cy="21" r="1.700"/><path d="M34.500 21l5 2-5 2Z" fill="#3a2418"/><path d="M10 15q-1-5-5-5" stroke="#3a2418" stroke-width="1.500" fill="none" stroke-linecap="round"/>'],
+'ombrel-o':['guarda-chuva','Parente do inglês “umbrella”.','<path d="M20 18v15q0 4-4 4t-4-4" stroke="#7a4a2a" stroke-width="2.700" fill="none" stroke-linecap="round"/><path d="M2 21Q3 5 20 4q17 1 18 17-3-3-6 0-3-3-6 0-3-3-6 0-3-3-6 0-3-3-6 0-3-3-6 0Z" fill="#7b5be0"/><path d="M14 21Q14 9 20 4q6 5 6 17-3-3-6 0-3-3-6 0Z" fill="#c9b5fb"/><path d="M20 1v3" stroke="#7a4a2a" stroke-width="2" stroke-linecap="round"/>'],
+'fromaĝ-o':['queijo','Parente do francês “fromage”.','<path d="M2 20 27 7q10 3 11 13Z" fill="#ffe48a"/><path d="M2 20h36v14H2Z" fill="#ffc933"/><g fill="#e09a00"><circle cx="11" cy="27" r="3"/><circle cx="22" cy="30" r="2.200"/><circle cx="30" cy="25" r="3"/></g><circle cx="26" cy="15" r="2" fill="#f3b61f"/>'],
+'aviadil-o':['avião','Lembra “aviador”.','<path d="M2 11h6l5 7H6Z" fill="#d6412b"/><path d="M5 18h22q9 0 11 5-2 5-11 5H11Q5 26 5 18Z" fill="#fff" stroke="#8fb7cc" stroke-width="1.300"/><path d="M15 23h12l-9 13h-5Z" fill="#2d8fdd"/><path d="m17 18 6-10h4l-1 10Z" fill="#155a96"/><path d="M30 19.500q4 .5 5.500 3H30Z" fill="#8fd6f5"/><g fill="#2d8fdd"><circle cx="14" cy="21.500" r="1"/><circle cx="18" cy="21.500" r="1"/><circle cx="22" cy="21.500" r="1"/><circle cx="26" cy="21.500" r="1"/></g>'],
+'karot-o':['cenoura','Parente do inglês “carrot”.','<path d="M22 14Q18 3 22 1q4 4 2 12 5-9 10-8 0 5-8 10Z" fill="#3fb950"/><path d="M15 13q8-3 13 5 2 6-6 12-10 7-19 8 3-16 12-25Z" fill="#ff8a1c"/><path d="m13 18 5 3M20 25l5 2M9 27l4 2" stroke="#d9641c" stroke-width="1.800" stroke-linecap="round"/>'],
+'horloĝ-o':['relógio','Parente do francês “horloge”.','<circle cx="20" cy="20" r="17" fill="#155a96"/><circle cx="20" cy="20" r="13.500" fill="#fff"/><path d="M20 8.500v3M20 28.500v3M8.500 20h3M28.500 20h3" stroke="#155a96" stroke-width="2" stroke-linecap="round"/><path d="M20 12v8l6 4" stroke="#e5254f" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="1.800"/>'],
+'ran-o':['rã','Quase igual a “rã”.','<path d="M7 27q-6 4-3 9h10ZM33 27q6 4 3 9H26Z" fill="#2f9e44"/><ellipse cx="20" cy="25" rx="15" ry="11.500" fill="#4cc05a"/><circle cx="12" cy="12" r="6" fill="#4cc05a"/><circle cx="28" cy="12" r="6" fill="#4cc05a"/><circle cx="12" cy="11.500" r="3.500" fill="#fff"/><circle cx="28" cy="11.500" r="3.500" fill="#fff"/><circle cx="12" cy="12" r="1.700"/><circle cx="28" cy="12" r="1.700"/><path d="M10 24q10 8 20 0" stroke="#1f6a2c" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="33" rx="8" ry="3.500" fill="#d9f7a8"/>'],
+'seĝ-o':['cadeira','Parente do francês “siège”.','<path d="M8 3h5v35H8Z" fill="#8a4a1f"/><path d="M11 5h16v14H11Z" fill="#d9813a"/><path d="M15 5h2.500v14H15ZM21 5h2.500v14H21Z" fill="#8a4a1f"/><path d="M27 5h4v17h-4Z" fill="#8a4a1f"/><path d="M7 21h28v5H7Z" fill="#e5254f"/><path d="M30 26h5v12h-5Z" fill="#8a4a1f"/>'],
+'donac-o':['presente','Lembra “doar” e “donativo”.','<path d="M20 11Q8 9 9 4q5-4 11 7 6-11 11-7 1 5-11 7Z" fill="#ffd23f"/><path d="M4 11h32v8H4Z" fill="#a56be8"/><path d="M6 19h28v18H6Z" fill="#7b3fc4"/><path d="M17 11h6v26h-6Z" fill="#ffd23f"/>'],
+'fajr-o':['fogo','Parente do inglês “fire”.','<path d="M21 2q1 7 7 12t6 12a14 13 0 0 1-28 0q0-7 5-11 0 4 3 5 0-11 7-18Z" fill="#f0531c"/><path d="M20 16q1 4 5 7t2 8a7 7 0 0 1-14 0q0-4 3-6 1 2 2 2 0-6 2-11Z" fill="#ffc21a"/>'],
+'balon-o':['balão','Lembra “balão” e “balonismo”.','<path d="M20 30q-4 4 0 8" stroke="#667" stroke-width="1.500" fill="none"/><path d="M20 2q12 0 12 13 0 9-12 14Q8 24 8 15 8 2 20 2Z" fill="#e5254f"/><path d="m17 31 3-3 3 3Z" fill="#b01c3c"/><path d="M13 12q1-5 5-6" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round"/>'],
+'ĉielark-o':['arco-íris','Junta <b>ĉielo</b> (céu) e <b>arko</b> (arco).','<g fill="none" stroke-width="3.600"><path d="M4 31a16 16 0 0 1 32 0" stroke="#e5254f"/><path d="M7.500 31a12.500 12.500 0 0 1 25 0" stroke="#ffb020"/><path d="M11 31a9 9 0 0 1 18 0" stroke="#3fb950"/><path d="M14.500 31a5.500 5.500 0 0 1 11 0" stroke="#2d8fdd"/></g><path d="M1 34q0-5 5-5 2-3 5 0 5 0 4 5ZM25 34q0-5 5-5 2-3 5 0 5 0 4 5Z" fill="#fff" stroke="#8fc3e0" stroke-width="1.200"/>'],
+'tambur-o':['tambor','Lembra “tambor” e “tamborim”.','<path d="M4 4l13 11M36 4 23 15" stroke="#8a4a1f" stroke-width="2.500" stroke-linecap="round"/><path d="M5 18h30v14q-15 8-30 0Z" fill="#e5254f"/><path d="m5 21 7 14 8-13 8 13 7-14" stroke="#ffd23f" stroke-width="2" fill="none" stroke-linejoin="round"/><ellipse cx="20" cy="18" rx="15" ry="5" fill="#fff6e0" stroke="#ffd23f" stroke-width="2"/>'],
+'lit-o':['cama','Parente do francês “lit”.','<path d="M3 9h4v28H3ZM34 20h4v17h-4Z" fill="#8a4a1f"/><path d="M5 25h31v8H5Z" fill="#fff"/><path d="M8 18h9q3 0 3 7H7Z" fill="#fff" stroke="#b8cfe0" stroke-width="1.300"/><path d="M17 25q0-5 6-5h8q5 0 5 5v6H17Z" fill="#2d8fdd"/><path d="M22 20h3v11h-3ZM29 20h3v11h-3Z" fill="#8fd0f5"/>'],
+'telefon-o':['telefone','Quase igual a “telefone”.','<rect x="10" y="2" width="20" height="36" rx="4" fill="#33424c"/><path d="M12.500 7h15v23h-15Z" fill="#8fd6f5"/><circle cx="20" cy="34" r="1.900" fill="#fff"/><path d="M15 14h10v7h-5l-3 3v-3h-2Z" fill="#fff"/>']};
+/* desenhos de palavras derivadas, usados quando a pessoa já aprendeu a palavra */
+const sm=(k,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})">${I[k]}</g>`;
+const DR={
+'arb-ar-o':sm('arb',-2,2,.55)+sm('arb',19,2,.55)+sm('arb',8,13,.65),
+'stel-ar-o':'<circle cx="20" cy="20" r="18" fill="#203a70"/><path d="M9 25 16 12l10 5 5 10" stroke="#8fb7ff" stroke-width="1.300" fill="none"/>'+star(9,25,3.500,'#ffcf24')+star(16,12,4.500,'#ffcf24')+star(26,17,3.500,'#ffcf24')+star(31,27,4,'#ffcf24'),
+'pom-arb-o':I.arb+'<g fill="#e02f3c"><circle cx="12" cy="18" r="2.500"/><circle cx="20" cy="9" r="2.500"/><circle cx="28" cy="19" r="2.500"/><circle cx="20" cy="20" r="2.500"/></g>',
+'fiŝ-ar-o':sm('fiŝ',1,-2,.5)+sm('fiŝ',19,7,.5)+sm('fiŝ',3,17,.5),
+'patr-in-o':man(0,0,1,'#d99b6c','#7a3a1c','#e5254f',1),
+'frat-in-o':man(0,0,1,'#a8683f','#1d120c','#ff8fb3',1),
+'lern-ant-o':I.stud,
+'kuir-ist-o':man(0,3,.95,'#f2c199','#8a4a1f','#fff')+'<path d="M11 13q-5-1-4-6 2-4 6-3 2-4 7-4t7 4q4-1 6 3 1 5-4 6Z" fill="#fff" stroke="#b8cfe0" stroke-width="1.300"/>',
+'mar-ist-o':man(0,3,.95,'#d99b6c','#4a2a17','#2d8fdd')+'<path d="M10 11q0-7 10-7t10 7Z" fill="#fff" stroke="#8fb7cc" stroke-width="1.300"/><path d="M9 10h22v3H9Z" fill="#155a96"/>',
+'ŝip-ar-o':sm('ŝip',0,0,.5)+sm('ŝip',20,3,.5)+sm('ŝip',7,18,.55),
+'dom-ar-o':sm('dom',-1,4,.5)+sm('dom',20,3,.5)+sm('dom',8,16,.58),
+'bird-ar-o':sm('bird',0,0,.5)+sm('bird',20,5,.5)+sm('bird',5,19,.5)};
+/* desenho de uma palavra, se houver */
+const pic=w=>X[w]?X[w][2]:DR[w]||(w===W(root(w))[0]||w===MW[root(w)]?I[root(w)]:'');
+/* as palavras extras chegam aos poucos: oito no começo e mais duas a cada planta */
+const extras=()=>Object.keys(X).slice(0,8+2*done().length);
 const PIC=Object.fromEntries(IDS.map(r=>['la '+flat(W(r).find(w=>/^[^-]+-o$/.test(w))||W(r)[0]),r]));Object.assign(PIC,{'la luno':'lun','la lernanto':'stud',kanto:'kant',libro:'libr','la arbaro':'arb','la letero':'skrib',Esperanto:'esper'});
 const at=(k,x,y,z,c='')=>`<g transform="translate(${x} ${y}) scale(${z})"><g class="${c}">${I[k]}</g></g>`;
 const HILLS='<svg viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 92Q110 40 230 84T400 62V200H0Z" fill="var(--hill)"/><path d="M0 152Q200 110 400 146V201H0Z" fill="var(--g)"/></svg>';
@@ -334,7 +398,7 @@ function plant(r,ok=1){
   return `<svg viewBox="8 0 84 130" aria-hidden="true">${grow(r,W(r).filter(w=>S.w[w]).length/W(r).length,1).replace('class="pop"','')}</svg>`}
 /* ilustração no alto de cada pergunta */
 function art(open){
-  const k=cur.k,f=(total-Q.length)/total;$('art').className=/pair|mem/.test(k)?'sm':'';let g=CLOUD;
+  const k=cur.k,f=(total-Q.length)/total;$('art').className=k==='mem'?'no':k==='pair'?'sm':'';let g=CLOUD;
   if(/pair|mem/.test(k))g+=SUN+at('flor',70,96,1.500)+at('bird',178,76,1.700)+at('arb',270,70,2.200);
   else if(k==='phr'||k==='fill'){const [s,,o]=R[cur.r][3];g=at(PIC[s],60,46,3)+(o==='la arbaro'?at('arb',212,72,2)+at('arb',258,46,3)+at('arb',326,76,1.900):at(PIC[o],222,46,3))}
   else{const x=root(cur.w),big=k==='meet'&&cur.w===W(x)[0];g+=big?at(x,110,6,4.500,'pop'):(x==='sun'?'':SUN)+`<g transform="translate(125 0) scale(1.500)">${grow(x,/mean|rev/.test(k)?f:Math.max(f,.3),!/mean|rev/.test(k)||open)}</g>`}
@@ -571,6 +635,9 @@ const known=()=>done().flatMap(r=>W(r).filter(w=>S.w[w]));
 /* quem está começando pratica com os substantivos do primeiro canteiro */
 const roots=()=>{const d=done();return d.length>3?d:[...new Set([...d,...BEDS[0]])]},
  words=()=>done().length>3?known():[...new Set([...known(),...BEDS[0].map(r=>W(r)[0])])];
+/* cartas da memória: metade do que a pessoa cultivou, metade de palavras novas; cabem até 9 letras */
+const deck=(n,not=[])=>{const ok=w=>pic(w)&&flat(w).length<10&&!not.includes(w),uni=l=>{const h=new Set;return l.filter(w=>{const k=X[w]?w:root(w);return !h.has(k)&&h.add(k)})};
+  const a=choice(uni(mix([...roots().map(r=>MW[r]&&S.w[MW[r]]?MW[r]:W(r)[0]),...known().filter(w=>DR[w])]).filter(ok)),Math.ceil(n/2)),b=choice(extras().filter(ok),n-a.length);return mix([...a,...b])};
 const seen=(x,n)=>{S.v=S.v||{};S.v[x]=Math.max(-2,(S.v[x]||0)+n);save()};
 function choice(list,n,key=x=>x){
   const last=done().slice(-3),of=x=>x.r||(R[x]?x:root(x)),rank=a=>mix(a).map(x=>[(S.v?.[key(x)]||0)+Math.random()*1.5,x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -582,8 +649,8 @@ function play(g,r){
     const [a,...o]=W(r),n=[...o.filter(w=>!S.w[w]),...mix(o.filter(w=>S.w[w]))].slice(0,4),one=n.map((w,i)=>({k:i%2&&easy(w)?'build':'mean',w}));
     const two=mix(n.map((w,i)=>({k:one[i].k==='mean'&&easy(w)?'build':'rev',w}))).slice(0,3);
     Q=[...(isDone(r)?[]:[{k:'meet',w:a}]),{k:'rev',w:a},...one.slice(0,2),phrase(r,0),...one.slice(2),...two,{k:'fill',r,sub:rnd(2)},{k:'pair',ws:[a,...n].slice(0,4)},phrase(r,1+rnd(2))]}
-  else if(g==='mem')Q=[{k:'mem'}];
-  else if(g==='pair'){const p=choice(words(),words().length>39?16:words().length>11?12:words().length>7?8:4);Q=[];while(p.length>3)Q.push({k:'pair',ws:p.splice(0,4)})}
+  else if(g==='mem'){const n=done().length>11?[8,10]:done().length>3?[6,8]:[6,6],a=deck(n[0]),b=deck(n[1],a);Q=[{k:'mem',ws:a},{k:'mem',ws:b}]}
+  else if(g==='pair'){const n=done().length>11?20:15,a=choice(words(),Math.min(words().length,Math.round(n*.6))),p=mix([...a,...choice(extras(),n-a.length)]);Q=[];while(p.length>3)Q.push({k:'pair',ws:p.splice(0,5)})}
   else if(g==='build')Q=choice(words(),words().length>39?8:words().length>11?6:4).map(w=>({k:'build',w}));
   else Q=choice(roots().flatMap(r=>[phrase(r,0),phrase(r,1+rnd(2)),{k:'fill',r},{k:'fill',r,sub:1}]),done().length>11?8:5,x=>x.r+x.k+(x.sub||0));
   total=Q.length;$('lesson').hidden=false;document.body.style.overflow='hidden';step()}
@@ -597,7 +664,7 @@ function result(ok,t,right=''){
   ans=ok?1:-1;$('foot').hidden=false;$('foot').className=ok?'fd':'fd bad';
   $('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}</h3>${!ok&&cur.k==='build'?`<p>A resposta é <b>${right}</b>.</p>`:''}<p>${t}</p>`;
   if(/mean|rev/.test(cur.k))art(ok);if(ok&&cur.w&&game==='cult')learn(cur.w);if(!ok)miss++;
-  if(game!=='cult')for(const x of cur.k==='mem'?st.rs:cur.ws||[cur.w||cur.r+cur.k+(cur.sub||0)])seen(x,ok?1:-2);$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  if(game!=='cult')for(const x of cur.ws||[cur.w||cur.r+cur.k+(cur.sub||0)])seen(x,ok?1:-2);$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 $('next').onclick=()=>{if(cur.k==='meet')learn(cur.w);const q=Q.shift();if(ans<0)Q.push(q);step()};
 function choose(o,right,t,eo){
   o=mix(o);$('q').insertAdjacentHTML('beforeend',`<div class="opts" ${eo?'lang="eo"':''}>${o.map(x=>`<button class="opt">${x}</button>`).join('')}</div>`);
@@ -627,22 +694,47 @@ phr(){const [s,v,o,pt,rev]=R[cur.r][3],a=sent(s,v,o,cur.ord);
 fill(){const [s,v,o,pt]=R[cur.r][3],x=cur.sub?s:o,f=cur.sub?cap:y=>y;
   $('q').innerHTML=`<h2>Complete a frase</h2><p class="tr">${pt}</p><p class="sent" lang="eo">${cur.sub?`_____ ${v} ${o}n.`:`${cap(s)} ${v} _____.`}</p>`;
   choose([f(x),f(x+'n')],f(cur.sub?x:x+'n'),whyN(s,v,o),1)},
-pair(){const P=cur.ws;
-  const L=mix(P),M=mix(P);let a=null,n=0;
-  $('q').innerHTML=`<h2>Ligue os pares</h2><div class="two">${L.map((w,i)=>`<button class="opt" data-w="${w}" lang="eo">${flat(w)}</button><button class="opt" data-w="${M[i]}" data-m="1">${mean(M[i])}</button>`).join('')}</div>`;
-  $('q').querySelector('.two').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.classList.contains('good'))return;
-    if(!a||a.dataset.m===b.dataset.m){a?.classList.remove('sel');a=a===b?null:b;a?.classList.add('sel');return}
-    a.classList.remove('sel');const c=a;a=null;
-    if(c.dataset.w===b.dataset.w){c.classList.add('good');b.classList.add('good');if(++n===P.length){const x=[...P].sort((a,b)=>b.length-a.length)[0];result(true,`Repare em <b lang="eo">${flat(x)}</b>. ${why(x)}`)}}
-    else{c.classList.add('bad');b.classList.add('bad');setTimeout(()=>[c,b].forEach(x=>x.classList.remove('bad')),600)}}},
-mem(){const D=roots(),n=D.length>15?8:D.length>5?6:4,rs=choice(D,n),C=mix(rs.flatMap(r=>[[r,0],[r,1]])),wd=r=>{const x=MW[r];return x&&S.w[x]?x:W(r)[0]};let op=[],hit=0,busy=0;st.rs=rs;
-  $('q').innerHTML=`<h2>Junte desenho e palavra</h2><div class="memo" style="grid-template-columns:repeat(4,minmax(0,1fr))">${C.map((_,i)=>`<button class="mc" data-i="${i}" aria-label="Carta ${i+1}, virada para baixo">${BACK}</button>`).join('')}</div><p id="mm" class="tr" aria-live="polite"></p>`;
-  const B=[...$('q').querySelectorAll('.mc')],up=i=>{const [r,t]=C[i];B[i].classList.add('up');B[i].innerHTML=t?`<b lang="eo">${flat(wd(r))}</b>`:`<svg viewBox="0 0 40 40" aria-hidden="true">${I[r]}</svg>`;B[i].setAttribute('aria-label',t?flat(wd(r)):'Desenho: '+mean(wd(r)))},
-   down=i=>{B[i].classList.remove('up');B[i].innerHTML=BACK;B[i].setAttribute('aria-label',`Carta ${i+1}, virada para baixo`)};
+pair(){const P=cur.ws,L=mix(P),M=mix(P),COR=['#ff5c8d','#ffb020','#7b5be0','#2d8fdd','#e8641c'],NS='http://www.w3.org/2000/svg';let sel=null,drag=null,n=0;const done=[];
+  const tag=(w,m)=>`<button class="opt tag" data-w="${w}" ${m?'data-m="1"':'lang="eo"'}>${m&&pic(w)?`<svg viewBox="0 0 40 40" aria-hidden="true">${pic(w)}</svg>`:''}<span style="--l:${Math.max(...(m?mean(w):flat(w)).split(/[ -]/).map(x=>x.length))}">${m?mean(w):flat(w)}</span></button>`;
+  $('q').innerHTML=`<h2>Puxe o cipó até o par</h2><div class="liga"><svg class="cipo" aria-hidden="true"></svg><div>${L.map(w=>tag(w)).join('')}</div><div>${M.map(w=>tag(w,1)).join('')}</div></div>`;
+  const G=$('q').querySelector('.liga'),V=G.querySelector('.cipo');
+  const pt=b=>{const g=G.getBoundingClientRect(),r=b.getBoundingClientRect();return [(b.dataset.m?r.left:r.right)-g.left,r.top+r.height/2-g.top]};
+  const curve=(a,b,m)=>{const d=Math.max(26,Math.abs(b[0]-a[0])*.55)*(m?-1:1);return `M${a[0]} ${a[1]}C${a[0]+d} ${a[1]} ${b[0]-d} ${b[1]} ${b[0]} ${b[1]}`};
+  const el=(t,o,p=V)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);p.append(e);return e};
+  const vine=(a,b,c,grow)=>{const g=el('g',{class:'ok'}),p=el('path',{d:curve(pt(a),pt(b))},g),T=p.getTotalLength();if(grow){p.style.strokeDasharray=T;p.style.setProperty('--t',T);p.classList.add('cresce')}
+    for(const [f,s] of [[.3,1],[.5,-1],[.7,1]]){const q=p.getPointAtLength(T*f);el('path',{class:'fo',d:`M${q.x} ${q.y}q${4*s} ${-13*s} ${15*s} ${-11*s}q${-1*s} ${12*s} ${-15*s} ${11*s}Z`},g)}
+    const e=pt(b),h=el('g',{class:'flo',transform:`translate(${e[0]} ${e[1]})`},g);h.innerHTML=`<g>${[0,72,144,216,288].map(k=>`<ellipse cy="-8" rx="5.500" ry="7.500" fill="${c}" transform="rotate(${k})"/>`).join('')}<circle r="4.500" fill="#ffd23f"/></g>`};
+  const redraw=()=>{V.replaceChildren();done.forEach(([a,b,c])=>vine(a,b,c))};
+  new ResizeObserver(()=>{if(!drag&&done.length&&G.isConnected&&G.dataset.z&&G.dataset.z!==G.clientWidth+'')redraw();G.dataset.z=G.clientWidth}).observe(G);
+  const pick=b=>{sel?.classList.remove('sel');sel=b;b?.classList.add('sel')};
+  const link=(a,b,drawn)=>{pick(null);if(a.dataset.m)[a,b]=[b,a];
+    if(a.dataset.w===b.dataset.w){const c=COR[n%5];a.classList.add('good');b.classList.add('good');a.disabled=b.disabled=true;a.style.setProperty('--n',c);done.push([a,b,c]);vine(a,b,c,!drawn);
+      if(++n===P.length){const x=[...P].sort((a,b)=>b.length-a.length)[0];setTimeout(()=>{if(G.isConnected&&!ans)result(true,`Repare em <b lang="eo">${flat(x)}</b>. ${why(x)}`)},700)}}
+    else{const p=el('path',{class:'nao',d:curve(pt(a),pt(b))});for(const x of[a,b])x.classList.add('bad');setTimeout(()=>{p.remove();for(const x of[a,b])x.classList.remove('bad')},650)}};
+  const tap=b=>{if(!sel)pick(b);else if(sel===b)pick(null);else if(sel.dataset.m===b.dataset.m)pick(b);else link(sel,b)};
+  const over=(x,y)=>{const t=document.elementFromPoint(x,y)?.closest?.('.tag');return t&&G.contains(t)&&!t.disabled&&t.dataset.m!==drag.b.dataset.m?t:null};
+  G.onpointerdown=e=>{const b=e.target.closest('.tag');if(!b||b.disabled||drag)return;drag={b,x:e.clientX,y:e.clientY,id:e.pointerId};try{G.setPointerCapture(e.pointerId)}catch{}};
+  G.onpointermove=e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.p){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<9)return;pick(drag.b);drag.p=el('path',{class:'vai'});drag.c=el('circle',{r:9,class:'ponta'})}
+    const g=G.getBoundingClientRect(),to=over(e.clientX,e.clientY),q=to?pt(to):[e.clientX-g.left,e.clientY-g.top];drag.p.setAttribute('d',curve(pt(drag.b),q,drag.b.dataset.m));drag.c.setAttribute('cx',q[0]);drag.c.setAttribute('cy',q[1]);
+    if(drag.t!==to){drag.t?.classList.remove('near');to?.classList.add('near');drag.t=to}};
+  const end=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;d.t?.classList.remove('near');const to=e.type==='pointerup'&&d.p?over(e.clientX,e.clientY):null;d.p?.remove();d.c?.remove();drag=null;
+    if(!d.p){if(e.type==='pointerup')tap(d.b)}else if(to)link(d.b,to,1);else pick(null)};
+  G.onpointerup=G.onpointercancel=end;
+  /* teclado e leitores de tela */
+  G.onclick=e=>{const b=e.target.closest('.tag');if(b&&!b.disabled&&e.detail===0)tap(b)}},
+mem(){const P=cur.ws,n=P.length,C=mix(P.flatMap(w=>[[w,0],[w,1]])),rows=Math.ceil(2*n/4);let op=[],hit=0,busy=0;
+  const face=([w,t])=>t?`<b lang="eo" style="--l:${flat(w).length}">${flat(w)}</b>`:`<svg viewBox="0 0 40 40" aria-hidden="true">${pic(w)}</svg>`;
+  $('q').innerHTML=`<h2>Junte desenho e palavra</h2><div class="mesa"><div class="memo" style="--r:${rows}">${C.map((_,i)=>`<button class="mc" data-i="${i}" style="--a:${(rnd(50)-25)/10}deg;--d:${i*45}ms;--x:${(1.5-i%4)*90}%;--y:${(rows-(i>>2))*70}%" aria-label="Carta ${i+1}, virada para baixo"><span class="in"><span class="bk">${BACK}</span><span class="fr"></span></span></button>`).join('')}</div></div><p id="mm" class="tr" aria-live="polite">Vire duas cartas.</p>`;
+  const B=[...$('q').querySelectorAll('.mc')],M=$('q').querySelector('.memo'),live=()=>M.isConnected&&!ans;
+  /* a face só existe enquanto a carta está virada para cima */
+  const up=i=>{B[i].querySelector('.fr').innerHTML=face(C[i]);B[i].classList.add('up');B[i].setAttribute('aria-label',C[i][1]?flat(C[i][0]):'Desenho: '+mean(C[i][0]))},
+   down=i=>{B[i].classList.remove('up');B[i].setAttribute('aria-label',`Carta ${i+1}, virada para baixo`);setTimeout(()=>{if(!B[i].classList.contains('up'))B[i].querySelector('.fr').innerHTML=''},450)};
   B.forEach((b,i)=>b.onclick=()=>{if(busy||b.classList.contains('up'))return;up(i);op.push(i);if(op.length<2)return;
-    const [x,y]=op;op=[];
-    if(C[x][0]===C[y][0]){B[x].classList.add('ok');B[y].classList.add('ok');const w=wd(C[x][0]);$('mm').innerHTML=`<b lang="eo">${flat(w)}</b>: ${mean(w)}`;if(++hit===n)result(true,`Repare em <b lang="eo">${flat(w)}</b>. ${why(w)}`)}
-    else{busy=1;setTimeout(()=>{down(x);down(y);busy=0},900)}})}};
+    const [x,y]=op,w=C[x][0];op=[];busy=1;
+    if(w===C[y][0]){$('mm').innerHTML=`<b lang="eo">${flat(w)}</b>: ${mean(w)}`;hit++;
+      setTimeout(()=>{for(const k of[x,y]){B[k].classList.add('gone');B[k].disabled=true}busy=0},750);
+      if(hit===n)setTimeout(()=>{if(!live())return;M.className='achou';M.innerHTML=P.map((w,i)=>`<div style="--d:${i*50}ms"><svg viewBox="0 0 40 40" aria-hidden="true">${pic(w)}</svg><span><b lang="eo">${flat(w)}</b><small>${mean(w)}</small></span></div>`).join('');$('mm').remove();const z=P.find(w=>!X[w]&&w.split('-').length>2)||P[0];result(true,`Repare em <b lang="eo">${flat(z)}</b>. ${why(z)}`)},1450)}
+    else setTimeout(()=>{if(live()){down(x);down(y)}busy=0},1100)})}};
 /* palavra que combina melhor com o desenho */
 const MW={esper:'esper-ant-o'};
 const BACK=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V18" stroke="#c9f2bd" stroke-width="3.500" stroke-linecap="round"/><path d="M20 25Q8 26 7 13q13-1 13 12ZM20 19q1-13 14-13 0 13-14 13Z" fill="#c9f2bd"/></svg>`;
@@ -664,8 +756,8 @@ const hl=(w,p)=>w.split('-').map(x=>x===p?`<mark>${x}</mark>`:x).join('');
 const piece=(p,skip)=>{const ex=IDS.flatMap(W).filter(w=>w!==skip&&w.split('-').includes(p)),kn=ex.filter(w=>S.w[w]);return {t:`${PRE.includes(p)?p+'-':'-'+p}: ${AF[p][0]}`,x:AF[p][2],e:[...mix(kn),...mix(ex.filter(w=>!S.w[w]))].slice(0,2).map(w=>[hl(w,p),mean(w)])}};
 const RULE={
 acc:{t:'O final -n',x:'Quem recebe a ação ganha -n no fim. É o acusativo. Por isso a ordem das palavras pode mudar sem mudar o sentido.',e:[['La birdo amas la floro<mark>n</mark>','O pássaro ama a flor'],['La floro<mark>n</mark> amas la birdo','O pássaro ama a flor']]},
-pair:{t:'Pares',x:'Toque em uma palavra em Esperanto e depois na tradução dela. Se errar, é só tentar de novo.',e:[]},
-mem:{t:'Memória',x:'Vire duas cartas por vez. Cada par tem um desenho e a palavra em Esperanto para ele.',e:[]}};
+pair:{t:'Pares',x:'Arraste o dedo de uma palavra em Esperanto até a tradução dela. Se preferir, toque em uma e depois na outra. Se errar, é só tentar de novo.',e:[]},
+mem:{t:'Memória',x:'Vire duas cartas por vez. Cada par tem um desenho e a palavra em Esperanto para ele. As cartas certas saem da mesa.',e:[]}};
 $('ask').onclick=()=>{
   const k=cur.k,w=cur.w,rs=RULE[k]?[RULE[k]]:/phr|fill/.test(k)?[RULE.acc]:w.split('-').filter(p=>!R[p]).map(p=>piece(p,w));
   box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b])=>`<li><b lang="eo">${a}</b> = ${b}</li>`).join('')}</ul>`:''}</div>`).join('')}<button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`)};
