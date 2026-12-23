@@ -14,6 +14,8 @@
 <style>
 /* Paleta única e clara nos dois temas, de propósito. */
 :root{color-scheme:light;--bg:#d3f3c6;--g:#8fd685;--sky:#a5e2f7;--hill:#b6e59a;--card:#fffbe8;--ink:#17301f;--mut:#4c6353;--line:#d4e3d3;--btn:#1c5a35;--pink:#17301f;--trail:#b9743a;--soil:#8a5a38}
+/* --h: 1% da altura visível, já descontada a barra do navegador no celular */
+:root{--h:1vh}@supports(height:1svh){:root{--h:1svh}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
@@ -35,9 +37,10 @@ button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cur
 
 <style>
 #hB{position:absolute;top:10px;left:max(8px,50% - 300px);z-index:1}#home{position:relative;min-height:100%;background:var(--sky);display:grid;grid-template-rows:1fr auto}
-.hl{position:relative;height:clamp(170px,34vh,330px)}.hl svg{position:absolute;inset:0;width:100%;height:100%}
+.hl{position:relative;height:clamp(170px,calc(34*var(--h)),330px)}.hl svg{position:absolute;inset:0;width:100%;height:100%}
 .hero{width:min(400px,100% - 40px);margin:auto;padding:36px 0 10px;display:grid;gap:14px}
 .hero h1{font-size:84px;font-weight:800;line-height:.9;text-align:center}.hero>p{font-size:21px;text-align:center;margin-bottom:10px}
+.hero:has(form){padding:14px 0 10px;gap:8px}.hero:has(form) h1{font-size:44px;line-height:1}.hero:has(form)>p{display:none}.hero:has(form) form{gap:8px;padding:16px 20px}.hero:has(form) input:not([type=checkbox]){padding:8px 14px}.hero:has(form) #hv{gap:4px!important}
 .hero .soft{border-color:transparent}#hv>.go,#hv>.soft{width:200px}#dlgB .go,#dlgB .soft{min-width:210px}
 .hero form{display:grid;gap:10px;background:var(--card);border-radius:26px;padding:20px}.hero label{font-weight:700;display:grid;gap:3px}
 .hero input{font:16px/1.4 "Atkinson Hyperlegible",sans-serif;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:100%}
@@ -63,7 +66,7 @@ body.out>main{display:none!important}
 #scene{position:relative;background:var(--sky);padding-bottom:14px}#scene>svg{position:absolute;inset:auto 0 -2px;width:100%;height:66%}#scene .wrap{position:relative}#scene::after{content:"";position:absolute;inset:auto 0 -3px;height:6px;background:var(--g)}
 #scene>svg.air{inset:98px 0 auto;height:24%}
 .head h1{font-size:44px;font-weight:800;line-height:1}
-#plots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;padding-top:clamp(56px,13vh,130px)}
+#plots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;padding-top:clamp(56px,calc(13*var(--h)),130px)}
 #plots::before{content:"";position:absolute;inset:auto -8px 44px;height:58px;border-radius:26px;background:var(--soil);}
 .plot{position:relative;display:grid;justify-items:center;gap:4px}.plot>svg{width:100%;overflow:visible;display:block}
 .plot b{background:#fff0c2;border-radius:99px;padding:3px 13px;font-size:17px;margin-top:8px;min-height:32px;display:grid;place-items:center}
@@ -71,12 +74,12 @@ body.out>main{display:none!important}
 .plot.now b{background:var(--btn);color:#fffbe8}.tip{position:absolute;z-index:2;top:22px;left:0;background:#fffbe8;border-radius:12px;padding:5px 11px;font:700 15px/1.3 "Atkinson Hyperlegible",sans-serif;white-space:nowrap}.tip::after{content:"";position:absolute;left:38px;bottom:-7px;border:8px solid transparent;border-top-color:#fffbe8;border-bottom:0}.now .seed{animation:hop 1.4s infinite}@keyframes hop{50%{transform:translateY(-8px)}}
 .sway{transform-origin:50px 118px;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 .main:has(#gate[hidden]):has(#bGo[hidden]){display:none}.main{padding:12px 0 6px;display:grid;gap:10px;text-align:center}#bT{font-size:15px;line-height:1.2;margin:3px 0 5px}#rule1{font-size:16px;margin:0 0 4px}
-.ar{width:44px;height:44px;display:grid;place-items:center;flex:none}.ar svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}#pv,#nx{position:absolute;z-index:1;top:calc(clamp(80px,25vh,230px) - 134px)}#pv{left:-10px}#nx{right:-10px}.head .ar{margin-left:-10px}
+.ar{width:44px;height:44px;display:grid;place-items:center;flex:none}.ar svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}#pv,#nx{position:absolute;z-index:1;top:calc(clamp(80px,calc(25*var(--h)),230px) - 134px)}#pv{left:-10px}#nx{right:-10px}.head .ar{margin-left:-10px}
 .steps{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:130px}.steps i{height:5px;border-radius:3px;background:#ffffff80}.steps .on{background:#1f7a33}.steps .cur{background:#ffd23f}
 #games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:8px 0 28px}
 .game{background:var(--c);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:46% 1fr;align-items:center;text-align:center;min-height:76px}
 .game>svg{width:100%;height:100%;min-height:76px;display:block;background:var(--d)}.game b{display:block;font-size:clamp(15px,4.700vw,20px);line-height:1.1;padding:0 3px}.game small{display:block;font:400 14px/1.2 "Atkinson Hyperlegible",sans-serif;padding:2px 4px 0}
-.sd{width:14px!important;height:17px!important;min-height:0!important;display:inline-block!important;background:none!important;vertical-align:-3px}.game:disabled{cursor:default}.game:disabled>svg{filter:grayscale(1);opacity:.5}.game:disabled{background:#c5dfb9;}
+.nb{white-space:nowrap}p,h2,h3{text-wrap:balance}.sd{width:14px!important;height:17px!important;min-height:0!important;display:inline-block!important;background:none!important;vertical-align:-3px}.game:disabled{cursor:default}.game:disabled>svg{filter:grayscale(1);opacity:.5}.game:disabled{background:#c5dfb9;}
 </style>
 <main id="menu" hidden><div id="scene">
   <svg class="air" viewBox="0 0 400 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="316" cy="48" r="32" fill="#ffd23f"/><path d="M44 74q8-24 32-18 14-20 36-5 24-3 24 23z" fill="#fff"/></svg>
@@ -88,7 +91,7 @@ body.out>main{display:none!important}
 
 <style>
 #map:not([hidden]){display:flex;flex-direction:column}#map .top{background:var(--sky)}
-#mapA{background:var(--sky);overflow:hidden}#mapA svg{display:block;width:100%;height:min(66vh,620px);overflow:visible}
+#mapA{background:var(--sky);overflow:hidden}#mapA svg{display:block;width:100%;height:min(calc(60*var(--h)),620px);overflow:visible}
 #mapF{padding:16px 0 26px;display:grid;gap:12px;text-align:center}.mcard{justify-self:center;width:min(100%,330px);display:grid;grid-template-columns:52px 1fr 40px;gap:14px;align-items:center;text-align:left;background:var(--card);border-radius:24px;padding:12px 14px}.mcard:active{opacity:.85}.mi{width:52px;height:52px;border-radius:50%;background:#8a5a38;display:grid;place-items:center}.mi svg{width:34px;height:34px}.mt b{display:block;font-size:19px;line-height:1.15}.mt small{display:block;font:400 15px/1.35 "Atkinson Hyperlegible",sans-serif;color:var(--mut)}.mg{width:40px;height:40px;border-radius:50%;background:var(--btn);display:grid;place-items:center}.mg svg{width:20px;height:20px;fill:none;stroke:#fffbe8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #pl{transform:translate(210px,34px);animation:fly var(--d,26s) linear 1.5s infinite both}.prop{transform-box:fill-box;transform-origin:center;animation:prop .16s linear infinite alternate}@keyframes prop{to{transform:scaleY(.25)}}@keyframes fly{0%{transform:translate(var(--a),38px)}25%{transform:translate(calc(var(--a) + (var(--b) - var(--a))*.42),30px)}60%,100%{transform:translate(var(--b),36px)}}#mt{cursor:grab;touch-action:none}.pf{fill:#e6f0cf;animation:pf .9s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pf{from{opacity:.95}to{opacity:0;transform:translateY(-7px) scale(1.9)}}#mt:active{cursor:grabbing}#nt{cursor:pointer}#mt:focus-visible,#nt:focus-visible{outline:3px solid var(--pink)}
 #dlg.pap{background:none;padding:0;border-radius:0;overflow:visible;width:min(370px,calc(100vw - 32px))}.pap #dlgB{display:block;position:relative}#dlgB>.sheet{position:absolute;inset:0;width:100%;height:100%;margin:0}
@@ -114,9 +117,9 @@ body.out>main{display:none!important}
 
 <style>
 #lesson{position:fixed;inset:0;background:var(--g);z-index:10;overflow:auto;display:flex;flex-direction:column}
-#top{background:var(--sky)}#ctl{position:sticky;top:0;z-index:3;background:var(--sky)}@media(max-height:640px){#art{height:20vh!important}#art.sm{height:12vh!important}}.lt{display:flex;gap:12px;align-items:center;padding:12px 0}#art{position:relative;height:clamp(140px,29vh,270px)}#art.sm{height:clamp(84px,15vh,130px)}#art svg{position:absolute;inset:0;width:100%;height:100%}.pop{animation:pop .45s;transform-box:fill-box;transform-origin:center}@keyframes pop{from{transform:scale(.5)}65%{transform:scale(1.12)}}.lt #quit{font-size:28px;line-height:1}
+#top{background:var(--sky)}#ctl{position:sticky;top:0;z-index:3;background:var(--sky)}@media(max-height:640px){#art{height:calc(20*var(--h))!important}#art.sm{height:calc(12*var(--h))!important}}.lt{display:flex;gap:12px;align-items:center;padding:12px 0}#art{position:relative;height:clamp(140px,calc(29*var(--h)),270px)}#art.sm{height:clamp(84px,calc(15*var(--h)),130px)}#art svg{position:absolute;inset:0;width:100%;height:100%}.pop{animation:pop .45s;transform-box:fill-box;transform-origin:center}@keyframes pop{from{transform:scale(.5)}65%{transform:scale(1.12)}}.lt #quit{font-size:28px;line-height:1}
 .bar{flex:1;height:14px;border-radius:9px;background:#ffffff8c;overflow:hidden}.bar b{display:block;height:100%;background:#1f7a33;border-radius:9px;transition:width .4s}
-#q{flex:1;padding:clamp(10px,3vh,30px) 0 24px;display:flex;flex-direction:column;gap:18px;text-align:center}
+#q{flex:none;margin:0 auto;padding:clamp(10px,calc(2.500*var(--h)),26px) 0 6px;display:flex;flex-direction:column;gap:14px;text-align:center}
 #q .w{font-size:clamp(36px,11vw,50px);line-height:1.1;overflow-wrap:anywhere}
 #q .tr{font-size:24px}
 .opts{display:grid;gap:12px;width:min(100%,320px);margin:0 auto}.opt{background:#fff;border-radius:18px;padding:12px;font-size:20px;min-height:58px;border:3px solid transparent}
@@ -126,8 +129,9 @@ body.out>main{display:none!important}
 .tile{background:#fff;border-radius:16px;padding:8px 16px;font-size:26px;line-height:1.1;min-width:66px}.tile small{display:block;font:400 15px/1.25 "Atkinson Hyperlegible",sans-serif}.tile:disabled{opacity:.2}
 .sent{font:700 27px/1.25 "Semo Titulo","Baloo 2",sans-serif}.gl{font-size:16px;line-height:1.5}.gl span{white-space:nowrap}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.two .opt{font-size:18px;line-height:1.2;padding:8px;min-height:66px}
-#foot{position:sticky;bottom:0;background:#d9f7a8;padding:16px 0 calc(18px + env(safe-area-inset-bottom,0px))}#foot.bad{background:#ffe0c4}#foot .wrap{display:grid;gap:10px}#fb b{white-space:nowrap}#foot h3{font-size:23px;line-height:1.2}#foot .lnk{justify-self:start}
-.memo{display:grid;gap:10px}.mc{aspect-ratio:1/1.080;max-height:15vh;width:100%;border-radius:16px;background:#1f7a33;padding:4px;display:grid;place-items:center;overflow:hidden}.mc svg{width:78%;height:auto;max-height:12vh}.mc.up{background:var(--card)}.mc.ok{background:#e9ffdf;outline:3px solid #1f7a33}.mc b{font-size:clamp(12px,3.900vw,21px);line-height:1.1}
+/* o botão vem logo depois do conteúdo e só gruda embaixo quando o conteúdo não cabe */
+#foot{position:sticky;bottom:0;background:var(--g);padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px))}#foot .wrap{display:grid;gap:10px}#foot.fd .wrap{background:#d9f7a8;border-radius:22px;padding:14px 18px 16px}#foot.bad .wrap{background:#ffe0c4}#fb:empty{display:none}#fb b{white-space:nowrap}#foot h3{font-size:23px;line-height:1.2}#foot .lnk{justify-self:start}
+.memo{display:grid;gap:10px}.mc{aspect-ratio:1/1.080;max-height:calc(15*var(--h));width:100%;border-radius:16px;background:#1f7a33;padding:4px;display:grid;place-items:center;overflow:hidden}.mc svg{width:78%;height:auto;max-height:calc(12*var(--h))}.mc.up{background:var(--card)}.mc.ok{background:#e9ffdf;outline:3px solid #1f7a33}.mc b{font-size:clamp(12px,3.900vw,21px);line-height:1.1}
 .pan{position:relative;height:190px;margin:-24px -24px 0;background:var(--sky);overflow:hidden}.pan svg{position:absolute;inset:0;width:100%;height:100%}
 dialog:focus{outline:none}.cx{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center}#dlgB>.cx svg,.cx svg{width:20px;height:20px;margin:0;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}.dg{color:#a8321a}dialog{border:0;border-radius:28px;background:var(--card);color:var(--ink);width:min(420px,calc(100vw - 32px));padding:24px;max-height:calc(100dvh - 32px);overflow:auto}dialog::backdrop{background:#17301f99}
 .col{display:grid;gap:14px}#dlgB>svg{width:130px;height:150px;margin:auto}
@@ -391,6 +395,8 @@ $('dlg').addEventListener('close',()=>{$('dlg').classList.remove('pap');$('dlgB'
 /* [jogo, nome, cores, sementes que rende] */
 const MENU=[['pair','Pares','#7cc8fa','#4fa9e6',1],['build','Montar','#ffa3c0','#ff85ab',3],['mem','Memória','#ffd84d','#f3b61f',2],['phr','Frases','#c9b5fb','#a98cf0',4]],WEIGHT={cult:5};MENU.forEach(m=>WEIGHT[m[0]]=m[4]);
 const SEED='<svg class="sd" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1q9 8 6 16-6 7-12 0Q1 9 10 1Z" fill="#c98235"/></svg>';
+/* número e semente nunca se separam na quebra de linha */
+const sds=n=>`<span class="nb">${n}&nbsp;${SEED}</span>`;
 const LOCK='<svg viewBox="0 0 20 22"><path d="M5.500 10V6.500a4.500 4.500 0 0 1 9 0V10" fill="none" stroke="#bfa678" stroke-width="2.600"/><rect x="3" y="9.500" width="14" height="11" rx="3" fill="#bfa678"/></svg>';
 function screen(id){for(const k of['menu','map','cert'])$(k).hidden=k!==id;scrollTo(0,0)}
 function menu(){bed=curBed();home()}
@@ -401,13 +407,13 @@ function home(){
   $('pv').hidden=bed===0;$('nx').hidden=bed>=cur;
   const g=$('bGo'),lock=bed===cur&&gated(),miss=COST-(S.s||0),last=opened()>9;
   $('gate').hidden=!lock||miss<=0;$('rule1').hidden=lock;g.hidden=bed!==cur||(lock?miss>0:!!n);
-  if(lock)$('gate').innerHTML=`<b>Pratique e junte mais ${miss} ${SEED} para abrir este canteiro.</b>`;
-  if(lock){g.innerHTML=`Abrir canteiro: ${COST} ${SEED}`;g.onclick=()=>{if(!full(cur-1)||S.s<COST)return;S.s-=COST;S.b=opened()+1;save();home()}}
+  if(lock)$('gate').innerHTML=`<b>Pratique e junte mais ${sds(miss)} para abrir este canteiro.</b>`;
+  if(lock){g.innerHTML=`Abrir canteiro: ${sds(COST)}`;g.onclick=()=>{if(!full(cur-1)||S.s<COST)return;S.s-=COST;S.b=opened()+1;save();home()}}
   else{g.textContent='Meu certificado';g.onclick=openCert}
   /* as sementes servem para abrir canteiros; com todos abertos, saem da tela */
-  $('pts').hidden=last;$('pts').innerHTML=`${S.s||0} ${SEED}`;$('pts').setAttribute('aria-label',`${S.s||0} sementes`);
-  const kn=known().length;$('rule1').innerHTML=last?`Com as ${kn} palavras que você já aprendeu.`:`4 plantas e ${COST} ${SEED} abrem o próximo canteiro.`;
-  $('games').innerHTML=MENU.map(([k,t,c,x,v])=>`<button class="game" data-k="${k}" style="--c:${c};--d:${x}">${GI[k]}<span><b>${t}</b>${last?'':`<small>+${v} ${SEED}</small>`}</span></button>`).join('');
+  $('pts').hidden=last;$('pts').innerHTML=sds(S.s||0);$('pts').setAttribute('aria-label',`${S.s||0} sementes`);
+  const kn=known().length;$('rule1').innerHTML=last?`Com as ${kn} palavras que você já aprendeu.`:`4 plantas e ${sds(COST)} abrem o próximo canteiro.`;
+  $('games').innerHTML=MENU.map(([k,t,c,x,v])=>`<button class="game" data-k="${k}" style="--c:${c};--d:${x}">${GI[k]}<span><b>${t}</b>${last?'':`<small>${sds('+'+v)}</small>`}</span></button>`).join('');
   screen('menu')}
 $('pv').onclick=()=>{if(bed>0){bed--;home()}};$('nx').onclick=()=>{if(bed<curBed()){bed++;home()}};
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)play(b.dataset.k)};
@@ -542,10 +548,11 @@ async function drawCert(){
   t('Certificado',391,'800',96,P,'#fff');
   t('Com alegria, certificamos que',492,'400',34,B);
   t(name,584,'800',84,P,'#b8124f');
-  t(`cultivou os dez canteiros do Semo e aprendeu ${known().length} palavras`,654,'400',34,B);
-  t('no percurso de introdução ao Esperanto,',700,'400',34,B);
   const [y,m,d]=(S.f||ymd()).split('-');
-  t(`com conclusão em ${+d===1?'1º':+d} de ${['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][m-1]} de ${y}.`,746,'400',34,B);
+  /* duas linhas de largura parecida, no mesmo corpo */
+  const l1=`cultivou os dez canteiros do Semo e aprendeu ${known().length} palavras no percurso`,l2=`de introdução ao Esperanto, com conclusão em ${+d===1?'1º':+d} de ${['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][m-1]} de ${y}.`;
+  let z=34;for(;z>26;z--){x.font=`400 ${z}px ${B}`;if(Math.max(x.measureText(l1).width,x.measureText(l2).width)<=1060)break}
+  t(l1,662,'400',z,B,undefined,1200);t(l2,710,'400',z,B,undefined,1200);
   t('José Querino de Macêdo Neto',990,'700',36,P);
   t('Fundador do Semo',1029,'400',28,B);
   c.toBlob(b=>{if(me!==turn||!b)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('cI').src=url;$('cI').alt=`Certificado de ${name}`;$('cD').disabled=false},'image/png')}
@@ -587,7 +594,7 @@ function step(){
   cur=Q[0];$('pb').style.width=(total-Q.length)/total*100+'%';if(!cur)return finish();
   st={};ans=0;$('foot').className='';$('fb').innerHTML='';$('foot').hidden=cur.k!=='meet';art();K[cur.k]();$('lesson').scrollTop=0}
 function result(ok,t,right=''){
-  ans=ok?1:-1;$('foot').hidden=false;$('foot').className=ok?'':'bad';
+  ans=ok?1:-1;$('foot').hidden=false;$('foot').className=ok?'fd':'fd bad';
   $('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}</h3>${!ok&&cur.k==='build'?`<p>A resposta é <b>${right}</b>.</p>`:''}<p>${t}</p>`;
   if(/mean|rev/.test(cur.k))art(ok);if(ok&&cur.w&&game==='cult')learn(cur.w);if(!ok)miss++;
   if(game!=='cult')for(const x of cur.k==='mem'?st.rs:cur.ws||[cur.w||cur.r+cur.k+(cur.sub||0)])seen(x,ok?1:-2);$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
@@ -647,7 +654,7 @@ function finish(){
     after=()=>now?openMap(i):menu()}
   else if(!miss)h+='<p>Você acertou tudo.</p>';
   if(full(9)&&!S.f){S.f=ymd();save()}
-  if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?`${m} ${SEED}`:''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">+${WEIGHT[g]} ${SEED}</p>${need?`<p>Para abrir o próximo canteiro: ${need}.</p>`:''}`}
+  if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+WEIGHT[g])}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
   $('lesson').hidden=true;document.body.style.overflow='';if(g==='cult')home();else menu();
   box(`${h}<button class="go" data-x>Continuar</button>${g==='cult'?'':'<button class="soft" id="ag">Jogar de novo</button>'}`);
   $('dlgB').style.textAlign='center';if($('ag'))$('ag').onclick=()=>{$('dlg').close();play(g)}}
@@ -672,7 +679,7 @@ async function leave(){const u=U;if(busy)await busy;if(A[u]?.d)await sync();if(A
 let view='';
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const EYE='<button type="button" id="sP" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>',LB={up:'Criar conta',in:'Entrar',re:'Enviar link',nw:'Guardar senha',ok:'Continuar'},
-AGE='<label>Data de nascimento<input id="fB" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10" aria-describedby="fBh"></label><p class="mut" id="fBh" style="font-size:14px">Só para conferir se você tem 18 anos. Não guardamos a data.</p><div class="ck"><input type="checkbox" id="fT"><label for="fT">Aceito os <a href="termos.html" target="_blank">Termos</a> e li a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label></div>';
+AGE='<label>Data de nascimento<input id="fB" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10" aria-describedby="fBh"></label><p class="mut" id="fBh" style="font-size:14px">Só para conferir a idade. Não é guardada.</p><div class="ck"><input type="checkbox" id="fT"><label for="fT">Aceito os <a href="termos.html" target="_blank">Termos</a> e li a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label></div>';
 /* devolve o que falta para aceitar o cadastro, ou nada. A data não sai do aparelho */
 const YOUNG='Para criar a conta é preciso ter 18 anos ou mais. Você pode jogar na conta de um responsável.';
 function ageErr(){const m=/^(\d\d)\/(\d\d)\/(\d{4})$/.exec($('fB').value.trim());if(!m)return 'Escreva a data de nascimento no formato dd/mm/aaaa.';const [,d,mo,y]=m.map(Number),b=new Date(y,mo-1,d),n=new Date;
