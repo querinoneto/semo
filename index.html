@@ -50,7 +50,7 @@ button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cur
 .hero input{font:500 16px/1.4 "Baloo 2",sans-serif;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:100%}
 .pw{position:relative;display:block}.pw input{padding-right:52px}#sP{position:absolute;right:2px;top:2px;width:46px;height:44px;display:grid;place-items:center}#sP svg{width:24px;height:24px;fill:none;stroke:var(--mut);stroke-width:2}#sP[aria-pressed=true] svg{stroke:var(--btn);stroke-width:2.800}.lnk{text-decoration:underline;font-size:16px}#er,#mE{color:#a8321a;font-weight:700}#er:empty,#mE:empty{display:none}
 #gB{display:grid;justify-content:center;min-height:44px}#gB[hidden]{display:none}.or{text-align:center;font-size:15px;color:var(--mut)}
-.leg{display:flex;justify-content:center;gap:22px;font-size:15px}.leg a{color:inherit;display:grid;place-items:center;min-height:44px}
+.leg{display:flex;justify-content:center;gap:22px;font-size:14px}.leg a{color:var(--mut);text-decoration:none;display:grid;place-items:center;min-height:44px}
 .hero .ck{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.4}.hero .ck input[type=checkbox]{width:24px;height:24px;margin:0;padding:0;accent-color:var(--btn)}.hero .ck label{display:block;font-weight:500}.ck a{color:inherit}
 body.out>main{display:none!important}
 </style>
@@ -127,9 +127,10 @@ body.out>main{display:none!important}
 #aL .bar i{display:block;height:100%;background:#1f7a33;border-radius:9px}#aL .bar{height:10px;margin:6px 0 4px;background:var(--line);flex:none}
 @media(min-width:900px){#adm .wrap{width:min(1100px,100% - 80px)}#aL{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}#aQ{max-width:460px}}
 </style>
+<dialog id="ler" aria-labelledby="lT"><div class="lh"><button class="ar" id="lB" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="lT"></h2></div><div id="lC"></div></dialog>
 <main id="adm" hidden>
   <div class="top"><div class="wrap head"><button class="ar" id="aB" aria-label="Voltar ao jardim"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Área do admin</h2></div></div>
-  <div class="wrap"><div class="abas" role="tablist"><button role="tab" id="abC" aria-controls="aL">Contas</button><button role="tab" id="abR" aria-controls="aL">Relatos</button></div><p class="w" id="aN" role="status"></p><input id="aQ" type="search" placeholder="Buscar nome ou e-mail" aria-label="Buscar nome ou e-mail" hidden><ul id="aL"></ul></div>
+  <div class="wrap"><div class="abas" role="tablist"><button role="tab" id="abP" aria-controls="aP1">Painel</button><button role="tab" id="abC" aria-controls="aL">Contas</button><button role="tab" id="abR" aria-controls="aL">Relatos</button></div><div id="aP1"></div><p class="w" id="aN" role="status"></p><input id="aQ" type="search" placeholder="Buscar nome ou e-mail" aria-label="Buscar nome ou e-mail" hidden><ul id="aL"></ul></div>
 </main>
 
 <style>
@@ -261,6 +262,14 @@ html.fixo{overflow:hidden}
 @media(max-width:899.980px) and (min-height:661px){.achou.gr{gap:9px}.achou.gr div{flex-direction:column;justify-content:center;gap:1px;text-align:center;border-radius:16px;padding:5px 6px}.achou.gr svg{width:auto;height:clamp(34px,calc((100*var(--h) - 436px)/3 - 47px),96px);aspect-ratio:1}.achou.gr b{font-size:19px}.achou.gr small{font-size:15px}}
 @media(max-width:899.980px){#map{position:relative}#mapA{margin-top:-1px}#mapA svg{height:auto}#mapF{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 14px);margin:0 auto;padding:0}.mcard{width:min(100%,420px)}}
 @media(max-width:359px){.plot.sede b{padding:3px 7px;gap:3px}.sede .pg{width:12px!important;height:15px!important}}@media(min-width:900px){#agua{margin:0 0 16px 18px}.sede .tip{top:44px}}
+.bts{display:grid;gap:10px}#dlgB .bts>*{width:260px;padding-left:12px;padding-right:12px}.soft.dg{border-color:#a8321a66}.soft.dg:hover{background:#ffe0d6}
+#ler{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;padding:0;background:#fffdf4}.lh{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;background:var(--sky);padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px 8px}.lh h2{font-size:22px}#lC{width:min(600px,100% - 40px);margin:auto;padding:16px 0 40px;font-size:15px;line-height:1.6;overflow-wrap:break-word}#lC h2{font-size:17px;margin:24px 0 5px;color:var(--btn);text-align:left}#lC p{margin:0 0 10px;text-wrap:wrap}#lC .n{font-weight:700}#lC a{color:var(--btn);text-underline-offset:3px}#lC .c{display:none}#lC ul,#lC ol{margin:0 0 10px;padding-left:20px}
+.abas button{padding:8px 16px}#aP1:not([hidden]){display:grid;gap:14px;padding-top:18px}.nms{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nm{border-radius:20px;padding:12px;display:flex;align-items:center;gap:8px;min-width:0}.nm svg{width:44px;height:44px;flex:none}.nm div{display:grid;min-width:0}.nm b{font-size:32px;line-height:1;font-weight:800}.nm span{font-weight:700;font-size:15px;line-height:1.15}.nm small{font-size:13px;line-height:1.2;margin-top:3px}
+.bl{background:var(--card);border-radius:22px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}.bl h3{font-size:19px;line-height:1.2;margin:0}.lt1{font-weight:700;color:var(--btn);margin:0;font-size:16px}.w1{margin:0;color:var(--mut);font-size:16px}
+.cs{display:flex;height:138px;border-radius:0}.cs button{flex:1;min-width:0;padding:0 2px;display:grid;grid-template-rows:1fr 22px;border-radius:0}.tr1{display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--soil)}.tr1 i{display:block;width:100%;max-width:26px;background:#5fb56a;border-radius:6px 6px 0 0}.cs .on i{background:var(--btn)}.cs small{font-size:12px;line-height:22px;color:var(--mut);white-space:nowrap;justify-self:center}.cs .on small{color:var(--ink);font-weight:700}
+.ls{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ls li{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:16px;line-height:1.25}.ls .tk{grid-column:1/-1;height:12px;border-radius:9px;background:var(--line);overflow:hidden}.ls .tk i{display:block;height:100%;background:#1f7a33;border-radius:9px}
+#aL li.ct{grid-template-columns:62px 1fr;gap:12px;align-items:center}.av{align-self:stretch;background:var(--sky);border-radius:16px;display:grid;place-items:end center;overflow:hidden;padding:4px 0}.av svg{width:58px;height:90px;display:block}.cx1{display:grid;gap:2px;min-width:0}#aL .em{font-size:15px;color:var(--mut)}
+@media(min-width:900px){#ler{width:min(780px,100vw - 80px);height:min(100dvh - 60px,900px);margin:auto;border-radius:28px}.nms{grid-template-columns:repeat(4,1fr);grid-column:1/-1;gap:18px}#aP1:not([hidden]){grid-template-columns:1fr 1fr;gap:18px}.nm{padding:18px}.nm svg{width:64px;height:64px}.nm b{font-size:42px}.nm span{font-size:18px}.nm small{font-size:15px}.bl{padding:20px 24px}.bl h3{font-size:22px}.cs{height:170px}#aP1>:last-child{grid-column:1/-1}}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -742,7 +751,7 @@ const join=(a,b)=>{a={...fresh(),...a};b={...fresh(),...b};if((a.r||0)!==(b.r||0
   for(const k in a.p)o.p[k]={l:Math.max(a.p[k].l||0,b.p[k]?.l||0)};for(const k in a.v||{})o.v[k]=Math.max(a.v[k],b.v?.[k]??-9);
   if(a.b||b.b){o.b=Math.max(a.b||1,b.b||1);o.s=Math.max(0,Math.max(won(a),won(b))-COST*(o.b-1))}else o.s=Math.max(a.s||0,b.s||0);
   const f=[a.f,b.f].filter(Boolean).sort()[0];if(f)o.f=f;if(a.u||b.u)o.u=Math.max(a.u||0,b.u||0);
-  for(const c of['m','g'])if(a[c]||b[c]){o[c]={...b[c]};for(const k in a[c])o[c][k]=Math.max(a[c][k],b[c]?.[k]||0)}return o};
+  for(const c of['m','g','j'])if(a[c]||b[c]){o[c]={...b[c]};for(const k in a[c])o[c][k]=Math.max(a[c][k],b[c]?.[k]||0)}return o};
 /* depois de uma semana sem jogar, uma planta de cada canteiro já cultivado murcha, escolhida ao acaso.
    u: última atividade; m: quando murchou; g: quando foi regada. Só se confere depois de baixar o progresso,
    para não murchar o jardim de quem andou jogando em outro aparelho */
@@ -803,13 +812,13 @@ function home(){
 const irAgua=()=>{const sc=secas();if(!sc.length)return;const v=[...Array(10)].map((_,i)=>(bed+1+i)%10).find(i=>BEDS[i].some(r=>sc.includes(r)));if(v===bed)play('cult',sc.find(r=>BEDS[bed].includes(r)));else{bed=v;home()}};
 $('agua').onclick=irAgua;
 function avisar(){const n=secas().length;if(!n||!$('lesson').hidden||$('menu').hidden||$('dlg').open)return;
-  box(`<div class="adeus">${SECA}</div><h2>${n>1?'Suas plantas estão':'Sua planta está'} com sede</h2><p>Você ficou mais de uma semana sem jogar, e ${n>1?n+' plantas murcharam':'uma planta murchou'}. ${n>1?'Cada rega é uma revisão':'Regar é fazer uma revisão'}${opened()<10?` e rende ${sds('+1')}`:''}.</p><button class="go" id="vS">${n>1?'Ver as plantas':'Ver a planta'}</button><button class="soft" data-x>Agora não</button>`);$('dlgB').style.textAlign='center';
+  box(`<div class="adeus">${SECA}</div><h2>${n>1?'Suas plantas estão':'Sua planta está'} com sede</h2><p>Você ficou mais de uma semana sem jogar, e ${n>1?n+' plantas murcharam':'uma planta murchou'}. ${n>1?'Regue cada uma':'Regue-a'} para relembrar as tarefas.</p><button class="go" id="vS">${n>1?'Ver as plantas':'Ver a planta'}</button><button class="soft" data-x>Agora não</button>`);$('dlgB').style.textAlign='center';
   $('vS').onclick=()=>{$('dlg').close();const i=BEDS.findIndex(b=>b.some(r=>isDone(r)&&seca(r)));if(i>=0){bed=i;home()}}}
 $('pv').onclick=()=>{if(bed>0){bed--;home()}};$('nx').onclick=()=>{if(bed<curBed()){bed++;home()}};
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)play(b.dataset.k)};
 $('plots').onclick=e=>{const b=e.target.closest('.plot');if(b)play('cult',b.dataset.r)};
 $('menuBtn').onclick=()=>{const n=IDS.flatMap(W).filter(w=>S.w[w]).length;
-  box(`<h2 id="mN"></h2><p>${n===1?'1 palavra aprendida':n+' palavras aprendidas'}</p><button class="go" id="mG" ${ADM?'':'hidden'}>Área do admin</button><button class="soft" id="mO">Sair da conta</button><button class="lnk" id="mA"></button><button class="lnk" id="mP">Reportar um problema</button><button class="lnk dg" id="mR">Apagar meu progresso</button><button class="lnk dg" id="mD">Apagar minha conta</button><p id="mE" role="alert"></p><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  box(`<h2 id="mN"></h2><p>${n===1?'1 palavra aprendida':n+' palavras aprendidas'}</p><div class="bts"><button class="go" id="mG" ${ADM?'':'hidden'}>Área do admin</button><button class="soft" id="mO">Sair da conta</button><button class="soft" id="mA"></button><button class="soft" id="mP">Reportar um problema</button><button class="soft dg" id="mR">Apagar meu progresso</button><button class="soft dg" id="mD">Apagar minha conta</button></div><p id="mE" role="alert"></p><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
   $('mN').textContent=A[U]?.n||'';const lA=()=>$('mA').textContent=calm()?'Ligar animações':'Desligar animações';lA();$('mA').onclick=()=>{put('semoC',calm()?0:1);document.documentElement.classList.toggle('calm');lA()};$('mO').onclick=async e=>{e.target.disabled=true;await leave();$('dlg').close()};
   $('mG').onclick=()=>{$('dlg').close();admin()};$('mP').onclick=()=>reportar(`Jardim, canteiro ${bed+1}`);
   $('mR').onclick=()=>{box(`<h2>Apagar meu progresso</h2><p>Suas plantas, palavras e sementes serão apagadas. A conta continua.</p><button class="go dgb" id="rS">Apagar progresso</button><button class="soft" data-x>Cancelar</button>`);
@@ -1101,14 +1110,14 @@ mem(){const P=cur.ws,n=P.length,C=mix(P.flatMap(w=>[[w,0],[w,1]])),cols=WIDE.mat
 const MW={esper:'esper-ant-o'};
 const BACK=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V18" stroke="#c9f2bd" stroke-width="3.500" stroke-linecap="round"/><path d="M20 25Q8 26 7 13q13-1 13 12ZM20 19q1-13 14-13 0 13-14 13Z" fill="#c9f2bd"/></svg>`;
 function finish(){
-  let h='<h2>Muito bem!</h2>';const g=game,pay=opened()<10,rev=g==='cult'&&isDone(gr),pt=rev?1:WEIGHT[g];/* planta já cultivada vale só um ponto de revisão */if(pay)S.s=(S.s||0)+pt;save();
+  let h='<h2>Muito bem!</h2>';let rega=0;const g=game,pay=opened()<10,rev=g==='cult'&&isDone(gr),pt=rev?1:WEIGHT[g];/* planta já cultivada vale só um ponto de revisão */if(pay)S.s=(S.s||0)+pt;(S.j??={})[g]=(S.j[g]||0)+1;save();
   if(g==='cult'){
-    const i=BEDS.findIndex(b=>b.includes(gr)),was=full(i);S.p[gr]={l:(S.p[gr]?.l||0)+1};const rega=seca(gr);if(rega)(S.g??={})[gr]=Date.now();save();const now=!was&&full(i);bed=i;
+    const i=BEDS.findIndex(b=>b.includes(gr)),was=full(i);S.p[gr]={l:(S.p[gr]?.l||0)+1};rega=seca(gr);if(rega)(S.g??={})[gr]=Date.now();save();const now=!was&&full(i);bed=i;
     h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(125 0) scale(1.500)">${grow(gr,W(gr).filter(w=>S.w[w]).length/W(gr).length,1)}</g>${rega?`<g transform="translate(262 34) scale(1.700)"><g class="rega">${DR['akv-um-i']}</g></g>`:''}`)}</div>${rega?'<h2>Planta regada!</h2>':h}`;
     after=()=>now?openMap(i):menu()}
   else if(!miss)h+='<p>Você acertou tudo.</p>';
   if(full(9)&&!S.f){S.f=ymd();save()}
-  if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
+  if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev&&!rega?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
   $('lesson').hidden=true;document.documentElement.style.overflow='';if(g==='cult')home();else menu();
   box(`${h}<button class="go" data-x>Continuar</button>${g==='cult'?'':'<button class="soft" id="ag">Jogar de novo</button>'}`);
   $('dlgB').style.textAlign='center';if($('ag'))$('ag').onclick=()=>{$('dlg').close();play(g)}}
@@ -1122,7 +1131,7 @@ pair:{t:'Pares',x:'Arraste o dedo de uma palavra em Esperanto até a tradução 
 mem:{t:'Memória',x:'Vire duas cartas por vez. Cada par tem um desenho e a palavra em Esperanto para ele. As cartas certas saem da mesa.',e:[]}};
 $('ask').onclick=()=>{
   const k=cur.k,w=cur.w,rs=RULE[k]?[RULE[k]]:/phr|fill/.test(k)?[RULE.acc]:w.split('-').filter(p=>!R[p]).map(p=>piece(p,w));
-  box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b])=>`<li><b lang="eo">${a}</b> = ${b}</li>`).join('')}</ul>`:''}</div>`).join('')}<button class="lnk" id="aP">Reportar um problema</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b])=>`<li><b lang="eo">${a}</b> = ${b}</li>`).join('')}</ul>`:''}</div>`).join('')}<button class="soft" id="aP">Reportar um problema</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
   $('aP').onclick=()=>reportar(onde())};
 /* onde a pessoa estava ao reportar: o tipo de exercício e a palavra ou frase */
 const onde=()=>{const c=cur||{},n={meet:'Palavra nova',mean:'O que significa',rev:'Como se diz',build:'Monte',phr:'O que a frase diz',fill:'Complete a frase',pair:'Pares',mem:'Memória'}[c.k]||'Jogo',x=c.w?`${flat(c.w)} (${mean(c.w)})`:c.r?`${cap(R[c.r][3].slice(0,3).join(' '))}n (${R[c.r][3][3]})`:c.ws?c.ws.map(flat).join(', '):'';return `${n}: ${x}`.slice(0,200)};
@@ -1138,25 +1147,51 @@ function enter(u){U=u;visto=0;put('semoU',u);S={...fresh(),...A[u].S};$('home').
   /* quem decide se a conta é de admin é o servidor */
   ADM=0;token().then(at=>api('/rest/v1/rpc/sou_admin',{b:{},at})).then(x=>{if(U===u)ADM=x===true;if(ADM&&$('mG'))$('mG').hidden=false}).catch(()=>{})}
 /* área do admin: os dados vêm do servidor, que só os entrega à conta autorizada, e não ficam guardados no aparelho */
+const at0=k=>I[k];
+const ABAS=['abP','abC','abR'];
 async function admin(){
-  const L=$('aL'),N=$('aN'),Q=$('aQ'),me=U,rpc=async(f,b={})=>api('/rest/v1/rpc/'+f,{b,at:await token()});L.replaceChildren();Q.value='';Q.hidden=true;$('abR').textContent='Relatos';for(const k of['abC','abR']){$(k).onclick=null;$(k).setAttribute('aria-selected',k==='abC')}N.textContent='Carregando…';screen('adm');
+  const L=$('aL'),N=$('aN'),Q=$('aQ'),G=$('aP1'),me=U,rpc=async(f,b={})=>api('/rest/v1/rpc/'+f,{b,at:await token()});L.replaceChildren();G.replaceChildren();Q.value='';Q.hidden=true;$('abR').textContent='Relatos';for(const k of ABAS){$(k).onclick=null;$(k).setAttribute('aria-selected',k==='abP')}N.hidden=false;N.textContent='Carregando…';screen('adm');
   let d,P;try{[d,P]=await Promise.all([rpc('admin_contas'),rpc('admin_relatos')])}catch(x){N.textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':'Não foi possível abrir os dados.';return}
   if(U!==me||!Array.isArray(d)||!Array.isArray(P))return;
-  const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e},dt=x=>x?new Date(x).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'',pl=(n,a,b)=>`${n} ${n===1?a:b}`;
-  const V=d.map(c=>{const e=c.estado||{},p=IDS.filter(r=>e.p?.[r]?.l),n=p.length,w=IDS.flatMap(W).filter(x=>e.w?.[x]).length,i=BEDS.findIndex(b=>!b.every(r=>p.includes(r))),li=document.createElement('li'),bar=el('div','','bar'),f=document.createElement('i');
-    f.style.width=n/IDS.length*100+'%';bar.append(f);
-    li.append(el('b',c.nome||'Sem nome'),el('span',c.email||''),bar,el('span',!c.concluida?'Cadastro não concluído':n===IDS.length?'Curso concluído':n||w?`Canteiro ${i+1} de 10`:'Ainda não começou','w'),
-      el('small',`${pl(n,'planta','plantas')} de ${IDS.length} · ${pl(w,'palavra','palavras')} · ${pl(+e.s||0,'semente','sementes')}`),
-      el('small',`Conta criada em ${dt(c.criada)}, com ${c.google?'Google':'e-mail e senha'}`),el('small',`Última atividade: ${dt(c.atividade)||'nenhuma'}`));
+  const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e},pl=(n,a,b)=>`${n} ${n===1?a:b}`,
+    dia=x=>new Date(x).toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}),br=x=>x.split('-').reverse().slice(0,2).join('/'),dt=x=>new Date(x).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}),
+    HJ=dia(Date.now()),atras=n=>dia(Date.now()-n*864e5),ha=x=>{if(!x)return 'nunca';const n=Math.round((new Date(HJ)-new Date(dia(x)))/864e5);return n<1?'hoje':n===1?'ontem':`há ${n} dias`};
+  /* resumo de cada conta */
+  const C=d.map(c=>{const e=c.estado||{},p=IDS.filter(r=>e.p?.[r]?.l),i=BEDS.findIndex(b=>!b.every(r=>p.includes(r)));
+    return {c,p,n:p.length,w:IDS.flatMap(W).filter(x=>e.w?.[x]).length,s:+e.s||0,j:e.j||{},bed:i<0?10:i,ini:p.length>0||Object.keys(e.w||{}).length>0,dias:new Set(Array.isArray(c.dias)?c.dias:[])}});
+  /* ---- painel */
+  const bloco=(t,...x)=>{const b=el('section','','bl');b.append(el('h3',t),...x);return b},
+   num=(n,t,s,cor,ic)=>{const b=el('div','','nm');b.style.background=cor;b.innerHTML=`<svg viewBox="0 0 40 40" aria-hidden="true">${ic}</svg>`;const x=el('div','');x.append(el('b',n),el('span',t));if(s)x.append(el('small',s));b.append(x);return b},
+   /* colunas por dia: tocar em uma mostra o dia e o número */
+   col=(v,rot,ler,ini)=>{const m=Math.max(1,...v),x=el('div','','col1'),o=el('p','','lt1'),g=el('div','','cs');o.setAttribute('role','status');
+     const mostra=k=>{o.textContent=ler(k);[...g.children].forEach((b,i)=>b.classList.toggle('on',i===k))};
+     v.forEach((n,k)=>{const b=el('button','');b.setAttribute('aria-label',ler(k));const h=el('i','');h.style.height=n?Math.max(6,n/m*100)+'%':'0';const t=el('span','','tr1');t.append(h);b.append(t,el('small',rot(k)));b.onclick=b.onfocus=b.onpointerenter=()=>mostra(k);g.append(b)});
+     x.append(o,g);mostra(ini);return x},
+   lin=(L,tot)=>{const u=el('ul','','ls'),m=Math.max(1,tot||0,...L.map(x=>x[1]));for(const[t,n,x,ic]of L){const l=document.createElement('li'),h=el('i',''),k=el('span','','tk');h.style.width=n/m*100+'%';k.append(h);const a=el('span',t,'nt');if(ic){a.insertAdjacentHTML('afterbegin',ic)}l.append(a,el('b',x||String(n)),k);u.append(l)}return u};
+  const T=C.length,em=n=>{const a=atras(n-1);return C.filter(x=>[...x.dias].some(y=>y>=a)).length},novas=C.filter(x=>dia(x.c.criada)>=atras(6)).length,volta=C.filter(x=>x.dias.size>1).length,pc=n=>T?Math.round(n/T*100)+'%':'0%',
+   D14=[...Array(14)].map((_,i)=>atras(13-i)),rot=k=>k===13?'Hoje':k%3===1?br(D14[k]):'',quando=k=>k===13?'Hoje':k===12?'Ontem':br(D14[k]),
+   ativ=D14.map(x=>C.filter(c=>c.dias.has(x)).length),cri=D14.map(x=>C.filter(c=>dia(c.c.criada)===x).length),
+   jog=[['cult','Cultivar plantas'],['pair','Pares'],['mem','Memória'],['build','Montar'],['phr','Frases']].map(([k,t])=>[t,C.reduce((a,c)=>a+(+c.j[k]||0),0)]).sort((a,b)=>b[1]-a[1]),
+   alc=[['Criaram a conta',T],['Cultivaram a 1ª planta',C.filter(c=>c.n>0).length],['Completaram o 1º canteiro',C.filter(c=>c.bed>0).length],['Chegaram à metade',C.filter(c=>c.bed>=5).length],['Concluíram o curso',C.filter(c=>c.bed===10).length]].map(([t,n])=>[t,n,`${n} (${pc(n)})`]),
+   cant=[...Array(10)].map((_,i)=>C.filter(c=>c.ini&&c.bed===i).length);
+  const nums=el('div','','nms');nums.append(num(T,T===1?'conta':'contas',`+${novas} na semana`,'#ffd84d',at0('flor')),num(em(1),em(1)===1?'jogou hoje':'jogaram hoje',pc(em(1))+' das contas','#7cc8fa',at0('sun')),num(em(7),em(7)===1?'jogou na semana':'jogaram na semana',pc(em(7))+' das contas','#ffa3c0',at0('bird')),num(volta,volta===1?'voltou outro dia':'voltaram outro dia',pc(volta)+' das contas','#c9b5fb',at0('arb')));
+  G.append(nums,bloco('Quem jogou, dia a dia',col(ativ,rot,k=>`${quando(k)}: ${pl(ativ[k],'pessoa','pessoas')}`,13)),bloco('Contas novas, dia a dia',col(cri,rot,k=>`${quando(k)}: ${pl(cri[k],'conta','contas')}`,13)),
+   bloco('Até onde chegaram',lin(alc,T)),bloco('Canteiro atual de cada pessoa',col(cant,k=>k+1,k=>`Canteiro ${k+1}: ${pl(cant[k],'pessoa','pessoas')}`,Math.max(0,cant.indexOf(Math.max(...cant))))),
+   bloco('O que mais jogam',jog.some(x=>x[1])?lin(jog.map(([t,n])=>[t,n,pl(n,'partida','partidas')])):el('p','As partidas passam a ser contadas a partir de agora.','w1')));
+  /* ---- contas */
+  const V=C.map(({c,p,n,w,s,bed:i,ini})=>{const li=el('li','','ct'),av=el('div','','av'),x=el('div','','cx1'),bar=el('div','','bar'),f=document.createElement('i'),u=p[p.length-1];
+    av.innerHTML=u?`<svg viewBox="8 0 84 130" aria-hidden="true">${grow(u,1,1,'').replace('class="pop"','')}</svg>`:plant('',0);f.style.width=n/IDS.length*100+'%';bar.append(f);
+    x.append(el('b',c.nome||'Sem nome'),el('span',c.email||'','em'),bar,el('span',!c.concluida?'Cadastro não concluído':n===IDS.length?'Curso concluído':ini?`Canteiro ${i+1} de 10`:'Ainda não começou','w'),
+      el('small',`${pl(n,'planta','plantas')} · ${pl(w,'palavra','palavras')} · ${pl(s,'semente','sementes')}`),el('small',`Último acesso: ${ha(c.atividade)} · Conta de ${br(dia(c.criada))}/${dia(c.criada).slice(0,4)}`));li.append(av,x);
     return [li,((c.nome||'')+' '+(c.email||'')).toLowerCase()]});
   const novos=()=>P.filter(x=>!x.resolvido).length,conta=()=>{const n=novos();$('abR').textContent=n?`Relatos (${n})`:'Relatos'};
   const rel=()=>{N.textContent=!P.length?'Nenhum relato até agora.':novos()?pl(novos(),'relato para resolver','relatos para resolver'):'Tudo resolvido.';
     L.replaceChildren(...[...P].sort((a,b)=>a.resolvido-b.resolvido).map(x=>{const li=document.createElement('li'),b=el('button',x.resolvido?'Reabrir':'Marcar como resolvido','soft');if(x.resolvido)li.className='ok';
       b.onclick=async()=>{b.disabled=true;try{await rpc('admin_resolver',{relato:x.id,feito:!x.resolvido});x.resolvido=!x.resolvido;conta();if(aba==='abR')rel()}catch{b.disabled=false;b.textContent='Não deu certo. Tente de novo'}};
-      li.append(el('b',x.nome||'Sem nome'),el('span',x.email||''),el('p',x.texto,'txt'),el('small',x.tela),el('small',dt(x.criado)),b);return li}))};
-  let aba='abC';const abrir=k=>{aba=k;for(const c of['abC','abR'])$(c).setAttribute('aria-selected',c===k);Q.hidden=k!=='abC';k==='abC'?show():rel()};
+      li.append(el('b',x.nome||'Sem nome'),el('span',x.email||'','em'),el('p',x.texto,'txt'),el('small',x.tela),el('small',dt(x.criado)),b);return li}))};
+  let aba='abP';const abrir=k=>{aba=k;for(const c of ABAS)$(c).setAttribute('aria-selected',c===k);G.hidden=k!=='abP';N.hidden=k==='abP';Q.hidden=k!=='abC';k==='abC'?show():k==='abR'?rel():L.replaceChildren()};
   const show=()=>{const q=Q.value.trim().toLowerCase(),v=V.filter(x=>x[1].includes(q));L.replaceChildren(...v.map(x=>x[0]));N.textContent=q?pl(v.length,'conta encontrada','contas encontradas'):pl(V.length,'conta criada','contas criadas')};
-  Q.oninput=show;$('abC').onclick=()=>abrir('abC');$('abR').onclick=()=>abrir('abR');conta();abrir('abC')}
+  Q.oninput=show;for(const k of ABAS)$(k).onclick=()=>abrir(k);conta();abrir('abP')}
 $('aB').onclick=()=>menu();
 /* volta à página inicial, com a tela e o aviso pedidos */
 function out(v='',f={},t=''){clearTimeout(tick);U='';put('semoU','');S=fresh();if($('dlg').open){after=null;$('dlg').close()}$('lesson').hidden=true;document.documentElement.style.overflow='';$('home').hidden=false;document.body.classList.add('out');for(const k of['menu','map','cert','adm'])$(k).hidden=true;ADM=0;face(v,f);if(t&&$('er'))$('er').textContent=t}
@@ -1187,7 +1222,13 @@ function face(v,f={}){view=v;setTimeout(trava);$('hB').hidden=!v;const up=v==='u
 $('hv').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(!view)history.pushState({f:1},'');face(b.dataset.v,{e:$('fE')?.value,n:$('fN')?.value})};
 /* a seta e o botão de voltar do aparelho levam à página inicial */
 $('hB').onclick=()=>{ses=null;if(history.state?.f)history.back();else face('')};
-addEventListener('popstate',()=>{if(!$('home').hidden&&view){ses=null;face('')}});
+/* Privacidade e Termos abrem por cima do jogo; ao voltar, a tela de antes está como ficou */
+async function ler(u){let d;try{const x=await fetch(u);if(!x.ok)throw 0;d=new DOMParser().parseFromString(await x.text(),'text/html')}catch{location.href=u;return}
+  $('lT').textContent=d.querySelector('h1').textContent;$('lC').replaceChildren(d.querySelector('header p'),...d.querySelector('main').children);
+  if(!$('ler').open){history.pushState({...history.state,l:1},'');$('ler').showModal()}$('ler').scrollTop=0;$('lB').focus({preventScroll:true})}
+$('lB').onclick=()=>history.back();$('ler').oncancel=e=>{e.preventDefault();history.back()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href$=".html"]'),u=a?.getAttribute('href');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!/^(privacidade|termos|excluir-conta)\.html$/.test(u))return;e.preventDefault();ler(u)});
+addEventListener('popstate',()=>{if($('ler').open){$('ler').close();return}if(!$('home').hidden&&view){ses=null;face('')}});
 const WHY=x=>x.off?'Sem internet. Confira a conexão e tente de novo.':/already|exists/.test(x.c+x.msg)?'Já existe uma conta com este e-mail. Toque em “Já tenho conta”.':/invalid_cred|invalid_grant/.test(x.c)?'E-mail ou senha incorretos.':/weak/.test(x.c)?'Escolha uma senha mais difícil de adivinhar.':/same_password/.test(x.c)?'Escolha uma senha diferente da anterior.':/not_confirmed/.test(x.c)?'Abra o link que enviamos ao seu e-mail e depois entre.':/email.*invalid|validation/.test(x.c)?'Confira o e-mail: ele não foi aceito.':x.st===429?'Muitas tentativas seguidas. Espere um pouco e tente de novo.':'Algo deu errado. Tente de novo daqui a pouco.';
 /* guarda a sessão e junta o que já existia neste navegador */
 function start(t,n=''){sess(t);const u=t.user,e=u.email,o=A[e],g=get('semo1');A[e]={n:u.user_metadata?.nome||n||o?.n||'',S:o?.S||(!Object.keys(A).length&&g?.p?{...fresh(),...g}:fresh()),d:1};put('semoA',A);enter(e)}
