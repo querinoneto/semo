@@ -12,7 +12,11 @@ Cada raiz do idioma é uma semente. A pessoa cultiva 40 plantas em 10 canteiros,
 
 ## Contas e privacidade
 
-A conta e o progresso ficam só no navegador de cada pessoa. Nada é enviado a um servidor. Por isso, o progresso não passa de um aparelho para outro, a senha não pode ser recuperada, e limpar os dados do navegador apaga a conta. Da senha guarda-se apenas um hash (PBKDF2).
+As contas usam o Supabase Auth, com nome, e-mail e senha. O progresso fica na tabela `progresso`, e as regras do banco (`banco/01-progresso.sql`) só deixam cada pessoa ler e gravar a própria linha. O site não recebe nem guarda a senha: ela vai direto ao Supabase, que armazena só o hash.
+
+O navegador mantém uma cópia do progresso para dar para jogar sem internet. Quando a conexão volta, as duas versões são juntadas. A pessoa pode apagar o progresso ou a conta inteira no próprio jogo.
+
+A chave que aparece em `index.html` é a pública (`sb_publishable_`), feita para ficar no navegador.
 
 ## Código
 

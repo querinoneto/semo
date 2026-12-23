@@ -40,7 +40,7 @@ button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cur
 .hero .soft{border-color:transparent}#hv>.go,#hv>.soft{width:200px}#dlgB .go,#dlgB .soft{min-width:210px}
 .hero form{display:grid;gap:10px;background:var(--card);border-radius:26px;padding:20px}.hero label{font-weight:700;display:grid;gap:3px}
 .hero input{font:16px/1.4 "Atkinson Hyperlegible",sans-serif;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:100%}
-.pw{position:relative;display:block}.pw input{padding-right:52px}#sP{position:absolute;right:2px;top:2px;width:46px;height:44px;display:grid;place-items:center}#sP svg{width:24px;height:24px;fill:none;stroke:var(--mut);stroke-width:2}#sP[aria-pressed=true] svg{stroke:var(--btn);stroke-width:2.800}.lnk{text-decoration:underline;font-size:16px}#er{color:#a8321a;font-weight:700}#er:empty{display:none}
+.pw{position:relative;display:block}.pw input{padding-right:52px}#sP{position:absolute;right:2px;top:2px;width:46px;height:44px;display:grid;place-items:center}#sP svg{width:24px;height:24px;fill:none;stroke:var(--mut);stroke-width:2}#sP[aria-pressed=true] svg{stroke:var(--btn);stroke-width:2.800}.lnk{text-decoration:underline;font-size:16px}#er,#mE{color:#a8321a;font-weight:700}#er:empty,#mE:empty{display:none}
 body.out>main{display:none!important}
 </style>
 <section id="home" hidden>
@@ -342,11 +342,38 @@ phr:gs(`<path d="M0 96Q80 84 160 96V110H0Z" fill="#7a5fd0"/>${at('bird',16,40,1.
 /* ---------- estado ---------- */
 const fresh=()=>({p:{},w:{}});
 let S=fresh(),bed=0;
-/* Contas locais: ficam neste navegador; da senha guarda-se só o hash PBKDF2. */
+/* Contas e progresso ficam no Supabase; o navegador guarda uma cópia para jogar sem internet.
+   A chave abaixo é pública por natureza: quem protege os dados são as regras em banco/01-progresso.sql. */
+const API={url:'https://pxnztbxmgfixhxekggvt.supabase.co',key:'sb_publishable_85XkoLwxSBRJAVE40w45tg_xE4L_YkY',mail:false};
 let A={},U='';
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return 1}catch{return 0}};
 A=get('semoA')||{};
-const save=()=>{if(A[U]){A[U].S=S;put('semoA',A)}};
+const save=()=>{if(A[U]){A[U].S=S;A[U].d=(A[U].d||0)+1;put('semoA',A);clearTimeout(tick);tick=setTimeout(sync,1500)}};
+let SE=get('semoT'),tick,busy=null,ref=null;
+const sess=t=>{SE=t&&{at:t.access_token,rt:t.refresh_token,x:Date.now()+t.expires_in*1e3,id:t.user?.id||SE?.id};put('semoT',SE)};
+async function api(path,{m='POST',b,at,h={},keep}={}){
+  let q;try{q=await fetch(API.url+path,{method:m,keepalive:!!keep,headers:{apikey:API.key,...b&&{'Content-Type':'application/json'},...at&&{Authorization:'Bearer '+at},...h},body:b&&JSON.stringify(b)})}catch{throw {off:1}}
+  const x=await q.text();let d=null;try{d=x?JSON.parse(x):null}catch{}
+  if(!q.ok)throw {st:q.status,c:d?.error_code||d?.code||'',msg:d?.msg||d?.message||''};return d}
+/* renova o acesso; outra aba pode já ter renovado, por isso relê o que está guardado */
+const token=()=>{SE=get('semoT');if(!SE)return Promise.reject({st:401});if(SE.x-Date.now()>6e4)return Promise.resolve(SE.at);
+  return ref||=api('/auth/v1/token?grant_type=refresh_token',{b:{refresh_token:SE.rt}}).then(t=>{sess(t);return SE.at},e=>{const n=get('semoT');if(n&&n.rt!==SE?.rt&&n.x>Date.now()){SE=n;return n.at}throw e}).finally(()=>ref=null)};
+/* junta dois progressos sem perder nada; r marca quando a pessoa apagou tudo */
+const join=(a,b)=>{a={...fresh(),...a};b={...fresh(),...b};if((a.r||0)!==(b.r||0))return (a.r||0)>(b.r||0)?a:b;
+  const o={...b,...a,p:{...b.p},w:{...b.w,...a.w},v:{...b.v}},won=x=>(x.s||0)+COST*((x.b||1)-1);
+  for(const k in a.p)o.p[k]={l:Math.max(a.p[k].l||0,b.p[k]?.l||0)};for(const k in a.v||{})o.v[k]=Math.max(a.v[k],b.v?.[k]??-9);
+  if(a.b||b.b){o.b=Math.max(a.b||1,b.b||1);o.s=Math.max(0,Math.max(won(a),won(b))-COST*(o.b-1))}else o.s=Math.max(a.s||0,b.s||0);
+  const f=[a.f,b.f].filter(Boolean).sort()[0];if(f)o.f=f;return o};
+/* baixa, junta e envia. Sem internet, fica guardado aqui e segue na próxima vez */
+function sync(){if(busy)return busy;const u=U;if(!A[u])return Promise.resolve(false);clearTimeout(tick);
+  return busy=(async()=>{const at=await token(),id=SE.id,[row]=await api('/rest/v1/progresso?select=estado&user_id=eq.'+id,{m:'GET',at});
+    if(U!==u||!A[u])return false;const m=join(S,row?.estado),n=A[u].d||0,own=JSON.stringify(S)!==JSON.stringify(m);
+    if(own){for(const k in S)delete S[k];Object.assign(S,m);A[u].S=S;put('semoA',A)}
+    await api('/rest/v1/progresso?on_conflict=user_id',{b:{user_id:id,estado:S},at,h:{Prefer:'resolution=merge-duplicates,return=minimal'}});
+    if(A[u]&&(A[u].d||0)===n){A[u].d=0;put('semoA',A)}else if(A[u])tick=setTimeout(sync,1500);
+    if(own&&U===u&&!$('menu').hidden&&!$('dlg').open)menu();return true})().catch(e=>{
+      if(U===u&&/^(400|401|403)$/.test(e.st)&&e.c!=='42501'){put('semoT',SE=null);out('in',{e:u},'Entre de novo para continuar guardando seu progresso.')}return false}).finally(()=>busy=null)}
+addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(A[U]&&(!document.hidden||A[U].d))sync()});
 
 
 const learn=w=>{S.w[w]=1;save()},isDone=r=>!!S.p[r]?.l,done=()=>IDS.filter(isDone),COST=25,opened=()=>S.b||(S.b=done().length?curBed()+1:1),gated=()=>!full(9)&&curBed()>=opened(),nextRoot=()=>gated()?undefined:IDS.find(r=>!isDone(r)),full=i=>BEDS[i].every(isDone),curBed=()=>{const i=BEDS.findIndex(b=>!b.every(isDone));return i<0?9:i};
@@ -381,9 +408,12 @@ $('pv').onclick=()=>{if(bed>0){bed--;home()}};$('nx').onclick=()=>{if(bed<curBed
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)play(b.dataset.k)};
 $('plots').onclick=e=>{const b=e.target.closest('.plot');if(b)play('cult',b.dataset.r)};
 $('menuBtn').onclick=()=>{const n=IDS.flatMap(W).filter(w=>S.w[w]).length;
-  box(`<h2 id="mN"></h2><p>${n===1?'1 palavra aprendida':n+' palavras aprendidas'}</p><button class="soft" id="mO">Sair da conta</button><button class="lnk dg" id="mR">Apagar meu progresso</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
-  $('mN').textContent=A[U]?.n||'';$('mO').onclick=()=>{$('dlg').close();leave()};
-  $('mR').onclick=e=>{if(e.target.dataset.s){S=fresh();save();$('dlg').close();menu()}else{e.target.dataset.s=1;e.target.textContent='Toque de novo para apagar tudo'}}};
+  box(`<h2 id="mN"></h2><p>${n===1?'1 palavra aprendida':n+' palavras aprendidas'}</p><button class="soft" id="mO">Sair da conta</button><button class="lnk dg" id="mR">Apagar meu progresso</button><button class="lnk dg" id="mD">Apagar minha conta</button><p id="mE" role="alert"></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  $('mN').textContent=A[U]?.n||'';$('mO').onclick=async e=>{e.target.disabled=true;await leave();$('dlg').close()};
+  $('mR').onclick=e=>{if(e.target.dataset.s){S={...fresh(),r:Date.now()};save();$('dlg').close();menu()}else{e.target.dataset.s=1;e.target.textContent='Toque de novo para apagar tudo'}};
+  $('mD').onclick=async e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textContent='Toque de novo para apagar a conta';return}
+    b.disabled=true;try{await api('/rest/v1/rpc/apagar_minha_conta',{b:{},at:await token()});delete A[U];put('semoA',A);put('semoT',SE=null);out();$('dlg').close()}
+    catch(x){b.disabled=false;$('mE').textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':'Não foi possível apagar agora. Tente de novo.'}}};
 
 /* ---------- mapa da trajetória ---------- */
 const PT=[[58,500],[180,512],[300,484],[306,398],[186,384],[62,362],[56,294],[180,288],[302,272],[150,226]];
@@ -629,26 +659,42 @@ $('ask').onclick=()=>{
   box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b])=>`<li><b lang="eo">${a}</b> = ${b}</li>`).join('')}</ul>`:''}</div>`).join('')}<button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`)};
 
 /* ---------- página inicial e conta ---------- */
-const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
-async function hash(pw,salt){const e=new TextEncoder,k=await crypto.subtle.importKey('raw',e.encode(pw),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(salt),iterations:150000},k,256))}
-function enter(u){U=u;put('semoU',u);S={...fresh(),...A[u].S};$('home').hidden=true;document.body.classList.remove('out');menu()}
-function leave(){save();U='';put('semoU','');$('home').hidden=false;document.body.classList.add('out');face('')}
+function enter(u){U=u;put('semoU',u);S={...fresh(),...A[u].S};$('home').hidden=true;document.body.classList.remove('out');menu();sync()}
+/* volta à página inicial, com a tela e o aviso pedidos */
+function out(v='',f={},t=''){clearTimeout(tick);U='';put('semoU','');S=fresh();if($('dlg').open){after=null;$('dlg').close()}$('lesson').hidden=true;document.body.style.overflow='';$('home').hidden=false;document.body.classList.add('out');face(v,f);if(t&&$('er'))$('er').textContent=t}
+/* ao sair, envia o que falta; se não der, a cópia fica aqui e segue no próximo acesso */
+async function leave(){const u=U;if(busy)await busy;if(A[u]?.d)await sync();if(A[u]&&!A[u].d){delete A[u];put('semoA',A)}const t=SE?.at;put('semoT',SE=null);out();if(t)api('/auth/v1/logout?scope=local',{at:t}).catch(()=>{})}
 let view='';
+const EYE='<button type="button" id="sP" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>',LB={up:'Criar conta',in:'Entrar',re:'Enviar link',nw:'Guardar senha'};
+/* up: criar conta; in: entrar; re: pedir nova senha; nw: escolher nova senha */
 function face(v,f={}){view=v;const up=v==='up';
-  $('hv').innerHTML=!v?'<button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button>':`<form id="fm" novalidate aria-label="${up?'Criar conta':'Entrar'}">${up?'<label>Nome<input id="fN" autocomplete="given-name" maxlength="40"></label>':''}<label>E-mail<input id="fE" type="email" autocomplete="email" autocapitalize="none"></label><label>Senha<span class="pw"><input id="fP" type="password" autocomplete="${up?'new':'current'}-password"><button type="button" id="sP" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label><p id="er" role="alert"></p><button class="go">${up?'Criar conta':'Entrar'}</button>${up?'<p class="mut" style="font-size:14px">A conta fica só neste navegador: nada é enviado pela internet e a senha não pode ser recuperada. Não repita uma senha que você já usa.</p>':''}</form><button class="lnk" data-v="${up?'in':'up'}">${up?'Já tenho conta':'Ainda não tenho conta'}</button>`;
-  if(!v)return;if(f.n&&up)$('fN').value=f.n;if(f.e)$('fE').value=f.e;$('fm').onsubmit=sign;$('sP').onclick=e=>{e.preventDefault();const f=$('fP'),v=f.type==='password';f.type=v?'text':'password';$('sP').setAttribute('aria-pressed',v)}}
+  $('hv').innerHTML=!v?'<button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button>':`<form id="fm" novalidate aria-label="${LB[v]}">${up?'<label>Nome<input id="fN" autocomplete="given-name" maxlength="40"></label>':''}${v==='nw'?'':'<label>E-mail<input id="fE" type="email" autocomplete="email" autocapitalize="none"></label>'}${v==='re'?'':`<label>${v==='nw'?'Nova senha':'Senha'}<span class="pw"><input id="fP" type="password" autocomplete="${v==='in'?'current':'new'}-password">${EYE}</span></label>`}<p id="er" role="alert"></p><button class="go">${LB[v]}</button>${up?'<p class="mut" style="font-size:14px">Guardamos seu nome, e-mail e progresso para você jogar em qualquer aparelho. Você pode apagar a conta quando quiser.</p>':''}</form>${v==='in'&&API.mail?'<button class="lnk" data-v="re">Esqueci a senha</button>':''}<button class="lnk" data-v="${v==='in'?'up':'in'}">${up?'Já tenho conta':v==='in'?'Ainda não tenho conta':'Voltar'}</button>`;
+  if(!v)return;if(f.n&&up)$('fN').value=f.n;if(f.e&&$('fE'))$('fE').value=f.e;$('fm').onsubmit=sign;if($('sP'))$('sP').onclick=e=>{e.preventDefault();const f=$('fP'),v=f.type==='password';f.type=v?'text':'password';$('sP').setAttribute('aria-pressed',v)}}
 $('hv').onclick=e=>{const b=e.target.closest('[data-v]');if(b)face(b.dataset.v,{e:$('fE')?.value,n:$('fN')?.value})};
-async function sign(ev){ev.preventDefault();const up=view==='up',e=$('fE').value.trim().toLowerCase(),pw=$('fP').value,n=up?$('fN').value.trim():'',er=t=>$('er').textContent=t,b=$('fm').querySelector('.go');er('');
+const WHY=x=>x.off?'Sem internet. Confira a conexão e tente de novo.':/already|exists/.test(x.c+x.msg)?'Já existe uma conta com este e-mail. Toque em “Já tenho conta”.':/invalid_cred|invalid_grant/.test(x.c)?'E-mail ou senha incorretos.':/weak/.test(x.c)?'Escolha uma senha mais difícil de adivinhar.':/same_password/.test(x.c)?'Escolha uma senha diferente da anterior.':/not_confirmed/.test(x.c)?'Abra o link que enviamos ao seu e-mail e depois entre.':/email.*invalid|validation/.test(x.c)?'Confira o e-mail: ele não foi aceito.':x.st===429?'Muitas tentativas seguidas. Espere um pouco e tente de novo.':'Algo deu errado. Tente de novo daqui a pouco.';
+/* guarda a sessão e junta o que já existia neste navegador */
+function start(t,n=''){sess(t);const u=t.user,e=u.email,o=A[e],g=get('semo1');A[e]={n:u.user_metadata?.nome||n||o?.n||'',S:o?.S||(!Object.keys(A).length&&g?.p?{...fresh(),...g}:fresh()),d:1};put('semoA',A);enter(e)}
+const HERE=()=>encodeURIComponent(location.origin+location.pathname);let link=null;
+async function sign(ev){ev.preventDefault();const v=view,up=v==='up',e=$('fE')?.value.trim().toLowerCase(),pw=$('fP')?.value||'',n=up?$('fN').value.trim():'',er=t=>{if($('er'))$('er').textContent=t},b=$('fm').querySelector('.go');er('');
   if(up&&!n)return er('Escreva o seu nome.');
-  if(!/^\S+@\S+\.\S+$/.test(e))return er('Confira o e-mail: falta algo nele.');
-  if(up&&pw.length<8)return er('A senha precisa de pelo menos 8 caracteres.');
-  if(up&&Object.hasOwn(A,e))return er('Já existe uma conta com este e-mail. Toque em “Já tenho conta”.');
-  if(!up&&!Object.hasOwn(A,e))return er('Não encontrei essa conta neste navegador.');
+  if(v!=='nw'&&!/^\S+@\S+\.\S+$/.test(e))return er('Confira o e-mail: falta algo nele.');
+  if(v!=='re'&&!pw)return er('Escreva a senha.');
+  if((up||v==='nw')&&pw.length<8)return er('A senha precisa de pelo menos 8 caracteres.');
   b.disabled=true;
-  try{if(up){const salt=hex(crypto.getRandomValues(new Uint8Array(16))),h=await hash(pw,salt),old=get('semo1');A[e]={n,salt,h,S:!Object.keys(A).length&&old?.p?{...fresh(),...old}:fresh()};put('semoA',A)}
-    else if(await hash(pw,A[e].salt)!==A[e].h){b.disabled=false;return er('Senha incorreta. Tente de novo.')}
-    enter(e)}catch{b.disabled=false;er('Este navegador não permitiu criar a conta. Tente em outro.')}}
-const boot=d=>{const u=get('semoU');if(u&&Object.hasOwn(A,u))enter(u);else{$('home').hidden=false;face(d?.v||'',d||{})}};
+  try{
+    if(v==='re'){await api('/auth/v1/recover?redirect_to='+HERE(),{b:{email:e}});face('in',{e});return er('Se houver uma conta com este e-mail, o link para criar outra senha chega em instantes.')}
+    if(v==='nw'){const u=await api('/auth/v1/user',{m:'PUT',b:{password:pw},at:link.access_token});return start({...link,user:u})}
+    const t=await api(up?'/auth/v1/signup?redirect_to='+HERE():'/auth/v1/token?grant_type=password',{b:up?{email:e,password:pw,data:{nome:n}}:{email:e,password:pw}});
+    if(t.access_token)return start(t,n);
+    if(t.identities&&!t.identities.length)throw {c:'user_already_exists'};
+    face('in',{e});er('Enviamos um link ao seu e-mail. Abra-o para ativar a conta.')
+  }catch(x){b.disabled=false;er(WHY(x))}}
+/* links de e-mail voltam com a sessão no endereço */
+async function boot(d){const h=new URLSearchParams(location.hash.slice(1));if(h.get('access_token')||h.get('error')){history.replaceState(null,'',location.pathname);
+    try{if(h.get('error'))throw 0;link={access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600};
+      if(h.get('type')==='recovery'){$('home').hidden=false;return face('nw')}link.user=await api('/auth/v1/user',{m:'GET',at:link.access_token});return start(link)}
+    catch{return out('in',{},'Este link venceu ou já foi usado.')}}
+  const u=get('semoU');if(u&&Object.hasOwn(A,u)&&SE)enter(u);else if(u&&A[u]?.h){$('home').hidden=false;face('up',{e:u,n:A[u].n})}else{$('home').hidden=false;face(d?.v||'',d||{})}}
 window.claude?.hot?.snapshot(()=>({v:view,e:$('fE')?.value,n:$('fN')?.value}));
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').open&&!$('lesson').hidden)$('quit').click()});
