@@ -116,6 +116,18 @@ body.out>main{display:none!important}
 </main>
 
 <style>
+#adm{min-height:100%;background:var(--g);padding-bottom:40px}#adm .top{background:var(--sky)}#aN{padding:18px 0 10px;font-size:18px}
+#aQ{font:500 17px/1.4 "Baloo 2",sans-serif;width:100%;padding:10px 16px;border:0;border-radius:99px;background:#fff;color:var(--ink)}
+#aL{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}#aL li{background:var(--card);border-radius:20px;padding:14px 18px;display:grid;gap:3px;overflow-wrap:anywhere}#aL b{font-size:19px;line-height:1.2}#aL small{font-size:15px;line-height:1.35;color:var(--mut)}
+#aL .bar i{display:block;height:100%;background:#1f7a33;border-radius:9px}#aL .bar{height:10px;margin:6px 0 4px;background:var(--line);flex:none}
+@media(min-width:900px){#adm .wrap{width:min(1100px,100% - 80px)}#aL{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}#aQ{max-width:460px}}
+</style>
+<main id="adm" hidden>
+  <div class="top"><div class="wrap head"><button class="ar" id="aB" aria-label="Voltar ao jardim"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Área do admin</h2></div></div>
+  <div class="wrap"><p class="w" id="aN" role="status"></p><input id="aQ" type="search" placeholder="Buscar nome ou e-mail" aria-label="Buscar nome ou e-mail" hidden><ul id="aL"></ul></div>
+</main>
+
+<style>
 #lesson{position:fixed;inset:0;background:var(--g);z-index:10;overflow:auto;display:flex;flex-direction:column}
 #top{background:var(--sky)}#ctl{position:sticky;top:0;z-index:3;background:var(--sky)}@media(max-height:640px){.tag{min-height:48px}#art{height:calc(20*var(--h))!important}#art.sm{height:calc(12*var(--h))!important}}.lt{display:flex;gap:12px;align-items:center;padding:12px 0}#art{position:relative;height:clamp(140px,calc(29*var(--h)),270px)}#art.sm{height:clamp(84px,calc(15*var(--h)),130px)}#art svg{position:absolute;inset:0;width:100%;height:100%}.pop{animation:pop .45s;transform-box:fill-box;transform-origin:center}@keyframes pop{from{transform:scale(.5)}65%{transform:scale(1.12)}}.lt #quit{font-size:28px;line-height:1}
 .bar{flex:1;height:14px;border-radius:9px;background:#ffffff8c;overflow:hidden}.bar b{display:block;height:100%;background:#1f7a33;border-radius:9px;transition:width .4s}
@@ -223,13 +235,12 @@ dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
 }
 /* celular: a cena fica inteira em cima e o formulário é uma folha embaixo, sem cobrir desenhos; --bar é a faixa atrás da barra do navegador */
 :root{--bar:0px}@supports(height:1lvh){:root{--bar:calc(100lvh - 100svh)}}
-/* no iPhone sobra uma faixa abaixo do fim da página, atrás da barra do Safari. Dois elementos fixos dão a ela a cor do chão:
-   um atrás de tudo, que aparece onde a página termina, e um fio na borda, de onde o Safari tira a cor da faixa */
-@supports(-webkit-touch-callout:none){@media(max-width:899.980px){body{--chao:var(--g)}body:has(#home:not([hidden])){--chao:var(--soil)}body:has(#home:not([hidden]) form){--chao:var(--g)}
-body::before,body::after{content:"";position:fixed;left:0;right:0;background:var(--chao)}body::before{top:60%;bottom:-240px;z-index:-1}body::after{bottom:0;height:12px;z-index:1}@media(max-height:600px){body::after{display:none}}#home:not(:has(form)) .hl{margin-bottom:calc(var(--bar) + 14px)!important}#home:not(:has(form)) .hl::after{height:calc(var(--bar) + 15px)!important}}}
-@supports(height:1lvh) and (-webkit-touch-callout:none){:root{--bar:calc(100lvh - 100svh)}}
+/* iPhone: a página se estende por trás da barra do Safari (--bar) e, quando o conteúdo cabe na tela, não rola (html.fixo);
+   assim nunca se chega ao fim dela, onde sobraria uma faixa com a cor do fundo */
+html.fixo{overflow:hidden}
+@supports(height:1lvh) and (-webkit-touch-callout:none){:root{--bar:calc(100lvh - 100svh + 64px)}}
 @media(max-width:899.980px){.hero:not(:has(form)){height:100%;margin:0 auto;padding:calc(4*var(--h)) 0 calc(1.500*var(--h));gap:0;grid-template-rows:1.200fr auto auto 1fr auto}.hero:not(:has(form)) h1{grid-row:2;font-size:min(33vw,calc(18*var(--h)),190px)}.hero:not(:has(form)) #hv{grid-row:5}.hero:not(:has(form))>p{grid-row:3;font-size:19px;line-height:1.2;margin:4px 0 14px}.hero:not(:has(form)) #hv{align-self:end}
-#home,#menu,#map,#cert{min-height:calc(100*var(--h) + var(--bar))}
+#home,#menu,#map,#cert{min-height:calc(100*var(--h) + var(--bar))}#menu,#map,#cert,#adm{padding-bottom:var(--bar)}
 .hl{margin-bottom:var(--bar)}.hl::after{content:"";position:absolute;top:calc(100% - 1px);left:0;right:0;height:calc(var(--bar) + 1px);background:var(--soil)}
 #home:has(form){grid-template-rows:1fr;overflow:hidden;background:var(--sky)}#home:has(form) .hl{position:absolute;inset:0;margin:0;height:auto}#home:has(form) .hl::after,#home:has(form) #cena{display:none}#home:has(form) #campo{display:block}
 .hero:has(form){position:relative;z-index:1;width:min(400px,100% - 60px);min-height:calc(100*var(--h));margin:0 auto;padding:12px 0;display:flex;flex-direction:column;justify-content:center;gap:0}.hero:has(form) h1{font-size:clamp(46px,calc(8*var(--h)),62px);margin-bottom:20px}
@@ -618,7 +629,14 @@ const SEED='<svg class="sd" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 
 /* número e semente nunca se separam na quebra de linha */
 const sds=n=>`<span class="nb">${n}&nbsp;${SEED}</span>`;
 const LOCK='<svg viewBox="0 0 20 22"><path d="M5.500 10V6.500a4.500 4.500 0 0 1 9 0V10" fill="none" stroke="#bfa678" stroke-width="2.600"/><rect x="3" y="9.500" width="14" height="11" rx="3" fill="#bfa678"/></svg>';
-function screen(id){for(const k of['menu','map','cert'])$(k).hidden=k!==id;scrollTo(0,0)}
+function screen(id){for(const k of['menu','map','cert','adm'])$(k).hidden=k!==id;scrollTo(0,0);trava()}
+/* trava a rolagem no iPhone se a tela inteira couber; se não couber, ao chegar ao fim o fundo toma a cor do chão */
+const IOS=CSS.supports('-webkit-touch-callout','none')||/[?&]ios/.test(location.search),FIM={home:'hv',menu:'games',map:'mapF',cert:'cM'},
+ atual=()=>['home','menu','map','cert','adm'].find(k=>!$(k).hidden),
+ fundo=()=>{const D=document.documentElement,y=scrollY,k=atual();document.body.style.background=!D.classList.contains('fixo')&&y>30&&D.scrollHeight-innerHeight-y<90?(k==='home'&&!view?'var(--soil)':'var(--g)'):''};
+function trava(){if(!IOS)return;const k=atual(),e=FIM[k]&&$(FIM[k]),p=document.createElement('i');p.style.cssText='position:absolute;visibility:hidden;height:calc(100*var(--h))';document.body.append(p);const h=p.offsetHeight;p.remove();
+  const ok=!!e&&!WIDE.matches&&e.getBoundingClientRect().bottom+scrollY<=h-6;document.documentElement.classList.toggle('fixo',ok);if(ok)scrollTo(0,0);fundo()}
+if(IOS){addEventListener('scroll',fundo,{passive:true});addEventListener('resize',trava);const o=new ResizeObserver(trava);for(const k of Object.values(FIM))o.observe($(k))}
 function menu(){bed=curBed();home()}
 function home(){
   const b=BEDS[bed],n=nextRoot(),cur=curBed(),nm=r=>flat(W(r)[0]);
@@ -639,8 +657,9 @@ $('pv').onclick=()=>{if(bed>0){bed--;home()}};$('nx').onclick=()=>{if(bed<curBed
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)play(b.dataset.k)};
 $('plots').onclick=e=>{const b=e.target.closest('.plot');if(b)play('cult',b.dataset.r)};
 $('menuBtn').onclick=()=>{const n=IDS.flatMap(W).filter(w=>S.w[w]).length;
-  box(`<h2 id="mN"></h2><p>${n===1?'1 palavra aprendida':n+' palavras aprendidas'}</p><button class="soft" id="mO">Sair da conta</button><button class="lnk" id="mA"></button><button class="lnk dg" id="mR">Apagar meu progresso</button><button class="lnk dg" id="mD">Apagar minha conta</button><p id="mE" role="alert"></p><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  box(`<h2 id="mN"></h2><p>${n===1?'1 palavra aprendida':n+' palavras aprendidas'}</p><button class="go" id="mG" ${ADM?'':'hidden'}>Área do admin</button><button class="soft" id="mO">Sair da conta</button><button class="lnk" id="mA"></button><button class="lnk dg" id="mR">Apagar meu progresso</button><button class="lnk dg" id="mD">Apagar minha conta</button><p id="mE" role="alert"></p><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
   $('mN').textContent=A[U]?.n||'';const lA=()=>$('mA').textContent=calm()?'Ligar animações':'Desligar animações';lA();$('mA').onclick=()=>{put('semoC',calm()?0:1);document.documentElement.classList.toggle('calm');lA()};$('mO').onclick=async e=>{e.target.disabled=true;await leave();$('dlg').close()};
+  $('mG').onclick=()=>{$('dlg').close();admin()};
   $('mR').onclick=()=>{box(`<h2>Apagar meu progresso</h2><p>Suas plantas, palavras e sementes serão apagadas. A conta continua.</p><button class="go dgb" id="rS">Apagar progresso</button><button class="soft" data-x>Cancelar</button>`);
     $('rS').onclick=()=>{S={...fresh(),r:Date.now()};save();$('dlg').close();menu()}};
   $('mD').onclick=()=>{box(`<h2>Apagar minha conta</h2><p>Para confirmar, digite a frase:</p><div class="kabl"><div><p class="kab" lang="eo">mi volas kabei</p><p class="kbt">“Eu quero abandonar o movimento esperantista.”</p></div>${MURCHA}</div><form id="kF" class="kf"><input id="kI" aria-label="Digite a frase mi volas kabei" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="go dgb" disabled>Apagar conta</button></form><button class="soft" data-x>Cancelar</button><p id="mE" role="alert"></p>`);
@@ -841,8 +860,8 @@ function play(g,r){
   else if(g==='pair'){const n=done().length>11?20:15,v=fresca(2),p=mix([...v,...choice(pool(),n-2)]);Q=[];while(p.length>3)Q.push({k:'pair',ws:p.splice(0,5)})}
   else if(g==='build')Q=choice(pool().filter(w=>w.split('-').length>2),done().length>11?8:done().length>3?6:4).map(w=>({k:'build',w}));
   else Q=choice(roots().flatMap(r=>[phrase(r,0),phrase(r,1+rnd(2)),{k:'fill',r},{k:'fill',r,sub:1}]),done().length>11?8:5,x=>x.r+x.k+(x.sub||0));
-  total=Q.length;$('lesson').hidden=false;document.body.style.overflow='hidden';step()}
-function stop(){$('lesson').hidden=true;document.body.style.overflow='';game==='cult'?home():menu()}
+  total=Q.length;$('lesson').hidden=false;document.documentElement.style.overflow='hidden';step()}
+function stop(){$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'?home():menu()}
 $('quit').onclick=()=>{if(Q.length===total&&!ans)return stop();
   box('<h2>Sair agora?</h2><p>O que você fez nesta partida não será salvo.</p><button class="go" data-x>Continuar jogando</button><button class="soft" id="lv">Sair</button>');$('dlgB').style.textAlign='center';$('lv').onclick=()=>{$('dlg').close();stop()}};
 function step(){
@@ -938,7 +957,7 @@ function finish(){
   else if(!miss)h+='<p>Você acertou tudo.</p>';
   if(full(9)&&!S.f){S.f=ymd();save()}
   if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
-  $('lesson').hidden=true;document.body.style.overflow='';if(g==='cult')home();else menu();
+  $('lesson').hidden=true;document.documentElement.style.overflow='';if(g==='cult')home();else menu();
   box(`${h}<button class="go" data-x>Continuar</button>${g==='cult'?'':'<button class="soft" id="ag">Jogar de novo</button>'}`);
   $('dlgB').style.textAlign='center';if($('ag'))$('ag').onclick=()=>{$('dlg').close();play(g)}}
 
@@ -954,12 +973,29 @@ $('ask').onclick=()=>{
   box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b])=>`<li><b lang="eo">${a}</b> = ${b}</li>`).join('')}</ul>`:''}</div>`).join('')}<button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`)};
 
 /* ---------- página inicial e conta ---------- */
-function enter(u){U=u;put('semoU',u);S={...fresh(),...A[u].S};$('home').hidden=true;document.body.classList.remove('out');menu();sync()}
+function enter(u){U=u;put('semoU',u);S={...fresh(),...A[u].S};$('home').hidden=true;document.body.classList.remove('out');menu();sync();
+  /* quem decide se a conta é de admin é o servidor */
+  ADM=0;token().then(at=>api('/rest/v1/rpc/sou_admin',{b:{},at})).then(x=>{if(U===u)ADM=x===true;if(ADM&&$('mG'))$('mG').hidden=false}).catch(()=>{})}
+/* área do admin: os dados vêm do servidor, que só os entrega à conta autorizada, e não ficam guardados no aparelho */
+async function admin(){
+  const L=$('aL'),N=$('aN'),Q=$('aQ'),me=U;L.replaceChildren();Q.value='';Q.hidden=true;N.textContent='Carregando…';screen('adm');
+  let d;try{d=await api('/rest/v1/rpc/admin_contas',{b:{},at:await token()})}catch(x){N.textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':'Não foi possível abrir as contas.';return}
+  if(U!==me||!Array.isArray(d))return;
+  const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e},dt=x=>x?new Date(x).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'',pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+  const V=d.map(c=>{const e=c.estado||{},p=IDS.filter(r=>e.p?.[r]?.l),n=p.length,w=IDS.flatMap(W).filter(x=>e.w?.[x]).length,i=BEDS.findIndex(b=>!b.every(r=>p.includes(r))),li=document.createElement('li'),bar=el('div','','bar'),f=document.createElement('i');
+    f.style.width=n/IDS.length*100+'%';bar.append(f);
+    li.append(el('b',c.nome||'Sem nome'),el('span',c.email||''),bar,el('span',!c.concluida?'Cadastro não concluído':n===IDS.length?'Curso concluído':n||w?`Canteiro ${i+1} de 10`:'Ainda não começou','w'),
+      el('small',`${pl(n,'planta','plantas')} de ${IDS.length} · ${pl(w,'palavra','palavras')} · ${pl(+e.s||0,'semente','sementes')}`),
+      el('small',`Conta criada em ${dt(c.criada)}, com ${c.google?'Google':'e-mail e senha'}`),el('small',`Última atividade: ${dt(c.atividade)||'nenhuma'}`));
+    return [li,((c.nome||'')+' '+(c.email||'')).toLowerCase()]});
+  const show=()=>{const q=Q.value.trim().toLowerCase(),v=V.filter(x=>x[1].includes(q));L.replaceChildren(...v.map(x=>x[0]));N.textContent=q?pl(v.length,'conta encontrada','contas encontradas'):pl(V.length,'conta criada','contas criadas')};
+  Q.oninput=show;Q.hidden=false;show()}
+$('aB').onclick=()=>menu();
 /* volta à página inicial, com a tela e o aviso pedidos */
-function out(v='',f={},t=''){clearTimeout(tick);U='';put('semoU','');S=fresh();if($('dlg').open){after=null;$('dlg').close()}$('lesson').hidden=true;document.body.style.overflow='';$('home').hidden=false;document.body.classList.add('out');face(v,f);if(t&&$('er'))$('er').textContent=t}
+function out(v='',f={},t=''){clearTimeout(tick);U='';put('semoU','');S=fresh();if($('dlg').open){after=null;$('dlg').close()}$('lesson').hidden=true;document.documentElement.style.overflow='';$('home').hidden=false;document.body.classList.add('out');for(const k of['menu','map','cert','adm'])$(k).hidden=true;ADM=0;face(v,f);if(t&&$('er'))$('er').textContent=t}
 /* ao sair, envia o que falta; se não der, a cópia fica aqui e segue no próximo acesso */
 async function leave(){const u=U;if(busy)await busy;if(A[u]?.d)await sync();if(A[u]&&!A[u].d){delete A[u];put('semoA',A)}const t=SE?.at;put('semoT',SE=null);out();if(t)api('/auth/v1/logout?scope=local',{at:t}).catch(()=>{})}
-let view='';
+let view='',ADM=0;
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const EYE='<button type="button" id="sP" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>',LB={up:'Criar conta',in:'Entrar',re:'Enviar link',nw:'Guardar senha',ok:'Continuar'},
 AGE='<label>Data de nascimento<input id="fB" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10" aria-describedby="fBh"></label><p class="mut" id="fBh" style="font-size:14px">Só para conferir a idade. Não é guardada.</p><div class="ck"><input type="checkbox" id="fT"><label for="fT">Aceito os <a href="termos.html" target="_blank">Termos</a> e li a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label></div>';
@@ -978,7 +1014,7 @@ async function gBtn(v){const el=$('gB');if(!el)return;try{await gsi();if($('gB')
 async function gIn(id_token,nonce){if($('er'))$('er').textContent='';try{const t=await api('/auth/v1/token?grant_type=id_token',{b:{provider:'google',id_token,nonce}});if(t.user.user_metadata?.termos)return start(t);ses=t;face('ok')}
   catch(x){if($('er'))$('er').textContent=x.off?WHY(x):'Não foi possível entrar com o Google. Tente de novo.'}}
 /* up: criar conta; in: entrar; re: pedir nova senha; nw: escolher nova senha */
-function face(v,f={}){view=v;$('hB').hidden=!v;const up=v==='up';
+function face(v,f={}){view=v;setTimeout(trava);$('hB').hidden=!v;const up=v==='up';
   $('hv').innerHTML=!v?'<button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p>':`<form id="fm" novalidate aria-label="${LB[v]}">${(up||v==='in')&&API.google?'<div id="gB"></div><p class="or" id="gO">ou</p>':''}${v==='ok'?'<p><b>Falta só isto para criar a sua conta.</b></p>':''}${up?'<label>Nome<input id="fN" autocomplete="given-name" maxlength="40"></label>':''}${v==='nw'||v==='ok'?'':'<label>E-mail<input id="fE" type="email" autocomplete="email" autocapitalize="none"></label>'}${v==='re'||v==='ok'?'':`<label>${v==='nw'?'Nova senha':'Senha'}<span class="pw"><input id="fP" type="password" autocomplete="${v==='in'?'current':'new'}-password">${EYE}</span></label>`}${up||v==='ok'?AGE:''}<p id="er" role="alert"></p><button class="go">${LB[v]}</button></form>${v==='in'&&API.mail?'<button class="lnk" data-v="re">Esqueci a senha</button>':''}<button class="lnk" data-v="${v==='in'?'up':'in'}">${up?'Já tenho conta':v==='in'?'Ainda não tenho conta':'Voltar'}</button>`;
   if(!v)return;gBtn(v);if($('fB'))$('fB').oninput=e=>{if(/^delete/.test(e.inputType))return;const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.slice(0,2)+(d.length>1?'/':'')+d.slice(2,4)+(d.length>3?'/':'')+d.slice(4)};if(f.n&&up)$('fN').value=f.n;if(f.e&&$('fE'))$('fE').value=f.e;$('fm').onsubmit=sign;if($('sP'))$('sP').onclick=e=>{e.preventDefault();const f=$('fP'),v=f.type==='password';f.type=v?'text':'password';$('sP').setAttribute('aria-pressed',v)}}
 $('hv').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(!view)history.pushState({f:1},'');face(b.dataset.v,{e:$('fE')?.value,n:$('fN')?.value})};
