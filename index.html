@@ -236,6 +236,10 @@ dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
 #campo{display:none;position:absolute;inset:0;pointer-events:none}#campo svg{inset:auto;overflow:visible}#campo .s{width:58px;height:58px;top:26px;right:16px}#campo .n{width:74px;height:34px}#campo .n1{top:58px;left:10px}#campo .n2{top:36%;right:-34px}#campo .n3{top:58%;left:-40px}
 @media(max-height:690px){#campo .s{width:36px;height:36px;top:10px}}
 #campo .gr0{left:0;bottom:0;width:100%;height:calc(20*var(--h) + var(--bar))}#campo .f{width:92px;height:92px;bottom:calc(var(--bar) + 10px)}#campo .fe{left:2px}#campo .fd{right:2px}
+/* celular: a tela de resumo da memória e a de palavra nova usam a altura toda */
+@media(max-width:899.980px){#lesson:has(.achou) #q{flex:1 0 auto}#lesson:has(.achou) .mesa{flex:1;display:grid}.achou{grid-auto-rows:1fr}
+#lesson:has(.nova) #art{height:clamp(150px,calc(42*var(--h)),400px)}#lesson:has(.nova) #q{gap:clamp(8px,calc(2*var(--h)),18px)}#lesson:has(.nova) #q .w{font-size:clamp(44px,calc(8*var(--h)),68px);line-height:1.1}#lesson:has(.nova) #q .tr{font-size:26px}}
+@media(max-width:899.980px) and (min-height:661px){.achou.gr{gap:9px}.achou.gr div{flex-direction:column;justify-content:center;gap:1px;text-align:center;border-radius:16px;padding:5px 6px}.achou.gr svg{width:auto;height:clamp(34px,calc((100*var(--h) - 436px)/3 - 47px),96px);aspect-ratio:1}.achou.gr b{font-size:19px}.achou.gr small{font-size:15px}}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -912,7 +916,7 @@ mem(){const P=cur.ws,n=P.length,C=mix(P.flatMap(w=>[[w,0],[w,1]])),cols=WIDE.mat
     const [x,y]=op,w=C[x][0];op=[];busy=1;
     if(w===C[y][0]){$('mm').innerHTML=`<b lang="eo">${flat(w)}</b>: ${mean(w)}`;hit++;
       setTimeout(()=>{for(const k of[x,y]){B[k].classList.add('gone');B[k].disabled=true}busy=0},750);
-      if(hit===n)setTimeout(()=>{if(!live())return;M.className='achou';M.innerHTML=P.map((w,i)=>`<div style="--d:${i*50}ms"><svg viewBox="0 0 40 40" aria-hidden="true">${pic(w)}</svg><span><b lang="eo">${flat(w)}</b><small>${mean(w)}</small></span></div>`).join('');$('mm').remove();const z=P.find(w=>!X[w]&&w.split('-').length>2)||P[0];result(true,`Repare em <b lang="eo">${flat(z)}</b>. ${why(z)}`)},1450)}
+      if(hit===n)setTimeout(()=>{if(!live())return;M.className='achou'+(n<7?' gr':'');M.innerHTML=P.map((w,i)=>`<div style="--d:${i*50}ms"><svg viewBox="0 0 40 40" aria-hidden="true">${pic(w)}</svg><span><b lang="eo">${flat(w)}</b><small>${mean(w)}</small></span></div>`).join('');$('mm').remove();const z=P.find(w=>!X[w]&&w.split('-').length>2)||P[0];result(true,`Repare em <b lang="eo">${flat(z)}</b>. ${why(z)}`)},1450)}
     else setTimeout(()=>{if(live()){down(x);down(y)}busy=0},1100)})}};
 /* palavra que combina melhor com o desenho */
 const MW={esper:'esper-ant-o'};
