@@ -225,7 +225,7 @@ dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
 :root{--bar:0px}@supports(height:1lvh){:root{--bar:calc(100lvh - 100svh)}}
 /* no iPhone a tela ainda aparece uns 52px abaixo de 100lvh */
 @supports(height:1lvh) and (-webkit-touch-callout:none){:root{--bar:calc(100lvh - 100svh + 60px)}}
-@media(max-width:899.980px){.hero:not(:has(form)){height:100%;margin:0 auto;padding:clamp(28px,calc(11*var(--h)),110px) 0 calc(1.500*var(--h));gap:0;grid-template-rows:auto auto 1fr}.hero:not(:has(form))>p{font-size:18px;line-height:1.2;margin:2px 0 24px}.hero:not(:has(form)) #hv{align-self:end}
+@media(max-width:899.980px){.hero:not(:has(form)){height:100%;margin:0 auto;padding:calc(4*var(--h)) 0 calc(1.500*var(--h));gap:0;grid-template-rows:1.200fr auto auto 1fr auto}.hero:not(:has(form)) h1{grid-row:2;font-size:min(33vw,calc(18*var(--h)),190px)}.hero:not(:has(form)) #hv{grid-row:5}.hero:not(:has(form))>p{grid-row:3;font-size:19px;line-height:1.2;margin:4px 0 14px}.hero:not(:has(form)) #hv{align-self:end}
 #home,#menu,#map,#cert{min-height:calc(100*var(--h) + var(--bar))}
 .hl{margin-bottom:var(--bar)}.hl::after{content:"";position:absolute;top:calc(100% - 1px);left:0;right:0;height:calc(var(--bar) + 1px);background:var(--soil)}
 #home:has(form){grid-template-rows:1fr;overflow:hidden;background:var(--sky)}#home:has(form) .hl{position:absolute;inset:0;margin:0;height:auto}#home:has(form) .hl::after,#home:has(form) #cena{display:none}#home:has(form) #campo{display:block}
@@ -240,6 +240,7 @@ dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
 @media(max-width:899.980px){#lesson:has(.achou) #q{flex:1 0 auto}#lesson:has(.achou) .mesa{flex:1;display:grid}.achou{grid-auto-rows:1fr}
 #lesson:has(.nova) #art{height:clamp(150px,calc(42*var(--h)),400px)}#lesson:has(.nova) #q{gap:clamp(8px,calc(2*var(--h)),18px)}#lesson:has(.nova) #q .w{font-size:clamp(44px,calc(8*var(--h)),68px);line-height:1.1}#lesson:has(.nova) #q .tr{font-size:26px}}
 @media(max-width:899.980px) and (min-height:661px){.achou.gr{gap:9px}.achou.gr div{flex-direction:column;justify-content:center;gap:1px;text-align:center;border-radius:16px;padding:5px 6px}.achou.gr svg{width:auto;height:clamp(34px,calc((100*var(--h) - 436px)/3 - 47px),96px);aspect-ratio:1}.achou.gr b{font-size:19px}.achou.gr small{font-size:15px}}
+@media(max-width:899.980px){#map{position:relative}#mapA{margin-top:-1px}#mapA svg{height:auto}#mapF{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 14px);margin:0 auto;padding:0}.mcard{width:min(100%,420px)}}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -645,12 +646,15 @@ $('menuBtn').onclick=()=>{const n=IDS.flatMap(W).filter(w=>S.w[w]).length;
     catch(x){b.disabled=false;$('mE').textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':'Não foi possível apagar agora. Tente de novo.'}}}};
 
 /* ---------- mapa da trajetória ---------- */
-const PTM=[[58,500],[180,512],[300,484],[306,398],[186,384],[62,362],[56,294],[180,288],[302,272],[150,226]],
+const PTB=[[58,500],[180,512],[300,484],[306,398],[186,384],[62,362],[56,294],[180,288],[302,272],[150,226]],
 /* trilha para telas largas: três voltas que ocupam a largura toda */
 PTW=[[130,478],[370,506],[620,480],[870,502],[1090,430],[860,372],[600,392],[335,362],[520,288],[770,272]];
+/* no celular a trilha se ajusta à altura livre: MY estica ou aperta as voltas, MX abre para as bordas */
+let KY=1,PTM=PTB,MH=560;const MX=x=>180+(x-180)*1.140,MY=y=>200+(y-200)*KY,MT=22;
+function fit(){const h=innerHeight-76,w=Math.min(innerWidth,h*.7),u=360/w;KY=Math.max(.8,Math.min(1.3,(h*u+MT-96*u-34-200)/312));MH=Math.max(h*u,MY(512)+34+96*u-MT);PTM=PTB.map(([x,y])=>[MX(x),MY(y)]);return MH/u}
 let PT=PTM;
 const seg=i=>{const a=PT[i],b=PT[i+1],p=PT[i-1]||a,n=PT[i+2]||b,f=x=>x.toFixed(1);return `M${a}C${f(a[0]+(b[0]-p[0])/6)} ${f(a[1]+(b[1]-p[1])/6)} ${f(b[0]-(n[0]-a[0])/6)} ${f(b[1]-(n[1]-a[1])/6)} ${b}`};
-const END10=()=>PT===PTW?'M770 272C850 244 920 284 1010 262':'M150 226C166 196 200 216 246 196';
+const END10=()=>PT===PTW?'M770 272C850 244 920 284 1010 262':`M${MX(150)} ${MY(226)}C${MX(166)} ${MY(196)} ${MX(200)} ${MY(216)} ${MX(246)} ${MY(196)}`;
 /* bandeira lisa, com uma onda suave; a estrela fica no alto à esquerda, como na bandeira oficial */
 function cloth(t){
   const f=x=>x.toFixed(1),y=x=>1.900*(x/40)*Math.sin(x/9-t*4),line=(p,n,h)=>Array.from({length:9},(_,i)=>{const x=p+n*i/8;return `${f(-38-x)} ${f(h+y(x))}`}),shape=(p,n,a,b,c)=>`<path d="M${line(p,n,a).join('L')}L${line(p,n,b).reverse().join('L')}Z" fill="${c}"/>`;
@@ -685,7 +689,7 @@ const NOTE='<g id="nt" aria-label="Papel dobrado" role="button" aria-hidden="tru
 const MOUNT='<path d="M16 162 58 92 82 130 93 117 101 128 120 102 154 162Z" fill="#8c9cab" stroke="#8c9cab" stroke-width="1.500" stroke-linejoin="round"/><path d="M58 92 82 130 90 162H66Q71 124 58 92ZM93 117 101 128 108 162H95Q98 138 93 117ZM120 102 154 162H127Q130 130 120 102Z" fill="#6a7988"/><path d="M58 91 70.500 111.500 64 108.500 59 115.500 53 109.500 44.500 114.500ZM120 101 128 115.500 122.500 113 118.500 118 115 113 110.500 115ZM93 116.300 97 122.500 93.500 121.300 91.500 124 88.300 122.500Z" fill="#fff" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/>';
 const daisy=(x,y,z,c)=>`<g class="oi" transform="translate(${x} ${y}) scale(${z})"><path d="M0 0V26" stroke="#2c7a37" stroke-width="3" stroke-linecap="round"/><path d="M0 20Q-12 20-13 9-1 9 0 20ZM0 24Q11 23 12 13 1 14 0 24Z" fill="#2fa84a"/><g transform="translate(-20 -20)">${petals(6,c,5.6,8,10)}<circle cx="20" cy="20" r="6" fill="${c==='#ffd23f'?'#ff9130':'#ffd23f'}"/></g></g>`;
 const PK='#ff5c8d',YL='#ffd23f',WH='#fff',LL='#c9b5fb';
-const GARDEN=[[30,436,.6,PK],[344,436,.58,YL],[16,326,.55,YL],[178,328,.52,PK],[336,322,.55,LL],[340,238,.5,WH],[34,232,.55,LL],[104,540,.56,WH],[262,540,.56,PK]].sort((a,b)=>a[1]-b[1]).map(a=>daisy(...a)).join('');
+const GARDEN=()=>[[30,430,.6,PK],[236,334,.52,PK],[336,334,.55,LL],[176,444,.55,WH],[284,444,.55,YL]].sort((a,b)=>a[1]-b[1]).map(([x,y,z,c])=>daisy(x,MY(y),z*1.150,c)).join('');
 const GARDENW=[[60,420,.8,PK],[255,452,.75,WH],[498,533,.8,YL],[745,535,.75,PK],[985,510,.8,LL],[1190,470,.85,YL],[965,418,.72,WH],[730,322,.68,PK],[470,340,.7,LL],[200,322,.7,YL],[905,312,.7,YL],[1215,268,.7,PK],[640,238,.6,WH],[446,236,.6,PK]].sort((a,b)=>a[1]-b[1]).map(a=>daisy(...a)).join('');
 /* página inicial: broto no centro no celular; nos lados, em tela larga, para deixar o meio livre */
 {const nv=(x,y,z)=>`<path transform="translate(${x} ${y}) scale(${z})" d="M0 38q7-20 28-15 12-18 31-5 22-3 22 20z" fill="#fff"/>`,
@@ -725,25 +729,26 @@ function growTree(a,b){
 const PLANE=z=>`<g id="pl" aria-hidden="true"><g transform="scale(${z})"><path d="M-38 0H-20" stroke="#7a8a92" stroke-width="1.200"/><g id="cloth"></g><path d="M-20 0-26-12H-18L-10-5Z" fill="#d81b60"/><path d="M-22 0Q-17-8 0-8H10Q22-7 23 0 20 7 7 7H-6Q-17 6-22 0Z" fill="#fff"/><path d="M4-8Q6-14 12-13 16-12 16-7Z" fill="#5ab8f5"/><path d="M-6 1H8L1 12H-9Z" fill="#d81b60"/><ellipse class="prop" cx="25" cy="0" rx="1.200" ry="8" fill="#7a8a92"/></g></g>`;
 function fly2(){
   const c=$('cloth'),p=$('pl'),sc=p.ownerSVGElement.getScreenCTM()?.a||1,W=$('mapA').clientWidth/sc;
-  const w=PT===PTW,cx=w?640:180;p.style.setProperty('--a',(cx-W/2-60)+'px');p.style.setProperty('--b',(cx+W/2+150)+'px');p.style.setProperty('--y',(w?70:30)+'px');p.style.setProperty('--d',Math.round(Math.max(20,(W+210)/(w?62:20)))+'s');
+  const w=PT===PTW,cx=w?640:180;p.style.setProperty('--a',(cx-W/2-60)+'px');p.style.setProperty('--b',(cx+W/2+150)+'px');p.style.setProperty('--y',(w?70:42)+'px');p.style.setProperty('--d',Math.round(Math.max(20,(W+210)/(w?62:20)))+'s');
   c.innerHTML=cloth(0);if(calm())return;
   let last=0;const go=n=>{if(!c.isConnected||$('map').hidden)return;if(n-last>45){last=n;c.innerHTML=cloth(n/1000)}requestAnimationFrame(go)};requestAnimationFrame(go)}
 function openMap(just=-1){
-  PT=WIDE.matches?PTW:PTM;const w=PT===PTW,cur=curBed(),all=full(9),R1=w?34:27,R0=w?27:20,
+  const alt=fit();PT=WIDE.matches?PTW:PTM;const w=PT===PTW,cur=curBed(),all=full(9),R1=w?34:31,R0=w?27:25,
    deco=w?GARDENW+at('arb',192,376,1.500)+at('arb',452,404,1.250)+at('dom',712,398,1.400)+at('arb',1170,330,1.700)+at('bird',668,300,1.150)+at('arb',30,300,1.300)
-    :GARDEN+at('arb',110,430,1.100)+at('dom',224,414,1.100)+at('arb',100,308,1.150)+at('bird',318,170,.95),
+    :GARDEN()+at('arb',100,MY(452)-26,1.300)+at('dom',214,MY(440)-26,1.300)+at('arb',92,MY(336)-28,1.350)+at('bird',28,MY(250)-34,1.100),
    back=w?`<path d="M-3000 260C-1200 130-300 196 130 208 500 218 700 248 900 238 1100 228 1220 200 1500 192 2300 172 3200 200 4000 260V3000H-3000Z" fill="var(--hill)"/><path d="M-3000 400Q-500 290 420 334T1400 322Q2300 290 4000 400V3000H-3000Z" fill="#a3dd90"/><path d="M-3000 520Q-500 410 500 440T1500 428Q2500 400 4000 520V3000H-3000Z" fill="var(--g)"/><circle cx="600" cy="96" r="42" fill="#ffd23f"/><g fill="#fff"><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(-20 -8)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(300 40) scale(.85)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(-380 6) scale(.9)"/><path d="M455 74q12-32 44-24 17-26 48-7 33-5 33 31z" transform="translate(700 10)"/></g>`
-    :`<path d="M-600 150Q-200 90 60 140C160 159 260 150 360 132 560 96 760 110 960 140V560H-600Z" fill="var(--hill)"/><path d="M-600 330Q0 280 180 318T960 320V560H-600Z" fill="#a3dd90"/><path d="M-600 450Q80 416 200 440T960 440V562H-600Z" fill="var(--g)"/><circle cx="140" cy="62" r="25" fill="#ffd23f"/><path d="M22 58q7-19 26-14 10-15 28-4 19-3 19 18z" fill="#fff"/>`;
+    :`<g transform="translate(0 ${200*(1-KY)}) scale(1 ${KY})"><path d="M-600 150Q-200 90 60 140C160 159 260 150 360 132 560 96 760 110 960 140V560H-600Z" fill="var(--hill)"/><path d="M-600 330Q0 280 180 318T960 320V560H-600Z" fill="#a3dd90"/><path d="M-600 450Q80 416 200 440T960 440V900H-600Z" fill="var(--g)"/></g><circle cx="140" cy="62" r="25" fill="#ffd23f"/><path d="M22 58q7-19 26-14 10-15 28-4 19-3 19 18z" fill="#fff"/>`;
   const line=(i,c,w,x='')=>`<path d="${seg(i)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" ${x}/>`;
-  $('mapA').innerHTML=`<svg viewBox="${w?'0 0 1280 560':'0 0 360 560'}" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Mapa com 10 canteiros">${back}${PLANE(w?1.450:.86)}${deco}
-  ${PT.slice(1).map((_,i)=>line(i,'#fffbe8',w?20:15)).join('')}${PT.slice(1).map((_,i)=>full(i)?line(i,'var(--trail)',w?9:7,i===just?'class="draw" pathLength="1"':''):'').join('')}
-  <path d="${END10()}" stroke="#fffbe8" stroke-width="${w?20:15}" fill="none" stroke-linecap="round"/>${all?`<path d="${END10()}" stroke="var(--trail)" stroke-width="7" fill="none" stroke-linecap="round" ${just===9?'class="draw" pathLength="1"':''}/>`:''}<g id="tr" role="img" aria-label="Árvore do seu progresso" transform="${w?'translate(1050 258) scale(1.300)':`translate(${TX} ${TY})`}">${tree(just>=0?just*4/40:done().length/40)}</g>
-  ${PT.map(([x,y],i)=>{const f=full(i),c=i===cur&&!f,on=f||c;return `<g ${on?`pointer-events="all" class="nd" data-b="${i}" role="button" tabindex="0" aria-label="Canteiro ${i+1}${f?', completo':', atual'}"`:`aria-label="Canteiro ${i+1}, bloqueado" role="img"`}><g class="${i===just?'pop':i===just+1&&just>=0?'late':''}"><circle cx="${x}" cy="${y}" r="${on?R1+8:R0}" fill="none"/><circle cx="${x}" cy="${y}" r="${on?R1:R0}" fill="${f?'#8a5a38':c?'#1c5a35':'#dcebcb'}" stroke="${f||c?'#fff':'#a9c79b'}" stroke-width="4"/>${f?SPROUT(x,y,w?1.250:1):`<text x="${x}" y="${y+(c?9:7)*(w?1.250:1)}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${(c?26:19)*(w?1.250:1)}" fill="${c?'#fff':'#55704f'}">${i+1}</text>`}</g></g>`}).join('')}<g transform="${w?'translate(168 25) scale(1.350)':''}">${NOTE}<g id="dust"></g><g id="mt" role="button" tabindex="0" aria-label="Montanha">${MOUNT}</g></g></svg>`;egg();if(just>=0)growTree(just*4/40,(just*4+4)/40);
+  $('mapA').innerHTML=`<svg viewBox="${w?'0 0 1280 560':`0 ${MT} 360 ${MH}`}"${w?'':` style="height:${alt}px"`} preserveAspectRatio="xMidYMax meet" role="group" aria-label="Mapa com 10 canteiros">${back}${PLANE(w?1.450:.86)}${deco}
+  ${PT.slice(1).map((_,i)=>line(i,'#fffbe8',w?20:18)).join('')}${PT.slice(1).map((_,i)=>full(i)?line(i,'var(--trail)',w?9:8,i===just?'class="draw" pathLength="1"':''):'').join('')}
+  <path d="${END10()}" stroke="#fffbe8" stroke-width="${w?20:18}" fill="none" stroke-linecap="round"/>${all?`<path d="${END10()}" stroke="var(--trail)" stroke-width="7" fill="none" stroke-linecap="round" ${just===9?'class="draw" pathLength="1"':''}/>`:''}<g id="tr" role="img" aria-label="Árvore do seu progresso" transform="${w?'translate(1050 258) scale(1.300)':`translate(${MX(TX)} ${TY})`}">${tree(just>=0?just*4/40:done().length/40)}</g>
+  ${PT.map(([x,y],i)=>{const f=full(i),c=i===cur&&!f,on=f||c;return `<g ${on?`pointer-events="all" class="nd" data-b="${i}" role="button" tabindex="0" aria-label="Canteiro ${i+1}${f?', completo':', atual'}"`:`aria-label="Canteiro ${i+1}, bloqueado" role="img"`}><g class="${i===just?'pop':i===just+1&&just>=0?'late':''}"><circle cx="${x}" cy="${y}" r="${on?R1+8:R0}" fill="none"/><circle cx="${x}" cy="${y}" r="${on?R1:R0}" fill="${f?'#8a5a38':c?'#1c5a35':'#dcebcb'}" stroke="${f||c?'#fff':'#a9c79b'}" stroke-width="4"/>${f?SPROUT(x,y,w?1.250:1.150):`<text x="${x}" y="${y+(c?9:7)*(w?1.250:1.220)}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${(c?26:19)*(w?1.250:1.220)}" fill="${c?'#fff':'#55704f'}">${i+1}</text>`}</g></g>`}).join('')}<g transform="${w?'translate(168 25) scale(1.350)':''}">${NOTE}<g id="dust"></g><g id="mt" role="button" tabindex="0" aria-label="Montanha">${MOUNT}</g></g></svg>`;egg();if(just>=0)growTree(just*4/40,(just*4+4)/40);
   const nD=BEDS[cur].filter(isDone).length;
   $('mapT').textContent=all?'Jardim completo!':just>=0?`Canteiro ${just+1} completo!`:`Canteiro ${cur+1}`;
   $('mapS').textContent=all?'Emitir certificado':just>=0?`Continuar no canteiro ${cur+1}`:nD?`${nD} de 4 plantas cultivadas`:'Voltar às atividades';$('mapG').onclick=all?openCert:menu;screen('map');fly2()}
 const node=e=>{const g=e.target.closest('.nd');if(g){bed=+g.dataset.b;home()}};
 $('mapA').onclick=node;$('mapA').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();node(e)}};
+let RW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==RW){RW=innerWidth;if(!$('map').hidden&&!WIDE.matches)openMap()}});
 /* ao mudar entre tela estreita e larga, o mapa é refeito */
 WIDE.addEventListener('change',()=>{if(!$('map').hidden)openMap()});
 $('mB').onclick=menu;$('mapBtn').onclick=()=>openMap();
