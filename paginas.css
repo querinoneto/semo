@@ -11,7 +11,7 @@ main{padding:12px 0 32px}
 h2{font-size:17px;font-weight:700;margin:28px 0 5px;color:#1c5a35}
 h3{font-size:15px;font-weight:700;margin:14px 0 3px}
 p{margin:0 0 10px}ul,ol{margin:0 0 10px;padding-left:20px}li{margin-bottom:5px}
-a{color:#1c5a35;text-underline-offset:3px}
+a{color:#1c5a35;font-weight:600;text-decoration:none}footer a{color:#4c6353;font-weight:500}
 :focus-visible{outline:3px solid #17301f;outline-offset:2px}
 .c{text-align:center}
 .go{display:inline-flex;align-items:center;min-height:44px;padding:6px 26px;border-radius:99px;background:#1c5a35;color:#fffbe8;font-size:17px;font-weight:700;text-decoration:none}
