@@ -34,7 +34,7 @@ button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cur
 <body class="out">
 
 <style>
-#home{min-height:100%;background:var(--sky);display:grid;grid-template-rows:1fr auto}
+#hB{position:absolute;top:10px;left:max(8px,50% - 300px);z-index:1}#home{position:relative;min-height:100%;background:var(--sky);display:grid;grid-template-rows:1fr auto}
 .hl{position:relative;height:clamp(170px,34vh,330px)}.hl svg{position:absolute;inset:0;width:100%;height:100%}
 .hero{width:min(400px,100% - 40px);margin:auto;padding:36px 0 10px;display:grid;gap:14px}
 .hero h1{font-size:84px;font-weight:800;line-height:.9;text-align:center}.hero>p{font-size:21px;text-align:center;margin-bottom:10px}
@@ -48,6 +48,7 @@ button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cur
 body.out>main{display:none!important}
 </style>
 <section id="home" hidden>
+  <button class="ar" id="hB" aria-label="Voltar à página inicial" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="hero"><h1>Semo</h1><p>Aprenda Esperanto brincando.</p><div id="hv" style="display:grid;gap:14px"><button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p></div></div>
   <div class="hl"><svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 112Q110 64 230 106T400 84V200H0Z" fill="var(--hill)"/><path d="M0 132Q200 84 400 132V200H0Z" fill="var(--g)"/><path d="M0 160Q200 122 400 160V200H0Z" fill="var(--soil)"/></svg><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="318" cy="44" r="27" fill="#ffd23f"/><g fill="#fff"><path d="M36 60q7-20 28-15 12-18 31-5 22-3 22 20z"/></g>
   <path d="M200 146Q194 90 200 44" stroke="#1f7a33" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M198 92Q142 100 132 50 188 44 198 92Z" fill="#1f8a3b"/><path d="M201 72Q208 18 266 22 262 76 201 72Z" fill="#3fb950"/><path d="M201 72Q222 44 266 22 262 76 201 72Z" fill="#2f9e44"/>
@@ -687,16 +688,19 @@ async function gBtn(v){const el=$('gB');if(!el)return;try{await gsi();if($('gB')
 async function gIn(id_token,nonce){if($('er'))$('er').textContent='';try{const t=await api('/auth/v1/token?grant_type=id_token',{b:{provider:'google',id_token,nonce}});if(t.user.user_metadata?.termos)return start(t);ses=t;face('ok')}
   catch(x){if($('er'))$('er').textContent=x.off?WHY(x):'Não foi possível entrar com o Google. Tente de novo.'}}
 /* up: criar conta; in: entrar; re: pedir nova senha; nw: escolher nova senha */
-function face(v,f={}){view=v;const up=v==='up';
+function face(v,f={}){view=v;$('hB').hidden=!v;const up=v==='up';
   $('hv').innerHTML=!v?'<button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p>':`<form id="fm" novalidate aria-label="${LB[v]}">${(up||v==='in')&&API.google?'<div id="gB"></div><p class="or" id="gO">ou</p>':''}${v==='ok'?'<p><b>Falta só isto para criar a sua conta.</b></p>':''}${up?'<label>Nome<input id="fN" autocomplete="given-name" maxlength="40"></label>':''}${v==='nw'||v==='ok'?'':'<label>E-mail<input id="fE" type="email" autocomplete="email" autocapitalize="none"></label>'}${v==='re'||v==='ok'?'':`<label>${v==='nw'?'Nova senha':'Senha'}<span class="pw"><input id="fP" type="password" autocomplete="${v==='in'?'current':'new'}-password">${EYE}</span></label>`}${up||v==='ok'?AGE:''}<p id="er" role="alert"></p><button class="go">${LB[v]}</button></form>${v==='in'&&API.mail?'<button class="lnk" data-v="re">Esqueci a senha</button>':''}<button class="lnk" data-v="${v==='in'?'up':'in'}">${up?'Já tenho conta':v==='in'?'Ainda não tenho conta':'Voltar'}</button>`;
   if(!v)return;gBtn(v);if($('fB'))$('fB').oninput=e=>{if(/^delete/.test(e.inputType))return;const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.slice(0,2)+(d.length>1?'/':'')+d.slice(2,4)+(d.length>3?'/':'')+d.slice(4)};if(f.n&&up)$('fN').value=f.n;if(f.e&&$('fE'))$('fE').value=f.e;$('fm').onsubmit=sign;if($('sP'))$('sP').onclick=e=>{e.preventDefault();const f=$('fP'),v=f.type==='password';f.type=v?'text':'password';$('sP').setAttribute('aria-pressed',v)}}
-$('hv').onclick=e=>{const b=e.target.closest('[data-v]');if(b)face(b.dataset.v,{e:$('fE')?.value,n:$('fN')?.value})};
+$('hv').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;if(!view)history.pushState({f:1},'');face(b.dataset.v,{e:$('fE')?.value,n:$('fN')?.value})};
+/* a seta e o botão de voltar do aparelho levam à página inicial */
+$('hB').onclick=()=>{ses=null;if(history.state?.f)history.back();else face('')};
+addEventListener('popstate',()=>{if(!$('home').hidden&&view){ses=null;face('')}});
 const WHY=x=>x.off?'Sem internet. Confira a conexão e tente de novo.':/already|exists/.test(x.c+x.msg)?'Já existe uma conta com este e-mail. Toque em “Já tenho conta”.':/invalid_cred|invalid_grant/.test(x.c)?'E-mail ou senha incorretos.':/weak/.test(x.c)?'Escolha uma senha mais difícil de adivinhar.':/same_password/.test(x.c)?'Escolha uma senha diferente da anterior.':/not_confirmed/.test(x.c)?'Abra o link que enviamos ao seu e-mail e depois entre.':/email.*invalid|validation/.test(x.c)?'Confira o e-mail: ele não foi aceito.':x.st===429?'Muitas tentativas seguidas. Espere um pouco e tente de novo.':'Algo deu errado. Tente de novo daqui a pouco.';
 /* guarda a sessão e junta o que já existia neste navegador */
 function start(t,n=''){sess(t);const u=t.user,e=u.email,o=A[e],g=get('semo1');A[e]={n:u.user_metadata?.nome||n||o?.n||'',S:o?.S||(!Object.keys(A).length&&g?.p?{...fresh(),...g}:fresh()),d:1};put('semoA',A);enter(e)}
 const HERE=()=>encodeURIComponent(location.origin+location.pathname);let link=null;
 /* versão dos termos aceita no cadastro; mude junto com a data em termos.html e privacidade.html */
-const TERMS='2026-12-23';
+const TERMS='2.0 (2026-12-23)';
 async function sign(ev){ev.preventDefault();const v=view,up=v==='up',e=$('fE')?.value.trim().toLowerCase(),pw=$('fP')?.value||'',n=up?$('fN').value.trim():'',er=t=>{if($('er'))$('er').textContent=t},b=$('fm').querySelector('.go');er('');
   if(up&&!n)return er('Escreva o seu nome.');
   if(v!=='nw'&&v!=='ok'&&!/^\S+@\S+\.\S+$/.test(e))return er('Confira o e-mail: falta algo nele.');
