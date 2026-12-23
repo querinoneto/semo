@@ -682,7 +682,7 @@ let gLoad=null,ses=null;
 const gsi=()=>gLoad||=new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=ok;x.onerror=()=>{gLoad=null;no()};document.head.append(x)});
 async function gBtn(v){const el=$('gB');if(!el)return;try{await gsi();if($('gB')!==el)return;const raw=hex(crypto.getRandomValues(new Uint8Array(16))),h=hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)));if($('gB')!==el)return;
     google.accounts.id.initialize({client_id:API.google,nonce:h,ux_mode:'popup',auto_select:false,callback:c=>gIn(c.credential,raw)});
-    google.accounts.id.renderButton(el,{type:'standard',theme:'outline',size:'large',shape:'pill',text:v==='up'?'signup_with':'signin_with',locale:'pt-BR',width:Math.min(300,el.clientWidth)})}
+    google.accounts.id.renderButton(el,{type:'standard',theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:'pt-BR',width:Math.min(300,el.clientWidth)})}
   catch{el.hidden=true;if($('gO'))$('gO').hidden=true}}
 async function gIn(id_token,nonce){if($('er'))$('er').textContent='';try{const t=await api('/auth/v1/token?grant_type=id_token',{b:{provider:'google',id_token,nonce}});if(t.user.user_metadata?.termos)return start(t);ses=t;face('ok')}
   catch(x){if($('er'))$('er').textContent=x.off?WHY(x):'Não foi possível entrar com o Google. Tente de novo.'}}
