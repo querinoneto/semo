@@ -441,13 +441,17 @@ const NUV='M9 32a7.500 7.500 0 0 1-1-15q2-9 11-9 8 0 10 7 9 0 9 8.500 0 8.500-8 
  dado=peca(`<rect width="26" height="26" rx="6" fill="${VM}"/>${bo(7,7,2.800,'#fff')}${bo(13,13,2.800,'#fff')}${bo(19,19,2.800,'#fff')}`,6,8,1),
  bracos=(d,c)=>tr(d,c,4.500),balao=(c,x=0,y=0,z=1)=>peca(fm('M8 4h24a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6H20l-9 8v-8H8a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6Z',c),x,y,z),
  AVIAO=`<g transform="rotate(45 20 20)">${fm('M16.500 6q3.500-8 7 0v9L38 24v5l-14.500-4v8l5 4v3L20 38l-8.500 2v-3l5-4v-8L2 29v-5l14.500-9Z',AZ)}</g>`;
+const TQ='#12a594',RSA='#ff7fb0',AZC='#5db8f0',BRC='#fff';
+/* criança de corpo inteiro; b1 e b2 são os braços */
+const menino=(x,y,z,pele,cab,blusa,calca,b1,b2)=>`<g transform="translate(${x} ${y}) scale(${z})">${tr('M17 31v7M23 31v7',pele,3.400)}${tr(b1||'M15 24l-5 6',pele,3.400)}${tr(b2||'M25 24l5 6',pele,3.400)}${fm('M14 21h12l2 10H12Z',blusa)}${fm('M12.500 29h15l1 5h-7l-1.500-2-1.500 2h-7Z',calca)}${bo(20,12.500,8.800,pele)}${`<path d="M11.500 12Q11 2 20 2t8.500 10Q25 7 20 7t-8.500 5Z" fill="${cab}" stroke="${cab}" stroke-width="1.400" stroke-linejoin="round"/>`}${bo(16.700,13,1.300,PRT)+bo(23.300,13,1.300,PRT)+tr('M17 16.500q3 2.600 6 0',PRT,1.300)}</g>`;
+const BOLA=bo(20,20,17,VM)+fm('M20 3A17 17 0 0 0 5.300 28.500L20 20Z',AZ)+fm('M20 3a17 17 0 0 1 14.700 25.500L20 20Z',AM)+bo(20,20,4,BRC);
 const I={
 sun:petals(8,LA,3,5.500,14)+bo(20,20,11,'#ffd23f'),
 flor:petals(6,'#ff5c8d',5.6,8,10)+bo(20,20,6,'#ffd23f'),
 nub:fm(NUV,'#fff'),
 'kant-o':tr('M23 30V6q2 7 9 9',RX,4)+`<ellipse cx="17" cy="31" rx="8" ry="6.500" fill="${RX}"/>`,
 'am-o':fm('M20 36C2 24 3 7 13 7q5 0 7 6 2-6 7-6c10 0 11 17-7 29Z',VM),
-libr:fm('M20 11Q12 6 3 9v23q9-3 17 2 8-5 17-2V9q-9-3-17 2Z',VM)+fm('M20 13Q14 9 6.500 11v17q7-1.500 13.500 2 6.500-3.500 13.500-2V11Q26 9 20 13Z','#fff')+tr('M20 13v17',VM,2),
+libr:fm('M12 2h20a4 4 0 0 1 4 4v32H11a7 7 0 0 1-7-7V10a8 8 0 0 1 8-8Z',VM)+fm('M11 28h25v6H11a3 3 0 0 1 0-6Z',BRC)+fm('M22 2h7v14l-3.500-3.500L22 16Z',AM),
 'lern-ej-o':tr('M20 12V2',MR,2)+fm('M20 2h10v6H20Z',VM)+fm('M3 22h34v16H3Z',AM)+fm('M7 22 20 10l13 12Z',LA)+fm('M16 27h8v11h-8Z',MR),
 arb:fm('M17 24h6v14h-6Z',MR)+bo(20,13,10.500,VD)+bo(12,20,8,VD)+bo(28,20,8,VD),
 san:bo(20,20,17,'#12a594')+fm('M16 9h8v7h7v8h-7v7h-8v-7H9v-8h7Z','#fff'),
@@ -459,10 +463,10 @@ stud:man(0,2,.95,S2,H4,RX)+fm('M20 0 36 6.500 20 13 4 6.500Z',NV)+tr('M33 7v7',A
 pan:fm('M5 19Q2 7 13 7h14q11 0 8 12l-2 2v14H7V21Z','#c07a35')+fm('M9 18q-1-7 5-7h12q6 0 5 7l-2 2v11H11V20Z','#f7d79c'),
 lakt:fm('M14 9h12v5l4 6v18H10V20l4-6Z','#fff')+fm('M13 3h14v7H13Z',AZ)+fm('M10 24h20v8H10Z',CL),
 'manĝ-aĵ-o':fm('M7 20a13 11 0 0 1 26 0Z',LA)+fm('M2 20h36q0 16-18 16T2 20Z',AZ),
-amik:man(-4,7,.8,S3,H3,AZ)+man(12,7,.8,S4,H4,AM),
-infan:man(-1,9,.76,S1,H3,VD)+tr('M33 14v22',CZ,1.500)+`<ellipse cx="33" cy="9" rx="6" ry="7.500" fill="${VM}"/>`,
-patr:man(0,0,1,S1,H1,'#155a96')+fm('M11.500 17q-.5 10 8.500 10t8.500-10q-3 2.500-8.500 2.500T11.500 17Z',H1)+tr('M17 22q3 2 6 0','#fff',1.500),
-frat:man(-3,2,.92,S2,H4,'#12a594')+man(16,14,.64,S2,H4,AM),
+amik:tr('M11 29 20 14M29 29 20 14',S3,3.600)+tr('M29 29 20 14',S4,3.600)+man(-7,8,.78,S3,H3,AZ)+man(16,8,.78,S4,H4,AM)+tr('M20 6V3M14.500 8l-2-2M25.500 8l2-2',LA,2.400),
+infan:menino(-5,4,.95,S1,H3,VD,AZ,0,'M25 24l6-5')+tr('M25 22 31 17',CZ,1.500)+`<ellipse cx="33" cy="9" rx="6.500" ry="8" fill="${VM}"/>`+fm('M31 19h4l-2-3Z',VM),
+patr:man(-3,1,.98,S1,H1,'#155a96')+peca(fm('M11.300 17q-.5 10.500 8.700 10.500T28.700 17q-3 2.500-8.700 2.500T11.300 17Z',H1)+tr('M17 22q3 2 6 0',BRC,1.500),-3,1,.98)+man(17,17,.58,S1,H3,AM),
+frat:man(-5,3,.9,S2,H4,TQ)+man(15,10,.72,S2,H4,AM),
 pord:fm('M8 3h24v35H8Z','#c4472b')+bo(27,21,2.200,AM),
 'dorm-o':tr('M4 12v24M36 24v12',MR,4)+fm('M4 24h32v8H4Z','#fff')+fm('M15 20h13a8 8 0 0 1 8 8v4H15Z',RX)+tr('M22 5h7l-7 8h7',NV,2.600),
 urb:fm('M3 17h12v21H3Z',LA)+fm('M14 4h13v34H14Z',AZ)+fm('M26 13h11v25H26Z',VM)+fm('M18 10h5v5h-5ZM18 20h5v5h-5Z','#fff'),
@@ -481,23 +485,23 @@ kuk:tr('M20 10V5',AZ,3)+bo(20,2.500,2.500,LA)+fm('M5 20q0-9 15-9t15 9v16H5Z','#c
 donac:fm('M20 12Q6 11 9 4q6-4 11 8 5-12 11-8 3 7-11 8Z',AM)+fm('M4 12h32v25H4Z',RX)+fm('M16.500 12h7v25h-7Z',AM),
 'lud-o':dado,
 'danc-o':tr('M20 1v5',CZ,2.500)+bo(20,21,15.500,RX)+tr('M5 21h30M20 6q-13 15 0 30M20 6q13 15 0 30','#fff',1.800),
-'rid-o':balao('#fff')+`<text x="20" y="21.500" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="${VM}">haha</text>`,
+'rid-o':tr('M5 15Q-1 19 1 27t-1 9M35 15q6 4 4 12t1 9',VM,2.800)+fm('M5 6Q20 0 35 6q3 31-15 33Q2 37 5 6Z',AM)+fm('M9.500 17q4-6 8 0-4-2-8 0ZM22.500 17q4-6 8 0-4-2-8 0Z',PRT)+tr('M10 16.500q3.500-4 7 0M23 16.500q3.500-4 7 0',PRT,2.800)+fm('M9 22q11 4 22 0-1 11-11 11T9 22Z','#8a2433'),
 vent:tr('M3 14h21q6 0 6-5t-5-5q-4 0-4.500 4M3 22h29q5 0 5 5t-5 5q-4 0-4-4M6 30h11q5 0 5 4',AZ,3.600)};
 /* as plantas que são verbos mostram a ação */
 Object.assign(I,{
 kant:man(-5,3,.9,S3,H3,VM,0,'canta')+peca(I['kant-o'],19,2,.5),
 am:man(-5,9,.74,S1,H1,AZ)+man(16,9,.74,S2,H4,AM,1)+peca(I['am-o'],13,-3,.36),
 lern:man(-4,1,.92,S2,H4,RX)+peca(I.libr,17,17,.56),
-lud:man(-4,0,.9,S2,H4,AM)+bo(30,29,8.500,VM)+fm('M30 20.500q-4.500 4-4.500 8.500t4.500 8.500q4.500-4 4.500-8.500T30 20.500Z','#fff'),
-danc:bracos('M10 28 3 18M28 28l8-10',S2)+man(1,3,.9,S2,H4,VM,1),
-rid:riso(OLHO+fm('M9 24h22q0 11-11 11T9 24Z','#8a2433')),
+lud:menino(0,4,.95,S2,H4,AM,AZ,'M15 24 8 17','M25 24l6-7')+peca(BOLA,27,-1,.36),
+danc:`<g>${tr('M20 24 9 15M21 24l11-9',S2,3)}${tr('M18 33l-4 6M22 33l9 3',S2,3)}${fm('M16 21h8l1 5q7 4 8 9-13 4-26 0 1-5 8-9Z',VM)}${bo(20,3.500,3.400,H4)}${bo(20,12.500,8,S2)}<path d="M12.300 12Q12 3.500 20 3.500T27.700 12Q25 7.500 20 7.500T12.300 12Z" fill="${H4}" stroke="${H4}" stroke-width="1.400" stroke-linejoin="round"/>${bo(17,13,1.200,PRT)+bo(23,13,1.200,PRT)+tr('M17.500 16q2.500 2.400 5 0',PRT,1.200)}</g>`,
+rid:bo(20,20,18,'#ffd23f')+tr('M7.500 16.500q4-5.500 8 0M24.500 16.500q4-5.500 8 0',PRT,2.800)+fm('M7 21.500q13 3 26 0-1 13-13 13T7 21.500Z','#8a2433')+fm('M9.500 22.200q10.500 2.200 21 0-.3 3-1.200 4.300-9.300 1.800-18.600 0-.9-1.300-1.200-4.300Z',BRC)+fm('M13 32.500q7-6 14 0-3 2-7 2t-7-2Z',RSA),
 manĝ:man(-5,2,.9,S3,H3,VD,0,'aberta')+tr('M29 8v6q0 4 4 4t4-4V8M33 8v30',CZ,2.600),
 konstru:tijolos(3,14,[[0,2],[1,2],[2,2],[0,1,.5],[.5,1],[1.500,1],[0,0]])+`<g transform="rotate(40 28 10)">${tr('M28 8v14',MR,3.600)}${fm('M20 2h16v7H20Z',CZ)}</g>`,
 dorm:rosto(S3,fm('M3 20Q3 4 20 4t17 16q-8-8-17-8T3 20Z',H3)+tr('M10 23q3 3 6 0M24 23q3 3 6 0',PRT,2.200)+bo(20,30,2.200,'#8a2433'))+tr('M30 1h7l-7 7h7',RX,2.400),
 kuir:peca(PANELA,4,-3,.8)+fm('M10 39q-3-5 2-9 1 3 3 3 0-4 5-6 0 4 2 5t4-3q5 4 4 10Z',LA),
 vojaĝ:AVIAO,
 skrib:FOLHA+tr('M13 12h12M13 20h7',AZ,2.600)+peca(LAPIS,14,13,.66),
-parol:man(-5,7,.84,S3,H3,RX)+balao(RX,20,1,.48),
+parol:man(-6,5,.88,S3,H3,TQ,0,'aberta')+peca(fm('M6 2h24a6 6 0 0 1 6 6v11a6 6 0 0 1-6 6H15L4 32l3-7H6a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6Z',RX)+bo(9,13.500,2.800,BRC)+bo(18,13.500,2.800,BRC)+bo(27,13.500,2.800,BRC),20,0,.55),
 esper:man(-4,5,.86,S2,H4,VD)+star(32,9,7,'#0f9d49')});
 /* palavras simples só para as práticas: [tradução, parentesco, desenho]. Não contam nas palavras do certificado */
 const X={
@@ -549,7 +553,7 @@ const DR={
 'libr-ar-o':fm('M4 8h8v26H4Z',VM)+fm('M13 4h7v30h-7Z',AM)+fm('M21 10h7v24h-7Z',AZ)+fm('M29 6h7v28h-7Z',VD)+tr('M2 36h36',MR,3.500),
 'ek-lern-i':man(-3,8,.76,S1,H3,VD)+`<rect x="21" y="20" width="18" height="18" rx="4" fill="${AM}"/>`+tr('m25.500 34 4.500-10 4.500 10M27 31h6',PRT,2.400),
 'lern-ej-o':I['lern-ej-o'],'lern-ant-o':I.stud,'lern-ant-in-o':man(0,2,.95,S3,H2,VM,1)+capelo,'lern-em-a':man(-4,1,.92,S1,H1,AZ)+`<g fill="none" stroke="${PRT}" stroke-width="1.500"><circle cx="11" cy="16.200" r="3.200"/><circle cx="17.800" cy="16.200" r="3.200"/></g>`+sm('libr',18,18,.54),
-'lern-ej-a':tr('M14 8a6 6 0 0 1 12 0',AZ,3)+`<rect x="6" y="8" width="28" height="30" rx="9" fill="${AZ}"/><rect x="11" y="22" width="18" height="11" rx="3" fill="${AM}"/>`,
+'lern-ej-a':tr('M14 8q0-6 6-6t6 6',NV,3)+fm('M7 20q-5 1-5 7v7h6ZM33 20q5 1 5 7v7h-6Z',NV)+'<rect x="6" y="6" width="28" height="33" rx="10" fill="'+VM+'"/>'+'<rect x="10.500" y="23" width="19" height="12" rx="3.500" fill="'+AM+'"/>'+tr('M10.500 16h19',BRC,2.600)+tr('M20 26v3',NV,2.600),
 'arb-ar-o':sm('arb',-2,0,.55)+sm('arb',19,0,.55)+sm('arb',7,12,.66),'arb-et-o':peq('arb'),'arb-eg-o':sm('arb',0,-3,1.050)+sm('dom',26,27,.32),'arb-ar-et-o':sm('arb',-1,8,.6)+sm('arb',17,8,.6),'arb-ar-a':sm('arb',-3,1,.8)+sm('dom',20,18,.5),
 'san-a':bracos('M9 34q-7-3-5-11M31 34q7-3 5-11',S1)+man(0,3,.93,S1,H1,VD),'mal-san-a':rosto('#b7d36b',PONTO+tr('M13 30q7-6 14 0',PRT,2.600)),
 'mal-san-ul-o':man(0,2,.95,'#c9de8c',H2,CL)+tr('M22 21.500l10-4',VM,3),'mal-san-ul-ej-o':fm('M5 6h30v32H5Z','#fff')+fm('M17 10h6v5h5v6h-5v5h-6v-5h-5v-6h5Z',VM)+fm('M16 30h8v8h-8Z',AZ),
@@ -557,7 +561,7 @@ const DR={
 'mal-san-iĝ-i':man(-4,3,.9,'#c9de8c',H2,CL)+seta(32,14,VM,1),'re-san-iĝ-i':man(-4,3,.9,S1,H2,CL)+seta(32,12,VD),
 'lum-i':sm('lum',6,8,.7)+tr('M20 5V1M7 11 3 8M33 11l4-3M4 23H0M36 23h4',LA,3),'mal-lum-o':LAMP('#5b6b75'),'lum-ig-i':fm('M17 14 39 3v32L17 25Z','#ffe27a')+fm('M1 15h16v9H1Z',PRT),
 'mal-lum-a':`<rect x="2" y="2" width="36" height="36" rx="9" fill="${NV}"/>`+sm('lun',9,9,.55),'lum-et-o':fm('M14 19h12v19H14Z','#fff')+fm('M20 2q8 8 0 15-8-7 0-15Z',LA),'ek-lum-i':tr('M20 38V20',MR,4)+fm('M20 2q11 12 5 18t-10 0Q9 14 20 2Z',LA),
-'akv-a':`<circle cx="20" cy="17" r="11" fill="none" stroke="${VM}" stroke-width="8"/>`+tr('M2 32q4.500-5 9 0t9 0 9 0 9 0','#2196f3',5),'akv-er-o':sm('akv',9,-1,.55)+tr('M8 32q12 6 24 0','#2196f3',3.600),
+'akv-a':tr('M35 3v23q0 6-6 6h-7',LA,4)+fm('M33 1h4v8h-4Z',VM)+'<rect x="1.500" y="9" width="30" height="20" rx="8" fill="'+NV+'"/>'+fm('M9.500 13h14q4 0 4 5t-4 7h-3l-4-4-4 4h-3q-4 0-4-7t4-5Z','#8fe0ff'),'akv-er-o':sm('akv',9,-1,.55)+tr('M8 32q12 6 24 0','#2196f3',3.600),
 'akv-um-i':tr('M27 17q9-2 8 6t-8 8',VD,3.500)+fm('M11 13h18v24H11Z',VD)+tr('M12 29 5 15M2 17l7-4',VD,4)+tr('M2 23v3M6 26v4','#2196f3',3),'sen-akv-a':tr('M20 32V8M20 22h-8v-7M20 18h8V9',VD,5.500)+fm('M2 31h36v7H2Z','#e8b46a'),
 'dom-et-o':peq('dom'),'dom-eg-o':fm('M3 17h34v21H3Z',CR)+fm('M0 19 20 2l20 17Z',VM)+fm('M16 26h8v12h-8Z',MR)+fm('M7 24h5v6H7ZM28 24h5v6h-5Z',CL),'dom-ar-o':sm('dom',-1,2,.5)+sm('dom',20,2,.5)+sm('dom',8,16,.6),
 'dom-aĉ-o':`<g transform="rotate(-7 20 20)">${fm('M7 18h26v19H7Z','#c9bfae')}${fm('M2 20 20 4l18 16Z',CZ)}${fm('M16 25h8v12h-8Z',PRT)}</g>`,'sen-dom-a':`<path d="M8 19v18h24V19M3 20 20 5l17 15" stroke="${CZ}" stroke-width="3" stroke-dasharray="4 5" fill="none" stroke-linecap="round"/>`,
@@ -570,7 +574,7 @@ const DR={
 'donac-i':sm('donac',-2,8,.72)+tr('M28 22h10M33 16l6 6-6 6',VD,3.600),'donac-et-o':peq('donac'),'donac-ant-o':quem('donac',S3,H3,'#12a594'),
 'pan-et-o':peq('pan'),'pan-ist-o':quem('pan',S1,H1,CL),'pan-ej-o':lugar(I.pan,LA),'pan-er-o':sm('pan',-1,-3,.78)+bo(33,24,2.500,'#c07a35')+bo(28,33,3,'#c07a35')+bo(37,33,2,'#c07a35'),
 'kuk-et-o':fm('M8 21h24l-4 17H12Z',AZ)+fm('M7 22q-4-7 4-9 1-8 9-8t9 8q8 2 4 9Z',RS)+bo(20,4.500,3.500,VM),'kuk-ist-o':man(-4,3,.92,S1,H1,'#fff')+chef(-3,1,.85)+sm('kuk',19,18,.52),'kuk-ej-o':lugar(I.kuk,RS),
-'lakt-a':X['fromaĝ-o'][2],'lakt-ist-o':quem('lakt',S2,H4,'#155a96'),'lakt-ej-o':lugar(I.lakt,CL),
+'lakt-a':fm('M1 9h18l-2.500 29h-13Z','#d6effc')+fm('M2 17h16l-1.700 19.500H3.700Z',BRC)+fm('M18 27 34 16q6 5 6 11v11H18Z',AM)+bo(25,32,2.600,CR)+bo(34,28,2.600,CR),'lakt-ist-o':quem('lakt',S2,H4,'#155a96'),'lakt-ej-o':lugar(I.lakt,CL),
 'manĝ-ej-o':lugar(TALHER,VM),'manĝ-aĵ-o':I['manĝ-aĵ-o'],'manĝ-ebl-a':peca(X['banan-o'][2],-1,0,.86)+bo(30,29,9,VD)+tr('m25.500 29 3.500 3.500 6-7','#fff',3),'manĝ-il-o':TALHER,
 'amik-in-o':man(-4,7,.8,S3,H3,VM,1)+man(12,7,.8,S4,H4,AM,1),'mal-amik-o':man(-5,9,.72,S3,H3,AZ)+man(17,9,.72,S4,H4,AM)+fm('M22 0l-7 9h5l-4 8 9-10h-5l4-7Z',VM),'amik-ar-o':man(-4,1,.62,S3,H3,AZ)+man(19,1,.62,S2,H4,VM,1)+man(7,15,.64,S1,H1,VD),'amik-ec-o':par(cor(13,-3,.36),0).replace(I['am-o'],star(20,21,17,'#ffcf24')),
 'infan-et-o':bebe,'infan-a':tr('M20 22v15',AZ,4)+bo(20,14,12,VM)+tr('M9 14h22','#fff',3.500),'infan-ec-o':fm('M20 1l13 14-13 16L7 15Z',VM)+tr('M20 31q6 3 1 7',AZ,2.600),
@@ -591,7 +595,7 @@ const DR={
 'sub-mar-a':fm('M15 8h10v9H15Z',LA)+'<rect x="2" y="15" width="32" height="19" rx="9.500" fill="'+AM+'"/>'+fm('M32 24.500l7-7v14Z',LA)+bo(12,24.500,3.500,'#fff')+bo(23,24.500,3.500,'#fff'),
 'mont-et-o':fm('M1 37q9-22 19-22t19 22Z',VD),'mont-ar-o':sm('mont',-2,0,.6)+sm('mont',18,0,.6)+sm('mont',5,12,.76),'mont-an-o':quem('mont',S1,H2,LA),
 'stel-a':fm('M20 1q9 8 8 20l-2 8H14l-2-8q-1-12 8-20Z','#fff')+fm('M12 20 5 31l8-2ZM28 20l7 11-8-2Z',VM)+bo(20,15,3.500,AZ)+fm('M15 30h10l-5 9Z',LA),'stel-ar-o':tr('M8 28 15 11l12 5 6 13',CZ,1.800)+star(8,28,4.500,'#ffcf24')+star(15,10,4.500,'#ffcf24')+star(27,16,4.500,'#ffcf24')+star(33,30,4.500,'#ffcf24'),'stel-et-o':peq('stel'),
-'vent-et-o':tr('M3 24h17q5 0 5-4.500T20.500 15q-3.500 0-3.500 3M8 31h15',CL,3.600)+peca(X['foli-o'][2],24,4,.38),'vent-eg-o':tr('M4 5h32M8 12h26M13 19h17M15 26h11M17 33h6',CZ,5),
+'vent-et-o':tr('M3 24h17q5 0 5-4.500T20.500 15q-3.500 0-3.500 3M8 31h15',CL,3.600)+peca(X['foli-o'][2],24,4,.38),'vent-eg-o':'<g transform="translate(6 3) rotate(24 20 20) scale(.86)">'+tr('M22 18v17q0 4 4 4t4-4',MR,3)+fm('M22 20Q5 19 2 1q6 5 10 1 5 5 10 0 5 5 10 0 4 4 10-1-3 18-20 19Z',RX)+'</g>'+tr('M1 19h10M3 27h10M0 35h8',AZC,3.200),
 'vent-a':tr('M11 38q0-13 8-19',MR,4.500)+fm('M14 22Q11 7 24 7q13 0 15 5-6 1-9 6t-16 4Z',VD)+tr('M1 14h8M0 24h8',AZ,3),'sen-vent-a':tr('M10 38V4',MR,3.500)+fm('M12 5q10 2 10 9l-1 17q-6-3-9 0Z',VM),
 'skrib-aĵ-o':I['skrib-aĵ-o'],'skrib-il-o':LAPIS,'sub-skrib-i':FOLHA+tr('M12 28q4-14 7-9t-2 8q5-8 7-4t5 1',AZ,2.800),'re-skrib-i':FOLHA+peca(volta,-1,10,.85),
 'parol-o':I['parol-o'],'ek-parol-i':man(-5,7,.84,S3,H3,RX)+balao(RX,25,6,.32),'parol-ant-o':man(-4,5,.88,S1,H1,'#12a594')+sm('parol-o',21,0,.48),'parol-em-a':man(-5,9,.8,S3,H3,RX)+balao(RX,19,-1,.5)+balao(AM,23,19,.42),
@@ -603,12 +607,12 @@ const MEMO=new Set(['arb-ar-o','stel-ar-o','patr-in-o','lern-ant-o','kuir-ist-o'
 const SIM={
 kant:peca(I['kant-o'],-1,7,.72)+peca(I['kant-o'],20,0,.52),am:I['am-o'],
 lern:fm('M9 20h22v10q-11 7-22 0Z','#3d5a99')+fm('M20 5 39 15 20 25 1 15Z',NV)+tr('M35 17v10',AM,2.600),
-lud:X['pilk-o'][2],danc:I['danc-o'],rid:I['rid-o'],manĝ:TALHER,
+lud:fm('M11 10h18q8 0 10 13 1.500 10-4 10-4 0-7-6H12q-3 6-7 6-5.500 0-4-10Q3 10 11 10Z',RX)+tr('M12 14.500v8M8 18.500h8',BRC,3)+bo(26,21,2.400,AM)+bo(31,16.500,2.400,VM),danc:I['danc-o'],rid:balao('#fff')+`<text x="20" y="21.500" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" fill="${VM}">haha</text>`,manĝ:TALHER,
 amik:peca(I['am-o'],-2,3,.72)+peca(I['am-o'],15,9,.62).replace(VM,AM),
-infan:DR['infan-a'],patr:fm('M14 3h12l-3 8h-6Z',NV)+fm('M17 11h6l5 19-8 8-8-8Z',AZ),
+infan:tr('M20 19v20',MR,2.800)+[VM,AM,AZ,VD].map((c,i)=>`<path d="M20 17V0q13 3 11 13Q28 17 20 17Z" fill="${c}" transform="rotate(${i*90} 20 17)"/>`).join('')+bo(20,17,2.800,BRC),patr:fm('M10 6 20 9l10-3 9 7-3 8-4-1v18H8V20l-4 1-3-8Z',AZ)+fm('M12 5l8 7 8-7 2 7-6 4-4-4-4 4-6-4Z',BRC)+fm('M17.500 13h5l-1 4 3 12-4.500 5-4.500-5 3-12Z',VM),
 frat:peca(fm('M13 4 3 10l4 9 5-2v20h16V17l5 2 4-9-10-6q-7 6-14 0Z','#12a594'),-3,1,.7)+peca(fm('M13 4 3 10l4 9 5-2v20h16V17l5 2 4-9-10-6q-7 6-14 0Z',AM),17,12,.56),
-dorm:peca(I.lun,-2,6,.8)+tr('M25 4h10l-10 11h10',RX,3.600),parol:I['parol-o'],esper:star(20,20,16,'#0f9d49')},
- gente=d=>/M8 39q0|#f2c199|#d99b6c|#a8683f|r="17" fill="#(ffd23f|b7d36b)"/.test(d);
+dorm:peca(I.lun,-2,6,.8)+tr('M25 4h10l-10 11h10',RX,3.600),parol:fm('M6 2h19a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H14l-7 6v-6H6a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z',AZ)+tr('M8 9h15M8 14.500h9',BRC,2.400)+fm('M20 17h14a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5v5l-7-5h-7a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5Z',AM)+bo(21.500,25.500,1.900,PRT)+bo(27,25.500,1.900,PRT)+bo(32.500,25.500,1.900,PRT),esper:star(20,20,16,'#0f9d49')},
+ gente=d=>/M8 39q0|#8a2433|#f2c199|#d99b6c|#a8683f|r="17" fill="#(ffd23f|b7d36b)"/.test(d);
 /* desenho de uma palavra, se houver */
 const pic=w=>X[w]?X[w][2]:DR[w]||(w===W(root(w))[0]?I[root(w)]:'');
 /* as palavras extras chegam aos poucos: oito no começo e mais duas a cada planta */
@@ -621,7 +625,7 @@ const land=(g,sky)=>`${HILLS}<svg class="ceu" viewBox="0 0 400 200" preserveAspe
 const lf=(x,y,d,c)=>`<path d="M${x} ${y}q${d*8} -14 ${d*25} -9q${-d*5} 15 ${-d*25} 9Z" fill="${c}"/>`;
 const SOIL='<ellipse cx="50" cy="118" rx="34" ry="9" fill="#5b3420"/>';
 /* k: crescimento de 0 a 1; op: a flor já abriu? */
-const ANC={sun:[20,34],flor:[20,33],libr:[20,31],lern:[20,32],arb:[20,37],pan:[20,33],vent:[19,36],kuk:[20,35],nub:[20,31],bicikl:[20,27],stel:[20,30],esper:[20,29],vojaĝ:[20,30],kant:[20,33],amik:[20,33],patr:[20,37],frat:[20,34],dorm:[16,32],lud:[20,36],danc:[20,35],rid:[20,29],parol:[20,29],kuir:[20,38]};
+const ANC={sun:[20,34],flor:[20,33],libr:[20,38],lern:[20,32],arb:[20,37],pan:[20,33],vent:[19,36],kuk:[20,35],nub:[20,31],bicikl:[20,27],stel:[20,30],esper:[20,29],vojaĝ:[20,30],kant:[20,33],amik:[20,33],patr:[20,38],frat:[20,34],dorm:[16,32],lud:[20,26],infan:[20,38],danc:[20,35],rid:[20,29],parol:[20,27],kuir:[20,38]};
 function grow(r,k,op,cl='sway',w=''){const D=w&&DR[w]&&!gente(DR[w])&&DR[w],top=78-k*24,c=2+Math.round(k*3),[ax,ay]=!D&&ANC[r]||[20,36],L=[],z=D?1.200+k*.250:1+k*.35;
   for(let i=0;i<c;i++)L.push(lf(50,112-(i+.6)*(92-top)/c,i%2?1:-1,i%2?'#1f8a3b':'#2fa84a'));
   return `${SOIL}<g class="${cl}"><path d="M50 118V${top}" stroke="#2c7a37" stroke-width="5" stroke-linecap="round"/>${L.join('')}${op?D?`<g class="oi" transform="translate(${50-ax*z} ${top+1-ay*z}) scale(${z})"><g class="pop">${D}</g></g>`:`<g class="oi" transform="translate(${50-ax*z} ${top+1-ay*z}) scale(${z})"><g class="pop">${SIM[r]||I[r]}</g></g>`:`<path d="M50 ${top-24}q15 14 0 28-15-14 0-28Z" fill="#ff8fb3"/><path d="M38 ${top-6}q12 16 24 0-2 16-12 16t-12-16Z" fill="#2c7a37"/>`}</g>`}
