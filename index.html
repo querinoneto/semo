@@ -154,8 +154,11 @@ dialog:focus{outline:none}.cx{position:absolute;top:12px;right:12px;width:44px;h
 @media(min-width:900px){
 :root{--side:max(40px,calc((100vw - 1640px)/2))}
 .head{padding:20px 0}.head .rd{width:54px;height:54px}.head .rd svg{width:28px;height:28px}
-/* só o essencial tem fundo: respostas, jogos e botões principais */
-.rd,.plot:not(.now) b,.plot:disabled b{background:none}.head .rd svg,.lt .rd svg{stroke-width:2.600}.plot:not(.now) b{padding-inline:6px}.plot:disabled b svg{filter:brightness(.5)}.mcard{background:none;padding:6px 0;width:auto!important;margin-left:auto}#mapF{width:auto!important}
+/* blocos pequenos, do tamanho do texto; nunca um painel único */
+#rule1:not([hidden]),#gate:not([hidden]){display:block;width:fit-content;background:var(--card);border-radius:99px;padding:7px 18px}#gate{margin:0 auto}
+.nova,.sent,.gl,#q>.tr{width:fit-content;max-width:100%;margin-inline:auto;background:var(--card);border-radius:20px;padding:8px 24px}.gl{border-radius:16px;padding:7px 18px}#q>.tr{min-width:150px}.sent{padding:12px 28px}
+#q>.nova.w{border-radius:28px;padding:10px 46px 14px;min-width:260px}#q>.nova.mut{background:#ffd23f;color:var(--ink);font-weight:700;border-radius:99px;padding:5px 18px}#lesson:has(#art.no) #q>.tr{padding:6px 24px}
+#mapF{width:auto!important}.mcard{width:auto!important;padding:9px 12px}
 /* página inicial: entrada à esquerda, broto à direita */
 #home{grid-template:1fr/46% 54%;overflow:hidden}.hero{position:relative;z-index:1;width:min(420px,100% - 40px)}.hero h1{font-size:128px}.hero>p{font-size:26px}
 .hero:has(form){width:min(560px,100% - 60px)}.hero:has(form) h1{font-size:60px}.hero form{grid-template-columns:1fr 1fr;column-gap:16px!important;padding:22px 26px!important}.hero form>:not(label){grid-column:1/-1}.hero form>label:only-of-type{grid-column:1/-1}.hero:has(form){align-self:start;margin-top:clamp(14px,calc(5*var(--h)),100px)}
@@ -177,8 +180,8 @@ dialog:focus{outline:none}.cx{position:absolute;top:12px;right:12px;width:44px;h
 #cI{grid-row:1/-1;margin:0 0 0 auto;width:min(100%,calc((100*var(--h) - 190px)*1.416))}#cert label{grid-area:2/2}#cert .go{grid-area:3/2;margin:18px auto 0}#cM{grid-area:4/2}
 /* lições: ilustração de um lado, pergunta do outro */
 #lesson:not([hidden]){display:grid;grid-template:auto 1fr auto auto 1fr/minmax(0,1fr) minmax(0,1fr)}#ctl{grid-column:1/-1}.lt{width:auto;margin:0 40px;padding:16px 0;gap:22px}.lt .rd{width:54px;height:54px}.bar{height:18px}
-#top{grid-area:2/1/6/3}#art,#art.sm{position:sticky;top:86px;height:calc(100*var(--h) - 86px)!important}#art svg:last-child{width:50%;height:94%}
-#foot.fd .wrap,#foot.bad .wrap{background:none;padding:0;text-align:center}#foot.fd h3{color:#14532b}#foot.bad h3{color:#8f2a12}
+#top{grid-area:2/1/6/3}#art,#art.sm{position:sticky;top:86px;height:calc(100*var(--h) - 86px)!important}#art svg:first-child{top:-10%;height:110%}#art .obj{width:50%;height:80%}#art .ceu{width:50%;height:auto;aspect-ratio:2;bottom:auto}
+#foot.fd .wrap{width:min(480px,100% - 90px);padding:14px 22px 16px}
 #q,#foot{z-index:2}#q{grid-area:3/2;width:min(560px,100% - 90px);gap:20px;padding:24px 0 8px}#foot{grid-area:4/2;position:static;background:none;padding-bottom:46px}#foot .wrap{width:min(540px,100% - 130px)}
 h2{font-size:32px}#q .w{font-size:68px}#q .tr{font-size:29px}.opts{width:min(100%,420px);gap:14px}.opt{font-size:23px;min-height:66px}.tile{font-size:31px;padding:11px 21px}.tile small{font-size:17px}.sent{font-size:32px}.gl{font-size:18px}.two .opt{font-size:21px;min-height:78px}.go{font-size:21px;padding:12px 34px}
 .liga{column-gap:clamp(90px,9vw,150px)}.liga>div{gap:14px}.tag{font-size:21px;min-height:62px}
@@ -187,7 +190,7 @@ h2{font-size:32px}#q .w{font-size:68px}#q .tr{font-size:29px}.opts{width:min(100
 .achou{grid-template-columns:repeat(4,minmax(170px,1fr));gap:12px}.achou div{padding:10px 14px}.achou svg{width:44px;height:44px}.achou b{font-size:20px}.achou small{font-size:16px}
 }
 @media(min-width:900px) and (max-width:1240px){.game b{font-size:18px}.game small{font-size:15px}#q,#foot .wrap,.x{width:calc(100% - 120px)}.liga{column-gap:58px}.tag{font-size:17px;padding:6px 9px}}
-@media(min-width:900px) and (max-height:760px){#q{gap:14px;padding:22px 0 4px}#foot{padding:8px 0 32px}#fb h3{display:inline}#q .w{font-size:58px}.opt{min-height:60px}.liga>div{gap:10px}.tag{min-height:56px}}
+@media(min-width:900px) and (max-height:760px){#q{gap:14px;padding:22px 0 4px}#foot{padding:8px 0 32px}#fb h3{display:inline}#foot.fd .wrap{padding:9px 20px 11px;gap:6px}.sent{padding:7px 24px}#q>.tr{padding:5px 22px}.opts{gap:10px}.opt{min-height:54px!important;padding:8px}.go{padding:9px 32px}#q .w{font-size:58px}.opt{min-height:60px}.liga>div{gap:10px}.tag{min-height:56px}}
 @media(min-width:1500px) and (min-height:800px){
 .hero{width:min(520px,100% - 40px)}.hero h1{font-size:170px}.hero>p{font-size:33px}#hv>.go,#hv>.soft{width:250px;font-size:25px;padding:14px}.hero:has(form){width:min(660px,100% - 60px)}.hero:has(form) h1{font-size:80px}.hero label{font-size:19px}.hero input:not([type=checkbox]){font-size:19px;padding:12px 16px!important}
 #menu .head h1{font-size:74px}#bT{font-size:23px}.steps{width:340px;height:10px}.steps i{height:10px}.head .rd,.lt .rd{width:66px;height:66px}.head .rd svg,.lt .rd svg{width:34px;height:34px}
@@ -205,13 +208,13 @@ dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
 .ar:hover{scale:1.250}#pv:hover,#hB:hover,#mB:hover,#cB:hover{translate:-4px 0}#nx:hover{translate:4px 0}.cx:hover,.px:hover{rotate:90deg}
 /* plantas do canteiro */
 .plot:not(:disabled):hover .sway{animation:danca .42s ease-in-out infinite alternate}@keyframes danca{from{transform:rotate(-8deg) scaleY(1.040)}to{transform:rotate(8deg) scaleY(.98)}}
-.plot:not(:disabled):hover b{color:#14602f;scale:1.150;translate:0 -3px}.plot.now:hover b{background:#2b8a4e;color:#fffbe8}.now:hover .seed{animation:hop .5s infinite}
+.plot:not(:disabled):hover b{background:#ffd23f;color:var(--ink);translate:0 -3px}.plot.now:hover b{background:#2b8a4e;color:#fffbe8}.now:hover .seed{animation:hop .5s infinite}
 .plot:disabled:hover b{animation:treme .3s 2}
 /* práticas: o cartão sobe e o desenho se mexe */
 .game:hover{translate:0 -6px;scale:1.030}.game:hover>svg>g,.game:hover>svg>path:nth-of-type(n+2){animation:pula .4s ease-in-out infinite alternate}.game:hover>svg>g:nth-of-type(2n){animation-delay:-.2s}.game:hover>svg>g:nth-of-type(3n){animation-delay:-.3s}.game:hover small .sd{animation:hop .5s infinite}@keyframes pula{from{translate:0 3px}to{translate:0 -7px}}
 /* mapa */
-.nd>g{transform-box:fill-box;transform-origin:center}.nd>g{transition:scale .18s}.nd:hover>g{scale:1.180}.nd{cursor:pointer}.mcard:hover b{color:#14602f}.mcard:hover .mg{translate:4px 0;background:#2b8a4e}
-.oi:hover{animation:pula .3s ease-in-out 4 alternate}#mt:hover{filter:brightness(1.080)}
+.nd>g{transform-box:fill-box;transform-origin:center}.nd>g{transition:scale .18s}.nd:hover>g{scale:1.180}.nd{cursor:pointer}.mcard:hover{background:#ffeaa0}.mcard:hover .mg{translate:4px 0;background:#2b8a4e}
+.oi:hover{animation:pula .3s ease-in-out 4 alternate}#mt:hover{animation:cutuca .35s ease-in-out 2}@keyframes cutuca{25%{translate:-2.500px 0}75%{translate:2.500px 0}}
 /* lições */
 #lesson:not(:has(#foot.fd)) .opt:not(:disabled):not(.sel):not(.good):not(.bad):hover{background:#f0ffe2;border-color:#7cc873;translate:0 -2px}.tile:not(:disabled):hover{background:#ffeaa0;border-color:#f3b61f;translate:0 -5px}.tag:not(:disabled):hover::after{scale:1.350;background:#1f7a33}
 .mc:not(.up):not(.gone):hover{translate:0 -7px;z-index:1}.mc{transition:translate .18s}.mc:not(.up):hover .bk{background:#2b8a4e}.achou div:hover svg{animation:pula .3s infinite alternate}
@@ -450,8 +453,8 @@ const extras=()=>Object.keys(X).slice(0,8+2*done().length);
 const PIC=Object.fromEntries(IDS.map(r=>['la '+flat(W(r).find(w=>/^[^-]+-o$/.test(w))||W(r)[0]),r]));Object.assign(PIC,{'la luno':'lun','la lernanto':'stud',kanto:'kant',libro:'libr','la arbaro':'arb','la letero':'skrib',Esperanto:'esper'});
 const at=(k,x,y,z,c='')=>`<g class="oi" transform="translate(${x} ${y}) scale(${z})"><g class="${c}">${I[k]}</g></g>`;
 const HILLS='<svg viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 92Q110 40 230 84T400 62V200H0Z" fill="var(--hill)"/><path d="M0 152Q200 110 400 146V201H0Z" fill="var(--g)"/></svg>';
-const CLOUD='<path d="M20 62q7-20 27-15 12-17 30-4 20-3 20 19z" fill="#fff"/>',SUN='<circle cx="352" cy="38" r="22" fill="#ffd23f"/>';
-const land=g=>`${HILLS}<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet">${g}</svg>`;
+const CLOUD='<path d="M20 42q7-20 27-15 12-17 30-4 20-3 20 19z" fill="#fff"/>',SUN='<circle cx="352" cy="32" r="22" fill="#ffd23f"/>';
+const land=(g,sky)=>`${HILLS}<svg class="ceu" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet">${sky}</svg><svg class="obj" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet">${g}</svg>`;
 const lf=(x,y,d,c)=>`<path d="M${x} ${y}q${d*8} -14 ${d*25} -9q${-d*5} 15 ${-d*25} 9Z" fill="${c}"/>`;
 const SOIL='<ellipse cx="50" cy="118" rx="34" ry="9" fill="#5b3420"/>';
 /* k: crescimento de 0 a 1; op: a flor já abriu? */
@@ -465,11 +468,11 @@ function plant(r,ok=1){
   return `<svg viewBox="8 0 84 130" aria-hidden="true">${grow(r,W(r).filter(w=>S.w[w]).length/W(r).length,1).replace('class="pop"','')}</svg>`}
 /* ilustração no alto de cada pergunta */
 function art(open){
-  const k=cur.k,f=(total-Q.length)/total;$('art').className=k==='mem'?'no':k==='pair'?'sm':'';let g=CLOUD;
-  if(/pair|mem/.test(k))g+=SUN+at('flor',70,96,1.500)+at('bird',178,76,1.700)+at('arb',270,70,2.200);
+  const k=cur.k,f=(total-Q.length)/total;$('art').className=k==='mem'?'no':k==='pair'?'sm':'';let g='',sky=CLOUD;
+  if(/pair|mem/.test(k))sky+=SUN,g+=at('flor',70,96,1.500)+at('bird',178,76,1.700)+at('arb',270,70,2.200);
   else if(k==='phr'||k==='fill'){const [s,,o]=R[cur.r][3];g=at(PIC[s],60,46,3)+(o==='la arbaro'?at('arb',212,72,2)+at('arb',258,46,3)+at('arb',326,76,1.900):at(PIC[o],222,46,3))}
-  else{const x=root(cur.w),big=k==='meet'&&cur.w===W(x)[0];g+=big?at(x,110,6,4.500,'pop'):(x==='sun'?'':SUN)+`<g transform="translate(125 0) scale(1.500)">${grow(x,/mean|rev/.test(k)?f:Math.max(f,.3),!/mean|rev/.test(k)||open)}</g>`}
-  $('art').innerHTML=land(g)}
+  else{const x=root(cur.w),big=k==='meet'&&cur.w===W(x)[0];sky+=big||x==='sun'?'':SUN;g+=big?at(x,110,6,4.500,'pop'):`<g transform="translate(125 0) scale(1.500)">${grow(x,/mean|rev/.test(k)?f:Math.max(f,.3),!/mean|rev/.test(k)||open)}</g>`}
+  $('art').innerHTML=land(g,sky)}
 const gs=g=>`<svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g}</svg>`;
 const card=(x,y,a,c,k)=>`<g transform="rotate(${a} ${x+24} ${y+32})"><rect x="${x}" y="${y}" width="48" height="64" rx="9" fill="${c}"/>${at(k,x+6,y+14,.9)}</g>`;
 const cube=(x,y,c,d,t)=>`<path d="M${x} ${y}l8-8h34l-8 8Z" fill="#fff" opacity=".55"/><path d="M${x+34} ${y}l8-8v34l-8 8Z" fill="${d}"/><rect x="${x}" y="${y}" width="34" height="34" fill="${c}"/><text x="${x+17}" y="${y+24}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="19" fill="#17301f">${t}</text>`;
@@ -598,6 +601,8 @@ function egg(){
   const key=(el,f)=>el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();f()}};
   key(m,()=>{goal=goal?0:MAX;go()});nt.onclick=readNote;key(nt,readNote);}
 const NOTE='<g id="nt" aria-label="Papel dobrado" role="button" aria-hidden="true"><rect x="28" y="126" width="54" height="54" fill="transparent"/><g transform="translate(55 153) rotate(-12)"><path d="M-7-5 6-6 7 4-6 5Z" fill="#fff"/><path d="M0-5.500 6-6 7 4 .8 4.500Z" fill="#dfe8ec"/><path d="M-7-5 6-6 7 4-6 5Z" fill="none" stroke="#b9c8cf" stroke-width=".7" stroke-linejoin="round"/></g></g>';
+/* uma só serra, com três picos: move-se inteira */
+const MOUNT='<path d="M16 162 58 92 82 130 93 117 101 128 120 102 154 162Z" fill="#8c9cab" stroke="#8c9cab" stroke-width="1.500" stroke-linejoin="round"/><path d="M58 92 82 130 90 162H66Q71 124 58 92ZM93 117 101 128 108 162H95Q98 138 93 117ZM120 102 154 162H127Q130 130 120 102Z" fill="#6a7988"/><path d="M58 91 70.500 111.500 64 108.500 59 115.500 53 109.500 44.500 114.500ZM120 101 128 115.500 122.500 113 118.500 118 115 113 110.500 115ZM93 116.300 97 122.500 93.500 121.300 91.500 124 88.300 122.500Z" fill="#fff" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/>';
 const daisy=(x,y,z,c)=>`<g class="oi" transform="translate(${x} ${y}) scale(${z})"><path d="M0 0V26" stroke="#2c7a37" stroke-width="3" stroke-linecap="round"/><path d="M0 20Q-12 20-13 9-1 9 0 20ZM0 24Q11 23 12 13 1 14 0 24Z" fill="#2fa84a"/><g transform="translate(-20 -20)">${petals(6,c,5.6,8,10)}<circle cx="20" cy="20" r="6" fill="${c==='#ffd23f'?'#ff9130':'#ffd23f'}"/></g></g>`;
 const PK='#ff5c8d',YL='#ffd23f',WH='#fff',LL='#c9b5fb';
 const GARDEN=[[30,436,.6,PK],[344,436,.58,YL],[16,326,.55,YL],[178,328,.52,PK],[336,322,.55,LL],[340,238,.5,WH],[34,232,.55,LL],[104,540,.56,WH],[262,540,.56,PK]].sort((a,b)=>a[1]-b[1]).map(a=>daisy(...a)).join('');
@@ -645,7 +650,7 @@ function openMap(just=-1){
   $('mapA').innerHTML=`<svg viewBox="${w?'0 0 1280 560':'0 0 360 560'}" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Mapa com 10 canteiros">${back}${PLANE(w?1.450:.86)}${deco}
   ${PT.slice(1).map((_,i)=>line(i,'#fffbe8',w?20:15)).join('')}${PT.slice(1).map((_,i)=>full(i)?line(i,'var(--trail)',w?9:7,i===just?'class="draw" pathLength="1"':''):'').join('')}
   <path d="${END10()}" stroke="#fffbe8" stroke-width="${w?20:15}" fill="none" stroke-linecap="round"/>${all?`<path d="${END10()}" stroke="var(--trail)" stroke-width="7" fill="none" stroke-linecap="round" ${just===9?'class="draw" pathLength="1"':''}/>`:''}<g id="tr" role="img" aria-label="Árvore do seu progresso" transform="${w?'translate(1050 258) scale(1.300)':`translate(${TX} ${TY})`}">${tree(just>=0?just*4/40:done().length/40)}</g>
-  ${PT.map(([x,y],i)=>{const f=full(i),c=i===cur&&!f,on=f||c;return `<g ${on?`pointer-events="all" class="nd" data-b="${i}" role="button" tabindex="0" aria-label="Canteiro ${i+1}${f?', completo':', atual'}"`:`aria-label="Canteiro ${i+1}, bloqueado" role="img"`}><g class="${i===just?'pop':i===just+1&&just>=0?'late':''}"><circle cx="${x}" cy="${y}" r="${on?R1+8:R0}" fill="none"/><circle cx="${x}" cy="${y}" r="${on?R1:R0}" fill="${f?'#8a5a38':c?'#1c5a35':'#dcebcb'}" stroke="${f||c?'#fff':'#a9c79b'}" stroke-width="4"/>${f?SPROUT(x,y,w?1.250:1):`<text x="${x}" y="${y+(c?9:7)*(w?1.250:1)}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${(c?26:19)*(w?1.250:1)}" fill="${c?'#fff':'#55704f'}">${i+1}</text>`}</g></g>`}).join('')}<g transform="${w?'translate(168 25) scale(1.350)':''}">${NOTE}<g id="dust"></g><g id="mt" role="button" tabindex="0" aria-label="Montanha">${at('mont',20,84,2.100)+at('mont',86,104,1.600)}</g></g></svg>`;egg();if(just>=0)growTree(just*4/40,(just*4+4)/40);
+  ${PT.map(([x,y],i)=>{const f=full(i),c=i===cur&&!f,on=f||c;return `<g ${on?`pointer-events="all" class="nd" data-b="${i}" role="button" tabindex="0" aria-label="Canteiro ${i+1}${f?', completo':', atual'}"`:`aria-label="Canteiro ${i+1}, bloqueado" role="img"`}><g class="${i===just?'pop':i===just+1&&just>=0?'late':''}"><circle cx="${x}" cy="${y}" r="${on?R1+8:R0}" fill="none"/><circle cx="${x}" cy="${y}" r="${on?R1:R0}" fill="${f?'#8a5a38':c?'#1c5a35':'#dcebcb'}" stroke="${f||c?'#fff':'#a9c79b'}" stroke-width="4"/>${f?SPROUT(x,y,w?1.250:1):`<text x="${x}" y="${y+(c?9:7)*(w?1.250:1)}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${(c?26:19)*(w?1.250:1)}" fill="${c?'#fff':'#55704f'}">${i+1}</text>`}</g></g>`}).join('')}<g transform="${w?'translate(168 25) scale(1.350)':''}">${NOTE}<g id="dust"></g><g id="mt" role="button" tabindex="0" aria-label="Montanha">${MOUNT}</g></g></svg>`;egg();if(just>=0)growTree(just*4/40,(just*4+4)/40);
   const nD=BEDS[cur].filter(isDone).length;
   $('mapT').textContent=all?'Jardim completo!':just>=0?`Canteiro ${just+1} completo!`:`Canteiro ${cur+1}`;
   $('mapS').textContent=all?'Emitir certificado':just>=0?`Continuar no canteiro ${cur+1}`:nD?`${nD} de 4 plantas cultivadas`:'Voltar às atividades';$('mapG').onclick=all?openCert:menu;screen('map');fly2()}
@@ -754,7 +759,7 @@ const sent=(s,v,o,ord)=>{const a=[[s,s],[v,v],[o,o+'n']];return [a,[a[2],a[1],a[
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 const whyN=(s,v,o)=>`O <b>-n</b> de <b lang="eo">${o}n</b> marca quem recebe a ação. <b lang="eo">${cap(s)}</b> não tem -n: é quem ${T[v]}.`;
 const K={
-meet(){$('q').innerHTML=`<p class="mut">Palavra nova</p><div class="w" lang="eo">${flat(cur.w)}</div><p class="tr">${mean(cur.w)}</p>`},
+meet(){$('q').innerHTML=`<p class="mut nova">Palavra nova</p><div class="w nova" lang="eo">${flat(cur.w)}</div><p class="tr">${mean(cur.w)}</p>`},
 mean(){const w=cur.w,r=root(w),m=mean(w);
   $('q').innerHTML=`<h2>O que significa?</h2><div class="w" lang="eo">${flat(w)}</div>`;
   const b=W(r)[0],near=w!==b?[mean(b)]:[];
