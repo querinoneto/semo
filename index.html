@@ -844,8 +844,8 @@ function avisar(){const n=secas().length;if(!n||!$('lesson').hidden||$('menu').h
 $('pv').onclick=()=>{if(bed>0){bed--;home()}};$('nx').onclick=()=>{if(bed<curBed()){bed++;home()}};
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)play(b.dataset.k)};
 $('plots').onclick=e=>{const b=e.target.closest('.plot');if(b)play('cult',b.dataset.r)};
-/* avatar: um desenho do jogo, guardado com o progresso como [desenho, quando mudou] */
-const AVS=['','sun','flor','nub','stel','lum','arb','libr','kuk','donac','mond','ŝip','bicikl','rid','infan','frat','patr','X:pilk-o','X:balon-o','X:tambur-o','X:fung-o','X:banan-o','X:ĉapel-o','X:aŭt-o','X:krajon-o'],COR=['#ffe794','#cbe8fd','#ffd3e0','#e3d8ff','#cdeec4'],
+/* avatar: um desenho do jogo, sem pessoas nem rostos, guardado com o progresso como [desenho, quando mudou] */
+const AVS=['','sun','flor','nub','mont','lum','arb','libr','kuk','donac','mond','ŝip','bicikl','dom','X:kaf-o','X:karot-o','X:ombrel-o','X:pilk-o','X:balon-o','X:tambur-o','X:fung-o','X:banan-o','X:ĉapel-o','X:aŭt-o','X:krajon-o'],COR=['#ffe794','#cbe8fd','#ffd3e0','#e3d8ff','#cdeec4'],
  avatar=(k=S.av?.[0]||'')=>{const i=AVS.indexOf(k),d=i>0?k[1]===':'?X[k.slice(2)]?.[2]:I[k]:'';return d?`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="${COR[i%5]}"/><g transform="translate(8 8) scale(.8)">${d}</g></svg>`:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#cdeec4"/><path d="M24 38V23" stroke="#1f7a33" stroke-width="4" stroke-linecap="round"/><path d="M24 27Q9 28 8 15 23 14 24 27Z" fill="#1f8a3b"/><path d="M24 23Q25 9 40 9 40 23 24 23Z" fill="#3fb950"/></svg>'};
 function avatares(){box(`<h2>Escolha seu avatar</h2><div class="avs">${AVS.map((k,i)=>`<button data-k="${k}" aria-label="Avatar: ${!i?'broto':k[1]===':'?X[k.slice(2)][0]:R[k][0]}" aria-pressed="${k===(S.av?.[0]||'')}">${avatar(k)}</button>`).join('')}</div>`);
   $('dlgB').querySelector('.avs').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.av=[b.dataset.k,Date.now()];save();$('menuBtn').innerHTML=avatar();$('menuBtn').click()}}
