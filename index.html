@@ -484,6 +484,7 @@ const DR={
 'ŝip-ar-o':sm('ŝip',0,0,.5)+sm('ŝip',20,3,.5)+sm('ŝip',7,18,.55),
 'dom-ar-o':sm('dom',-1,4,.5)+sm('dom',20,3,.5)+sm('dom',8,16,.58),
 'bird-ar-o':sm('bird',0,0,.5)+sm('bird',20,5,.5)+sm('bird',5,19,.5)};
+let MEMO;
 /* peças comuns: quem trabalha com algo, o lugar de algo, o pequeno ao lado do normal, o filhote no cesto */
 {const quem=(k,a,b,c,l)=>man(-4,1,.92,a,b,c,l)+sm(k,19,18,.52),
  lugar=(k,c)=>`<path d="M4 13h32v25H4Z" fill="#fff2d6"/><path d="M2 14 6 4h28l4 10q-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0-3 4-6 0Z" fill="${c}"/>${sm(k,9,16,.55)}`,
@@ -538,7 +539,119 @@ Object.assign(DR,{
 'sub-mar-a':'<rect x="1" y="2" width="38" height="36" rx="8" fill="#8fd6f5"/><path d="M19 15V7h6" stroke="#b8862e" stroke-width="2.500" fill="none"/><path d="M14 14h11v7H14Z" fill="#ffb020"/><rect x="5" y="18" width="28" height="14" rx="7" fill="#ffc21a"/><path d="M32 25l5-5v10Z" fill="#e8743b"/><g fill="#fff" stroke="#b8862e" stroke-width="1.500"><circle cx="12" cy="25" r="2.500"/><circle cx="19" cy="25" r="2.500"/><circle cx="26" cy="25" r="2.500"/></g>',
 'mont-ar-o':sm('mont',-3,2,.6)+sm('mont',18,1,.6)+sm('mont',5,12,.72),
 'skrib-il-o':'<g transform="rotate(40 20 20)"><path d="M16 5h8v24h-8Z" fill="#ffc21a"/><path d="M21 5h3v24h-3Z" fill="#e89a10"/><path d="M16 1h8v5h-8Z" fill="#ff8fb3"/><path d="M16 29h8l-4 10Z" fill="#f7d79c"/><path d="M18.600 35.500h2.800L20 39Z" fill="#222"/></g>',
-'parol-ant-o':man(-4,5,.88,S3,'#8a4a1f','#7b5be0')+sm('parol',21,0,.46)})}
+'parol-ant-o':man(-4,5,.88,S3,'#8a4a1f','#7b5be0')+sm('parol',21,0,.46)});
+/* na Memória só entram os desenhos inconfundíveis, que são os definidos até aqui */
+MEMO=new Set(Object.keys(DR));
+/* cada palavra do curso tem desenho próprio; na lição, é ele que nasce na ponta da planta */
+const vc='stroke-linecap="round" stroke-linejoin="round" fill="none"',
+ par=(m='')=>man(-5,9,.74,S1,H1,'#2d8fdd')+man(16,9,.74,S2,'#1d120c','#ffb020',1)+m,
+ cor=(x,y,z)=>sm('am',x,y,z),nota=(x,y,z)=>sm('kant',x,y,z),
+ rosto=(p,o)=>`<circle cx="20" cy="21" r="16" fill="${p}"/>${o}`,
+ papel='<path d="M7 3h20l7 7v27H7Z" fill="#fff" stroke="#b8cfe0" stroke-width="1.500"/><path d="M27 3v7h7" fill="#dbe9f2" stroke="#b8cfe0" stroke-width="1.500"/>',
+ lapis=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})">${DR['skrib-il-o']}</g>`,
+ nuvem='<path d="M9 23a7 7 0 0 1-1-14q2-7 11-7 8 0 10 6 9 0 9 7.500 0 7.500-8 7.500Z" fill="#fff" stroke="#8fc3e0" stroke-width="1.600"/>',
+ floco=(x,y,q)=>`<path d="M${x-q} ${y}h${2*q}M${x-q/2} ${y-q*.87}l${q} ${q*1.74}M${x+q/2} ${y-q*.87}l${-q} ${q*1.74}" stroke="#58b8e8" stroke-width="1.800" stroke-linecap="round"/>`,
+ anel='<g transform="translate(24 21)"><circle cx="5" cy="10" r="5.500" fill="none" stroke="#e89a10" stroke-width="2.400"/><circle cx="11" cy="10" r="5.500" fill="none" stroke="#ffc21a" stroke-width="2.400"/><path d="M2 2.500h6l-3 3.500Z" fill="#58b8e8"/></g>',
+ seta=(x,y,c,d)=>`<path d="M${x} ${y+(d?0:12)}V${y+(d?12:0)}M${x-5} ${y+(d?7:5)}l5 ${d?5:-5} 5 ${d?-5:5}" stroke="${c}" stroke-width="3.400" ${vc}/>`,
+ cad=o=>`<path d="${o?'M12 18V12a8 8 0 0 1 15-4':'M12 18v-5a8 8 0 0 1 16 0v5'}" stroke="#8a9aa5" stroke-width="4" ${vc}/><rect x="7" y="17" width="26" height="20" rx="5" fill="#ffc21a"/><path d="M7 30h26v2a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5Z" fill="#e89a10"/><circle cx="20" cy="25" r="3" fill="#5b3f00"/><path d="M20 25v6" stroke="#5b3f00" stroke-width="2.600" stroke-linecap="round"/>`,
+ vela='<path d="M14 20h12v18H14Z" fill="#fff6e0"/><path d="M14 20h12v4q-2 5-4 0-2 3-4 0-2 4-4 0Z" fill="#f2d9a8"/><path d="M20 20v-4" stroke="#5b3f00" stroke-width="1.600"/><path d="M20 3q7 8 0 14-7-6 0-14Z" fill="#ff9f1c"/><path d="M20 9q3 4 0 7-3-3 0-7Z" fill="#ffe27a"/>',
+ balao=(x,y,w,h,t)=>`<path d="M${x} ${y}h${w}v${h}h${-w+7}l-5 5v-5h-2Z" fill="#fff" stroke="#7b5be0" stroke-width="1.700" stroke-linejoin="round"/>${t}`,
+ fala=man(-5,7,.84,S3,'#8a4a1f','#7b5be0');
+Object.assign(DR,{
+'sun-a':sm('sun',11,-4,.72)+'<path d="M0 32q20-10 40 0v7H0Z" fill="#6cc25a"/>'+sm('dom',1,18,.44),
+'flor-i':'<path d="M20 38V18" stroke="#2c7a37" stroke-width="3.500" stroke-linecap="round"/><path d="M20 35Q7 35 6 24q13 0 14 11ZM20 37q12-1 13-11-12 0-13 11Z" fill="#2fa84a"/>'+sm('flor',4,-5,.8),
+'ek-flor-i':'<path d="M20 38V19" stroke="#2c7a37" stroke-width="3.500" stroke-linecap="round"/><path d="M20 35Q7 35 6 24q13 0 14 11ZM20 37q12-1 13-11-12 0-13 11Z" fill="#2fa84a"/><path d="M20 3q-9 7-6 14 6 5 12 0 3-7-6-14Z" fill="#ff5c8d"/><path d="M20 3q-4 7-1 15h3q2-8-2-15Z" fill="#ff8fb3"/><path d="M12 13q8 6 16 0-1 9-8 9t-8-9Z" fill="#2c7a37"/>',
+'flor-a':'<path d="M13 4 3 10l4 9 5-2v20h16V17l5 2 4-9-10-6q-7 6-14 0Z" fill="#fff" stroke="#c9b5fb" stroke-width="1.600" stroke-linejoin="round"/>'+sm('flor',11,10,.26)+sm('flor',20,17,.26)+sm('flor',12,25,.26),
+'kant-i':man(-5,3,.9,S3,'#8a4a1f','#e5254f')+'<ellipse cx="13" cy="21.500" rx="2.600" ry="3" fill="#7a1024"/>'+nota(18,-2,.5)+nota(24,14,.4),
+'kant-ist-in-o':man(-4,2,.92,S2,'#1d120c','#e5254f',1)+'<path d="M21 28l6-7" stroke="#333" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="20" r="3.500" fill="#8a9aa5"/>'+nota(24,-1,.4),
+'kant-et-i':man(-5,3,.9,S1,H1,'#3fb950')+nota(21,4,.28)+nota(28,-1,.24)+nota(27,14,.24),
+'ek-kant-i':sm('bird',-3,7,.85)+nota(23,-3,.42),
+'am-i':par(cor(13,-3,.36)),'mal-am-i':par(`<g transform="translate(12 -3) scale(.4)">${DR['mal-am-o']}</g>`),
+'am-ind-a':sm('kat',2,4,.9)+cor(-1,-2,.32)+cor(28,-2,.32)+cor(14,-6,.26),
+'ek-am-i':cor(1,1,.95)+'<path d="M4 34 36 6" stroke="#7a4a2a" stroke-width="2.400" stroke-linecap="round"/><path d="M37 5l-8 1 6 6Z" fill="#8a9aa5"/><path d="M3 35l1-6 5 5Z" fill="#ffc21a"/>',
+'am-eg-i':cor(4,4,.82)+cor(-1,-2,.32)+cor(28,-3,.34)+cor(-2,27,.28)+cor(30,26,.3)+cor(14,-6,.24),
+'am-e':'<path d="M4 16h32v21H4Z" fill="#7b5be0"/><path d="M2 11h36v8H2Z" fill="#9a7cf0"/><path d="M17 11h6v26h-6Z" fill="#ffd23f"/><path d="M20 11Q8 9 11 3q6-2 9 8 3-10 9-8 3 6-9 8Z" fill="#ffd23f"/>'+cor(11,19,.44),
+'libr-et-o':fraco('libr',-2,-3,.85)+sm('libr',19,20,.5),
+'lern-i':man(-4,1,.92,S2,'#2b1a12','#7b5be0')+sm('libr',17,17,.56),
+'lern-ant-in-o':man(-4,1,.92,S3,'#7a3a1c','#7b5be0',1)+sm('libr',17,17,.56),
+'lern-em-a':man(-5,2,.9,S1,H1,'#2d8fdd')+'<g fill="none" stroke="#222" stroke-width="1.400"><circle cx="9.700" cy="17.500" r="3.200"/><circle cx="16.300" cy="17.500" r="3.200"/></g><path d="M22 32h16v5H22ZM24 26h13v5H24ZM22 20h15v5H22Z" fill="#e5254f"/><path d="M24 26h13v5H24Z" fill="#ffc21a"/><path d="M22 20h15v5H22Z" fill="#3fb950"/>',
+'ek-lern-i':sm('infan',-3,2,.85)+'<rect x="20" y="20" width="18" height="18" rx="3" fill="#ffc21a"/><path d="m24.500 34 4.500-11 4.500 11M26 30.500h6" stroke="#5b3f00" stroke-width="2.300" '+vc+'/>',
+'lern-ej-a':'<path d="M14 7a6 6 0 0 1 12 0" stroke="#155a96" stroke-width="3" fill="none"/><rect x="6" y="7" width="28" height="30" rx="9" fill="#2d8fdd"/><rect x="10" y="21" width="20" height="13" rx="4" fill="#58b8e8"/><path d="M10 26h20" stroke="#155a96" stroke-width="1.600"/><path d="M18 25h4v4h-4Z" fill="#ffc21a"/><path d="M12 14h16" stroke="#155a96" stroke-width="2" stroke-linecap="round"/>',
+'arb-ar-et-o':'<ellipse cx="20" cy="34" rx="18" ry="4.500" fill="#6cc25a"/>'+sm('arb',1,12,.55)+sm('arb',18,12,.55),
+'arb-eg-o':sm('arb',1,-3,1.050)+sm('dom',26,26,.32),
+'arb-ar-a':sm('arb',-4,0,.62)+sm('arb',20,0,.62)+sm('dom',9,17,.52),
+'san-a':man(0,3,.93,S1,H1,'#3fb950')+'<path d="M8 32q-6-2-5-9M30 32q6-2 5-9" stroke="'+S1+'" stroke-width="4.500" '+vc+'/>'+cor(13,25,.3),
+'mal-san-a':rosto('#c5dc8a','<path d="M11 15l5 2M29 15l-5 2M13 30q7-6 14 0" stroke="#4d5a1e" stroke-width="2.200" '+vc+'/><circle cx="14" cy="20" r="1.900"/><circle cx="26" cy="20" r="1.900"/><path d="M32 6q4 6 0 8-4-2 0-8Z" fill="#58b8e8"/>'),
+'mal-san-ul-ej-o':'<path d="M5 11h30v27H5Z" fill="#fff" stroke="#b8cfe0" stroke-width="1.500"/><path d="M12 3h16v11H12Z" fill="#e5254f"/><path d="M20 5v7M16.500 8.500h7" stroke="#fff" stroke-width="2.600"/><path d="M9 18h5v5H9ZM26 18h5v5h-5ZM9 27h5v5H9ZM26 27h5v5h-5Z" fill="#8fd6f5"/><path d="M16.500 26h7v12h-7Z" fill="#58b8e8"/>',
+'san-ig-i':man(-4,1,.92,S2,'#1d120c','#eaf4fa')+'<path d="M9 28v5a4 4 0 0 0 8 0v-5" stroke="#5b6b75" stroke-width="1.700" fill="none"/>'+sm('san',19,17,.52),
+'mal-san-o':'<g stroke="#5aa02c" stroke-width="3" stroke-linecap="round"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32"/></g><circle cx="20" cy="20" r="11.500" fill="#8bd04a"/><circle cx="16" cy="18" r="1.800"/><circle cx="24" cy="18" r="1.800"/><path d="M15 25q5-4 10 0" stroke="#2b4a10" stroke-width="1.900" '+vc+'/>',
+'re-san-iĝ-i':man(-4,3,.9,S1,H2,'#8fb7cc')+cor(20,20,.45)+seta(32,2,'#2f9e44'),
+'mal-san-iĝ-i':man(-4,3,.9,'#cfdc9c',H2,'#8fb7cc')+seta(31,14,'#e5254f',1),
+'lum-i':sm('lum',5,6,.78)+'<path d="M20 3V0M7 8 4 5M33 8l3-3M3 20H0M37 20h3" stroke="#ff9f1c" stroke-width="2.800" stroke-linecap="round"/>',
+'lum-ig-i':'<path d="M18 14 39 3v32L18 25Z" fill="#ffe27a"/><path d="M1 16h12v7H1Z" fill="#5b6b75"/><path d="M12 13h6v13h-6Z" fill="#e5254f"/><circle cx="7" cy="19.500" r="1.500" fill="#ffd23f"/>',
+'mal-lum-a':'<rect x="2" y="2" width="36" height="36" rx="8" fill="#1d2440"/><path d="M29 6a8 8 0 1 0 4 11 7 7 0 0 1-4-11Z" fill="#ffe27a"/><path d="M8 24l8-7 8 7v10H8Z" fill="#3b466e"/><path d="M13 27h5v7h-5Z" fill="#1d2440"/>'+star(10,9,1.600,'#fff')+star(17,13,1.200,'#fff'),
+'lum-et-o':vela,
+'ek-lum-i':`<g opacity=".3">${sm('lum',-3,2,.8)}</g>`+'<path d="M17 20h6" stroke="#2f9e44" stroke-width="2.600" stroke-linecap="round"/>'+sm('lum',17,8,.62)+'<path d="M29.500 6V2M21 9l-2-3M38 9l2-3" stroke="#ff9f1c" stroke-width="2.300" stroke-linecap="round"/>',
+'akv-a':'<rect x="2" y="3" width="36" height="34" rx="9" fill="#8fd6f5"/><path d="M2 14q6-5 12 0t12 0 12 0v-3a9 8 0 0 0-9-8H11a9 8 0 0 0-9 8Z" fill="#d9f2fc"/>'+sm('fiŝ',10,15,.52)+'<circle cx="9" cy="21" r="1.500" fill="#fff"/><circle cx="12" cy="17.500" r="1" fill="#fff"/>',
+'akv-er-o':sm('akv',12,-1,.42)+'<ellipse cx="20" cy="32" rx="16" ry="5" fill="#8fd6f5"/><ellipse cx="20" cy="32" rx="9" ry="2.600" fill="#58b8e8"/><path d="M12 24l-2-4M28 24l2-4" stroke="#58b8e8" stroke-width="2.200" stroke-linecap="round"/>',
+'sen-akv-a':'<rect x="2" y="24" width="36" height="13" rx="4" fill="#e8b46a"/><path d="M8 24l3 6-3 7M20 24l-2 5 4 4-1 4M31 24l-2 6 3 7" stroke="#a9682c" stroke-width="1.500" fill="none"/><path d="M13 25V8M13 18H7v-5M13 15h6V9" stroke="#2f9e44" stroke-width="4.200" '+vc+'/><circle cx="31" cy="9" r="6" fill="#ffc21a"/>',
+'dom-et-o':fraco('dom',-2,-2,.9)+sm('dom',22,22,.42),
+'sen-dom-a':'<path d="M9 19v17h24V19M4 21 21 6l17 15" stroke="#8a9aa5" stroke-width="2.200" stroke-dasharray="4 4" '+vc+'/>'+man(9,15,.6,S1,H1,'#a86a3d'),
+'kat-a':'<ellipse cx="20" cy="27" rx="10" ry="8.500" fill="#e8743b"/><ellipse cx="8" cy="17" rx="4" ry="5.500" transform="rotate(-20 8 17)" fill="#e8743b"/><ellipse cx="16" cy="10" rx="4" ry="5.800" fill="#e8743b"/><ellipse cx="25" cy="10" rx="4" ry="5.800" fill="#e8743b"/><ellipse cx="33" cy="17" rx="4" ry="5.500" transform="rotate(20 33 17)" fill="#e8743b"/><ellipse cx="20" cy="28" rx="5" ry="4" fill="#ffb27a"/>',
+'fiŝ-et-o':fraco('fiŝ',-1,-4,.9)+sm('fiŝ',20,20,.46),
+'ĉeval-in-o':I.ĉeval+`<g transform="translate(15 -2) scale(.62)">${laco}</g>`,
+'pan-et-o':fraco('pan',-1,-3,.88)+sm('pan',20,20,.48),
+'pan-er-o':sm('pan',-1,-4,.8)+'<g fill="#c07a35"><circle cx="27" cy="31" r="3"/><circle cx="34" cy="26" r="1.700"/><circle cx="20" cy="35" r="2"/><circle cx="35" cy="35" r="2.200"/><circle cx="12" cy="33" r="1.400"/></g>',
+'pom-et-o':fraco('pom',-2,-3,.88)+sm('pom',21,20,.48),
+'lakt-a':'<path d="M3 24 32 8q5 5 5 14v2Z" fill="#ffe27a"/><path d="M3 24h34v11H3Z" fill="#ffc21a"/><g fill="#e89a10"><circle cx="12" cy="29" r="2.600"/><circle cx="25" cy="31" r="2"/><circle cx="31" cy="27" r="1.600"/></g><circle cx="27" cy="18" r="2" fill="#ffc21a"/>',
+'manĝ-i':man(-5,2,.9,S3,'#8a4a1f','#3fb950')+'<ellipse cx="13" cy="20.500" rx="3" ry="2.600" fill="#7a1024"/><path d="M33 38V20M29.500 8v7q0 5 3.500 5t3.500-5V8M33 8v8" stroke="#5b6b75" stroke-width="2.300" '+vc+'/>',
+'manĝ-ebl-a':sm('pom',-1,1,.86)+'<circle cx="30" cy="29" r="9" fill="#2f9e44"/><path d="m25.500 29 3.500 3.500 6-7" stroke="#fff" stroke-width="2.800" '+vc+'/>',
+'amik-ec-o':par('')+'<path d="M13 34q7 5 14 0" stroke="'+S1+'" stroke-width="4" '+vc+'/>'+star(20,5,5,'#ffc21a'),
+'infan-a':'<circle cx="10" cy="8" r="5" fill="#a86a3d"/><circle cx="30" cy="8" r="5" fill="#a86a3d"/><ellipse cx="20" cy="31" rx="11" ry="8" fill="#a86a3d"/><circle cx="20" cy="15" r="11" fill="#c98b55"/><ellipse cx="20" cy="19" rx="5" ry="4" fill="#f6dfc2"/><circle cx="16" cy="13" r="1.500"/><circle cx="24" cy="13" r="1.500"/><path d="M18.500 17.500h3L20 19.500Z"/><ellipse cx="20" cy="32" rx="6" ry="5" fill="#f6dfc2"/>',
+'infan-ec-o':sm('infan',-4,10,.74)+'<path d="M29 2l8 9-8 12-8-12Z" fill="#e5254f"/><path d="M29 2v21M21 11h16" stroke="#fff" stroke-width="1.400"/><path d="M29 23q3 5-3 7t-6 4" stroke="#7b5be0" stroke-width="1.800" fill="none"/>',
+'infan-et-o':'<path d="M7 38q0-11 13-11t13 11Z" fill="#8fd6f5"/><circle cx="20" cy="17" r="12" fill="'+S3+'"/><path d="M18 5q5-1 4 4" stroke="#8a4a1f" stroke-width="2" '+vc+'/><circle cx="15" cy="16" r="1.500"/><circle cx="25" cy="16" r="1.500"/><circle cx="20" cy="22" r="4" fill="#ff8fb3"/><circle cx="20" cy="22" r="1.800" fill="#fff"/>',
+'bo-patr-o':man(-4,2,.92,S1,'#b9b2a6','#155a96')+anel,'bo-patr-in-o':man(-4,2,.92,S1,'#b9b2a6','#e5254f',1)+anel,
+'bo-frat-o':man(-4,2,.92,S3,'#8a4a1f','#3fb950')+anel,'bo-frat-in-o':man(-4,2,.92,S2,'#1d120c','#ff8fb3',1)+anel,
+'ge-frat-o-j':man(-4,8,.78,S2,'#1d120c','#3fb950')+man(14,8,.78,S2,'#1d120c','#ff8fb3',1),
+'pord-et-o':fraco('pord',-2,-1,.95)+sm('pord',21,20,.48),
+'ŝlos-i':cad(0),'mal-ŝlos-i':cad(1),
+'dorm-i':rosto(S3,'<path d="M4 19Q5 4 20 5t16 14q-8-7-16-7T4 19Z" fill="#8a4a1f"/><path d="M11 22q3 3 6 0M23 22q3 3 6 0" stroke="#2b1a12" stroke-width="2" '+vc+'/><circle cx="20" cy="29" r="2.200" fill="#7a1024"/><path d="M29 2h6l-6 6h6M35 10h4l-4 4h4" stroke="#7b5be0" stroke-width="2" '+vc+'/>'),
+'dorm-et-i':'<path d="M6 12q0-5 5-5h18q5 0 5 5v14H6Z" fill="#7b5be0"/><path d="M2 21q5-2 6 4h24q1-6 6-4v14H2Z" fill="#9a7cf0"/>'+man(8,4,.6,S1,H1,'#3fb950')+'<path d="M16 14.500h2.600M22 14.500h2.600" stroke="'+S1+'" stroke-width="2.600"/><path d="M15.500 14.500q1.500 1.500 3 0M21.500 14.500q1.500 1.500 3 0" stroke="#2b1a12" stroke-width="1.200" '+vc+'/><path d="M30 2h4l-4 4h4" stroke="#155a96" stroke-width="1.700" '+vc+'/>',
+'dorm-em-a':rosto(S1,'<path d="M4 19Q5 4 20 5t16 14q-8-7-16-7T4 19Z" fill="'+H1+'"/><path d="M11 21h6M23 21h6" stroke="#2b1a12" stroke-width="2.200" stroke-linecap="round"/><ellipse cx="20" cy="30" rx="4" ry="5" fill="#7a1024"/><path d="M12 25q2 1 4 0M24 25q2 1 4 0" stroke="#a8683f" stroke-width="1.500" '+vc+'/>'),
+'kuir-i':'<path d="M13 12q-3-4 0-8M20 12q-3-4 0-8M27 12q-3-4 0-8" stroke="#8fb7cc" stroke-width="2.200" '+vc+'/><path d="M5 17h30v4H5Z" fill="#5b6b75"/><path d="M8 21h24v6q0 5-5 5H13q-5 0-5-5Z" fill="#e5254f"/><path d="M1 21h7v3H1ZM32 21h7v3h-7Z" fill="#33302f"/><path d="M11 39q-2-4 2-6 0 2 2 2 0-3 3-4 0 4 2 4t2-4q3 1 3 4 2 0 2-2 4 2 2 6Z" fill="#ff9f1c"/>',
+'kuir-ist-in-o':man(0,3,.95,S2,'#1d120c','#fff',1)+'<path d="M11 13q-5-1-4-6 2-4 6-3 2-4 7-4t7 4q4-1 6 3 1 5-4 6Z" fill="#fff" stroke="#b8cfe0" stroke-width="1.300"/>',
+'urb-a':'<rect x="3" y="7" width="34" height="25" rx="5" fill="#e5254f"/><path d="M6 11h7v8H6ZM15 11h7v8h-7ZM24 11h10v8H24Z" fill="#d9f2fc"/><path d="M3 24h34v3H3Z" fill="#fff"/><circle cx="11" cy="32" r="4.500" fill="#33302f"/><circle cx="29" cy="32" r="4.500" fill="#33302f"/><circle cx="11" cy="32" r="1.700" fill="#b9c4cc"/><circle cx="29" cy="32" r="1.700" fill="#b9c4cc"/>',
+'urb-eg-o':'<path d="M1 16h9v22H1Z" fill="#7b5be0"/><path d="M8 5h9v33H8Z" fill="#2d8fdd"/><path d="M16 11h9v27h-9Z" fill="#e8743b"/><path d="M24 1h8v37h-8Z" fill="#155a96"/><path d="M31 13h8v25h-8Z" fill="#3fb950"/><g fill="#ffe27a"><path d="M10 9h2v3h-2ZM13.500 9h2v3h-2ZM10 16h2v3h-2ZM13.500 16h2v3h-2ZM18 15h2v3h-2ZM22 15h2v3h-2ZM18 22h2v3h-2ZM22 22h2v3h-2ZM26 5h2v3h-2ZM29 5h2v3h-2ZM26 12h2v3h-2ZM29 12h2v3h-2ZM26 19h2v3h-2ZM3 20h2v3H3ZM6 20h2v3H6ZM33 17h2v3h-2ZM36 17h2v3h-2ZM33 24h2v3h-2ZM10 23h2v3h-2Z"/></g>',
+'urb-et-o':'<ellipse cx="20" cy="35" rx="19" ry="4" fill="#6cc25a"/>'+sm('dom',-1,17,.48)+sm('dom',22,17,.48)+'<path d="M15 14h10v22H15Z" fill="#fff2d6"/><path d="m13 15 7-12 7 12Z" fill="#7b5be0"/><circle cx="20" cy="20" r="2.600" fill="#58b8e8"/><path d="M17.500 28h5v8h-5Z" fill="#7a4a2a"/>',
+'urb-an-o':man(-4,2,.92,S2,'#1d120c','#ffb020')+sm('urb',19,15,.54),
+'bicikl-i':sm('bicikl',1,7,.95)+'<path d="M16 22 20 12l8 4M16 22l5 7" stroke="#2d8fdd" stroke-width="4.200" '+vc+'/><circle cx="21" cy="6" r="4.700" fill="'+S1+'"/><path d="M16 5q1-5 6-5 4 1 4 5Z" fill="'+H1+'"/>',
+'bicikl-ist-o':man(-4,2,.92,S3,'#8a4a1f','#3fb950')+'<path d="M5 13q0-11 9.500-11T24 13Z" fill="#e5254f"/><path d="M9 8q5-4 11 0" stroke="#fff" stroke-width="1.700" fill="none"/>'+sm('bicikl',17,18,.58),
+'bicikl-ej-o':lugar('bicikl','#3fb950'),
+'ŝip-an-o':man(-4,2,.92,S1,H1,'#fff')+'<path d="M5 31h18M4 34.500h20" stroke="#2d8fdd" stroke-width="2"/>'+sm('ŝip',18,16,.55),
+'ŝip-et-o':fraco('ŝip',-2,-3,.9)+sm('ŝip',20,19,.5),
+'vojaĝ-i':'<path d="M3 34q6-14 13-12" stroke="#8fb7cc" stroke-width="2.400" stroke-dasharray="3 4" '+vc+'/><g transform="rotate(-32 23 17)"><path d="M8 15h22q7 1 8 3-2 3-8 3H12Z" fill="#fff" stroke="#8fb7cc" stroke-width="1.300"/><path d="M8 15 5 7h5l4 8ZM19 18l-6 11h5l9-11Z" fill="#e5254f"/><path d="M21 15 17 7h4l7 8Z" fill="#b01c3c"/><path d="M31 15.500h3l2 2h-5Z" fill="#58b8e8"/></g>',
+'vojaĝ-em-a':man(-4,2,.92,S3,'#8a4a1f','#12a594')+sm('mond',19,17,.52)+cor(27,1,.3),
+'mar-a':'<path d="M2 28q9-6 18 0t18 0v9H2Z" fill="#f2d9a8"/>'+star(14,17,11,'#ff8a5c')+'<g fill="#c4472b"><circle cx="14" cy="16" r="1.200"/><circle cx="14" cy="10" r="1"/><circle cx="19" cy="15" r="1"/><circle cx="9" cy="15" r="1"/></g><path d="M22 34q-1-13 8-13t8 13q-8 4-16 0Z" fill="#ff8fb3"/><path d="M30 21v14M26 23l2 12M34 23l-2 12" stroke="#d9487a" stroke-width="1.300"/>',
+'mont-et-o':fraco('mont',-2,-6,1)+'<path d="M2 38q9-18 18-18t18 18Z" fill="#3fb950"/><path d="M20 20q9 0 18 18H22q4-9-2-18Z" fill="#2f9e44"/>','lern-ant-o':I.stud+'<path d="M20 1 36 7 20 13 4 7Z" fill="#24324a"/><path d="M12 10v4q8 4 16 0v-4l-8 3Z" fill="#33456b"/><path d="M34 8v7" stroke="#ffc21a" stroke-width="1.800" stroke-linecap="round"/><circle cx="34" cy="16" r="1.800" fill="#ffc21a"/>',
+'mont-an-o':man(-4,4,.9,S1,H2,'#e8743b')+'<path d="M3 13h22q-1 3-11 3T3 13Z" fill="#7a4a2a"/><path d="M8 13q0-8 6-8t6 8Z" fill="#a86a3d"/>'+sm('mont',18,15,.55),
+'stel-a':'<rect x="2" y="2" width="36" height="36" rx="8" fill="#203a70"/><path d="M27 7q7 6 2 15l-6 6-7-7 5-7q3-5 6-7Z" fill="#fff"/><circle cx="25" cy="15" r="2.600" fill="#58b8e8"/><path d="M17 20l-6 2 4-7 5-2ZM24 27l-2 6 7-4 1-6Z" fill="#e5254f"/><path d="M16 24q-5 1-6 7 6-1 7-5Z" fill="#ff9f1c"/>'+star(9,9,2,'#ffcf24')+star(33,31,1.800,'#ffcf24'),
+'stel-et-o':fraco('stel',-2,-3,.9)+sm('stel',21,20,.48),
+'neĝ-i':nuvem+floco(10,31,3.500)+floco(20,34,3.500)+floco(30,30,3.500),
+'ek-neĝ-i':nuvem+floco(20,32,4.500),
+'neĝ-er-o':'<circle cx="20" cy="20" r="18" fill="#2d8fdd"/>'+floco(20,20,12).replace(/#58b8e8/g,'#fff').replace('1.800','3'),
+'skrib-i':papel+'<path d="M12 15h12M12 21h9" stroke="#8fb7cc" stroke-width="2.200" stroke-linecap="round"/>'+lapis(14,12,.68),
+'sub-skrib-i':papel+'<path d="M12 11h11M12 16h16" stroke="#cbd8de" stroke-width="2" stroke-linecap="round"/><path d="M12 31h17" stroke="#8a9aa5" stroke-width="1.300"/><path d="M12 29q4-9 6-6t-2 6q5-6 6-3t5 1" stroke="#155a96" stroke-width="1.900" '+vc+'/>',
+'re-skrib-i':papel+'<path d="M27 16a8.500 8.500 0 1 0 2 8" stroke="#2f9e44" stroke-width="3" '+vc+'/><path d="M29 10v8h-8Z" fill="#2f9e44"/>'+lapis(21,20,.48),
+'parol-i':fala+balao(20,1,19,14,'<path d="M23.500 6h12M23.500 10.500h8" stroke="#7b5be0" stroke-width="2" stroke-linecap="round"/>'),
+'ek-parol-i':fala+balao(24,5,12,10,'<circle cx="30" cy="10" r="1.800" fill="#7b5be0"/>'),
+'parol-em-a':man(-5,11,.74,S3,'#8a4a1f','#7b5be0')+balao(19,0,20,8,'<path d="M22.500 4h13" stroke="#7b5be0" stroke-width="1.900" stroke-linecap="round"/>')+balao(23,14,16,8,'<path d="M26 18h10" stroke="#7b5be0" stroke-width="1.900" stroke-linecap="round"/>')+balao(24,28,15,7,'<path d="M27 31.500h9" stroke="#7b5be0" stroke-width="1.900" stroke-linecap="round"/>')+balao(1,0,14,7,'<path d="M4 3.500h8" stroke="#7b5be0" stroke-width="1.900" stroke-linecap="round"/>'),
+'mond-a':sm('mond',3,5,.85)+'<ellipse cx="20" cy="22" rx="20" ry="6" transform="rotate(-18 20 22)" fill="none" stroke="#ffc21a" stroke-width="2.200" stroke-dasharray="26 20"/><g transform="translate(23 -2)"><path d="M6 14Q0 7 6 2q6 5 0 12Z" fill="#e5254f"/><circle cx="6" cy="6" r="1.500" fill="#fff"/></g>',
+'tut-mond-a':sm('mond',8,8,.6)+man(-4,-2,.36,S1,H1,'#e5254f')+man(29,-2,.36,S2,'#1d120c','#ffb020',1)+man(-4,26,.36,S3,'#8a4a1f','#7b5be0',1)+man(29,26,.36,'#7a4a2e','#1d120c','#3fb950'),
+'mond-et-o':fraco('mond',-2,-3,.9)+sm('mond',21,20,.48),
+'esper-i':man(-4,5,.86,S2,'#1d120c','#3fb950')+star(31,8,7,'#3fb950')+'<path d="M22 14l2-2M19 9l3-1M27 18l1-2" stroke="#2f9e44" stroke-width="1.800" stroke-linecap="round"/>',
+'esper-ant-o':man(0,2,.95,S1,H1,'#2f9e44')+star(19,33,5,'#fff'),
+'mal-esper-o':nuvem.replace('#fff','#8a9aa5').replace('#8fc3e0','#5b6b75')+'<path d="M11 26l-2 5M19 26l-2 5M27 26l-2 5" stroke="#2d8fdd" stroke-width="2.400" stroke-linecap="round"/>'+man(14,21,.46,S1,H1,'#5b6b75')
+})}
 /* desenho de uma palavra, se houver */
 const pic=w=>X[w]?X[w][2]:DR[w]||(w===W(root(w))[0]||w===MW[root(w)]?I[root(w)]:'');
 /* as palavras extras chegam aos poucos: oito no começo e mais duas a cada planta */
@@ -552,19 +665,34 @@ const lf=(x,y,d,c)=>`<path d="M${x} ${y}q${d*8} -14 ${d*25} -9q${-d*5} 15 ${-d*2
 const SOIL='<ellipse cx="50" cy="118" rx="34" ry="9" fill="#5b3420"/>';
 /* k: crescimento de 0 a 1; op: a flor já abriu? */
 const ANC={sun:[20,33],flor:[20,33],bird:[16.500,35],kant:[18,34],am:[20,33],libr:[20,31],arb:[20,36],kat:[20,36],fiŝ:[17,28],ĉeval:[24,37],pan:[20,32],pom:[20,36],manĝ:[20,33],amik:[21,37],infan:[16,37],frat:[21,37],ŝlos:[20,22],dorm:[20,33],bicikl:[20,27],esper:[20,26],stel:[20,28],skrib:[18,34],parol:[20,27],lern:[20,37]};
-function grow(r,k,op,cl='sway'){const top=78-k*24,c=2+Math.round(k*3),[ax,ay]=ANC[r]||[20,36],L=[],z=1+k*.35;
+function grow(r,k,op,cl='sway',w=''){const D=w&&DR[w],top=78-k*24,c=2+Math.round(k*3),[ax,ay]=!D&&ANC[r]||[20,36],L=[],z=D?1.200+k*.250:1+k*.35;
   for(let i=0;i<c;i++)L.push(lf(50,112-(i+.6)*(92-top)/c,i%2?1:-1,i%2?'#1f8a3b':'#2fa84a'));
-  return `${SOIL}<g class="${cl}"><path d="M50 118V${top}" stroke="#2c7a37" stroke-width="5" stroke-linecap="round"/>${L.join('')}${op?at(r,50-ax*z,top+1-ay*z,z,'pop'):`<path d="M50 ${top-24}q15 14 0 28-15-14 0-28Z" fill="#ff8fb3"/><path d="M38 ${top-6}q12 16 24 0-2 16-12 16t-12-16Z" fill="#2c7a37"/>`}</g>`}
+  return `${SOIL}<g class="${cl}"><path d="M50 118V${top}" stroke="#2c7a37" stroke-width="5" stroke-linecap="round"/>${L.join('')}${op?D?`<g class="oi" transform="translate(${50-ax*z} ${top+1-ay*z}) scale(${z})"><g class="pop">${D}</g></g>`:at(r,50-ax*z,top+1-ay*z,z,'pop'):`<path d="M50 ${top-24}q15 14 0 28-15-14 0-28Z" fill="#ff8fb3"/><path d="M38 ${top-6}q12 16 24 0-2 16-12 16t-12-16Z" fill="#2c7a37"/>`}</g>`}
 function plant(r,ok=1){
   if(!ok)return `<svg viewBox="8 0 84 130" aria-hidden="true"><path d="M50 90q15 11 9 24H41q-6-13 9-24Z" fill="#e0a45a"/><path d="M50 90q15 11 9 24h-9q7-10 0-24Z" fill="#bf7d3a"/><path d="M16 122Q22 106 38 104 50 98 62 104 78 106 84 122 50 132 16 122Z" fill="#5b3420"/><path d="M28 113q8-6 15-6M58 107q9 1 14 6" stroke="#7a4a2e" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="36" cy="118" r="2" fill="#7a4a2e"/><circle cx="64" cy="119" r="2.200" fill="#7a4a2e"/><circle cx="50" cy="115" r="1.600" fill="#7a4a2e"/></svg>`;
   if(!S.p[r]?.l)return `<svg viewBox="8 0 84 130" aria-hidden="true">${SOIL}<g class="seed"><path d="M50 78q16 12 9 25-9 9-18 0-7-13 9-25Z" fill="#e0a45a"/><path d="M50 78q16 12 9 25-4 4-9 4 7-14 0-29Z" fill="#bf7d3a"/></g></svg>`;
   return `<svg viewBox="8 0 84 130" aria-hidden="true">${grow(r,W(r).filter(w=>S.w[w]).length/W(r).length,1).replace('class="pop"','')}</svg>`}
+/* símbolo do verbo, entre quem age e quem recebe a ação */
+const VB=(()=>{const g=(d,c='#155a96',w=3)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,m=(k,z=.8)=>sm(k,20-20*z,20-20*z,z),e=(w,z=.8)=>`<g transform="translate(${20-20*z} ${20-20*z}) scale(${z})">${DR[w]}</g>`;return {
+lumigas:m('lum'),amas:m('am'),vidas:'<path d="M3 20q17-22 34 0-17 22-34 0Z" fill="#fff" stroke="#155a96" stroke-width="2.600"/><circle cx="20" cy="20" r="6.500" fill="#2d8fdd"/><circle cx="20" cy="20" r="3"/>',
+kantas:'<rect x="13" y="3" width="14" height="20" rx="7" fill="#7b5be0"/>'+g('M8 17q0 11 12 11t12-11M20 28v8M13 36h14','#33302f'),
+legas:'<g fill="#d9f2fc" stroke="#33302f" stroke-width="2.800"><circle cx="10.500" cy="21" r="7.500"/><circle cx="29.500" cy="21" r="7.500"/></g>'+g('M18 20q2-2 4 0','#33302f',2.800),
+lernas:m('lern'),sanigas:m('san'),akvumas:e('akv-um-i',.85),
+'serĉas':'<circle cx="17" cy="16" r="10.500" fill="#d9f2fc" stroke="#155a96" stroke-width="3.400"/>'+g('M25 24l10 11','#7a4a2a',5),
+trinkas:'<path d="M9 13h22l-3 24H12Z" fill="#d9f2fc" stroke="#58b8e8" stroke-width="2"/><path d="M10.500 21h19l-2 14H12.500Z" fill="#58b8e8"/>'+g('M20 32 24 6l6-3','#e5254f',2.800),
+'manĝas':e('manĝ-il-o',.85),salutas:'<path d="M12 38q-7-9-9-15-1-3 2-3l5 5V9q0-3 2.500-3T15 9v9-12q0-3 2.500-3T20 6v12-10q0-3 2.500-3T25 8v11-7q0-3 2.500-3t2.500 3v14q0 7-5 12Z" fill="#ffc21a" stroke="#b8720a" stroke-width="1.500" stroke-linejoin="round"/>'+g('M34 6q3 3 3 7M36 1q3 2 4 5','#155a96',2),
+malfermas:e('mal-ŝlos-i'),'ŝlosas':e('ŝlos-i'),
+vekas:g('M9 35l-3 3M31 35l3 3','#33302f')+'<circle cx="9" cy="8" r="5" fill="#e5254f"/><circle cx="31" cy="8" r="5" fill="#e5254f"/><circle cx="20" cy="22" r="14.500" fill="#fff" stroke="#e5254f" stroke-width="3.500"/>'+g('M20 13v9l6 4','#33302f',2.600),
+kuiras:e('kuir-i',.85),riparas:'<g transform="rotate(45 20 20)"><path d="M16 14h8v23q-4 3-8 0Z" fill="#8a9aa5"/><path d="M12 2v8l4 5h8l4-5V2l-5 2v5h-6V4Z" fill="#5b6b75"/></g>',
+planas:'<rect x="4" y="7" width="32" height="30" rx="5" fill="#fff" stroke="#b8cfe0" stroke-width="1.500"/><path d="M4 12a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v4H4Z" fill="#e5254f"/>'+g('M12 4v6M28 4v6','#33302f')+g('m13 26 5 5 9-9','#2f9e44',3.400),
+traversas:g('M4 30q8-22 27-13','#155a96',4)+'<path d="M36 21 24 22l6-11Z" fill="#155a96"/>',kovras:g('M5 29V24a15 15 0 0 1 30 0v5','#58b8e8',6)+'<path d="M2 28h8l-4 8ZM30 28h8l-4 8Z" fill="#58b8e8"/>',
+skribas:e('skrib-il-o'),parolas:m('parol')}})();
 /* ilustração no alto de cada pergunta */
-function art(open){
+function art(){
   const k=cur.k,f=(total-Q.length)/total;$('art').className=k==='mem'?'no':k==='pair'?'sm':'';let g='',sky=CLOUD;
   if(/pair|mem/.test(k))sky+=SUN,g+=at('flor',70,96,1.500)+at('bird',178,76,1.700)+at('arb',270,70,2.200);
-  else if(k==='phr'||k==='fill'){const [s,,o]=R[cur.r][3];g=at(PIC[s],60,46,3)+(o==='la arbaro'?at('arb',212,72,2)+at('arb',258,46,3)+at('arb',326,76,1.900):at(PIC[o],222,46,3))}
-  else{const x=root(cur.w),big=k==='meet'&&cur.w===W(x)[0];sky+=big||x==='sun'?'':SUN;g+=big?at(x,110,6,4.500,'pop'):`<g transform="translate(125 0) scale(1.500)">${grow(x,/mean|rev/.test(k)?f:Math.max(f,.3),!/mean|rev/.test(k)||open)}</g>`}
+  else if(k==='phr'||k==='fill'){const [s,v,o]=R[cur.r][3];g=at(PIC[s],46,46,3)+`<g transform="translate(200 104)"><circle r="27" fill="#fffbe8"/><g transform="translate(-19 -19) scale(.95)">${VB[v]||''}</g></g>`+(o==='la arbaro'?at('arb',222,76,1.900)+at('arb',254,46,3)+at('arb',324,80,1.800):at(PIC[o],236,46,3))}
+  else{const x=root(cur.w),big=k==='meet'&&cur.w===W(x)[0];sky+=big||x==='sun'?'':SUN;g+=big?at(x,110,6,4.500,'pop'):`<g transform="translate(125 0) scale(1.500)">${grow(x,Math.max(f,.25),1,'sway',cur.w)}</g>`}
   $('art').innerHTML=land(g,sky)}
 const gs=g=>`<svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g}</svg>`;
 const card=(x,y,a,c,k)=>`<g transform="rotate(${a} ${x+24} ${y+32})"><rect x="${x}" y="${y}" width="48" height="64" rx="9" fill="${c}"/>${at(k,x+6,y+14,.9)}</g>`;
@@ -842,7 +970,7 @@ const roots=()=>{const d=done();return d.length>3?d:[...new Set([...d,...BEDS[0]
  /* novidades, uma ou outra: primeiro o que está por plantar no canteiro atual, depois as palavras extras */
  fresca=(n,ok=()=>1)=>{const c=curBed(),a=c&&!gated()?BEDS[c].filter(r=>!isDone(r)).map(r=>W(r)[0]).filter(ok):[],p=mix(a).slice(0,n);return [...p,...choice(extras().filter(ok),n-p.length)]};
 /* cartas da memória: uma novidade por rodada; o resto sai das raízes cultivadas, com preferência pelas derivadas; cabem até 9 letras */
-const deck=(n,not=[])=>{const ok=w=>pic(w)&&flat(w).length<10&&!not.includes(w),nb=w=>w===W(root(w))[0],P=pool().filter(ok),
+const deck=(n,not=[])=>{const ok=w=>pic(w)&&(X[w]||MEMO.has(w)||!DR[w])&&flat(w).length<10&&!not.includes(w),nb=w=>w===W(root(w))[0],P=pool().filter(ok),
   v=fresca(1,ok),d=choice(P.filter(w=>!nb(w)),Math.ceil((n-1)*.65)),b=choice(P.filter(nb),n-1-d.length),a=[...v,...d,...b],l=()=>n-a.length;
   if(l()>0)a.push(...choice(P.filter(w=>!a.includes(w)),l()));if(l()>0)a.push(...choice(extras().filter(w=>ok(w)&&!a.includes(w)),l()));return mix(a)};
 const seen=(x,n)=>{S.v=S.v||{};S.v[x]=Math.max(-2,(S.v[x]||0)+n);save()};
@@ -870,7 +998,7 @@ function step(){
 function result(ok,t,right=''){
   ans=ok?1:-1;$('foot').hidden=false;$('foot').className=ok?'fd':'fd bad';
   $('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}</h3>${!ok&&cur.k==='build'?`<p>A resposta é <b>${right}</b>.</p>`:''}<p>${t}</p>`;
-  if(/mean|rev/.test(cur.k))art(ok);if(ok&&cur.w&&game==='cult')learn(cur.w);if(!ok)miss++;
+  if(ok&&/mean|rev/.test(cur.k))art();if(ok&&cur.w&&game==='cult')learn(cur.w);if(!ok)miss++;
   if(game!=='cult')for(const x of cur.ws||[cur.w||cur.r+cur.k+(cur.sub||0)])seen(x,ok?1:-2);$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:calm()?'auto':'smooth'})}
 $('next').onclick=()=>{if(cur.k==='meet')learn(cur.w);const q=Q.shift();if(ans<0)Q.push(q);step()};
 function choose(o,right,t,eo){
