@@ -2,7 +2,7 @@
 
 Jogo gratuito, em português, para aprender Esperanto brincando.
 
-Cada raiz do idioma é uma semente. A pessoa cultiva 40 plantas em 10 canteiros, descobre as palavras que nascem de cada raiz e, no fim, emite um certificado.
+Cada planta é uma palavra simples, substantivo ou verbo, sem afixos. A pessoa cultiva 40 plantas em 10 canteiros, conhece os afixos aos poucos durante os exercícios, descobre as palavras que nascem de cada raiz e, no fim, emite um certificado.
 
 ## Como jogar
 

@@ -270,6 +270,14 @@ html.fixo{overflow:hidden}
 .ls{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ls li{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:16px;line-height:1.25}.ls .tk{grid-column:1/-1;height:12px;border-radius:9px;background:var(--line);overflow:hidden}.ls .tk i{display:block;height:100%;background:#1f7a33;border-radius:9px}
 #aL li.ct{grid-template-columns:62px 1fr;gap:12px;align-items:center}.av{align-self:stretch;background:var(--sky);border-radius:16px;display:grid;place-items:end center;overflow:hidden;padding:4px 0}.av svg{width:58px;height:90px;display:block}.cx1{display:grid;gap:2px;min-width:0}#aL .em{font-size:15px;color:var(--mut)}
 @media(min-width:900px){#ler{width:min(780px,100vw - 80px);height:min(100dvh - 60px,900px);margin:auto;border-radius:28px}.nms{grid-template-columns:repeat(4,1fr);grid-column:1/-1;gap:18px}#aP1:not([hidden]){grid-template-columns:1fr 1fr;gap:18px}.nm{padding:18px}.nm svg{width:64px;height:64px}.nm b{font-size:42px}.nm span{font-size:18px}.nm small{font-size:15px}.bl{padding:20px 24px}.bl h3{font-size:22px}.cs{height:170px}#aP1>:last-child{grid-column:1/-1}}
+.som{font-size:17px;background:#d3edfd;border-radius:16px;padding:8px 16px;justify-self:center;margin:0 auto;width:fit-content;max-width:100%;text-align:center}.som b{font-size:1.2em}#fb .som{margin:8px 0 0;font-size:15px;padding:5px 14px;text-align:left}.exp{font-size:18px;text-align:center;max-width:420px;margin:0 auto}.pecas .tile{cursor:default}.pecas .nv{background:#ffd84d}
+@media(min-width:900px){.som,.exp{font-size:21px}.exp{max-width:560px}}
+#ceu0{position:fixed;top:0;left:0;right:0;height:8px;background:var(--sky);z-index:40}
+.soft{background:#e7f3d9;border:0;font-weight:600}.go{font-weight:600}.soft:hover{background:#d8ecc3}.hero .soft,#aL .soft:hover{background:var(--card)}#aL .soft{background:#e7f3d9}
+.eu{display:flex;align-items:center;gap:14px;padding-right:44px}.eu svg{width:54px;height:54px;flex:none}.eu h2{font-size:23px;font-weight:700;line-height:1.15;text-align:left;overflow-wrap:anywhere}.eu p{margin:0;color:var(--mut);font-size:16px;line-height:1.3}
+.gp{background:#fff;border-radius:22px;overflow:hidden}.ln{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:6px 16px 6px 12px;border-radius:0;font:500 17px/1.25 "Baloo 2",sans-serif;color:var(--ink);text-align:left}.ln+.ln:not([hidden]){box-shadow:none;border-top:1px solid #eef1e4}.ln[hidden]+.ln{border-top:0}.ln>span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}.ln span svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}.ln .ir{width:18px;height:18px;margin-left:auto;fill:none;stroke:#a9b8a6;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}.ln:hover{background:#f6faee}
+.sw{margin-left:auto;width:46px;height:28px;border-radius:99px;background:#cfd8cb;position:relative;transition:background-color .2s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:translate .2s}[aria-checked=true] .sw{background:#3fa757}[aria-checked=true] .sw::after{translate:18px 0}
+@media(max-width:899.980px){#art.ax{height:clamp(96px,calc(100*var(--h) - 470px),300px)!important}#q:has(.pecas){gap:12px;padding-top:12px}#q:has(.pecas) .som{font-size:16px;padding:5px 14px}}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -320,55 +328,53 @@ i:['ação','O final <b>-i</b> indica uma ação','Forma o verbo no infinitivo, 
 e:['modo','O final <b>-e</b> indica o modo','Forma um advérbio: diz como algo acontece.'],
 j:['plural','O <b>-j</b> no fim faz o plural','Faz o plural. Vem depois do -o ou do -a.']};
 const PRE=['mal','ek','re','sen','ge','bo','sub','tut'],END=['o','a','i','e','j'];
-/* raiz: [sentido, parentes em português, palavras, frase do vento [sujeito,verbo,objeto,tradução,inversa]] */
+/* A primeira palavra é a da planta: o radical simples, substantivo (-o) ou verbo (-i), sempre sem afixo.
+   As outras nascem dela, na ordem em que os afixos são apresentados.
+   raiz: [sentido, parentes em português, palavras, frase do vento [sujeito,verbo,objeto,tradução,inversa]] */
 const R={
-sun:['sol','Parente do inglês “sun” e do alemão “Sonne”.',{'sun-o':'sol','sun-a':'ensolarado, solar','sen-sun-a':'sem sol','sun-um-i':'tomar sol'},['la suno','lumigas','la domo','O sol ilumina a casa.','A casa ilumina o sol.']],
-flor:['flor','Quase igual a “flor”.',{'flor-o':'flor','flor-i':'florescer','flor-et-o':'florzinha','flor-ist-o':'florista','ek-flor-i':'começar a florir','flor-a':'floral, florido'},['la birdo','amas','la floro','O pássaro ama a flor.','A flor ama o pássaro.']],
-bird:['pássaro','Parente do inglês “bird”.',{'bird-o':'pássaro','bird-et-o':'passarinho','bird-id-o':'filhote de pássaro','bird-ar-o':'bando de pássaros','bird-ej-o':'aviário','bird-eg-o':'pássaro enorme'},['la floro','vidas','la birdo','A flor vê o pássaro.','O pássaro vê a flor.']],
-kant:['canto','Lembra “cantar” e “cântico”.',{'kant-i':'cantar','kant-o':'canto, canção','kant-ist-o':'cantor','kant-ist-in-o':'cantora','kant-et-i':'cantarolar','ek-kant-i':'começar a cantar'},['la birdo','kantas','kanto','O pássaro canta uma canção.','Uma canção canta o pássaro.']],
-am:['amor','Lembra “amar” e “amável”.',{'am-i':'amar','am-o':'amor','mal-am-i':'odiar','am-ind-a':'adorável, digno de amor','ek-am-i':'apaixonar-se por','mal-am-o':'ódio','am-eg-i':'amar intensamente','am-e':'com amor'},['la suno','amas','la luno','O sol ama a lua.','A lua ama o sol.']],
-libr:['livro','Lembra “livro” e “libreto”.',{'libr-o':'livro','libr-et-o':'livrinho','libr-ej-o':'livraria','libr-ar-o':'coleção de livros','libr-eg-o':'livrão'},['la lernanto','legas','libro','O aluno lê um livro.','Um livro lê o aluno.']],
-lern:['aprender','Parente do inglês “learn” e do alemão “lernen”.',{'lern-i':'aprender','lern-ej-o':'escola','lern-ant-o':'aluno','lern-ant-in-o':'aluna','lern-em-a':'estudioso','ek-lern-i':'começar a aprender','lern-ej-a':'escolar'},['la birdo','lernas','la kanto','O pássaro aprende a canção.','A canção aprende o pássaro.']],
-arb:['árvore','Lembra “arbóreo” e “arborizar”.',{'arb-o':'árvore','arb-ar-o':'floresta','arb-et-o':'arvorezinha','arb-ar-et-o':'bosque','arb-eg-o':'árvore enorme','arb-ar-a':'florestal'},['la kato','vidas','la arbo','O gato vê a árvore.','A árvore vê o gato.']],
-san:['saúde','Lembra “são”, “sanar” e “sanidade”.',{'san-a':'saudável','mal-san-a':'doente','mal-san-ul-o':'pessoa doente','mal-san-ul-ej-o':'hospital','san-ig-i':'curar','san-o':'saúde','mal-san-o':'doença','re-san-iĝ-i':'recuperar a saúde','mal-san-iĝ-i':'adoecer'},['la akvo','sanigas','la floro','A água cura a flor.','A flor cura a água.']],
-lum:['luz','Lembra “lume” e “luminoso”.',{'lum-o':'luz','lum-i':'brilhar','mal-lum-o':'escuridão','lum-ig-i':'iluminar','mal-lum-a':'escuro','lum-et-o':'luzinha','ek-lum-i':'acender-se'},['la suno','lumigas','la arbaro','O sol ilumina a floresta.','A floresta ilumina o sol.']],
-akv:['água','Lembra “aquático” e “aquário”.',{'akv-o':'água','akv-a':'aquático','akv-er-o':'gota d’água','akv-um-i':'regar','sen-akv-a':'sem água'},['la lernanto','akvumas','la arbo','O aluno rega a árvore.','A árvore rega o aluno.']],
-dom:['casa','Lembra “domicílio” e “doméstico”.',{'dom-o':'casa','dom-et-o':'casinha','dom-ar-o':'casario','dom-aĉ-o':'casebre em mau estado','dom-eg-o':'casarão','sen-dom-a':'sem casa'},['la birdo','serĉas','la domo','O pássaro procura a casa.','A casa procura o pássaro.']]};
+sun:['sol','Parente do inglês “sun” e do alemão “Sonne”.',{'sun-o':'sol','sun-a':'ensolarado, solar','sen-sun-a':'sem sol','sun-um-i':'tomar sol'},['la suno','vekas','la birdo','O sol acorda o pássaro.','O pássaro acorda o sol.']],
+flor:['flor','Quase igual a “flor”.',{'flor-o':'flor','flor-i':'florescer','flor-et-o':'florzinha','flor-a':'floral, florido','flor-ist-o':'florista','ek-flor-i':'começar a florir'},['la birdo','amas','la floro','O pássaro ama a flor.','A flor ama o pássaro.']],
+bird:['pássaro','Parente do inglês “bird”.',{'bird-o':'pássaro','bird-eg-o':'pássaro enorme','bird-id-o':'filhote de pássaro','bird-ar-o':'bando de pássaros','bird-ej-o':'aviário'},['la floro','vidas','la birdo','A flor vê o pássaro.','O pássaro vê a flor.']],
+kant:['cantar','Lembra “cantar” e “cântico”.',{'kant-i':'cantar','kant-o':'canto, canção','kant-et-i':'cantarolar','kant-ist-o':'cantor','ek-kant-i':'começar a cantar','kant-ist-in-o':'cantora'},['la birdo','kantas','kanto','O pássaro canta uma canção.','Uma canção canta o pássaro.']],
+am:['amar','Lembra “amar” e “amável”.',{'am-i':'amar','am-o':'amor','mal-am-i':'odiar','mal-am-o':'ódio','ek-am-i':'apaixonar-se por','am-eg-i':'amar intensamente','am-e':'com amor','am-ind-a':'adorável, digno de amor'},['la suno','amas','la luno','O sol ama a lua.','A lua ama o sol.']],
+libr:['livro','Lembra “livro” e “libreto”.',{'libr-o':'livro','libr-et-o':'livrinho','libr-eg-o':'livrão','libr-ar-o':'coleção de livros','libr-ej-o':'livraria'},['la patro','legas','la libro','O pai lê o livro.','O livro lê o pai.']],
+lern:['aprender','Parente do inglês “learn” e do alemão “lernen”.',{'lern-i':'aprender','ek-lern-i':'começar a aprender','lern-ej-o':'escola','lern-ant-o':'aluno','lern-ant-in-o':'aluna','lern-ej-a':'escolar','lern-em-a':'estudioso'},['la birdo','lernas','la kanto','O pássaro aprende a canção.','A canção aprende o pássaro.']],
+arb:['árvore','Lembra “arbóreo” e “arborizar”.',{'arb-o':'árvore','arb-ar-o':'floresta','arb-et-o':'arvorezinha','arb-eg-o':'árvore enorme','arb-ar-et-o':'bosque','arb-ar-a':'florestal'},['la kato','vidas','la arbo','O gato vê a árvore.','A árvore vê o gato.']],
+san:['saúde','Lembra “são”, “sanar” e “sanidade”.',{'san-o':'saúde','san-a':'saudável','mal-san-a':'doente','mal-san-ul-o':'pessoa doente','mal-san-ul-ej-o':'hospital','san-ig-i':'curar','mal-san-o':'doença','mal-san-iĝ-i':'adoecer','re-san-iĝ-i':'recuperar a saúde'},['la akvo','donas','sano','A água dá saúde.','A saúde dá água.']],
+lum:['luz','Lembra “lume” e “luminoso”.',{'lum-o':'luz','lum-i':'brilhar','mal-lum-o':'escuridão','lum-ig-i':'iluminar','ek-lum-i':'acender-se','mal-lum-a':'escuro','lum-et-o':'luzinha'},['la suno','donas','lumo','O sol dá luz.','A luz dá sol.']],
+akv:['água','Lembra “aquático” e “aquário”.',{'akv-o':'água','akv-a':'aquático','sen-akv-a':'sem água','akv-er-o':'gota d’água','akv-um-i':'regar'},['la floro','trinkas','la akvo','A flor bebe a água.','A água bebe a flor.']],
+dom:['casa','Lembra “domicílio” e “doméstico”.',{'dom-o':'casa','dom-et-o':'casinha','dom-eg-o':'casarão','dom-aĉ-o':'casebre em mau estado','sen-dom-a':'sem casa','dom-ar-o':'casario'},['la birdo','serĉas','la domo','O pássaro procura a casa.','A casa procura o pássaro.']]};
 
 
 Object.assign(R,{
 kat:['gato','Parente do inglês “cat”.',{'kat-o':'gato','kat-in-o':'gata','kat-id-o':'filhote de gato','kat-a':'felino'},['la kato','vidas','la birdo','O gato vê o pássaro.','O pássaro vê o gato.']],
-hund:['cachorro','Parente do alemão “Hund” e do inglês “hound”.',{'hund-o':'cachorro','hund-in-o':'cadela','hund-ej-o':'canil','hund-id-o':'filhote de cachorro','hund-et-o':'cachorrinho'},['la hundo','amas','la kato','O cachorro ama o gato.','O gato ama o cachorro.']],
+hund:['cachorro','Parente do alemão “Hund” e do inglês “hound”.',{'hund-o':'cachorro','hund-in-o':'cadela','hund-ej-o':'canil','hund-id-o':'filhote de cachorro'},['la hundo','amas','la kato','O cachorro ama o gato.','O gato ama o cachorro.']],
 fiŝ:['peixe','Parente do inglês “fish” e do alemão “Fisch”.',{'fiŝ-o':'peixe','fiŝ-et-o':'peixinho','fiŝ-ar-o':'cardume','fiŝ-ist-o':'pescador'},['la kato','serĉas','la fiŝo','O gato procura o peixe.','O peixe procura o gato.']],
 ĉeval:['cavalo','Lembra o francês “cheval” e o nosso “cavalo”.',{'ĉeval-o':'cavalo','ĉeval-in-o':'égua','ĉeval-ej-o':'estábulo','ĉeval-id-o':'potro'},['la ĉevalo','trinkas','la akvo','O cavalo bebe a água.','A água bebe o cavalo.']],
 pan:['pão','Lembra “pão” e “panificadora”.',{'pan-o':'pão','pan-et-o':'pãozinho','pan-ist-o':'padeiro','pan-er-o':'migalha de pão'},['la birdo','manĝas','la pano','O pássaro come o pão.','O pão come o pássaro.']],
 pom:['maçã','Lembra o francês “pomme” e o nosso “pomar”.',{'pom-o':'maçã','pom-et-o':'maçãzinha','pom-arb-o':'macieira','pom-arb-ar-o':'pomar de macieiras'},['la ĉevalo','manĝas','la pomo','O cavalo come a maçã.','A maçã come o cavalo.']],
 lakt:['leite','Lembra “lácteo” e “lactose”.',{'lakt-o':'leite','lakt-a':'lácteo, de leite','lakt-ist-o':'leiteiro','lakt-ej-o':'leiteria'},['la kato','trinkas','la lakto','O gato bebe o leite.','O leite bebe o gato.']],
-manĝ:['comer','Lembra o francês “manger” e o nosso “manjar”.',{'manĝ-i':'comer','manĝ-aĵ-o':'comida','manĝ-ej-o':'refeitório','manĝ-ebl-a':'comestível','manĝ-o':'refeição'},['la hundo','manĝas','la fiŝo','O cachorro come o peixe.','O peixe come o cachorro.']],
-amik:['amigo','Lembra “amigo” e “amicável”.',{'amik-o':'amigo','amik-in-o':'amiga','mal-amik-o':'inimigo','amik-ec-o':'amizade','amik-ar-o':'grupo de amigos'},['la amiko','vidas','la hundo','O amigo vê o cachorro.','O cachorro vê o amigo.']],
-infan:['criança','Lembra “infantil” e “infância”.',{'infan-o':'criança','infan-a':'infantil','infan-ec-o':'infância','infan-et-o':'criancinha'},['la infano','legas','la libro','A criança lê o livro.','O livro lê a criança.']],
+manĝ:['comer','Lembra o francês “manger” e o nosso “manjar”.',{'manĝ-i':'comer','manĝ-ej-o':'refeitório','manĝ-aĵ-o':'comida','manĝ-ebl-a':'comestível'},['la hundo','manĝas','la fiŝo','O cachorro come o peixe.','O peixe come o cachorro.']],
+amik:['amigo','Lembra “amigo” e “amicável”.',{'amik-o':'amigo','amik-in-o':'amiga','mal-amik-o':'inimigo','amik-ar-o':'grupo de amigos','amik-ec-o':'amizade'},['la amiko','vidas','la hundo','O amigo vê o cachorro.','O cachorro vê o amigo.']],
+infan:['criança','Lembra “infantil” e “infância”.',{'infan-o':'criança','infan-et-o':'criancinha','infan-a':'infantil','infan-ec-o':'infância'},['la infano','legas','la libro','A criança lê o livro.','O livro lê a criança.']],
 patr:['pai','Lembra “paterno” e “patrono”.',{'patr-o':'pai','patr-in-o':'mãe','ge-patr-o-j':'pai e mãe','bo-patr-o':'sogro','bo-patr-in-o':'sogra'},['la patro','amas','la infano','O pai ama a criança.','A criança ama o pai.']],
 frat:['irmão','Lembra “fraterno” e “fraternidade”.',{'frat-o':'irmão','frat-in-o':'irmã','ge-frat-o-j':'irmãos e irmãs','bo-frat-o':'cunhado','bo-frat-in-o':'cunhada'},['la frato','salutas','la patro','O irmão cumprimenta o pai.','O pai cumprimenta o irmão.']],
-pord:['porta','Lembra “porta” e “portão”.',{'pord-o':'porta','pord-et-o':'portinha','pord-eg-o':'portão','pord-ist-o':'porteiro'},['la infano','malfermas','la pordo','A criança abre a porta.','A porta abre a criança.']],
-ŝlos:['trancar','Parente do alemão “schließen”, fechar.',{'ŝlos-il-o':'chave','ŝlos-i':'trancar','mal-ŝlos-i':'destrancar','ŝlos-il-ar-o':'molho de chaves'},['la patro','ŝlosas','la pordo','O pai tranca a porta.','A porta tranca o pai.']],
-dorm:['dormir','Quase igual a “dormir”.',{'dorm-i':'dormir','dorm-o':'sono','dorm-ej-o':'dormitório','dorm-et-i':'cochilar','dorm-em-a':'sonolento'},['la kato','vekas','la hundo','O gato acorda o cachorro.','O cachorro acorda o gato.']],
+pord:['porta','Lembra “porta” e “portão”.',{'pord-o':'porta','pord-et-o':'portinha','pord-eg-o':'portão','pord-ist-o':'porteiro'},['la infano','puŝas','la pordo','A criança empurra a porta.','A porta empurra a criança.']],
+ŝlos:['trancar','Parente do alemão “schließen”, fechar.',{'ŝlos-i':'trancar','mal-ŝlos-i':'destrancar','ŝlos-il-o':'chave','ŝlos-il-ar-o':'molho de chaves'},['la patro','ŝlosas','la pordo','O pai tranca a porta.','A porta tranca o pai.']],
+dorm:['dormir','Quase igual a “dormir”.',{'dorm-i':'dormir','dorm-o':'sono','dorm-et-i':'cochilar','dorm-ej-o':'dormitório','dorm-em-a':'sonolento'},['la kato','vekas','la hundo','O gato acorda o cachorro.','O cachorro acorda o gato.']],
 kuir:['cozinhar','Parente do francês “cuire”, cozinhar.',{'kuir-i':'cozinhar','kuir-ej-o':'cozinha','kuir-ist-o':'cozinheiro','kuir-ist-in-o':'cozinheira'},['la patro','kuiras','la fiŝo','O pai cozinha o peixe.','O peixe cozinha o pai.']],
-urb:['cidade','Lembra “urbano” e “urbanismo”.',{'urb-o':'cidade','urb-a':'urbano','urb-eg-o':'metrópole','urb-et-o':'cidadezinha','urb-an-o':'morador da cidade'},['la suno','lumigas','la urbo','O sol ilumina a cidade.','A cidade ilumina o sol.']],
+urb:['cidade','Lembra “urbano” e “urbanismo”.',{'urb-o':'cidade','urb-a':'urbano','urb-et-o':'cidadezinha','urb-eg-o':'metrópole','urb-an-o':'morador da cidade'},['la patro','serĉas','la urbo','O pai procura a cidade.','A cidade procura o pai.']],
 bicikl:['bicicleta','Quase igual a “bicicleta”.',{'bicikl-o':'bicicleta','bicikl-i':'andar de bicicleta','bicikl-ist-o':'ciclista','bicikl-ej-o':'bicicletário'},['la frato','riparas','la biciklo','O irmão conserta a bicicleta.','A bicicleta conserta o irmão.']],
-ŝip:['navio','Parente do inglês “ship” e do alemão “Schiff”.',{'ŝip-o':'navio','ŝip-ar-o':'frota','ŝip-estr-o':'capitão','ŝip-an-o':'tripulante','ŝip-et-o':'barquinho'},['la infano','vidas','la ŝipo','A criança vê o navio.','O navio vê a criança.']],
+ŝip:['navio','Parente do inglês “ship” e do alemão “Schiff”.',{'ŝip-o':'navio','ŝip-et-o':'barquinho','ŝip-ar-o':'frota','ŝip-an-o':'tripulante','ŝip-estr-o':'capitão'},['la infano','vidas','la ŝipo','A criança vê o navio.','O navio vê a criança.']],
 vojaĝ:['viajar','Lembra o francês “voyage” e o nosso “viagem”.',{'vojaĝ-i':'viajar','vojaĝ-o':'viagem','vojaĝ-ant-o':'viajante','vojaĝ-em-a':'que gosta de viajar'},['la amiko','planas','la vojaĝo','O amigo planeja a viagem.','A viagem planeja o amigo.']],
 mar:['mar','Igual ao nosso “mar”.',{'mar-o':'mar','mar-a':'marinho','mar-ist-o':'marinheiro','sub-mar-a':'submarino'},['la ŝipo','traversas','la maro','O navio atravessa o mar.','O mar atravessa o navio.']],
-mont:['montanha','Lembra “monte” e “montanha”.',{'mont-o':'montanha','mont-et-o':'colina','mont-ar-o':'cordilheira','mont-an-o':'montanhês'},['la suno','lumigas','la monto','O sol ilumina a montanha.','A montanha ilumina o sol.']],
+mont:['montanha','Lembra “monte” e “montanha”.',{'mont-o':'montanha','mont-et-o':'colina','mont-ar-o':'cordilheira','mont-an-o':'montanhês'},['la birdo','vidas','la monto','O pássaro vê a montanha.','A montanha vê o pássaro.']],
 stel:['estrela','Lembra “estelar” e “constelação”.',{'stel-o':'estrela','stel-a':'estelar','stel-ar-o':'constelação','stel-et-o':'estrelinha'},['la infano','vidas','la stelo','A criança vê a estrela.','A estrela vê a criança.']],
 neĝ:['neve','Lembra o francês “neige” e o nosso “neve”.',{'neĝ-o':'neve','neĝ-i':'nevar','neĝ-er-o':'floco de neve','ek-neĝ-i':'começar a nevar'},['la neĝo','kovras','la monto','A neve cobre a montanha.','A montanha cobre a neve.']],
-skrib:['escrever','Lembra “escriba” e o alemão “schreiben”.',{'skrib-i':'escrever','skrib-il-o':'instrumento de escrita','sub-skrib-i':'assinar','skrib-aĵ-o':'texto escrito','re-skrib-i':'escrever de novo'},['la amiko','skribas','la letero','O amigo escreve a carta.','A carta escreve o amigo.']],
-parol:['falar','Lembra “palavra”, “parlamento” e o francês “parole”.',{'parol-i':'falar','parol-ant-o':'falante','ek-parol-i':'começar a falar','parol-o':'fala','parol-em-a':'tagarela'},['la infano','parolas','Esperanto','A criança fala Esperanto.','O Esperanto fala a criança.']],
-mond:['mundo','Lembra “mundo” e “mundial”.',{'mond-o':'mundo','mond-a':'mundial','tut-mond-a':'do mundo todo','mond-et-o':'mundinho'},['la suno','lumigas','la mondo','O sol ilumina o mundo.','O mundo ilumina o sol.']],
-esper:['ter esperança','Lembra “esperar” e “esperança”.',{'esper-i':'ter esperança','esper-o':'esperança','esper-ant-o':'quem tem esperança','mal-esper-o':'desespero'},['la mondo','serĉas','la espero','O mundo procura a esperança.','A esperança procura o mundo.']]});
-/* a semente começa sempre por um substantivo; BASE é a palavra de onde a explicação parte */
-for(const [r,w] of Object.entries({kant:'kant-o',am:'am-o',lern:'lern-ej-o',san:'san-o',manĝ:'manĝ-aĵ-o',dorm:'dorm-o',kuir:'kuir-ej-o',vojaĝ:'vojaĝ-o',skrib:'skrib-aĵ-o',parol:'parol-o',esper:'esper-o'})){const {[w]:m,...o}=R[r][2];R[r][2]={[w]:m,...o}}
-delete R.bird[2]['bird-et-o'];delete R.hund[2]['hund-et-o'];delete R.manĝ[2]['manĝ-o'];
-const BASE={lern:'lern-i',manĝ:'manĝ-i',kuir:'kuir-i',skrib:'skrib-i',ŝlos:'ŝlos-i'};
+skrib:['escrever','Lembra “escriba” e o alemão “schreiben”.',{'skrib-i':'escrever','skrib-il-o':'instrumento de escrita','skrib-aĵ-o':'texto escrito','sub-skrib-i':'assinar','re-skrib-i':'escrever de novo'},['la amiko','skribas','la letero','O amigo escreve a carta.','A carta escreve o amigo.']],
+parol:['falar','Lembra “palavra”, “parlamento” e o francês “parole”.',{'parol-i':'falar','parol-o':'fala','ek-parol-i':'começar a falar','parol-ant-o':'falante','parol-em-a':'tagarela'},['la infano','parolas','Esperanto','A criança fala Esperanto.','O Esperanto fala a criança.']],
+mond:['mundo','Lembra “mundo” e “mundial”.',{'mond-o':'mundo','mond-a':'mundial','tut-mond-a':'do mundo todo','mond-et-o':'mundinho'},['la suno','vekas','la mondo','O sol acorda o mundo.','O mundo acorda o sol.']],
+esper:['ter esperança','Lembra “esperar” e “esperança”.',{'esper-i':'ter esperança','esper-o':'esperança','mal-esper-o':'desespero','esper-ant-o':'quem tem esperança'},['la mondo','serĉas','la espero','O mundo procura a esperança.','A esperança procura o mundo.']]});
 /* explicações próprias, quando a soma das peças não basta */
 /* derivadas que só aparecem nas práticas; não entram na conta de palavras aprendidas */
 const DV={'sun-flor-o':'girassol','flor-ar-o':'conjunto de flores','libr-ist-o':'livreiro','hund-ar-o':'matilha','pan-ej-o':'padaria','manĝ-il-o':'talher','urb-estr-o':'prefeito'};
@@ -394,15 +400,22 @@ const LIT={
 'patr-in-o':'<b>-in-</b> indica o feminino. Em Esperanto, “mãe” nasce da mesma raiz de “pai”.',
 'am-ind-a':'<b>-ind-</b> indica o que merece aquilo. Quem merece amor é adorável.',
 'ek-am-i':'<b>ek-</b> mostra o começo. Começar a amar é apaixonar-se.'};
-const T={'la suno':'o sol','la domo':'a casa','la birdo':'o pássaro','la floro':'a flor','la luno':'a lua','la lernanto':'o aluno','la kanto':'a canção','la kato':'o gato','la arbo':'a árvore','la akvo':'a água','la arbaro':'a floresta',kanto:'uma canção',libro:'um livro','la hundo':'o cachorro','la fiŝo':'o peixe','la ĉevalo':'o cavalo','la pano':'o pão','la pomo':'a maçã','la lakto':'o leite','la amiko':'o amigo','la infano':'a criança','la libro':'o livro','la patro':'o pai','la frato':'o irmão','la pordo':'a porta','la urbo':'a cidade','la biciklo':'a bicicleta','la ŝipo':'o navio','la vojaĝo':'a viagem','la maro':'o mar','la monto':'a montanha','la stelo':'a estrela','la neĝo':'a neve','la letero':'a carta',Esperanto:'Esperanto','la mondo':'o mundo','la espero':'a esperança',
-lumigas:'ilumina',amas:'ama',vidas:'vê',kantas:'canta',legas:'lê',lernas:'aprende',sanigas:'cura',akvumas:'rega','serĉas':'procura',trinkas:'bebe','manĝas':'come',salutas:'cumprimenta',malfermas:'abre','ŝlosas':'tranca',vekas:'acorda',kuiras:'cozinha',riparas:'conserta',planas:'planeja',traversas:'atravessa',kovras:'cobre',skribas:'escreve',parolas:'fala'};
+const T={'la suno':'o sol','la domo':'a casa','la birdo':'o pássaro','la floro':'a flor','la luno':'a lua','la kanto':'a canção','la kato':'o gato','la arbo':'a árvore','la akvo':'a água',sano:'saúde',lumo:'luz',kanto:'uma canção','la hundo':'o cachorro','la fiŝo':'o peixe','la ĉevalo':'o cavalo','la pano':'o pão','la pomo':'a maçã','la lakto':'o leite','la amiko':'o amigo','la infano':'a criança','la libro':'o livro','la patro':'o pai','la frato':'o irmão','la pordo':'a porta','la urbo':'a cidade','la biciklo':'a bicicleta','la ŝipo':'o navio','la vojaĝo':'a viagem','la maro':'o mar','la monto':'a montanha','la stelo':'a estrela','la neĝo':'a neve','la letero':'a carta',Esperanto:'Esperanto','la mondo':'o mundo','la espero':'a esperança',
+amas:'ama',vidas:'vê',kantas:'canta',legas:'lê',lernas:'aprende',donas:'dá','puŝas':'empurra','serĉas':'procura',trinkas:'bebe','manĝas':'come',salutas:'cumprimenta','ŝlosas':'tranca',vekas:'acorda',kuiras:'cozinha',riparas:'conserta',planas:'planeja',traversas:'atravessa',kovras:'cobre',skribas:'escreve',parolas:'fala'};
 const IDS=Object.keys(R),BEDS=Array.from({length:10},(_,i)=>IDS.slice(i*4,i*4+4)),W=r=>Object.keys(R[r][2]),root=w=>w.split('-').find(p=>R[p]),mean=w=>X[w]?X[w][0]:R[root(w)][2][w]||DV[w],flat=w=>w.replaceAll('-','');
 const easy=w=>w.split('-').length>2&&!w.includes('-um-');
+/* peças (afixos e finais) que já apareceram nas palavras aprendidas */
+const pecas=()=>new Set(IDS.flatMap(W).filter(w=>S.w[w]).flatMap(w=>w.split('-'))),novas=(w,v)=>w.split('-').filter(p=>!R[p]&&!v.has(p));
+const nomeP=p=>PRE.includes(p)?p+'-':'-'+p+(END.includes(p)?'':'-');
+/* letras com sinal: como se leem */
+const SOM={ĉ:['tch','tchau'],ĝ:['dj','adjetivo'],ĥ:['rr','carro'],ĵ:['j','janela'],ŝ:['ch','chave'],ŭ:['u','mau']},
+ letras=t=>[...new Set((t.toLowerCase().match(/[ĉĝĥĵŝŭ]/g)||[]))],somDe=c=>`<b lang="eo">${c}</b> tem som de “${SOM[c][0]}”, como em “${SOM[c][1]}”`,
+ pron=t=>{const l=letras(t);return l.length?`<p class="som">${l.map(somDe).join('<br>')}</p>`:''};
 /* por que a palavra significa isso */
 function why(w){
   if(X[w])return `${X[w][1]} ${AF.o[1]}.`;
   if(LIT[w])return LIT[w];
-  const r=root(w),P=w.split('-'),b=BASE[r]||W(r)[0],s=P.filter(p=>!R[p]).map(p=>AF[p][1]);
+  const r=root(w),P=w.split('-'),b=W(r)[0],s=P.filter(p=>!R[p]).map(p=>AF[p][1]);
   if(w===b)return `${R[r][1]} ${s.join('. ')}.`;
   return `Vem de <b>${flat(b)}</b> (${mean(b)}). ${s.map(x=>x.replace(/^<b>(.)/,(m,c)=>'<b>'+c.toUpperCase())).join('. ')}.`}
 /* ---------- desenhos ---------- */
@@ -472,7 +485,6 @@ const X={
 'abel-o':['abelha','Quase igual a “abelha”.','<path d="M17 15Q8 0 20 5q4 3 2 10ZM23 15q0-14 10-9 5 6-6 10Z" fill="#cfeefb" stroke="#7fc4e2" stroke-width="1.200"/><ellipse cx="21" cy="23" rx="14" ry="9.500" fill="#ffc21a"/><path d="M17 14.200q-3 9 0 17.600h4.500q-3-9 0-18.300ZM26 14.500q-2 9 0 17l4-2q-2-6 0-13Z" fill="#3a2418"/><circle cx="11" cy="21" r="1.700"/><path d="M34.500 21l5 2-5 2Z" fill="#3a2418"/><path d="M10 15q-1-5-5-5" stroke="#3a2418" stroke-width="1.500" fill="none" stroke-linecap="round"/>'],
 'ombrel-o':['guarda-chuva','Parente do inglês “umbrella”.','<path d="M20 18v15q0 4-4 4t-4-4" stroke="#7a4a2a" stroke-width="2.700" fill="none" stroke-linecap="round"/><path d="M2 21Q3 5 20 4q17 1 18 17-3-3-6 0-3-3-6 0-3-3-6 0-3-3-6 0-3-3-6 0-3-3-6 0Z" fill="#7b5be0"/><path d="M14 21Q14 9 20 4q6 5 6 17-3-3-6 0-3-3-6 0Z" fill="#c9b5fb"/><path d="M20 1v3" stroke="#7a4a2a" stroke-width="2" stroke-linecap="round"/>'],
 'fromaĝ-o':['queijo','Parente do francês “fromage”.','<path d="M2 20 27 7q10 3 11 13Z" fill="#ffe48a"/><path d="M2 20h36v14H2Z" fill="#ffc933"/><g fill="#e09a00"><circle cx="11" cy="27" r="3"/><circle cx="22" cy="30" r="2.200"/><circle cx="30" cy="25" r="3"/></g><circle cx="26" cy="15" r="2" fill="#f3b61f"/>'],
-'aviadil-o':['avião','Lembra “aviador”.','<path d="M2 11h6l5 7H6Z" fill="#d6412b"/><path d="M5 18h22q9 0 11 5-2 5-11 5H11Q5 26 5 18Z" fill="#fff" stroke="#8fb7cc" stroke-width="1.300"/><path d="M15 23h12l-9 13h-5Z" fill="#2d8fdd"/><path d="m17 18 6-10h4l-1 10Z" fill="#155a96"/><path d="M30 19.500q4 .5 5.500 3H30Z" fill="#8fd6f5"/><g fill="#2d8fdd"><circle cx="14" cy="21.500" r="1"/><circle cx="18" cy="21.500" r="1"/><circle cx="22" cy="21.500" r="1"/><circle cx="26" cy="21.500" r="1"/></g>'],
 'karot-o':['cenoura','Parente do inglês “carrot”.','<path d="M22 14Q18 3 22 1q4 4 2 12 5-9 10-8 0 5-8 10Z" fill="#3fb950"/><path d="M15 13q8-3 13 5 2 6-6 12-10 7-19 8 3-16 12-25Z" fill="#ff8a1c"/><path d="m13 18 5 3M20 25l5 2M9 27l4 2" stroke="#d9641c" stroke-width="1.800" stroke-linecap="round"/>'],
 'horloĝ-o':['relógio','Parente do francês “horloge”.','<circle cx="20" cy="20" r="17" fill="#155a96"/><circle cx="20" cy="20" r="13.500" fill="#fff"/><path d="M20 8.500v3M20 28.500v3M8.500 20h3M28.500 20h3" stroke="#155a96" stroke-width="2" stroke-linecap="round"/><path d="M20 12v8l6 4" stroke="#e5254f" stroke-width="2.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="1.800"/>'],
 'ran-o':['rã','Quase igual a “rã”.','<path d="M7 27q-6 4-3 9h10ZM33 27q6 4 3 9H26Z" fill="#2f9e44"/><ellipse cx="20" cy="25" rx="15" ry="11.500" fill="#4cc05a"/><circle cx="12" cy="12" r="6" fill="#4cc05a"/><circle cx="28" cy="12" r="6" fill="#4cc05a"/><circle cx="12" cy="11.500" r="3.500" fill="#fff"/><circle cx="28" cy="11.500" r="3.500" fill="#fff"/><circle cx="12" cy="12" r="1.700"/><circle cx="28" cy="12" r="1.700"/><path d="M10 24q10 8 20 0" stroke="#1f6a2c" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="33" rx="8" ry="3.500" fill="#d9f7a8"/>'],
@@ -480,7 +492,6 @@ const X={
 'donac-o':['presente','Lembra “doar” e “donativo”.','<path d="M20 11Q8 9 9 4q5-4 11 7 6-11 11-7 1 5-11 7Z" fill="#ffd23f"/><path d="M4 11h32v8H4Z" fill="#a56be8"/><path d="M6 19h28v18H6Z" fill="#7b3fc4"/><path d="M17 11h6v26h-6Z" fill="#ffd23f"/>'],
 'fajr-o':['fogo','Parente do inglês “fire”.','<path d="M21 2q1 7 7 12t6 12a14 13 0 0 1-28 0q0-7 5-11 0 4 3 5 0-11 7-18Z" fill="#f0531c"/><path d="M20 16q1 4 5 7t2 8a7 7 0 0 1-14 0q0-4 3-6 1 2 2 2 0-6 2-11Z" fill="#ffc21a"/>'],
 'balon-o':['balão','Lembra “balão” e “balonismo”.','<path d="M20 30q-4 4 0 8" stroke="#667" stroke-width="1.500" fill="none"/><path d="M20 2q12 0 12 13 0 9-12 14Q8 24 8 15 8 2 20 2Z" fill="#e5254f"/><path d="m17 31 3-3 3 3Z" fill="#b01c3c"/><path d="M13 12q1-5 5-6" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round"/>'],
-'ĉielark-o':['arco-íris','Junta <b>ĉielo</b> (céu) e <b>arko</b> (arco).','<g fill="none" stroke-width="3.600"><path d="M4 31a16 16 0 0 1 32 0" stroke="#e5254f"/><path d="M7.500 31a12.500 12.500 0 0 1 25 0" stroke="#ffb020"/><path d="M11 31a9 9 0 0 1 18 0" stroke="#3fb950"/><path d="M14.500 31a5.500 5.500 0 0 1 11 0" stroke="#2d8fdd"/></g><path d="M1 34q0-5 5-5 2-3 5 0 5 0 4 5ZM25 34q0-5 5-5 2-3 5 0 5 0 4 5Z" fill="#fff" stroke="#8fc3e0" stroke-width="1.200"/>'],
 'tambur-o':['tambor','Lembra “tambor” e “tamborim”.','<path d="M4 4l13 11M36 4 23 15" stroke="#8a4a1f" stroke-width="2.500" stroke-linecap="round"/><path d="M5 18h30v14q-15 8-30 0Z" fill="#e5254f"/><path d="m5 21 7 14 8-13 8 13 7-14" stroke="#ffd23f" stroke-width="2" fill="none" stroke-linejoin="round"/><ellipse cx="20" cy="18" rx="15" ry="5" fill="#fff6e0" stroke="#ffd23f" stroke-width="2"/>'],
 'lit-o':['cama','Parente do francês “lit”.','<path d="M3 9h4v28H3ZM34 20h4v17h-4Z" fill="#8a4a1f"/><path d="M5 25h31v8H5Z" fill="#fff"/><path d="M8 18h9q3 0 3 7H7Z" fill="#fff" stroke="#b8cfe0" stroke-width="1.300"/><path d="M17 25q0-5 6-5h8q5 0 5 5v6H17Z" fill="#2d8fdd"/><path d="M22 20h3v11h-3ZM29 20h3v11h-3Z" fill="#8fd0f5"/>'],
 'telefon-o':['telefone','Quase igual a “telefone”.','<rect x="10" y="2" width="20" height="36" rx="4" fill="#33424c"/><path d="M12.500 7h15v23h-15Z" fill="#8fd6f5"/><circle cx="20" cy="34" r="1.900" fill="#fff"/><path d="M15 14h10v7h-5l-3 3v-3h-2Z" fill="#fff"/>']};
@@ -667,11 +678,14 @@ Object.assign(DR,{
 'esper-ant-o':man(0,2,.95,S1,H1,'#2f9e44')+star(19,33,5,'#fff'),
 'mal-esper-o':nuvem.replace('#fff','#8a9aa5').replace('#8fc3e0','#5b6b75')+'<path d="M11 26l-2 5M19 26l-2 5M27 26l-2 5" stroke="#2d8fdd" stroke-width="2.400" stroke-linecap="round"/>'+man(14,21,.46,S1,H1,'#5b6b75')
 })}
+/* nas plantas que são verbos, o desenho da planta é o da ação; o antigo fica com o substantivo */
+for(const w of['kant-o','am-o','lern-ej-o','manĝ-aĵ-o','ŝlos-il-o','dorm-o','kuir-ej-o','vojaĝ-o','skrib-aĵ-o','parol-o','esper-o']){const r=w.split('-')[0],v=r+'-i';I[w]=DR[w]=I[r];I[r]=DR[v];delete DR[v]}
+for(const w of['kant-o','am-o','lern-ej-o','manĝ-aĵ-o','ŝlos-il-o'])MEMO.add(w);
 /* desenho de uma palavra, se houver */
-const pic=w=>X[w]?X[w][2]:DR[w]||(w===W(root(w))[0]||w===MW[root(w)]?I[root(w)]:'');
+const pic=w=>X[w]?X[w][2]:DR[w]||(w===W(root(w))[0]?I[root(w)]:'');
 /* as palavras extras chegam aos poucos: oito no começo e mais duas a cada planta */
 const extras=()=>Object.keys(X).slice(0,8+2*done().length);
-const PIC=Object.fromEntries(IDS.map(r=>['la '+flat(W(r).find(w=>/^[^-]+-o$/.test(w))||W(r)[0]),r]));Object.assign(PIC,{'la luno':'lun','la lernanto':'stud',kanto:'kant',libro:'libr','la arbaro':'arb','la letero':'skrib',Esperanto:'esper'});
+const PIC=Object.fromEntries(IDS.map(r=>['la '+flat(W(r).find(w=>/^[^-]+-o$/.test(w))||W(r)[0]),r]));Object.assign(PIC,{'la luno':'lun','la kanto':'kant-o',kanto:'kant-o',sano:'san',lumo:'lum','la vojaĝo':'vojaĝ-o','la espero':'esper-o','la letero':'skrib-aĵ-o',Esperanto:'esper-o'});
 const at=(k,x,y,z,c='')=>`<g class="oi" transform="translate(${x} ${y}) scale(${z})"><g class="${c}">${I[k]}</g></g>`;
 const HILLS='<svg viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 92Q110 40 230 84T400 62V200H0Z" fill="var(--hill)"/><path d="M0 152Q200 110 400 146V201H0Z" fill="var(--g)"/></svg>';
 const CLOUD='<path d="M20 42q7-20 27-15 12-17 30-4 20-3 20 19z" fill="#fff"/>',SUN='<circle cx="352" cy="32" r="22" fill="#ffd23f"/>';
@@ -679,7 +693,7 @@ const land=(g,sky)=>`${HILLS}<svg class="ceu" viewBox="0 0 400 200" preserveAspe
 const lf=(x,y,d,c)=>`<path d="M${x} ${y}q${d*8} -14 ${d*25} -9q${-d*5} 15 ${-d*25} 9Z" fill="${c}"/>`;
 const SOIL='<ellipse cx="50" cy="118" rx="34" ry="9" fill="#5b3420"/>';
 /* k: crescimento de 0 a 1; op: a flor já abriu? */
-const ANC={sun:[20,33],flor:[20,33],bird:[16.500,35],kant:[18,34],am:[20,33],libr:[20,31],arb:[20,36],kat:[20,36],fiŝ:[17,28],ĉeval:[24,37],pan:[20,32],pom:[20,36],manĝ:[20,33],amik:[21,37],infan:[16,37],frat:[21,37],ŝlos:[20,22],dorm:[20,33],bicikl:[20,27],esper:[20,26],stel:[20,28],skrib:[18,34],parol:[20,27],lern:[20,37]};
+const ANC={sun:[20,33],flor:[20,33],bird:[16.500,35],libr:[20,31],arb:[20,36],kat:[20,36],fiŝ:[17,28],ĉeval:[24,37],pan:[20,32],pom:[20,36],amik:[21,37],infan:[16,37],frat:[21,37],dorm:[15,33],bicikl:[20,27],stel:[20,28],};
 function grow(r,k,op,cl='sway',w=''){const D=w&&DR[w],top=78-k*24,c=2+Math.round(k*3),[ax,ay]=!D&&ANC[r]||[20,36],L=[],z=D?1.200+k*.250:1+k*.35;
   for(let i=0;i<c;i++)L.push(lf(50,112-(i+.6)*(92-top)/c,i%2?1:-1,i%2?'#1f8a3b':'#2fa84a'));
   return `${SOIL}<g class="${cl}"><path d="M50 118V${top}" stroke="#2c7a37" stroke-width="5" stroke-linecap="round"/>${L.join('')}${op?D?`<g class="oi" transform="translate(${50-ax*z} ${top+1-ay*z}) scale(${z})"><g class="pop">${D}</g></g>`:at(r,50-ax*z,top+1-ay*z,z,'pop'):`<path d="M50 ${top-24}q15 14 0 28-15-14 0-28Z" fill="#ff8fb3"/><path d="M38 ${top-6}q12 16 24 0-2 16-12 16t-12-16Z" fill="#2c7a37"/>`}</g>`}
@@ -693,24 +707,24 @@ function plant(r,ok=1){
   return `<svg viewBox="8 0 84 130" aria-hidden="true">${grow(r,W(r).filter(w=>S.w[w]).length/W(r).length,1).replace('class="pop"','')}</svg>`}
 /* símbolo do verbo, entre quem age e quem recebe a ação */
 const VB=(()=>{const g=(d,c='#155a96',w=3)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,m=(k,z=.8)=>sm(k,20-20*z,20-20*z,z),e=(w,z=.8)=>`<g transform="translate(${20-20*z} ${20-20*z}) scale(${z})">${DR[w]}</g>`;return {
-lumigas:m('lum'),amas:m('am'),vidas:'<path d="M3 20q17-22 34 0-17 22-34 0Z" fill="#fff" stroke="#155a96" stroke-width="2.600"/><circle cx="20" cy="20" r="6.500" fill="#2d8fdd"/><circle cx="20" cy="20" r="3"/>',
+amas:e('am-o'),vidas:'<path d="M3 20q17-22 34 0-17 22-34 0Z" fill="#fff" stroke="#155a96" stroke-width="2.600"/><circle cx="20" cy="20" r="6.500" fill="#2d8fdd"/><circle cx="20" cy="20" r="3"/>',
 kantas:'<rect x="13" y="3" width="14" height="20" rx="7" fill="#7b5be0"/>'+g('M8 17q0 11 12 11t12-11M20 28v8M13 36h14','#33302f'),
 legas:'<g fill="#d9f2fc" stroke="#33302f" stroke-width="2.800"><circle cx="10.500" cy="21" r="7.500"/><circle cx="29.500" cy="21" r="7.500"/></g>'+g('M18 20q2-2 4 0','#33302f',2.800),
-lernas:m('lern'),sanigas:m('san'),akvumas:e('akv-um-i',.85),
+lernas:m('lern'),donas:`<g transform="translate(4 4) scale(.8)">${X['donac-o'][2]}</g>`,'puŝas':g('M4 20h20M17 12l8 8-8 8','#155a96',4)+'<path d="M30 4h6v32h-6Z" fill="#c4472b"/>',
 'serĉas':'<circle cx="17" cy="16" r="10.500" fill="#d9f2fc" stroke="#155a96" stroke-width="3.400"/>'+g('M25 24l10 11','#7a4a2a',5),
 trinkas:'<path d="M9 13h22l-3 24H12Z" fill="#d9f2fc" stroke="#58b8e8" stroke-width="2"/><path d="M10.500 21h19l-2 14H12.500Z" fill="#58b8e8"/>'+g('M20 32 24 6l6-3','#e5254f',2.800),
 'manĝas':e('manĝ-il-o',.85),salutas:'<path d="M12 38q-7-9-9-15-1-3 2-3l5 5V9q0-3 2.500-3T15 9v9-12q0-3 2.500-3T20 6v12-10q0-3 2.500-3T25 8v11-7q0-3 2.500-3t2.500 3v14q0 7-5 12Z" fill="#ffc21a" stroke="#b8720a" stroke-width="1.500" stroke-linejoin="round"/>'+g('M34 6q3 3 3 7M36 1q3 2 4 5','#155a96',2),
-malfermas:e('mal-ŝlos-i'),'ŝlosas':e('ŝlos-i'),
+'ŝlosas':m('ŝlos'),
 vekas:g('M9 35l-3 3M31 35l3 3','#33302f')+'<circle cx="9" cy="8" r="5" fill="#e5254f"/><circle cx="31" cy="8" r="5" fill="#e5254f"/><circle cx="20" cy="22" r="14.500" fill="#fff" stroke="#e5254f" stroke-width="3.500"/>'+g('M20 13v9l6 4','#33302f',2.600),
-kuiras:e('kuir-i',.85),riparas:'<g transform="rotate(45 20 20)"><path d="M16 14h8v23q-4 3-8 0Z" fill="#8a9aa5"/><path d="M12 2v8l4 5h8l4-5V2l-5 2v5h-6V4Z" fill="#5b6b75"/></g>',
+kuiras:m('kuir'),riparas:'<g transform="rotate(45 20 20)"><path d="M16 14h8v23q-4 3-8 0Z" fill="#8a9aa5"/><path d="M12 2v8l4 5h8l4-5V2l-5 2v5h-6V4Z" fill="#5b6b75"/></g>',
 planas:'<rect x="4" y="7" width="32" height="30" rx="5" fill="#fff" stroke="#b8cfe0" stroke-width="1.500"/><path d="M4 12a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v4H4Z" fill="#e5254f"/>'+g('M12 4v6M28 4v6','#33302f')+g('m13 26 5 5 9-9','#2f9e44',3.400),
 traversas:g('M4 30q8-22 27-13','#155a96',4)+'<path d="M36 21 24 22l6-11Z" fill="#155a96"/>',kovras:g('M5 29V24a15 15 0 0 1 30 0v5','#58b8e8',6)+'<path d="M2 28h8l-4 8ZM30 28h8l-4 8Z" fill="#58b8e8"/>',
-skribas:e('skrib-il-o'),parolas:m('parol')}})();
+skribas:e('skrib-il-o'),parolas:e('parol-o')}})();
 /* ilustração no alto de cada pergunta */
 function art(){
-  const k=cur.k,f=(total-Q.length)/total;$('art').className=k==='mem'?'no':k==='pair'?'sm':'';let g='',sky=CLOUD;
+  const k=cur.k,f=(total-Q.length)/total;$('art').className=k==='mem'?'no':k==='pair'?'sm':k==='afx'?'ax':'';let g='',sky=CLOUD;
   if(/pair|mem/.test(k))sky+=SUN,g+=at('flor',70,96,1.500)+at('bird',178,76,1.700)+at('arb',270,70,2.200);
-  else if(k==='phr'||k==='fill'){const [s,v,o]=R[cur.r][3];g=at(PIC[s],46,46,3)+`<g transform="translate(200 104)"><circle r="27" fill="#fffbe8"/><g transform="translate(-19 -19) scale(.95)">${VB[v]||''}</g></g>`+(o==='la arbaro'?at('arb',222,76,1.900)+at('arb',254,46,3)+at('arb',324,80,1.800):at(PIC[o],236,46,3))}
+  else if(k==='phr'||k==='fill'){const [s,v,o]=R[cur.r][3];g=at(PIC[s],46,46,3)+`<g transform="translate(200 104)"><circle r="27" fill="#fffbe8"/><g transform="translate(-19 -19) scale(.95)">${VB[v]||''}</g></g>`+at(PIC[o],236,46,3)}
   else{const x=root(cur.w),big=k==='meet'&&cur.w===W(x)[0];sky+=big||x==='sun'?'':SUN;g+=big?at(x,110,6,4.500,'pop'):`<g transform="translate(125 0) scale(1.500)">${grow(x,Math.max(f,.25),1,'sway',cur.w)}</g>`}
   $('art').innerHTML=land(g,sky)}
 const gs=g=>`<svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g}</svg>`;
@@ -720,7 +734,7 @@ const GI={
 mem:gs(card(14,24,-6,'#fffbe8','flor')+`<g transform="rotate(5 116 56)"><rect x="90" y="24" width="48" height="64" rx="9" fill="#1f7a33"/><path d="M114 74V54M114 62q-13 0-14-13 14 0 14 13ZM114 56q1-13 14-13-1 13-14 13Z" fill="#c9f2bd" stroke="#c9f2bd" stroke-width="3"/></g>`),
 pair:gs(card(34,24,-10,'#fffbe8','bird')+card(78,24,9,'#ffd84d','bird')),
 build:gs('<path d="M0 94h160v16H0Z" fill="#e0688d"/>'+cube(26,60,'#ffd84d','#d9a514','mal')+cube(64,60,'#7fdc74','#3fa344','san')+cube(102,60,'#7cc8fa','#3a8fc9','a')+cube(82,24,'#ffa552','#d97a20','ul')),
-phr:gs(`<path d="M0 96Q80 84 160 96V110H0Z" fill="#7a5fd0"/>${at('bird',16,40,1.500)}${at('flor',104,46,1.300)}<path d="M66 12h52a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9H84L70 52V42h-4a9 9 0 0 1-9-9V21a9 9 0 0 1 9-9Z" fill="#fffbe8"/><g transform="translate(80 15) scale(.6)">${I.am}</g>`)};
+phr:gs(`<path d="M0 96Q80 84 160 96V110H0Z" fill="#7a5fd0"/>${at('bird',16,40,1.500)}${at('flor',104,46,1.300)}<path d="M66 12h52a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9H84L70 52V42h-4a9 9 0 0 1-9-9V21a9 9 0 0 1 9-9Z" fill="#fffbe8"/><g transform="translate(80 15) scale(.6)">${DR['am-o']}</g>`)};
 
 /* ---------- estado ---------- */
 const fresh=()=>({p:{},w:{}});
@@ -784,13 +798,14 @@ const SEED='<svg class="sd" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 
 const sds=n=>`<span class="nb">${n}&nbsp;${SEED}</span>`;
 const LOCK='<svg viewBox="0 0 20 22"><path d="M5.500 10V6.500a4.500 4.500 0 0 1 9 0V10" fill="none" stroke="#bfa678" stroke-width="2.600"/><rect x="3" y="9.500" width="14" height="11" rx="3" fill="#bfa678"/></svg>';
 function screen(id){for(const k of['menu','map','cert','adm'])$(k).hidden=k!==id;scrollTo(0,0);trava()}
-/* trava a rolagem no iPhone se a tela inteira couber; se não couber, ao chegar ao fim o fundo toma a cor do chão */
+/* trava a rolagem no iPhone se a tela inteira couber. O Safari pinta a área atrás da barra de baixo com o fundo da página:
+   por isso o fundo é a cor do chão, e um fio fixo no alto (#ceu0) devolve o azul ao topo */
 const IOS=CSS.supports('-webkit-touch-callout','none')||/[?&]ios/.test(location.search),FIM={home:'hv',menu:'games',map:'mapF',cert:'cM'},
  atual=()=>['home','menu','map','cert','adm'].find(k=>!$(k).hidden),
- fundo=()=>{const D=document.documentElement,y=scrollY,k=atual();document.body.style.background=!D.classList.contains('fixo')&&y>30&&D.scrollHeight-innerHeight-y<90?(k==='home'&&!view?'var(--soil)':'var(--g)'):''};
+ fundo=()=>{document.body.style.background=!$('lesson').hidden||atual()!=='home'||view?'var(--g)':'var(--soil)'};
 function trava(){if(!IOS)return;const k=atual(),e=FIM[k]&&$(FIM[k]),p=document.createElement('i');p.style.cssText='position:absolute;visibility:hidden;height:calc(100*var(--h))';document.body.append(p);const h=p.offsetHeight;p.remove();
   const ok=!!e&&!WIDE.matches&&e.getBoundingClientRect().bottom+scrollY<=h-6;document.documentElement.classList.toggle('fixo',ok);if(ok)scrollTo(0,0);fundo()}
-if(IOS){addEventListener('scroll',fundo,{passive:true});addEventListener('resize',trava);const o=new ResizeObserver(trava);for(const k of Object.values(FIM))o.observe($(k))}
+if(IOS){{const c=document.createElement('div');c.id='ceu0';document.body.append(c)}addEventListener('resize',trava);const o=new ResizeObserver(trava);for(const k of Object.values(FIM))o.observe($(k))}
 function menu(){bed=curBed();home()}
 function home(){
   const b=BEDS[bed],n=nextRoot(),cur=curBed(),nm=r=>flat(W(r)[0]);
@@ -817,10 +832,14 @@ function avisar(){const n=secas().length;if(!n||!$('lesson').hidden||$('menu').h
 $('pv').onclick=()=>{if(bed>0){bed--;home()}};$('nx').onclick=()=>{if(bed<curBed()){bed++;home()}};
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)play(b.dataset.k)};
 $('plots').onclick=e=>{const b=e.target.closest('.plot');if(b)play('cult',b.dataset.r)};
+/* linha do menu da conta: ícone em círculo claro e texto curto */
+const linha=(id,t,cor,ic,x='<svg class="ir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',a='')=>`<button class="ln" id="${id}" ${a}><span style="background:${cor}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic}"/></svg></span>${t}${x}</button>`;
 $('menuBtn').onclick=()=>{const n=IDS.flatMap(W).filter(w=>S.w[w]).length;
-  box(`<h2 id="mN"></h2><p>${n===1?'1 palavra aprendida':n+' palavras aprendidas'}</p><div class="bts"><button class="go" id="mG" ${ADM?'':'hidden'}>Área do admin</button><button class="soft" id="mO">Sair da conta</button><button class="soft" id="mA"></button><button class="soft" id="mP">Reportar um problema</button><button class="soft dg" id="mR">Apagar meu progresso</button><button class="soft dg" id="mD">Apagar minha conta</button></div><p id="mE" role="alert"></p><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
-  $('mN').textContent=A[U]?.n||'';const lA=()=>$('mA').textContent=calm()?'Ligar animações':'Desligar animações';lA();$('mA').onclick=()=>{put('semoC',calm()?0:1);document.documentElement.classList.toggle('calm');lA()};$('mO').onclick=async e=>{e.target.disabled=true;await leave();$('dlg').close()};
-  $('mG').onclick=()=>{$('dlg').close();admin()};$('mP').onclick=()=>reportar(`Jardim, canteiro ${bed+1}`);
+  box(`<div class="eu"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#cdeec4"/><path d="M24 38V23" stroke="#1f7a33" stroke-width="4" stroke-linecap="round"/><path d="M24 27Q9 28 8 15 23 14 24 27Z" fill="#1f8a3b"/><path d="M24 23Q25 9 40 9 40 23 24 23Z" fill="#3fb950"/></svg><div><h2 id="mN"></h2><p>${n===1?'1 palavra':n+' palavras'}</p></div></div>
+  <div class="gp">${linha('mG','Admin','#ffe794','M5 20V11M12 20V4M19 20v-6',undefined,ADM?'':'hidden')}${linha('mA','Animações','#cbe8fd','M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2','<i class="sw"></i>','role="switch"')}${linha('mP','Reportar problema','#e3d8ff','M5 5h14v11h-8l-4 4v-4H5Z')}${linha('mO','Sair','#d8f0cf','M14 4H5v16h9M10 12h10M16 8l4 4-4 4')}</div>
+  <div class="gp">${linha('mR','Apagar progresso','#ffdcd3','M5 12a7 7 0 1 1 2 5M5 7v5h5')}${linha('mD','Apagar conta','#ffdcd3','M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13')}</div><p id="mE" role="alert"></p><p class="leg"><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></p><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  $('mN').textContent=A[U]?.n||'';const lA=()=>$('mA').setAttribute('aria-checked',!calm());lA();$('mA').onclick=()=>{put('semoC',calm()?0:1);document.documentElement.classList.toggle('calm');lA()};$('mO').onclick=async()=>{$('mO').disabled=true;await leave();$('dlg').close()};
+  $('mG').onclick=()=>{$('dlg').close();admin()};$('mP').onclick=reportar;
   $('mR').onclick=()=>{box(`<h2>Apagar meu progresso</h2><p>Suas plantas, palavras e sementes serão apagadas. A conta continua.</p><button class="go dgb" id="rS">Apagar progresso</button><button class="soft" data-x>Cancelar</button>`);
     $('rS').onclick=()=>{S={...fresh(),r:Date.now()};save();$('dlg').close();menu()}};
   $('mD').onclick=()=>{box(`<h2>Apagar minha conta</h2><p>Para confirmar, digite a frase:</p><div class="kabl"><div><p class="kab" lang="eo">mi volas kabei</p><p class="kbt">“Eu quero abandonar o movimento esperantista.”</p></div>${MURCHA}</div><form id="kF" class="kf"><input id="kI" aria-label="Digite a frase mi volas kabei" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="go dgb" disabled>Apagar conta</button></form><button class="soft" data-x>Cancelar</button><p id="mE" role="alert"></p>`);
@@ -996,8 +1015,8 @@ const phrase=(r,ord=mix([0,0,1,2])[0])=>({k:'phr',r,ord});
 const known=()=>done().flatMap(r=>W(r).filter(w=>S.w[w]));
 /* quem está começando pratica com as raízes do primeiro canteiro */
 const roots=()=>{const d=done();return d.length>3?d:[...new Set([...d,...BEDS[0]])]},DVK=Object.keys(DV),
- /* o que se pratica: as palavras da raiz e as derivadas dela */
- pool=()=>roots().flatMap(r=>[...W(r),...DVK.filter(w=>root(w)===r)]),
+ /* o que se pratica: o radical e as derivadas feitas com afixos já apresentados */
+ pool=()=>{const v=pecas();return roots().flatMap(r=>[...W(r),...DVK.filter(w=>root(w)===r)].filter((w,i)=>!i||S.w[w]||!novas(w,v).length))},
  /* raízes do canteiro em que a pessoa está; se ela mal começou, vale também o anterior */
  focus=()=>{if(full(9))return [];const c=curBed(),d=c?BEDS[c].filter(isDone):BEDS[0];return d.length>1?d:[...d,...BEDS[c-1]]},
  /* novidades, uma ou outra: primeiro o que está por plantar no canteiro atual, depois as palavras extras */
@@ -1010,16 +1029,25 @@ const seen=(x,n)=>{S.v=S.v||{};S.v[x]=Math.max(-2,(S.v[x]||0)+n);save()};
 function choice(list,n,key=x=>x){
   const last=focus(),of=x=>x.r||(R[x]?x:root(x)),rank=a=>mix(a).map(x=>[(S.v?.[key(x)]||0)+Math.random()*1.5+(typeof x==='string'&&!X[x]&&!S.w[x]?.6:0),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   const a=rank(list.filter(x=>last.includes(of(x)))).slice(0,Math.ceil(n/2)),b=rank(list.filter(x=>!a.includes(x))).slice(0,n-a.length);return mix([...a,...b])}
+/* põe a explicação de cada peça nova logo antes da palavra que a usa */
+const comPecas=(L,v)=>L.flatMap(x=>{const n=novas(x.w,v);n.forEach(p=>v.add(p));return [...n.map(p=>({k:'afx',p,w:x.w})),x]});
 function play(g,r){
   game=g;gr=r;miss=0;
   if(g==='cult'){
-    /* só o substantivo é apresentado; as outras palavras a pessoa deduz jogando */
-    const [a,...o]=W(r),n=[...o.filter(w=>!S.w[w]),...mix(o.filter(w=>S.w[w]))].slice(0,4),one=n.map((w,i)=>({k:i%2&&easy(w)?'build':'mean',w}));
-    const two=mix(n.map((w,i)=>({k:one[i].k==='mean'&&easy(w)?'build':'rev',w}))).slice(0,3);
-    Q=[...(isDone(r)?[]:[{k:'meet',w:a}]),{k:'rev',w:a},...one.slice(0,2),phrase(r,0),...one.slice(2),...two,{k:'fill',r,sub:rnd(2)},{k:'pair',ws:[a,...n].slice(0,4)},phrase(r,1+rnd(2))]}
+    /* a planta apresenta só o radical simples; cada afixo é explicado na hora em que aparece, no máximo dois novos por lição */
+    const [a,...o]=W(r),v=pecas(),n=[];a.split('-').forEach(p=>v.add(p));const v0=new Set(v);let nv=0;
+    for(const w of o.filter(w=>!S.w[w])){const x=novas(w,v);if(n.length<4&&nv+x.length<=2){n.push(w);nv+=x.length;x.forEach(p=>v.add(p))}}
+    n.push(...mix(o.filter(w=>S.w[w])).slice(0,4-n.length));
+    const one=n.map((w,i)=>({k:i%2&&easy(w)?'build':'mean',w})),two=mix(n.map((w,i)=>({k:one[i].k==='mean'&&easy(w)?'build':'rev',w}))).slice(0,3),
+     ap=comPecas(one,v0),m=ap.findIndex((x,i)=>x.k!=='afx'&&ap.slice(0,i+1).filter(y=>y.k!=='afx').length===Math.min(2,n.length))+1,par=[a,...n].slice(0,4);
+    par.push(...choice(known().filter(w=>!par.includes(w)),4-par.length));
+    Q=[...(isDone(r)?[]:[{k:'meet',w:a}]),{k:'rev',w:a},...ap.slice(0,m),phrase(r,0),...ap.slice(m),...two,{k:'fill',r,sub:rnd(2)},{k:'pair',ws:par},phrase(r,1+rnd(2))]}
   else if(g==='mem')Q=[{k:'mem',ws:deck(done().length>11?10:done().length>3?8:6)}];/* uma partida só */
   else if(g==='pair'){const v=fresca(1);Q=[{k:'pair',ws:mix([...v,...choice(pool().filter(w=>!v.includes(w)),5-v.length)])}]}/* um ciclo só */
-  else if(g==='build')Q=choice(pool().filter(w=>w.split('-').length>2),done().length>11?8:done().length>3?6:4).map(w=>({k:'build',w}));
+  else if(g==='build'){const c=done().length>11?8:done().length>3?6:4,L=choice(pool().filter(w=>w.split('-').length>2),c);
+    /* quem está começando ainda não viu afixos bastantes: completa com os primeiros, explicados na hora */
+    if(L.length<4)for(const w of roots().map(r=>W(r).find(w=>easy(w)&&!L.includes(w))))if(w&&L.length<4)L.push(w);
+    Q=comPecas(L.map(w=>({k:'build',w})),new Set([...pecas(),'o','i']))}
   else Q=choice(roots().flatMap(r=>[phrase(r,0),phrase(r,1+rnd(2)),{k:'fill',r},{k:'fill',r,sub:1}]),done().length>11?8:5,x=>x.r+x.k+(x.sub||0));
   total=Q.length;$('lesson').hidden=false;document.documentElement.style.overflow='hidden';step()}
 function stop(){$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'?home():menu()}
@@ -1027,10 +1055,10 @@ $('quit').onclick=()=>{if(Q.length===total&&!ans)return stop();
   box('<h2>Sair agora?</h2><p>O que você fez nesta partida não será salvo.</p><button class="go" data-x>Continuar jogando</button><button class="soft" id="lv">Sair</button>');$('dlgB').style.textAlign='center';$('lv').onclick=()=>{$('dlg').close();stop()}};
 function step(){
   cur=Q[0];$('pb').style.width=(total-Q.length)/total*100+'%';if(!cur)return finish();
-  st={};ans=0;$('foot').className='';$('fb').innerHTML='';$('foot').hidden=cur.k!=='meet';art();K[cur.k]();$('lesson').scrollTop=0}
+  st={};ans=0;$('foot').className='';$('fb').innerHTML='';$('foot').hidden=!/meet|afx/.test(cur.k);art();K[cur.k]();$('lesson').scrollTop=0}
 function result(ok,t,right=''){
   ans=ok?1:-1;$('foot').hidden=false;$('foot').className=ok?'fd':'fd bad';
-  $('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}</h3>${!ok&&cur.k==='build'?`<p>A resposta é <b>${right}</b>.</p>`:''}<p>${t}</p>`;
+  $('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}</h3>${!ok&&cur.k==='build'?`<p>A resposta é <b>${right}</b>.</p>`:''}<p>${t}</p>${/phr|fill/.test(cur.k)?pron(R[cur.r][3].slice(0,3).join(' ')):/pair|mem/.test(cur.k)?pron(t):game!=='cult'?pron(cur.w):''}`;
   if(ok&&/mean|rev/.test(cur.k))art();if(ok&&cur.w&&game==='cult')learn(cur.w);if(!ok)miss++;
   if(game!=='cult')for(const x of cur.ws||[cur.w||cur.r+cur.k+(cur.sub||0)])seen(x,ok?1:-2);$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:calm()?'auto':'smooth'})}
 $('next').onclick=()=>{if(cur.k==='meet')learn(cur.w);const q=Q.shift();if(ans<0)Q.push(q);step()};
@@ -1044,7 +1072,8 @@ const whyN=(s,v,o)=>`O <b>-n</b> de <b lang="eo">${o}n</b> marca quem recebe a a
 const MURCHA=`<svg viewBox="0 0 60 60" role="img" aria-label="Flor triste"><path d="M46 56Q51 22 38 11 30 5 24 15" stroke="#2c7a37" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M47 44q12-2 11 10-10 2-11-10Z" fill="#2fa84a"/><path d="M34 57h24" stroke="#8a5a38" stroke-width="4" stroke-linecap="round"/><g transform="translate(-1 8) rotate(-12 20 20)">${petals(6,'#ff8fb3',6.500,8.500,11.500)}<circle cx="20" cy="20" r="10" fill="#ffd23f"/><path d="M13.500 15.500l3.500-1.500M26.500 15.500 23 14M16 26q4-4.500 8 0" stroke="#5b3f00" stroke-width="1.700" fill="none" stroke-linecap="round"/><circle cx="16" cy="19" r="1.600" fill="#3a2800"/><circle cx="24" cy="19" r="1.600" fill="#3a2800"/></g><path d="M15 32q4 5 0 7.500-4-2.500 0-7.500Z" fill="#2196f3"/><path d="M12 45q3.500 4.500 0 6.500-3.500-2 0-6.500Z" fill="#2196f3"/></svg>`;
 const LAC='<span class="lac" role="img" aria-label="lacuna"></span>';
 const K={
-meet(){$('q').innerHTML=`<p class="mut nova">Palavra nova</p><div class="w nova" lang="eo">${flat(cur.w)}</div><p class="tr">${mean(cur.w)}</p>`},
+meet(){$('q').innerHTML=`<p class="mut nova">Palavra nova</p><div class="w nova" lang="eo">${flat(cur.w)}</div><p class="tr">${mean(cur.w)}</p>${novas(cur.w,pecas()).map(p=>`<p class="exp">${AF[p][1]}.</p>`).join('')}${pron(cur.w)}`},
+afx(){const p=cur.p,P=cur.w.split('-');$('q').innerHTML=`<p class="mut nova">${END.includes(p)?'Final novo':PRE.includes(p)?'Prefixo novo':'Sufixo novo'}</p><div class="w nova" lang="eo">${nomeP(p)}</div><p class="exp">${AF[p][2]}</p>${pron(p)}<div class="tiles pecas" lang="eo">${P.map(x=>`<span class="tile ${x===p?'nv':''}">${x}<small lang="pt-BR">${R[x]?R[x][0]:AF[x][0]}</small></span>`).join('')}</div>`},
 mean(){const w=cur.w,r=root(w),m=mean(w);
   $('q').innerHTML=`<h2>O que significa?</h2><div class="w" lang="eo">${flat(w)}</div>`;
   const b=W(r)[0],near=w!==b?[mean(b)]:[];
@@ -1052,7 +1081,7 @@ mean(){const w=cur.w,r=root(w),m=mean(w);
 rev(){const w=cur.w,r=root(w),b=W(r)[0],near=w!==b?[b]:[];
   $('q').innerHTML=`<h2>Como se diz?</h2><div class="w">${mean(w)}</div>`;
   choose([w,...near,...mix(IDS.filter(x=>x!==r)).slice(0,2-near.length).map(x=>W(x)[0])].map(flat),flat(w),why(w),1)},
-build(){const P=cur.w.split('-'),ex=mix(['ul','ej','et','ist','ar','mal'].filter(p=>!P.includes(p)))[0],N=mix([...P,ex]),D=[];
+build(){const P=cur.w.split('-'),v=pecas(),ot=['ul','ej','et','ist','ar','mal','eg','in'].filter(p=>!P.includes(p)),ex=mix(ot.some(p=>v.has(p))?ot.filter(p=>v.has(p)):ot)[0],N=mix([...P,ex]),D=[];
   $('q').innerHTML=`<h2>Monte “${mean(cur.w)}”</h2><div class="slot" id="slot" lang="eo"></div><div class="tiles" id="tiles" lang="eo"></div>`;
   const tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}<small lang="pt-BR">${R[N[i]]?R[N[i]][0]:AF[N[i]][0]}</small></button>`;
   const draw=()=>{$('slot').innerHTML=D.map(i=>tl(i)).join('');$('tiles').innerHTML=N.map((_,i)=>tl(i,D.includes(i))).join('');
@@ -1106,8 +1135,6 @@ mem(){const P=cur.ws,n=P.length,C=mix(P.flatMap(w=>[[w,0],[w,1]])),cols=WIDE.mat
       setTimeout(()=>{for(const k of[x,y]){B[k].classList.add('gone');B[k].disabled=true}busy=0},750);
       if(hit===n)setTimeout(()=>{if(!live())return;M.className='achou'+(n<7?' gr':'');M.innerHTML=P.map((w,i)=>`<div style="--d:${i*50}ms"><svg viewBox="0 0 40 40" aria-hidden="true">${pic(w)}</svg><span><b lang="eo">${flat(w)}</b><small>${mean(w)}</small></span></div>`).join('');$('mm').remove();const z=P.find(w=>!X[w]&&w.split('-').length>2)||P[0];result(true,`Repare em <b lang="eo">${flat(z)}</b>. ${why(z)}`)},1450)}
     else setTimeout(()=>{if(live()){down(x);down(y)}busy=0},1100)})}};
-/* palavra que combina melhor com o desenho */
-const MW={esper:'esper-ant-o'};
 const BACK=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V18" stroke="#c9f2bd" stroke-width="3.500" stroke-linecap="round"/><path d="M20 25Q8 26 7 13q13-1 13 12ZM20 19q1-13 14-13 0 13-14 13Z" fill="#c9f2bd"/></svg>`;
 function finish(){
   let h='<h2>Muito bem!</h2>';let rega=0;const g=game,pay=opened()<10,rev=g==='cult'&&isDone(gr),pt=rev?1:WEIGHT[g];/* planta já cultivada vale só um ponto de revisão */if(pay)S.s=(S.s||0)+pt;(S.j??={})[g]=(S.j[g]||0)+1;save();
@@ -1124,22 +1151,19 @@ function finish(){
 
 /* ---------- ajuda ---------- */
 const hl=(w,p)=>w.split('-').map(x=>x===p?`<mark>${x}</mark>`:x).join('');
-const piece=(p,skip)=>{const ex=IDS.flatMap(W).filter(w=>w!==skip&&w.split('-').includes(p)),kn=ex.filter(w=>S.w[w]);return {t:`${PRE.includes(p)?p+'-':'-'+p}: ${AF[p][0]}`,x:AF[p][2],e:[...mix(kn),...mix(ex.filter(w=>!S.w[w]))].slice(0,2).map(w=>[hl(w,p),mean(w)])}};
+const piece=(p,skip)=>{const ex=IDS.flatMap(W).filter(w=>w!==skip&&w.split('-').includes(p)),kn=ex.filter(w=>S.w[w]);return {t:`${nomeP(p)}: ${AF[p][0]}`,x:AF[p][2],e:[...mix(kn),...mix(ex.filter(w=>!S.w[w]))].slice(0,2).map(w=>[hl(w,p),mean(w)])}};
 const RULE={
-acc:{t:'O final -n',x:'Quem recebe a ação ganha -n no fim. É o acusativo. Por isso a ordem das palavras pode mudar sem mudar o sentido.',e:[['La birdo amas la floro<mark>n</mark>','O pássaro ama a flor'],['La floro<mark>n</mark> amas la birdo','O pássaro ama a flor']]},
+acc:{t:'O final -n',x:'Quem recebe a ação ganha <span class="nb">-n</span> no fim. É o acusativo. Por isso a ordem das palavras pode mudar sem mudar o sentido.',e:[['La birdo amas la floro<mark>n</mark>','O pássaro ama a flor'],['La floro<mark>n</mark> amas la birdo','O pássaro ama a flor']]},
 pair:{t:'Pares',x:'Arraste o dedo de uma palavra em Esperanto até a tradução dela. Se preferir, toque em uma e depois na outra. Se errar, é só tentar de novo.',e:[]},
 mem:{t:'Memória',x:'Vire duas cartas por vez. Cada par tem um desenho e a palavra em Esperanto para ele. As cartas certas saem da mesa.',e:[]}};
 $('ask').onclick=()=>{
-  const k=cur.k,w=cur.w,rs=RULE[k]?[RULE[k]]:/phr|fill/.test(k)?[RULE.acc]:w.split('-').filter(p=>!R[p]).map(p=>piece(p,w));
-  box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b])=>`<li><b lang="eo">${a}</b> = ${b}</li>`).join('')}</ul>`:''}</div>`).join('')}<button class="soft" id="aP">Reportar um problema</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
-  $('aP').onclick=()=>reportar(onde())};
-/* onde a pessoa estava ao reportar: o tipo de exercício e a palavra ou frase */
-const onde=()=>{const c=cur||{},n={meet:'Palavra nova',mean:'O que significa',rev:'Como se diz',build:'Monte',phr:'O que a frase diz',fill:'Complete a frase',pair:'Pares',mem:'Memória'}[c.k]||'Jogo',x=c.w?`${flat(c.w)} (${mean(c.w)})`:c.r?`${cap(R[c.r][3].slice(0,3).join(' '))}n (${R[c.r][3][3]})`:c.ws?c.ws.map(flat).join(', '):'';return `${n}: ${x}`.slice(0,200)};
-function reportar(tela){
-  box(`<h2>Reportar um problema</h2><form id="rF" class="kf"><label for="rT">Conte o que aconteceu</label><textarea id="rT" maxlength="1000" rows="5" required></textarea><p class="mut" id="rO"></p><p id="rE" role="alert"></p><button class="go">Enviar</button></form><button class="soft" data-x>Cancelar</button>`);
-  $('rO').textContent='Vai junto: '+tela;
+  const k=cur.k,w=cur.w,lt=letras(w||(cur.ws||R[cur.r]?.[3].slice(0,3)||[]).join(' ')),rs=RULE[k]?[RULE[k]]:k==='afx'?[piece(cur.p,w)]:/phr|fill/.test(k)?[RULE.acc]:w.split('-').filter(p=>!R[p]).map(p=>piece(p,w));
+  box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b])=>`<li><b lang="eo">${a}</b> = ${b}</li>`).join('')}</ul>`:''}</div>`).join('')}${lt.length?`<div class="rule"><h3>Como se pronuncia</h3><p>${lt.map(somDe).join('.<br>')}.</p></div>`:''}<button class="soft" id="aP">Reportar problema</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  $('aP').onclick=reportar};
+function reportar(){
+  box(`<h2>Reportar problema</h2><form id="rF" class="kf"><label for="rT">Conte o que aconteceu</label><textarea id="rT" maxlength="1000" rows="5" required></textarea><p id="rE" role="alert"></p><button class="go">Enviar</button></form><button class="soft" data-x>Cancelar</button>`);
   $('rF').onsubmit=async e=>{e.preventDefault();const t=$('rT').value.trim(),b=$('rF').querySelector('button');if(t.length<3){$('rE').textContent='Escreva um pouco mais.';return}b.disabled=true;$('rE').textContent='';
-    try{await api('/rest/v1/rpc/relatar',{b:{texto:t,tela},at:await token()});if($('rF')){box('<h2>Recebemos seu relato</h2><p>Obrigado por ajudar a melhorar o Semo.</p><button class="go" data-x>Fechar</button>');$('dlgB').style.textAlign='center'}}
+    try{await api('/rest/v1/rpc/relatar',{b:{texto:t},at:await token()});if($('rF')){box('<h2>Recebemos seu relato</h2><p>Obrigado por ajudar a melhorar o Semo.</p><button class="go" data-x>Fechar</button>');$('dlgB').style.textAlign='center'}}
     catch(x){if(!$('rE'))return;b.disabled=false;$('rE').textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':x.msg==='limite diario'?'Você já enviou muitos relatos hoje. Tente de novo amanhã.':'Não foi possível enviar agora. Tente de novo.'}}}
 
 /* ---------- página inicial e conta ---------- */
@@ -1188,7 +1212,7 @@ async function admin(){
   const rel=()=>{N.textContent=!P.length?'Nenhum relato até agora.':novos()?pl(novos(),'relato para resolver','relatos para resolver'):'Tudo resolvido.';
     L.replaceChildren(...[...P].sort((a,b)=>a.resolvido-b.resolvido).map(x=>{const li=document.createElement('li'),b=el('button',x.resolvido?'Reabrir':'Marcar como resolvido','soft');if(x.resolvido)li.className='ok';
       b.onclick=async()=>{b.disabled=true;try{await rpc('admin_resolver',{relato:x.id,feito:!x.resolvido});x.resolvido=!x.resolvido;conta();if(aba==='abR')rel()}catch{b.disabled=false;b.textContent='Não deu certo. Tente de novo'}};
-      li.append(el('b',x.nome||'Sem nome'),el('span',x.email||'','em'),el('p',x.texto,'txt'),el('small',x.tela),el('small',dt(x.criado)),b);return li}))};
+      li.append(el('b',x.nome||'Sem nome'),el('span',x.email||'','em'),el('p',x.texto,'txt'),el('small',dt(x.criado)),b);return li}))};
   let aba='abP';const abrir=k=>{aba=k;for(const c of ABAS)$(c).setAttribute('aria-selected',c===k);G.hidden=k!=='abP';N.hidden=k==='abP';Q.hidden=k!=='abC';k==='abC'?show():k==='abR'?rel():L.replaceChildren()};
   const show=()=>{const q=Q.value.trim().toLowerCase(),v=V.filter(x=>x[1].includes(q));L.replaceChildren(...v.map(x=>x[0]));N.textContent=q?pl(v.length,'conta encontrada','contas encontradas'):pl(V.length,'conta criada','contas criadas')};
   Q.oninput=show;for(const k of ABAS)$(k).onclick=()=>abrir(k);conta();abrir('abP')}
