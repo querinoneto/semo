@@ -857,7 +857,12 @@ let AC=null;const mudo=()=>!!get('semoM'),hz=n=>440*2**((n-69)/12),
   planta:(c,t)=>{gota(c,t,230,640,.14,.34);seq([72,79,84,88],.095,(n,d)=>mad(c,t+.3+d,n,.25,.5));sino(c,t+.68,96,.06,1.2)},
   rega:(c,t)=>{for(let i=0;i<8;i++){const f=[900,1180,760,1320,980,1240,840,1100][i];gota(c,t+i*.075,f,f*1.450,.13,.12)}seq([72,79,84],.1,(n,d)=>mad(c,t+.62+d,n,.24,.5))},
   abre:(c,t)=>{gota(c,t,220,700,.13,.3);seq([67,72,76,79,84],.08,(n,d)=>mad(c,t+.22+d,n,.24,.5));sino(c,t+.62,91,.06,1.2)},
+  assenta:(c,t)=>{osc(c,t,190,85,.5,.3);sopro(c,t,.16,420,.5)},
   canteiro:(c,t)=>{seq([67,72,76,79],.11,(n,d)=>mad(c,t+.05+d,n,.26,.45));for(const n of[72,79,84,88])mad(c,t+.52,n,.17,1);seq([91,96,100,103],.12,(n,d)=>sino(c,t+.6+d,n,.05,1.3))}},
+ /* pedra arrastada: um ronco com grãos que toca enquanto a montanha anda, mais forte quanto mais depressa; devolve a função que dá a força */
+ pedra=c=>{const n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);let g=0;for(let i=0;i<n;i++){if(Math.random()<.0022)g=.5+Math.random();g*=.9955;x[i]=(Math.random()*2-1)*(.3+g)}
+  const o=c.createBufferSource(),e=c.createGain();o.buffer=b;o.loop=true;e.gain.value=0;for(const[f,q,v]of[[210,.7,1.3],[520,.9,.7],[1500,1.1,.16]]){const k=c.createBiquadFilter(),h=c.createGain();k.type='bandpass';k.frequency.value=f;k.Q.value=q;h.gain.value=v;o.connect(k);k.connect(h);h.connect(e)}e.connect(saida(c));o.start();
+  return v=>{const t=c.currentTime;e.gain.cancelScheduledValues(t);e.gain.setTargetAtTime(v,t,v?.05:.07);if(!v)o.stop(t+.6)}},
  som=(k,x)=>{const c=audio();if(c)try{EFEITO[k](c,c.currentTime+.01,x)}catch{}};
 /* ---------- voz: um arquivo por palavra em voz/; VOZ lista as já gravadas, e sem gravação nada aparece ----------
    a palavra toca sozinha quando aparece (se os sons estiverem ligados) e de novo a cada toque no alto-falante */
@@ -871,7 +876,7 @@ const VOZ=new Set([]),
 let VEZ=0,TOCA=null,FAL=null;
 document.addEventListener('click',e=>{const b=e.target.closest?.('.alto');if(b)ouve(b.dataset.v)});
 /* toque geral; peças, cartas e respostas têm som próprio */
-document.addEventListener('click',e=>{const b=e.target.closest?.('button,a[href],[role=button]');if(b&&!b.disabled&&!b.matches('.opt,.tile,.mc,.alto'))som('toque')},true);
+document.addEventListener('click',e=>{const b=e.target.closest?.('button,a[href],[role=button]');if(b&&!b.disabled&&!b.matches('.opt,.tile,.mc,.alto,#mt'))som('toque')},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)AC?.suspend?.()});
 /* tela larga (computador): mapa, mesa e lições têm arranjo próprio */
 const WIDE=matchMedia('(min-width:900px),(min-width:560px) and (max-height:540px)'),DEIT=matchMedia('(min-width:560px) and (max-height:540px)');/* DEIT: celular deitado */
@@ -1003,12 +1008,14 @@ const LLZ='M361.2 123.9C361.2 123.8 361.0 123.4 360.7 123.1C359.4 121.8 359.8 12
 const readNote=()=>{$('dlg').classList.add('pap');box(`<svg class="sheet" viewBox="0 0 340 430" preserveAspectRatio="none" aria-hidden="true"><path d="M2 3 170 1 338 4 339 143 337 287 339 427 170 429 1 426 3 286 1 144Z" fill="#fff"/><path d="M1 144 339 143 337 287 3 286Z" fill="#f8fafa"/><path d="M1 144 339 143M3 286 337 287" stroke="#dde6e9" stroke-width="1.500"/><path d="M170 1V429" stroke="#e9eff1" stroke-width="1.200"/></svg><button class="px" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="pt"><p lang="eo">${POEM.join('<br>')}</p><p>${POEMPT.join('<br>')}</p><svg class="sig" viewBox="2 2 436 126" role="img" aria-label="L. L. Zamenhof"><path d="${LLZ}" fill="#1f3a63" fill-rule="evenodd" stroke="#1f3a63" stroke-width=".9" stroke-linejoin="round"/></svg></div>`)};
 function egg(){
   const m=$('mt'),nt=$('nt'),du=$('dust'),svg=m.ownerSVGElement,MAX=64,still=calm();
-  let x=0,goal=0,grab=null,run=0,last=0;
+  let x=0,goal=0,grab=null,run=0,last=0,ronco=null,andou=0;
+  const quieta=()=>{ronco?.(0);ronco=null};
   const px=e=>{const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;return q.matrixTransform(m.parentNode.getScreenCTM().inverse()).x},
    open=()=>{const on=x>MAX*.75;nt.setAttribute('aria-hidden',!on);on?nt.setAttribute('tabindex',0):nt.removeAttribute('tabindex')},
    puff=v=>{const X=v>0?x+22:x+148,c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',X+(Math.random()*12-6));c.setAttribute('cy',161+Math.random()*3);c.setAttribute('r',3+Math.random()*3);c.setAttribute('class','pf');du.append(c);setTimeout(()=>c.remove(),900)},
-   tick=()=>{if(!m.isConnected){run=0;return}
+   tick=()=>{if(!m.isConnected||$('map').hidden){run=0;quieta();return}
     const v=Math.max(-.85,Math.min(.85,(goal-x)*.07));x+=v;const mv=Math.abs(v)>.08;
+    if(mv){andou=1;if(!ronco){const c=audio();if(c)ronco=pedra(c)}ronco?.(.16+Math.abs(v)*.5)}else{quieta();if(andou&&!grab){andou=0;som('assenta')}}
     /* acompanha a curva da colina e treme de leve com o próprio peso */
     m.setAttribute('transform',`translate(${x.toFixed(2)} ${(Math.sin(x/MAX*Math.PI)*-1.5+(mv&&!still?Math.sin(x*2.400)*.35:0)).toFixed(2)})`);
     if(mv&&!still&&Math.abs(x-last)>3.5){last=x;puff(v)}
