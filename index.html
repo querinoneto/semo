@@ -83,7 +83,7 @@ body.out>main{display:none!important}
 #games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:8px 0 28px}
 .game{background:var(--c);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:46% 1fr;align-items:center;text-align:center;min-height:76px}
 .game>svg{width:100%;height:100%;min-height:76px;display:block;background:var(--d)}.game b{display:block;font-size:clamp(15px,4.700vw,20px);line-height:1.1;padding:0 3px}.game small{display:block;font:500 14px/1.2 "Baloo 2",sans-serif;padding:2px 4px 0}
-.nb{white-space:nowrap}p,h2,h3{text-wrap:balance}.sd{width:14px!important;height:17px!important;min-height:0!important;display:inline-block!important;background:none!important;vertical-align:-3px}.game:disabled{cursor:default}.game:disabled>svg{filter:grayscale(1);opacity:.5}.game:disabled{background:#c5dfb9;}
+.nb{white-space:nowrap}p{text-wrap:pretty}h2,h3,#q p,.main p{text-wrap:balance}.frz{display:inline-block;max-width:100%}.sd{width:14px!important;height:17px!important;min-height:0!important;display:inline-block!important;background:none!important;vertical-align:-3px}.game:disabled{cursor:default}.game:disabled>svg{filter:grayscale(1);opacity:.5}.game:disabled{background:#c5dfb9;}
 </style>
 <main id="menu" hidden><div id="scene">
   <svg class="air" viewBox="0 0 400 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="316" cy="48" r="32" fill="#ffd23f"/><path d="M44 74q8-24 32-18 14-20 36-5 24-3 24 23z" fill="#fff"/></svg>
@@ -714,7 +714,7 @@ addEventListener('online',()=>sync());document.addEventListener('visibilitychang
 
 const learn=w=>{S.w[w]=1;save()},isDone=r=>!!S.p[r]?.l,done=()=>IDS.filter(isDone),COST=25,opened=()=>S.b||(S.b=done().length?curBed()+1:1),gated=()=>!full(9)&&curBed()>=opened(),nextRoot=()=>gated()?undefined:IDS.find(r=>!isDone(r)),full=i=>BEDS[i].every(isDone),curBed=()=>{const i=BEDS.findIndex(b=>!b.every(isDone));return i<0?9:i};
 let after=null;
-function box(h){$('dlgB').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').focus();$('dlg').scrollTop=0}
+function box(h){$('dlgB').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').focus();$('dlg').scrollTop=0;frases($('dlgB'))}
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('[data-x]'))$('dlg').close()});
 $('dlg').addEventListener('close',()=>{$('dlg').classList.remove('pap');$('dlgB').style.textAlign='';const f=after;after=null;f?.()});
 
@@ -986,10 +986,17 @@ $('quit').onclick=()=>{if(Q.length===total&&!ans)return stop();
   box('<h2>Sair agora?</h2><p>O que você fez nesta partida não será salvo.</p><button class="go" data-x>Continuar jogando</button><button class="soft" id="lv">Sair</button>');$('dlgB').style.textAlign='center';$('lv').onclick=()=>{$('dlg').close();stop()}};
 function step(){
   cur=Q[0];$('pb').style.width=(total-Q.length)/total*100+'%';if(!cur)return finish();
-  st={};ans=0;$('foot').className='';$('fb').innerHTML='';$('foot').hidden=!/meet|afx/.test(cur.k);art();K[cur.k]();$('lesson').scrollTop=0}
+  st={};ans=0;$('foot').className='';$('fb').innerHTML='';$('foot').hidden=!/meet|afx/.test(cur.k);art();K[cur.k]();frases($('q'));$('lesson').scrollTop=0}
+/* cada frase fica inteira na linha: só quebra entre uma frase e outra, e a letra encolhe um pouco quando falta pouco para caber */
+const ajusta=p=>{p.style.fontSize='';p.style.width='100%';const f=[...p.querySelectorAll('.frz')],W=p.clientWidth-parseFloat(getComputedStyle(p).paddingLeft)*2;p.style.width='';if(W<=0)return;let k=1;
+  for(const x of f){x.style.whiteSpace='nowrap';x.style.maxWidth='none';const w=x.getBoundingClientRect().width;x.style.whiteSpace=x.style.maxWidth='';if(w>W&&W/w>=.84)k=Math.min(k,W/w)}
+  if(k<1)p.style.fontSize=parseFloat(getComputedStyle(p).fontSize)*k*.992+'px'};
+function frases(e){for(const p of e.querySelectorAll('p:not(.leg):not(.sent):not(.gl):not(.w):not(.kab):not(.kbt)')){if(p.closest('.pt')||p.querySelector('.frz,a,button,input')||!p.textContent.trim())continue;
+  p.innerHTML=p.innerHTML.split('<br>').map(l=>l.replace(/([.!?:][”)]?(?:<\/b>)?) (?=[“<A-ZÀ-ÝĈĜĤĴŜŬ])/g,(m,a)=>/^:/.test(a)?m:a+'\u0001').split('\u0001').map(x=>`<span class="frz">${x}</span>`).join(' ')).join('<br>');ajusta(p)}}
+addEventListener('resize',()=>document.querySelectorAll('p:has(>.frz)').forEach(ajusta));
 function result(ok,t,right=''){
   ans=ok?1:-1;$('foot').hidden=false;$('foot').className=ok?'fd':'fd bad';
-  $('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}</h3>${!ok&&cur.k==='build'?`<p>A resposta é <b>${right}</b>.</p>`:''}<p>${t}</p>${/phr|fill/.test(cur.k)?pron(R[cur.r][3].slice(0,3).join(' ')):/pair|mem/.test(cur.k)?pron(t):game!=='cult'?pron(cur.w):''}`;
+  $('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}</h3>${!ok&&cur.k==='build'?`<p>A resposta é <b>${right}</b>.</p>`:''}<p>${t}</p>${/phr|fill/.test(cur.k)?pron(R[cur.r][3].slice(0,3).join(' ')):/pair|mem/.test(cur.k)?pron(t):game!=='cult'?pron(cur.w):''}`;frases($('fb'));
   if(ok&&/mean|rev/.test(cur.k))art();if(ok&&cur.w&&game==='cult')learn(cur.w);if(!ok)miss++;
   if(game!=='cult')for(const x of cur.ws||[cur.w||cur.r+cur.k+(cur.sub||0)])seen(x,ok?1:-2);$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:calm()?'auto':'smooth'})}
 $('next').onclick=()=>{if(cur.k==='meet')learn(cur.w);const q=Q.shift();if(ans<0)Q.push(q);step()};
