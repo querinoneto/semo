@@ -30,6 +30,10 @@ As fontes Baloo 2 têm licenças próprias, na pasta `fonts`.
 
 O trecho de *La Vojo*, de L. L. Zamenhof (1896), está em domínio público.
 
+Os efeitos sonoros são criados pelo próprio navegador. As palavras em Esperanto são gravadas, um arquivo por palavra, na pasta `voz/` (letras com chapéu no sistema de x: `ĉapelo` vira `cxapelo.mp3`).
+
 ## Autoria
 
 Projeto criado e mantido por José Querino de Macêdo Neto.
+
+Voz das palavras: José Querino de Macêdo Neto.
