@@ -859,9 +859,9 @@ let AC=null;const mudo=()=>!!get('semoM'),hz=n=>440*2**((n-69)/12),
   abre:(c,t)=>{gota(c,t,220,700,.13,.3);seq([67,72,76,79,84],.08,(n,d)=>mad(c,t+.22+d,n,.24,.5));sino(c,t+.62,91,.06,1.2)},
   canteiro:(c,t)=>{seq([67,72,76,79],.11,(n,d)=>mad(c,t+.05+d,n,.26,.45));for(const n of[72,79,84,88])mad(c,t+.52,n,.17,1);seq([91,96,100,103],.12,(n,d)=>sino(c,t+.6+d,n,.05,1.3))}},
  som=(k,x)=>{const c=audio();if(c)try{EFEITO[k](c,c.currentTime+.01,x)}catch{}};
-/* ---------- voz: palavras gravadas por José Querino de Macêdo Neto, um arquivo por palavra em voz/ ----------
+/* ---------- voz: um arquivo por palavra em voz/; VOZ lista as já gravadas, e sem gravação nada aparece ----------
    a palavra toca sozinha quando aparece (se os sons estiverem ligados) e de novo a cada toque no alto-falante */
-const VOZ=new Set(('suno suna sensuna sunumi floro flori floreto flora floristo ekflori nubo nubeto nubego nuba sennuba nubaro kanti kanto kanteti kantisto ekkanti kantistino').split(' ')),
+const VOZ=new Set([]),
  arqV=w=>'voz/'+flat(w).replace(/[ĉĝĥĵŝŭ]/g,l=>({ĉ:'cx',ĝ:'gx',ĥ:'hx',ĵ:'jx',ŝ:'sx',ŭ:'ux'})[l])+'.mp3',temV=w=>!!w&&VOZ.has(flat(w)),
  busca=w=>temV(w)?FITA[w]||=fetch(arqV(w)).then(x=>x.ok?x.arrayBuffer():null).catch(()=>null).then(b=>{if(!b)delete FITA[w];return b}):null,FITA={},
  cala=()=>{VEZ++;try{TOCA?.stop()}catch{}TOCA=null;FAL?.pause()},
