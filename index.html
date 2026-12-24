@@ -90,9 +90,8 @@ body.out>main{display:none!important}
 <main id="menu" hidden><div id="scene">
   <svg class="air" viewBox="0 0 400 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="316" cy="48" r="32" fill="#ffd23f"/><path d="M44 74q8-24 32-18 14-20 36-5 24-3 24 23z" fill="#fff"/></svg>
   <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q110 0 230 50T400 20V200H0Z" fill="var(--hill)"/><path d="M0 110Q190 50 400 96V200H0Z" fill="var(--g)"/></svg>
-  <div class="wrap"><div class="head"><div style="flex:1"><h1 class="lg" aria-label="Semo">Sem<span>o<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 33Q28 22 30 12" stroke="#1f7a33" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M29 24Q8 27 4 6 26 4 29 24Z" fill="#1f8a3b"/><path d="M31 17Q33-3 56 0 54 20 31 17Z" fill="#3fb950"/></svg><svg class="gr" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 0q9 9 8 17a8 8 0 0 1-16 0Q1 9 10 0Z" fill="#d99a4e"/></svg></span></h1><p id="bT"></p><div class="steps" id="steps" aria-hidden="true"></div></div><button class="rd" id="mapBtn" aria-label="Ver a trajetória"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15"/></svg></button><button class="rd" id="menuBtn" aria-label="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21q1-7 8-7t8 7"/></svg></button></div><div style="position:relative"><button class="ar" id="pv" aria-label="Canteiro anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar" id="nx" aria-label="Próximo canteiro"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div id="plots"></div></div></div></div>
-  <div class="wrap"><div class="main"><p id="gate" hidden></p><button class="go" id="bGo"></button></div>
-  <div style="display:flex;align-items:center;margin-top:14px;font-size:21px"><h3 style="flex:1;font-size:21px">Para praticar</h3><b class="w" id="pts" role="img"></b></div><p id="rule1"></p><button id="agua" hidden></button><div id="games"></div></div>
+  <div class="wrap"><div class="head"><div style="flex:1"><h1 class="lg" aria-label="Semo">Sem<span>o<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 33Q28 22 30 12" stroke="#1f7a33" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M29 24Q8 27 4 6 26 4 29 24Z" fill="#1f8a3b"/><path d="M31 17Q33-3 56 0 54 20 31 17Z" fill="#3fb950"/></svg><svg class="gr" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 0q9 9 8 17a8 8 0 0 1-16 0Q1 9 10 0Z" fill="#d99a4e"/></svg></span></h1><p id="bT"></p><div class="steps" id="steps" aria-hidden="true"></div></div><button class="rd" id="mapBtn" aria-label="Ver a trajetória"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15"/></svg></button><button class="rd" id="menuBtn" aria-label="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21q1-7 8-7t8 7"/></svg></button></div><div style="position:relative"><button class="ar" id="pv" aria-label="Canteiro anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar" id="nx" aria-label="Próximo canteiro"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div id="plots"></div><div class="main"><p id="gate" hidden></p><button class="go" id="bGo" hidden></button></div></div></div></div>
+  <div class="wrap"><div style="display:flex;align-items:center;margin-top:14px;font-size:21px"><h3 style="flex:1;font-size:21px">Para praticar</h3><b class="w" id="pts" role="img"></b><button id="bCe" hidden></button></div><p id="rule1"></p><button id="agua" hidden></button><div id="games"></div></div>
   <p id="ape">Desenvolvido por Querino Neto <br>e apoiado por <button id="apB" aria-haspopup="dialog">uma comunidade inteira</button>! <svg viewBox="0 0 24 24" role="img" aria-label="coração"><path d="M12 21C5 15.500 2 12 2 8a5.300 5.300 0 0 1 10-2.500A5.300 5.300 0 0 1 22 8c0 4-3 7.500-10 13Z" fill="#e5254f"/></svg></p>
 </main>
 
@@ -299,11 +298,16 @@ html.fixo{overflow:hidden}
 .alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
 .alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
 .alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
+.alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
+.alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
+.alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
+.alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
+.alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
 /* ---------- telas muito estreitas: dobráveis fechados e letra ampliada pelo aparelho ---------- */
 @media(max-width:319px){.pt{padding-inline:16px}.pt p{font-size:3.900vw}.pt p+p{font-size:3.600vw}dialog:not(.pap):not(#ler){padding:20px 16px}.pan{margin:-20px -16px 0}.nm{padding:9px 7px;gap:5px}#aL li.ct{grid-template-columns:44px 1fr;padding:12px;gap:9px}.av svg{width:44px}.achou div{padding:5px;gap:5px}.achou svg{width:24px;height:24px}.achou b{font-size:14px}.achou small{font-size:12px}.plot b{font-size:14px;padding-inline:8px}}
 /* ---------- celulares em pé com pouca altura: o jardim cabe inteiro ---------- */
 @media(max-width:559.980px) and (max-height:650px){.ln{min-height:47px}#map .head{padding:9px 0}#menu .head{padding:8px 0}#menu .head h1{font-size:38px}#plots{padding-top:clamp(30px,calc(8*var(--h)),52px)}.plot b{margin-top:5px;padding-block:1px;min-height:29px}#plots::before{bottom:38px;height:50px}#menu>.wrap>div[style]{margin-top:6px!important}#games{padding:4px 0 14px;gap:9px}.game,.game>svg{min-height:64px}#rule1{margin:0}.main{padding:8px 0 2px;gap:7px}}
-@media(max-width:559.980px) and (min-height:650.020px) and (max-height:720px){#games{padding-bottom:16px}#menu:has(#gate:not([hidden])) .head,#menu:has(#bGo:not([hidden])) .head{padding:10px 0}#menu:has(#gate:not([hidden])) #plots,#menu:has(#bGo:not([hidden])) #plots{padding-top:60px}}
+@media(max-width:559.980px) and (min-height:650.020px) and (max-height:720px){#games{padding-bottom:16px}}
 /* ---------- celular deitado: duas colunas, como no computador, em tamanho de mão ---------- */
 @media(min-width:560px) and (max-height:540px){
 :root{--side:calc(20px + var(--sx))}
@@ -354,7 +358,7 @@ dialog:not(.pap):not(#ler){width:min(500px,calc(100vw - 32px - 2*var(--sx)));max
 @media(min-width:900px) and (min-height:540.020px){#q .alto{width:54px;height:54px;background:#ffeaa0;margin-left:16px}#q .alto svg{width:31px;height:31px}}
 @media(hover:hover) and (pointer:fine){.alto{transition:background-color .18s}.alto:hover,#q .alto:hover{background:#ffd23f}}
 /* ---------- créditos no canto do jardim e bilhete de agradecimento ---------- */
-#ape{width:min(480px,100% - 32px - 2*var(--sx));margin:auto auto 0;padding:0 0 12px;text-align:right;font-size:12.500px;line-height:1.400;color:#3a5a42}#ape button{min-height:0;padding:9px 0;margin:-9px 0;font:700 1em/1.400 "Baloo 2",sans-serif;color:var(--btn)}#ape svg{width:12px;height:12px;vertical-align:-1.500px}
+#ape{width:min(480px,100% - 32px - 2*var(--sx));margin:auto auto 0;padding:0 0 12px;text-align:right;font-size:12.500px;line-height:1.400;color:#3a5a42}#ape button{min-height:0;padding:13px 0 5px;margin:-13px 0 -5px;font:700 1em/1.400 "Baloo 2",sans-serif;color:var(--btn)}#ape svg{width:12px;height:12px;vertical-align:-1.500px}
 @media(max-width:559.980px),(max-width:899.980px) and (min-height:540.020px){#menu:not([hidden]){display:flex;flex-direction:column}#menu>.wrap{width:min(480px,100% - 32px - 2*var(--sx));margin:0 auto}#games{padding-bottom:12px}}
 @media(min-width:900px),(min-width:560px) and (max-height:540px){#ape{grid-column:1/-1;position:relative;width:100%;margin:0;padding:14px 0 0;font-size:14px}#ape br{display:none}#menu:not([hidden]){grid-template-rows:auto 1fr auto;padding-bottom:18px}}
 @media(min-width:560px) and (max-height:540px){#ape{font-size:11.500px;padding:3px 0 0;line-height:1.300}#ape button{padding:3px 0;margin:-3px 0}#menu:not([hidden]){padding-bottom:calc(var(--bar) + 5px)}}
@@ -364,7 +368,7 @@ dialog:not(.pap):not(#ler){width:min(500px,calc(100vw - 32px - 2*var(--sx)));max
 @media(max-width:374px){.gra{padding-inline:20px}.gra .dois{column-gap:10px}.gra .dois li{font-size:14px}}
 @media(max-height:540px){#dlg#dlg.bil{width:min(420px,calc(100vw - 28px))}.gra{padding:24px 26px 14px}.gra h2{font-size:25px}.gra p{margin:0}.gra ul{margin:8px 0;gap:5px 14px;max-height:calc(100dvh - 180px)}.gra>svg{width:130px}}
 @media(max-width:559.980px) and (max-height:650px){#games{padding-bottom:7px}#ape{padding-bottom:5px;font-size:12px;line-height:1.300}}
-@media(max-width:559.980px) and (min-height:650.020px) and (max-height:700px){#menu .head{padding:10px 0}#menu #plots{padding-top:52px}#menu:has(#gate:not([hidden])) #plots,#menu:has(#bGo:not([hidden])) #plots{padding-top:26px}#menu>.wrap>div[style]{margin-top:5px!important}#ape{padding-bottom:8px}}
+@media(max-width:559.980px) and (min-height:650.020px) and (max-height:700px){#menu .head{padding:10px 0}#menu #plots{padding-top:52px}#menu>.wrap>div[style]{margin-top:5px!important}#ape{padding-bottom:8px}}
 /* arrastar para o lado troca de canteiro; para cima e para baixo a página continua rolando */
 #scene,#scene *{touch-action:pan-y pinch-zoom}
 /* ---------- conclusão do curso e certificado ---------- */
@@ -376,6 +380,25 @@ dialog:not(.pap):not(#ler){width:min(500px,calc(100vw - 32px - 2*var(--sx)));max
 .nomeC{font:800 25px/1.200 "Semo Titulo","Baloo 2",sans-serif;color:#b8124f;overflow-wrap:anywhere;margin:2px 0 4px}#cert label[hidden]{display:none}
 @media(min-width:560px) and (max-height:540px){#dlg#dlg.festa{width:min(640px,calc(100vw - 28px - 2*var(--sx)))}.festa #dlgB{display:grid;grid-template-columns:1.150fr 1fr}.cenaF{height:min(270px,calc(100dvh - 24px),41vw)}.txF{align-content:center;padding:10px 16px;gap:7px}.txF h2{font-size:28px}.txF p{font-size:15px}.mcard.ouro,.mcard.ouro.tem{grid-template-columns:46px 1fr 32px;padding:2px 8px;border-width:3px;animation-name:chama2}@keyframes chama2{0%,60%,100%{transform:none}15%{transform:rotate(-1deg)}30%{transform:rotate(1deg)}}.mcard.tem .miu svg,.mcard.ouro .miu svg{width:44px;height:36px}.mcard.tem{grid-template-columns:44px 1fr 32px}.mcard.ouro .mt b{font-size:15.500px}.mcard.ouro .mt small{font-size:12.500px}}
 @media(max-width:374px){.mcard.ouro .mt b{font-size:19px}.mcard.ouro.tem{grid-template-columns:62px 1fr 38px;gap:10px;padding:8px 12px}.mcard.ouro .miu svg{width:62px;height:50px}}
+/* ---------- todos os canteiros com a mesma altura: o aviso de canteiro trancado fica sobre a terra vazia ---------- */
+.main{position:absolute;left:0;right:0;bottom:114px;padding:0 34px;gap:0;justify-items:center;pointer-events:none}.main>*{pointer-events:auto}#gate:not([hidden]){display:block;width:fit-content;margin:0;background:var(--card);border-radius:22px;padding:8px 18px;line-height:1.350}
+#menu h3{white-space:nowrap}#bCe i{font-style:normal;display:inline-block}#bCe span{white-space:pre}#bCe{flex:none;white-space:nowrap;min-height:40px;min-width:0;width:auto;padding:4px 18px;font-size:17px;margin:-11px 0 1px}#agua{position:relative;min-height:32px;padding:2px 14px;margin:-2px 0 0;font-size:15px}#agua::after{content:"";position:absolute;inset:-6px 0}
+@media(max-width:559.980px) and (max-height:650px){.main{padding:0 34px;bottom:96px}#gate:not([hidden]){font-size:15.500px;padding:6px 16px}#agua{min-height:28px}}
+@media(max-width:559.980px) and (max-height:570px){#menu .head{padding:5px 0}#plots{padding-top:clamp(26px,calc(7*var(--h)),40px)}.game,.game>svg{min-height:62px}}
+@media(min-width:900px),(min-width:560px) and (max-height:540px){.main{bottom:150px;padding:0 60px}#gate:not([hidden]){border-radius:99px;padding:9px 22px}#bCe{font-size:21px;padding:8px 24px;margin:-4px 0}#agua{min-height:44px;font-size:17px;padding:6px 18px;margin:0 0 12px 18px}}
+@media(min-width:1500px) and (min-height:800px){.main{bottom:192px}#gate:not([hidden]){font-size:24px}#bCe{font-size:25px}#agua{font-size:20px}}
+@media(min-width:560px) and (max-height:540px){.main{bottom:88px;padding:0 30px}#gate:not([hidden]){font-size:14px;padding:4px 13px;border-radius:18px;margin:0}.main .go{font-size:16px;min-height:42px;padding:5px 18px}#bCe{font-size:14.500px;min-height:36px;padding:3px 14px;margin:-3px 0}#agua{min-height:28px;font-size:14px;padding:2px 12px;margin:2px 0 6px}}
+/* coluna estreita: só “Certificado” */
+@media(max-width:339px),(min-width:560px) and (max-width:720px) and (max-height:540px){#bCe span{display:none}#bCe i::first-letter{text-transform:uppercase}}
+@media(min-width:560px) and (max-width:720px) and (max-height:350px){#menu .head{padding-bottom:0}.game,.game>svg{min-height:56px}#agua{margin:0 0 3px}#games{padding-bottom:4px}#gate:not([hidden]){font-size:13px;padding:4px 11px}}
+@media(max-width:559.980px) and (max-height:570px){#agua{min-height:26px;margin:-3px 0 0}}
+/* nomes das plantas sem se encostar nas telas mais estreitas */
+@media(max-width:339px){.plot b,.plot.sede b{font-size:15px;padding-inline:8px}.plot.sede b .pg,.plot.sede b .pg svg{display:none}}
+@media(min-width:560px) and (max-width:720px) and (max-height:540px){.plot b,.plot.sede b{font-size:13px;padding:2px 6px}.plot.sede b .pg{display:none}}
+@media(max-width:339px){#rule1{font-size:min(14px,4.300vw);white-space:nowrap}}
+@media(min-width:560px) and (max-width:720px) and (max-height:540px){#rule1:not([hidden]){font-size:min(12.500px,2.150vw);padding-inline:9px;white-space:nowrap}}
+@media(min-width:900px) and (max-width:1240px) and (min-height:540.020px){#bCe{font-size:17px;padding:6px 16px}#menu h3{padding-left:6px;font-size:25px!important}}
+#menu>.wrap{position:relative;z-index:1}.plot:disabled b{grid-auto-flow:column}.plot:disabled b::before{content:"\200b"}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -602,7 +625,7 @@ kuir:peca(PANELA,4,-3,.8)+fm('M10 39q-3-5 2-9 1 3 3 3 0-4 5-6 0 4 2 5t4-3q5 4 4 
 vojaĝ:AVIAO,
 skrib:FOLHA+tr('M13 12h12M13 20h7',AZ,2.600)+peca(LAPIS,14,13,.66),
 parol:man(-6,5,.88,S3,H3,TQ,0,'aberta')+peca(fm('M6 2h24a6 6 0 0 1 6 6v11a6 6 0 0 1-6 6H15L4 32l3-7H6a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6Z',RX)+bo(9,13.500,2.800,BRC)+bo(18,13.500,2.800,BRC)+bo(27,13.500,2.800,BRC),20,0,.55),
-esper:man(-4,5,.86,S2,H4,VD)+star(32,9,7,'#0f9d49')});
+esper:man(-4,5,.86,S2,H4,VD)+`<g transform="translate(24.500 1.500) scale(.46)">${tr('M5 4v33',MR,4)+fm('M6 5h32v22H6Z','#0f9d49')+fm('M6 5h14v12H6Z','#fff')+star(13,11,4,'#0f9d49')}</g>`});
 /* palavras simples só para as práticas: [tradução, parentesco, desenho]. Não contam nas palavras do certificado */
 const X={
 'lun-o':['lua','Lembra “lunar”.',I.lun],
@@ -714,7 +737,7 @@ manĝ:fm('M4 28H28.500A3.800 3.800 0 0 0 35.500 30.500Q35 35 30.500 35H9.500Q4 3
 amik:'<g fill="none" stroke-width="5.500"><circle cx="13.500" cy="20" r="10" stroke="'+AZ+'"/><circle cx="26.500" cy="20" r="10" stroke="'+AM+'"/><path d="M19.500 11.900A10 10 0 0 1 23 17" stroke="'+AZ+'"/></g>',
 infan:tr('M20 19v20',MR,2.800)+[VM,AM,AZ,VD].map((c,i)=>`<path d="M20 17V0q13 3 11 13Q28 17 20 17Z" fill="${c}" transform="rotate(${i*90} 20 17)"/>`).join('')+bo(20,17,2.800,BRC),patr:fm('M10 6 20 9l10-3 9 7-3 8-4-1v18H8V20l-4 1-3-8Z',AZ)+fm('M12 5l8 7 8-7 2 7-6 4-4-4-4 4-6-4Z',BRC)+fm('M17.500 13h5l-1 4 3 12-4.500 5-4.500-5 3-12Z',VM),
 frat:tenis(-6,9,.74,AZ)+tenis(22,17.500,.47,AM),
-dorm:peca(I.lun,-2,6,.8)+tr('M25 4h10l-10 11h10',RX,3.600),parol:fm('M6 2h19a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H14l-7 6v-6H6a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z',AZ)+tr('M8 9h15M8 14.500h9',BRC,2.400)+fm('M20 17h14a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5v5l-7-5h-7a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5Z',AM)+bo(21.500,25.500,1.900,PRT)+bo(27,25.500,1.900,PRT)+bo(32.500,25.500,1.900,PRT),esper:star(20,20,16,'#0f9d49')},
+dorm:peca(I.lun,-2,6,.8)+tr('M25 4h10l-10 11h10',RX,3.600),parol:fm('M6 2h19a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H14l-7 6v-6H6a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z',AZ)+tr('M8 9h15M8 14.500h9',BRC,2.400)+fm('M20 17h14a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5v5l-7-5h-7a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5Z',AM)+bo(21.500,25.500,1.900,PRT)+bo(27,25.500,1.900,PRT)+bo(32.500,25.500,1.900,PRT),esper:fm('M3.500 6H36.500Q39 6 39 8.500V28.800Q39 31.300 36.500 31.300H3.500Q1 31.300 1 28.800V8.500Q1 6 3.500 6Z','#0f9d49')+fm('M3.500 6H14.300V19.300H1V8.500Q1 6 3.500 6Z','#fff')+star(7.600,12.900,5.200,'#0f9d49')},
  gente=d=>/M8 39q0|#8a2433|#f2c199|#d99b6c|#a8683f|#e9ae7c|#fbd0a9|#9a5f3a|r="17" fill="#(ffd23f|b7d36b)"/.test(d);
 /* desenho de uma palavra, se houver */
 const pic=w=>X[w]?X[w][2]:DR[w]||(w===W(root(w))[0]?I[root(w)]:'');
@@ -727,7 +750,7 @@ const land=(g,sky)=>`${HILLS}<svg class="ceu" viewBox="0 0 400 200" preserveAspe
 const lf=(x,y,d,c)=>`<path d="M${x} ${y}q${d*8} -14 ${d*25} -9q${-d*5} 15 ${-d*25} 9Z" fill="${c}"/>`;
 const SOIL='<ellipse cx="50" cy="118" rx="34" ry="9" fill="#5b3420"/>';
 /* k: crescimento de 0 a 1; op: a flor já abriu? */
-const ANC={sun:[20,34],flor:[20,33],libr:[20,38],lern:[20,32],arb:[20,37],pan:[20,33],vent:[19,36],kuk:[20,35],nub:[20,31],bicikl:[20,27],stel:[20,30],esper:[20,29],vojaĝ:[20,30],kant:[20,33],amik:[20,30],patr:[20,38],frat:[20,32],dorm:[16,32],lud:[20,26],infan:[20,38],danc:[20,34],rid:[20,37],parol:[20,27],kuir:[20,38]};
+const ANC={sun:[20,34],flor:[20,33],libr:[20,38],lern:[20,32],arb:[20,37],pan:[20,33],vent:[19,36],kuk:[20,35],nub:[20,31],bicikl:[20,27],stel:[20,30],esper:[20,31],vojaĝ:[20,30],kant:[20,33],amik:[20,30],patr:[20,38],frat:[20,32],dorm:[16,32],lud:[20,26],infan:[20,38],danc:[20,34],rid:[20,37],parol:[20,27],kuir:[20,38]};
 function grow(r,k,op,cl='sway',w=''){const D=w&&DR[w]&&!gente(DR[w])&&DR[w],top=78-k*24,c=2+Math.round(k*3),[ax,ay]=!D&&ANC[r]||[20,36],L=[],z=D?1.200+k*.250:1+k*.35;
   for(let i=0;i<c;i++)L.push(lf(50,112-(i+.6)*(92-top)/c,i%2?1:-1,i%2?'#1f8a3b':'#2fa84a'));
   return `${SOIL}<g class="${cl}"><path d="M50 118V${top}" stroke="#2c7a37" stroke-width="5" stroke-linecap="round"/>${L.join('')}${op?D?`<g class="oi" transform="translate(${50-ax*z} ${top+1-ay*z}) scale(${z})"><g class="pop">${D}</g></g>`:`<g class="oi" transform="translate(${50-ax*z} ${top+1-ay*z}) scale(${z})"><g class="pop">${SIM[r]||I[r]}</g></g>`:`<path d="M50 ${top-24}q15 14 0 28-15-14 0-28Z" fill="#ff8fb3"/><path d="M38 ${top-6}q12 16 24 0-2 16-12 16t-12-16Z" fill="#2c7a37"/>`}</g>`}
@@ -956,7 +979,11 @@ addEventListener('online',()=>sync());document.addEventListener('visibilitychang
 
 const learn=w=>{S.w[w]=1;save()},isDone=r=>!!S.p[r]?.l,done=()=>IDS.filter(isDone),COST=25,opened=()=>S.b||(S.b=done().length?curBed()+1:1),gated=()=>!full(9)&&curBed()>=opened(),nextRoot=()=>gated()?undefined:IDS.find(r=>!isDone(r)),full=i=>BEDS[i].every(isDone),curBed=()=>{const i=BEDS.findIndex(b=>!b.every(isDone));return i<0?9:i};
 let after=null;
-function box(h){$('dlgB').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').focus();$('dlg').scrollTop=0;frases($('dlgB'))}
+/* o botão de voltar do aparelho fecha o que está aberto por cima do jardim, em vez de sair do site e perder a partida */
+const aberto=()=>$('dlg').open||$('home').hidden&&(!$('lesson').hidden||atual()!=='menu'),
+ guarda=()=>{if(aberto()&&!history.state?.g)history.pushState({...history.state,g:1},'')},
+ voltar=()=>{if($('dlg').open)$('dlg').close();else if(!$('lesson').hidden)$('quit').click();else if(atual()==='cert')openMap();else menu();setTimeout(guarda,60)};
+function box(h){$('dlgB').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();guarda();$('dlg').focus();$('dlg').scrollTop=0;frases($('dlgB'))}
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('[data-x]'))$('dlg').close()});
 $('dlg').addEventListener('close',()=>{$('dlg').classList.remove('pap','bil','festa');$('dlgB').style.textAlign='';const f=after;after=null;f?.();if(MUD)setTimeout(mudou,250)});
 
@@ -967,7 +994,7 @@ const SEED='<svg class="sd" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 
 /* número e semente nunca se separam na quebra de linha */
 const sds=n=>`<span class="nb">${n}&nbsp;${SEED}</span>`;
 const LOCK='<svg viewBox="0 0 20 22"><path d="M5.500 10V6.500a4.500 4.500 0 0 1 9 0V10" fill="none" stroke="#bfa678" stroke-width="2.600"/><rect x="3" y="9.500" width="14" height="11" rx="3" fill="#bfa678"/></svg>';
-function screen(id){for(const k of['menu','map','cert','adm'])$(k).hidden=k!==id;scrollTo(0,0);trava()}
+function screen(id){for(const k of['menu','map','cert','adm'])$(k).hidden=k!==id;scrollTo(0,0);trava();guarda()}
 /* trava a rolagem no iPhone se a tela inteira couber. O Safari pinta a área atrás da barra de baixo com o fundo da página:
    por isso o fundo é a cor do chão, e um fio fixo no alto (#ceu0) devolve o azul ao topo */
 const IOS=CSS.supports('-webkit-touch-callout','none')||/[?&]ios/.test(location.search),FIM={home:'hv',menu:'ape',map:'mapF',cert:'cM'},
@@ -987,14 +1014,15 @@ function home(){
   $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?`<span class="tip">Me regue!</span>`:r===n&&!done().length?'<span class="tip">Toque aqui</span>':''}${plant(r,ok)}<b lang="eo">${sd?PINGO:''}${ok?nm(r):LOCK}</b></button>`}).join('');
   $('bT').textContent=`Canteiro ${bed+1} de 10`;$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${full(i)?'on':i===cur?'cur':''}"></i>`).join('');
   $('pv').hidden=bed===0;$('nx').hidden=bed>=cur;
-  const g=$('bGo'),lock=bed===cur&&gated(),miss=COST-(S.s||0),last=opened()>9;
-  $('gate').hidden=!lock||miss<=0;$('rule1').hidden=lock;g.hidden=bed!==cur||(lock?miss>0:!!n);
+  const g=$('bGo'),ce=$('bCe'),lock=bed===cur&&gated(),miss=COST-(S.s||0),last=opened()>9||full(9);
+  $('gate').hidden=!lock||miss<=0;$('rule1').hidden=false;g.hidden=!lock||miss>0;
   if(lock)$('gate').innerHTML=`<b>Pratique e junte mais ${sds(miss)} para abrir este canteiro.</b>`;
   if(lock){g.innerHTML=`Abrir canteiro: ${sds(COST)}`;g.onclick=()=>{if(!full(cur-1)||S.s<COST)return;S.s-=COST;S.b=opened()+1;save();home();som('abre')}}
-  else{g.textContent=S.ce?'Meu certificado':'Emitir certificado';g.onclick=openCert}g.classList.toggle('ouro',!lock&&last&&!S.ce);
+  /* o certificado fica ao lado de “Para praticar”, no lugar das sementes: nenhum canteiro muda de altura */
+  ce.hidden=!full(9);ce.innerHTML=`<span>${S.ce?'Meu':'Emitir'} </span><i>certificado</i>`;ce.className=S.ce?'soft':'go ouro';ce.onclick=openCert;
   /* as sementes servem para abrir canteiros; com todos abertos, saem da tela */
   $('pts').hidden=last;$('pts').innerHTML=sds(S.s||0);$('pts').setAttribute('aria-label',`${S.s||0} sementes`);
-  const kn=known().length;$('rule1').innerHTML=last?`Com as ${kn} palavras que você já aprendeu.`:`4 plantas e ${sds(COST)} abrem o próximo canteiro.`;
+  const kn=known().length;$('rule1').innerHTML=lock?'Cada prática rende sementes.':last?`Com as ${kn} palavras que você já aprendeu.`:`4 plantas e ${sds(COST)} abrem o próximo canteiro.`;
   const sc=secas(),fora=sc.filter(r=>!b.includes(r)),aq=$('agua');aq.hidden=!sc.length;$('rule1').hidden||=!!sc.length;aq.innerHTML=`${PINGO}<span>${sc.length===1?'1 planta com sede':sc.length+' plantas com sede'}</span>`;
   $('games').innerHTML=MENU.map(([k,t,c,x,v])=>`<button class="game" data-k="${k}" style="--c:${c};--d:${x}">${GI[k]}<span><b>${t}</b>${last?'':`<small>${sds('+'+v)}</small>`}</span></button>`).join('');
   $('menuBtn').innerHTML=avatar();screen('menu')}
@@ -1278,7 +1306,7 @@ function play(g,r){
     if(L.length<4)for(const w of roots().map(r=>W(r).find(w=>easy(w)&&!L.includes(w))))if(w&&L.length<4)L.push(w);
     Q=comPecas(L.map(w=>({k:'build',w})),new Set([...pecas(),'o','i']))}
   else Q=choice(roots().flatMap(r=>[phrase(r,0),phrase(r,1+rnd(2)),{k:'fill',r},{k:'fill',r,sub:1}]),done().length>11?8:5,x=>x.r+x.k+(x.sub||0));
-  total=Q.length;for(const x of Q)for(const w of x.ws||[x.w])busca(w);$('lesson').hidden=false;document.documentElement.style.overflow='hidden';step()}
+  total=Q.length;for(const x of Q)for(const w of x.ws||[x.w])busca(w);$('lesson').hidden=false;document.documentElement.style.overflow='hidden';guarda();step()}
 function stop(){cala();$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'?home():menu()}
 $('quit').onclick=()=>{if(Q.length===total&&!ans)return stop();
   box('<h2>Sair agora?</h2><p>O que você fez nesta partida não será salvo.</p><button class="go" data-x>Continuar jogando</button><button class="soft" id="lv">Sair</button>');$('dlgB').style.textAlign='center';$('lv').onclick=()=>{$('dlg').close();stop()}};
@@ -1535,7 +1563,7 @@ async function ler(u){let d;try{const x=await fetch(u);if(!x.ok)throw 0;d=new DO
   if(!$('ler').open){history.pushState({...history.state,l:1},'');$('ler').showModal()}$('ler').scrollTop=0;$('lB').focus({preventScroll:true})}
 $('lB').onclick=()=>history.back();$('ler').oncancel=e=>{e.preventDefault();history.back()};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href$=".html"]'),u=a?.getAttribute('href');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!/^(privacidade|termos|excluir-conta)\.html$/.test(u))return;e.preventDefault();ler(u)});
-addEventListener('popstate',()=>{if($('ler').open){$('ler').close();return}if(!$('home').hidden&&view){ses=null;face('')}});
+addEventListener('popstate',()=>{if($('ler').open){$('ler').close();return}if(aberto())return voltar();if(!$('home').hidden&&view){ses=null;face('')}});
 const WHY=x=>x.off?'Sem internet. Confira a conexão e tente de novo.':/already|exists/.test(x.c+x.msg)?'Já existe uma conta com este e-mail. Toque em “Já tenho conta”.':/invalid_cred|invalid_grant/.test(x.c)?'E-mail ou senha incorretos.':/weak/.test(x.c)?'Escolha uma senha mais difícil de adivinhar.':/same_password/.test(x.c)?'Escolha uma senha diferente da anterior.':/not_confirmed/.test(x.c)?'Abra o link que enviamos ao seu e-mail e depois entre.':/email.*invalid|validation/.test(x.c)?'Confira o e-mail: ele não foi aceito.':x.st===429?'Muitas tentativas seguidas. Espere um pouco e tente de novo.':'Algo deu errado. Tente de novo daqui a pouco.';
 /* guarda a sessão e junta o que já existia neste navegador */
 function start(t,n='',qr=false){sess(t);const u=t.user,e=u.email;if(qr)put('semoQ',e);const o=A[e],g=get('semo1');A[e]={n:u.user_metadata?.nome||n||o?.n||'',S:o?.S||(!Object.keys(A).length&&g?.p?{...fresh(),...g}:fresh()),d:1};put('semoA',A);enter(e)}
