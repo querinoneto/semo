@@ -32,6 +32,8 @@ O trecho de *La Vojo*, de L. L. Zamenhof (1896), está em domínio público.
 
 Os efeitos sonoros são criados pelo próprio navegador.
 
+As palavras e as frases são faladas pela voz Spomenka, em Esperanto, do sintetizador livre [RHVoice](https://github.com/RHVoice/RHVoice). A voz foi feita a partir das gravações de Spomenka Štimec, com áudio de Sergey Parshakov e Tomasz Bilecki e treinamento de Zvonimir Stanecic ([licença GPL v3](https://github.com/RHVoice/spomenka-epo)). Os arquivos ficam em `voz/`: um por palavra e um por frase, em cada ordem.
+
 ## Autoria
 
 Projeto criado e mantido por José Querino de Macêdo Neto.
