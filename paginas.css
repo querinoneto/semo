@@ -1,4 +1,4 @@
-:root{color-scheme:light}
+:root{color-scheme:light;color-scheme:only light}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#17301f;font:500 15px/1.65 "Baloo 2",system-ui,sans-serif;overflow-wrap:break-word}
 h1,h2,.logo,.go{font-family:"Baloo 2","Trebuchet MS",sans-serif;line-height:1.25}
