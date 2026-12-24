@@ -394,7 +394,7 @@ ar:['conjunto','<b>-ar-</b> reúne várias coisas iguais','Junta várias coisas 
 ig:['tornar','<b>-ig-</b> quer dizer “tornar assim”','Quer dizer “tornar assim” ou “fazer acontecer”.'],
 iĝ:['tornar-se','<b>-iĝ-</b> quer dizer “tornar-se”','Quer dizer “tornar-se”: a mudança acontece com o próprio sujeito.'],
 ant:['quem faz','<b>-ant-</b> indica quem está fazendo a ação','Indica quem está fazendo a ação, como em “estudante”.'],
-em:['gosta de','<b>-em-</b> indica gosto ou tendência','Indica inclinação ou costume.'],
+em:['tende a','<b>-em-</b> indica tendência','Indica tendência ou inclinação.'],
 ind:['merece','<b>-ind-</b> indica o que merece aquilo','Quer dizer “digno de”.'],
 um:['ligado a','<b>-um-</b> não tem sentido fixo: cria uma palavra ligada à raiz','Não tem sentido fixo. São poucas palavras, e cada uma se aprende à parte.'],
 er:['pedacinho','<b>-er-</b> indica um pedacinho do todo','Indica uma partícula, uma unidade do todo.'],
@@ -449,7 +449,7 @@ kuir:['cozinhar','Parente do francês “cuire”, cozinhar.',{'kuir-i':'cozinha
 urb:['cidade','Lembra “urbano” e “urbanismo”.',{'urb-o':'cidade','urb-a':'urbano','urb-et-o':'cidadezinha','urb-eg-o':'metrópole','urb-an-o':'morador da cidade'},['la patro','serĉas','la urbo','O pai procura a cidade.','A cidade procura o pai.']],
 bicikl:['bicicleta','Quase igual a “bicicleta”.',{'bicikl-o':'bicicleta','bicikl-i':'andar de bicicleta','bicikl-ist-o':'ciclista','bicikl-ej-o':'bicicletário'},['la frato','riparas','la biciklo','O irmão conserta a bicicleta.','A bicicleta conserta o irmão.']],
 ŝip:['navio','Parente do inglês “ship” e do alemão “Schiff”.',{'ŝip-o':'navio','ŝip-et-o':'barquinho','ŝip-ar-o':'frota','ŝip-an-o':'tripulante','ŝip-estr-o':'capitão'},['la infano','vidas','la ŝipo','A criança vê o navio.','O navio vê a criança.']],
-vojaĝ:['viajar','Lembra o francês “voyage” e o nosso “viagem”.',{'vojaĝ-i':'viajar','vojaĝ-o':'viagem','vojaĝ-ant-o':'viajante','vojaĝ-em-a':'que gosta de viajar'},['la amiko','planas','la vojaĝo','O amigo planeja a viagem.','A viagem planeja o amigo.']],
+vojaĝ:['viajar','Lembra o francês “voyage” e o nosso “viagem”.',{'vojaĝ-i':'viajar','vojaĝ-o':'viagem','vojaĝ-ant-o':'viajante','vojaĝ-em-a':'que tende a viajar'},['la amiko','planas','la vojaĝo','O amigo planeja a viagem.','A viagem planeja o amigo.']],
 mar:['mar','Igual ao nosso “mar”.',{'mar-o':'mar','mar-a':'marinho','mar-ist-o':'marinheiro','sub-mar-a':'submarino'},['la ŝipo','traversas','la maro','O navio atravessa o mar.','O mar atravessa o navio.']],
 mont:['montanha','Lembra “monte” e “montanha”.',{'mont-o':'montanha','mont-et-o':'colina','mont-ar-o':'cordilheira','mont-an-o':'montanhês'},['la amiko','vidas','la monto','O amigo vê a montanha.','A montanha vê o amigo.']],
 stel:['estrela','Lembra “estelar” e “constelação”.',{'stel-o':'estrela','stel-a':'estelar','stel-ar-o':'constelação','stel-et-o':'estrelinha'},['la infano','vidas','la stelo','A criança vê a estrela.','A estrela vê a criança.']],
@@ -692,7 +692,9 @@ const tenis=(x,y,z,c)=>peca(fm('M4 8h12q3 7 12 9 8 1 8 8v3H2q-1-10 2-20Z',c)+fm(
 const SIM={
 kant:peca(I['kant-o'],-1,7,.72)+peca(I['kant-o'],20,0,.52),am:I['am-o'],
 lern:fm('M9 20h22v10q-11 7-22 0Z','#3d5a99')+fm('M20 5 39 15 20 25 1 15Z',NV)+tr('M35 17v10',AM,2.600),
-lud:fm('M11 10h18q8 0 10 13 1.500 10-4 10-4 0-7-6H12q-3 6-7 6-5.500 0-4-10Q3 10 11 10Z',RX)+tr('M12 14.500v8M8 18.500h8',BRC,3)+bo(26,21,2.400,AM)+bo(31,16.500,2.400,VM),danc:fm('M4 14q6 1 9 7 6 9 17 9 7 0 8 6H20Q12 34 8 25v12H4Z',VM)+peca(I['kant-o'],19,-2,.5),rid:I['rid-o'],manĝ:TALHER,
+lud:fm('M11 10h18q8 0 10 13 1.500 10-4 10-4 0-7-6H12q-3 6-7 6-5.500 0-4-10Q3 10 11 10Z',RX)+tr('M12 14.500v8M8 18.500h8',BRC,3)+bo(26,21,2.400,AM)+bo(31,16.500,2.400,VM),danc:fm('M4 14q6 1 9 7 6 9 17 9 7 0 8 6H20Q12 34 8 25v12H4Z',VM)+peca(I['kant-o'],19,-2,.5),rid:I['rid-o'],
+/* hambúrguer mordido no alto, à direita */
+manĝ:fm('M4 28H28.500A3.800 3.800 0 0 0 35.500 30.500Q35 35 30.500 35H9.500Q4 35 4 28Z','#e09a4a')+fm('M3.500 22.800H25.600A4 4 0 0 0 28.500 28.600H5.500Q2.500 28.600 2.500 25.700T3.500 22.800Z','#7a3f1d')+fm('M4.500 21H25.500L25.600 23H21.500L16.500 27 11.500 23H4.500Z',AM)+fm('M2 18.200H24.800Q24.600 20 25.400 21.700 22.700 24 20 21.800 17 24 14 21.800 11 24 8 21.800 4.500 24 2 21Z','#4cb648')+fm('M3.500 18.600Q3 5 18.500 5 23.500 5 27.300 6.600A4.100 4.100 0 0 0 25.300 12.800 4.100 4.100 0 0 0 24.800 18.600Z','#eba955')+`<g fill="#fff2d6"><ellipse cx="9.500" cy="12.500" rx="1.700" ry="1.050" transform="rotate(-30 9.500 12.500)"/><ellipse cx="14.500" cy="8.800" rx="1.700" ry="1.050" transform="rotate(-15 14.500 8.800)"/><ellipse cx="16" cy="14" rx="1.700" ry="1.050"/><ellipse cx="21" cy="9.800" rx="1.700" ry="1.050" transform="rotate(20 21 9.800)"/></g>`,
 amik:'<g fill="none" stroke-width="5.500"><circle cx="13.500" cy="20" r="10" stroke="'+AZ+'"/><circle cx="26.500" cy="20" r="10" stroke="'+AM+'"/><path d="M19.500 11.900A10 10 0 0 1 23 17" stroke="'+AZ+'"/></g>',
 infan:tr('M20 19v20',MR,2.800)+[VM,AM,AZ,VD].map((c,i)=>`<path d="M20 17V0q13 3 11 13Q28 17 20 17Z" fill="${c}" transform="rotate(${i*90} 20 17)"/>`).join('')+bo(20,17,2.800,BRC),patr:fm('M10 6 20 9l10-3 9 7-3 8-4-1v18H8V20l-4 1-3-8Z',AZ)+fm('M12 5l8 7 8-7 2 7-6 4-4-4-4 4-6-4Z',BRC)+fm('M17.500 13h5l-1 4 3 12-4.500 5-4.500-5 3-12Z',VM),
 frat:tenis(-6,9,.74,AZ)+tenis(22,17.500,.47,AM),
