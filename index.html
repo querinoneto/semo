@@ -294,6 +294,7 @@ html.fixo{overflow:hidden}
 .alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
 .alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
 .alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
+.alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
 /* ---------- telas muito estreitas: dobráveis fechados e letra ampliada pelo aparelho ---------- */
 @media(max-width:319px){.pt{padding-inline:16px}.pt p{font-size:3.900vw}.pt p+p{font-size:3.600vw}dialog:not(.pap):not(#ler){padding:20px 16px}.pan{margin:-20px -16px 0}.nm{padding:9px 7px;gap:5px}#aL li.ct{grid-template-columns:44px 1fr;padding:12px;gap:9px}.av svg{width:44px}.achou div{padding:5px;gap:5px}.achou svg{width:24px;height:24px}.achou b{font-size:14px}.achou small{font-size:12px}.plot b{font-size:14px;padding-inline:8px}}
 /* ---------- celulares em pé com pouca altura: o jardim cabe inteiro ---------- */
@@ -360,6 +361,8 @@ dialog:not(.pap):not(#ler){width:min(500px,calc(100vw - 32px - 2*var(--sx)));max
 @media(max-height:540px){#dlg#dlg.bil{width:min(420px,calc(100vw - 28px))}.gra{padding:24px 26px 14px}.gra h2{font-size:25px}.gra p{margin:0}.gra ul{margin:8px 0;gap:5px 14px;max-height:calc(100dvh - 180px)}.gra>svg{width:130px}}
 @media(max-width:559.980px) and (max-height:650px){#games{padding-bottom:7px}#ape{padding-bottom:5px;font-size:12px;line-height:1.300}}
 @media(max-width:559.980px) and (min-height:650.020px) and (max-height:700px){#menu .head{padding:10px 0}#menu #plots{padding-top:52px}#menu:has(#gate:not([hidden])) #plots,#menu:has(#bGo:not([hidden])) #plots{padding-top:26px}#menu>.wrap>div[style]{margin-top:5px!important}#ape{padding-bottom:8px}}
+/* arrastar para o lado troca de canteiro; para cima e para baixo a página continua rolando */
+#scene,#scene *{touch-action:pan-y pinch-zoom}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -877,7 +880,7 @@ let AC=null;const mudo=()=>!!get('semoM'),hz=n=>440*2**((n-69)/12),
   planta:(c,t)=>{gota(c,t,230,640,.14,.34);seq([72,79,84,88],.095,(n,d)=>mad(c,t+.3+d,n,.25,.5));sino(c,t+.68,96,.06,1.2)},
   rega:(c,t)=>{for(let i=0;i<8;i++){const f=[900,1180,760,1320,980,1240,840,1100][i];gota(c,t+i*.075,f,f*1.450,.13,.12)}seq([72,79,84],.1,(n,d)=>mad(c,t+.62+d,n,.24,.5))},
   abre:(c,t)=>{gota(c,t,220,700,.13,.3);seq([67,72,76,79,84],.08,(n,d)=>mad(c,t+.22+d,n,.24,.5));sino(c,t+.62,91,.06,1.2)},
-  assenta:(c,t)=>{osc(c,t,190,85,.5,.3);sopro(c,t,.16,420,.5)},
+  passa:(c,t)=>sopro(c,t,.18,900,.4),assenta:(c,t)=>{osc(c,t,190,85,.5,.3);sopro(c,t,.16,420,.5)},
   canteiro:(c,t)=>{seq([67,72,76,79],.11,(n,d)=>mad(c,t+.05+d,n,.26,.45));for(const n of[72,79,84,88])mad(c,t+.52,n,.17,1);seq([91,96,100,103],.12,(n,d)=>sino(c,t+.6+d,n,.05,1.3))}},
  /* pedra arrastada: um ronco com grãos que toca enquanto a montanha anda, mais forte quanto mais depressa; devolve a função que dá a força */
  pedra=c=>{const n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);let g=0;for(let i=0;i<n;i++){if(Math.random()<.0022)g=.5+Math.random();g*=.9955;x[i]=(Math.random()*2-1)*(.3+g)}
@@ -984,7 +987,23 @@ $('agua').onclick=irAgua;
 function avisar(){const n=secas().length;if(!n||!$('lesson').hidden||$('menu').hidden||$('dlg').open)return;
   box(`<div class="adeus">${SECA}</div><h2>${n>1?'Suas plantas estão':'Sua planta está'} com sede</h2><p>Você ficou mais de uma semana sem jogar, e ${n>1?n+' plantas murcharam':'uma planta murchou'}. ${n>1?'Regue cada uma':'Regue-a'} para relembrar as tarefas.</p><button class="go" id="vS">${n>1?'Ver as plantas':'Ver a planta'}</button><button class="soft" data-x>Agora não</button>`);$('dlgB').style.textAlign='center';
   $('vS').onclick=()=>{$('dlg').close();const i=BEDS.findIndex(b=>b.some(r=>isDone(r)&&seca(r)));if(i>=0){bed=i;home()}}}
-$('pv').onclick=()=>{if(bed>0){bed--;home()}};$('nx').onclick=()=>{if(bed<curBed()){bed++;home()}};
+/* troca de canteiro: pelas setas ou arrastando com o dedo; o canteiro acompanha o dedo e desliza para o lado */
+const podeIr=d=>d>0?bed<curBed():bed>0;let indo=0;
+const desliza=(x,ms,f)=>{const P=$('plots');let o='';if(WIDE.matches&&x){x=Math.max(-70,Math.min(70,x*.5));o=(1-Math.abs(x)/72).toFixed(2)}/* tela larga: anda pouco e esmaece, para não passar por cima dos jogos */
+  P.style.transition=ms?`transform ${ms}ms ${f||'ease-out'},opacity ${ms}ms`:'none';P.style.transform=x?`translateX(${x}px)`:'';P.style.opacity=o;if(!ms)P.getBoundingClientRect()},
+ troca=d=>{if(indo||!podeIr(d))return;if(calm()){desliza(0,0);bed+=d;home();return}
+  indo=1;const w=innerWidth;desliza(-d*w,170,'ease-in');setTimeout(()=>{if($('menu').hidden){indo=0;desliza(0,0);return}bed+=d;home();desliza(d*w,0);desliza(0,240);setTimeout(()=>{indo=0;desliza(0,0)},250)},175)};
+$('pv').onclick=()=>troca(-1);$('nx').onclick=()=>troca(1);
+{const C=$('scene');let g=null,mexeu=0;
+ C.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.isPrimary||indo||e.target.closest('.head'))return;g={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId,on:0,d:0}});
+ C.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const x=e.clientX-g.x,y=e.clientY-g.y;
+  if(!g.on){if(Math.abs(y)>10&&Math.abs(y)>Math.abs(x)){g=null;return}if(Math.abs(x)<10||Math.abs(x)<Math.abs(y)*1.200)return;g.on=1;try{$('plots').setPointerCapture(e.pointerId)}catch{}}
+  g.d=x;desliza(podeIr(x<0?1:-1)?x:x*.2,0)});
+ const fim=e=>{if(!g||e.pointerId!==g.id)return;const q=g;g=null;if(!q.on)return;mexeu=e.timeStamp;const d=q.d<0?1:-1,v=Math.abs(q.d)/Math.max(1,e.timeStamp-q.t);
+  if(e.type==='pointerup'&&podeIr(d)&&(Math.abs(q.d)>Math.min(110,innerWidth*.22)||Math.abs(q.d)>28&&v>.4)){som('passa');troca(d)}else desliza(0,calm()?0:200)};
+ C.addEventListener('pointerup',fim);C.addEventListener('pointercancel',fim);
+ /* soltar o dedo depois de arrastar não conta como toque na planta */
+ C.addEventListener('click',e=>{if(mexeu&&e.timeStamp-mexeu<350){e.stopPropagation();e.preventDefault()}},true)}
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)play(b.dataset.k)};
 $('plots').onclick=e=>{const b=e.target.closest('.plot');if(b)play('cult',b.dataset.r)};
 /* avatar: um desenho do jogo, sem pessoas nem rostos, guardado com o progresso como [desenho, quando mudou] */
