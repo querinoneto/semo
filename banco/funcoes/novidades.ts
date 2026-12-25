@@ -32,7 +32,7 @@ if (import.meta.main) Deno.serve(async (q) => {
   };
   try {
     if (!au || (await pg('sou_admin')) !== true) return erro('acesso negado', 403);
-    const { acao, assunto = '', texto = '', envio } = await q.json();
+    const { acao, assunto = '', texto = '', envio, enderecos } = await q.json();
     const K = Deno.env.get('RESEND_API_KEY'), DE = Deno.env.get('REMETENTE');
     if (!K || !DE) return erro('falta configurar', 503);
     const posta = async (L: Record<string, unknown>[], chave: string) => {
@@ -52,6 +52,15 @@ if (import.meta.main) Deno.serve(async (q) => {
       const eu = await (await fetch(`${B}/auth/v1/user`, { headers: { authorization: au, apikey: ak } })).json();
       await posta([msg(eu.email, '', '[Teste] ' + assunto.trim(), texto.trim())], crypto.randomUUID());
       return sai({ enviados: 1 });
+    }
+    if (acao === 'chamar') { // convite para criar conta: só a quem o admin já liberou e ainda não tem conta
+      const V = Array.isArray(enderecos) ? enderecos : [];
+      const L = (await pg('admin_convites')).lista.filter((x: { email: string; conta: boolean }) => !x.conta && V.includes(x.email)).slice(0, 50).map((x: { email: string }) => x.email);
+      if (!L.length) return erro('envio');
+      const a = 'Seu convite para o Semo', c = SITE + '?criar', t = 'Você foi convidado para criar uma conta no Semo, o jogo para aprender Esperanto brincando.\n\nUse este mesmo e-mail na hora de criar a conta. Se não quiser participar, é só ignorar esta mensagem.';
+      await posta(L.map((para: string) => ({ from: DE, to: [para], reply_to: CONTATO, subject: a, html: carta(a, t, ['Criar conta', c], 'Semo, aprenda Esperanto brincando.'), text: `${a}\n\n${t}\n\n${c}` })), crypto.randomUUID());
+      await pg('admin_convite_enviado', { enderecos: L });
+      return sai({ enviados: L.length });
     }
     if (acao === 'convidar') { // pede a confirmação do endereço, uma única vez
       const L = await pg('admin_envio_lote', { envio: null, maximo: LOTE });
