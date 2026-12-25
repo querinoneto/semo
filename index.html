@@ -402,6 +402,24 @@ p[role=alert]:not(:empty){width:100%;margin:2px 0 4px;text-align:center;line-hei
 .susp{background:#ffe9b0;color:#5c3f00;border-radius:16px;padding:10px 14px;margin:0;font:500 16px/1.35 "Baloo 2",sans-serif;text-align:justify}.cadx{display:grid;gap:12px}.cadx .bts2{margin:0}.cadx .bts2 button{padding-left:14px;padding-right:14px;white-space:nowrap}.cadx header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 @media(min-width:560px) and (max-height:540px){#dlgB .adeus svg{height:clamp(84px,calc(30*var(--h)),150px)!important;width:auto}}
 #adm .go,#adm .soft,body:has(#adm:not([hidden])) #dlgB :is(.go,.soft){font-family:"Baloo 2",sans-serif;font-weight:500}#adm h1,#adm h2,#adm h3,body:has(#adm:not([hidden])) #dlgB h2{font-family:"Baloo 2",sans-serif;font-weight:600}#adm .lb1 b,body:has(#adm:not([hidden])) #dlgB .kf label{font-weight:500}
+/* ---------- escala única dos botões ----------
+   Um botão cheio por tela ou janela; o que só dispensa é texto. O tamanho vem de --bt (altura) e --bf (letra).
+   No admin eles são menores, mas a área de toque continua com 44px (::after). */
+:root{--rd:44px;--bt:44px;--bf:17px;--ot:54px;--of:19px}
+@media(min-width:900px) and (min-height:540.020px){:root{--rd:50px;--bt:46px;--bf:18px;--ot:56px;--of:21px}}
+@media(min-width:1500px) and (min-height:800px){:root{--rd:60px;--bt:54px;--bf:21px;--ot:68px;--of:25px}}
+@media(min-width:560px) and (max-height:540px){:root{--rd:42px;--bt:40px;--bf:16px;--ot:42px;--of:17px}}
+body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:128px;padding:4px 22px;font-size:var(--bf);line-height:1.2}
+#hv>:is(.go,.soft):not(#z){width:auto;min-width:calc(var(--bf)*9.500)}
+#dlgB :is(.go,.soft):not(#z){min-width:min(164px,100%)}
+#dlgB:has(.go) .soft[data-x]:not(#z){background:none;color:var(--mut);font-weight:500;font-size:calc(var(--bf) - 1px);margin-top:-4px}#dlgB:has(.go) .soft[data-x]:not(#z):hover{color:var(--btn);translate:none}
+.opt:not(#z){min-height:var(--ot)!important;font-size:var(--of);padding:7px 12px;border-radius:16px}.two .opt:not(#z),#q.lga .opt:not(#z){font-size:calc(var(--of) - 2px)}
+@media(min-height:540.020px){.mcard,.mcard.ouro{grid-template-columns:44px 1fr 36px;gap:12px;padding:10px 14px;border-radius:22px}.mcard .mi{width:44px;height:44px}.mcard .mi svg{width:28px;height:28px}.mcard .mg{width:36px;height:36px}.mcard .mt b,.mcard.ouro .mt b{font-size:19px}.mcard .mt small,.mcard.ouro .mt small{font-size:15px}.mcard.ouro{grid-template-columns:54px 1fr 36px;border-width:3px}.mcard.ouro .miu svg,.mcard.tem .miu svg{width:54px;height:44px}#mapF .mcard{width:min(100%,360px)}}
+:is(.head,.lt) .rd:not(#z){width:var(--rd);height:var(--rd);min-height:0}@media(min-width:900px) and (min-height:540.020px){#q .alto{width:46px;height:46px;margin-left:12px}#q .alto svg{width:26px;height:26px}}
+#adm :is(.go,.soft):not(#z){position:relative;min-height:38px;min-width:104px;padding:4px 16px;font-size:15px}#adm :is(.go,.soft):not(#z)::after{content:"";position:absolute;inset:-4px 0}
+#adm .bts2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#adm .cadx .bts2{justify-content:start}#adm .rlt .go:not(#z){width:fit-content;justify-self:start}
+@media(max-width:559.980px){#adm .cadx .bts2>*{flex:1 1 0}}
+#adm .bsc{min-height:42px;padding-top:7px;padding-bottom:7px;font-size:15px}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -1732,8 +1750,8 @@ async function admin(ir=ADT){
      if(!c.conta)A.append(bt('go',e=>{e.currentTarget.disabled=true;chama([c.email])},c.enviado?'Enviar de novo':'Enviar convite'));
      A.append(bt('soft dl',async e=>{const b=e.currentTarget;b.disabled=true;try{await rpc('admin_convite_remover',{endereco:c.email});await relê();lista()}catch{b.disabled=false;er.textContent='Não deu certo. Tente de novo.'}},'Remover convite'),bt('soft',()=>lista(),'Voltar'));B.append(er,A)},
    lista=()=>{box('<h2>Convites</h2>');const L=h('div','lst');L.append(...K.lista.map(c=>{const [t,k]=c.conta?['Criou a conta','vd']:c.enviado?['Enviado','am']:['Não enviado','cz'];return bt('ln1',()=>convite(c),h('span','ln2',h('b','',c.email),h('small','',brA(dia(c.criado)))),h('span','chp '+k,t))}));if(!K.lista.length)L.append(h('p','avz','Nenhum convite.'));$('dlgB').append(L);$('dlgB').insertAdjacentHTML('beforeend','<button class="soft" data-x>Fechar</button>')},
-   cadastro=()=>{const er=h('p','err'),b=bt(K.aberto?'soft':'go',async()=>{b.disabled=true;er.textContent='';try{await rpc('admin_cadastro',{aberto:!K.aberto});K.aberto=!K.aberto;contas()}catch(x){b.disabled=false;er.textContent=x.off?'Sem internet. Tente de novo.':'Não deu certo. Tente de novo.'}},K.aberto?'Suspender novas contas':'Reabrir para todos');er.setAttribute('role','alert');
-     return h('section','crt cadx',h('header','',h('h3','','Criação de contas'),h('span','chp '+(K.aberto?'vd':'am'),K.aberto?'Aberta':'Suspensa')),h('p','adrot',K.aberto?'Qualquer pessoa pode criar conta.':'Só quem foi convidado pode criar conta. Quem já tem conta joga normalmente.'),h('div','bts2',bt(K.aberto?'go':'soft',convida,'Convidar por e-mail'),b),er,K.lista.length?bt('lk',lista,`Ver convites (${K.lista.length})`):null)};
+   cadastro=()=>{const er=h('p','err'),b=bt(K.aberto?'soft':'go',async()=>{b.disabled=true;er.textContent='';try{await rpc('admin_cadastro',{aberto:!K.aberto});K.aberto=!K.aberto;contas()}catch(x){b.disabled=false;er.textContent=x.off?'Sem internet. Tente de novo.':'Não deu certo. Tente de novo.'}},K.aberto?'Suspender':'Reabrir');er.setAttribute('role','alert');
+     return h('section','crt cadx',h('header','',h('h3','','Criação de contas'),h('span','chp '+(K.aberto?'vd':'am'),K.aberto?'Aberta':'Suspensa')),h('p','adrot',K.aberto?'Qualquer pessoa pode criar conta.':'Só quem foi convidado pode criar conta. Quem já tem conta joga normalmente.'),h('div','bts2',bt(K.aberto?'go':'soft',convida,'Convidar'),b),er,K.lista.length?bt('lk',lista,`Ver convites (${K.lista.length})`):null)};
   const contas=()=>{const L=h('div','lst crt'),st=h('p','adrot'),q=h('input','bsc'),s=h('select','bsc');q.type='search';q.placeholder='Nome ou e-mail';q.setAttribute('aria-label','Buscar por nome ou e-mail');q.id='aQ';q.value=busca1;s.setAttribute('aria-label','Ordenar por');st.setAttribute('role','status');
     for(const k in ORDE){const o=h('option','',ORDE[k][0]);o.value=k;o.selected=k===ord;s.append(o)}
     const mostra=()=>{const t=busca1.trim().toLowerCase(),v=C.filter(x=>FILT[fil][1](x)&&(x.nome+' '+x.email).toLowerCase().includes(t)).sort(ORDE[ord][1]);st.textContent=pl(v.length,'conta','contas');
