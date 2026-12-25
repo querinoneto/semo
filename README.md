@@ -22,6 +22,12 @@ A chave que aparece em `index.html` é a pública (`sb_publishable_`), feita par
 
 A [Política de Privacidade](privacidade.html), os [Termos de Uso](termos.html) e a página [Excluir conta](excluir-conta.html) fazem parte do site. Ao mudar a política ou os termos, atualize a data nas páginas e a constante `TERMS` em `index.html`.
 
+## Cópia de segurança e e-mails
+
+O banco guarda uma cópia diária das contas e do progresso (`banco/07-copia.sql`). `select copia.restaurar()` traz de volta só o que falta, sem mexer no que existe. Quem apaga a conta sai também dessa cópia.
+
+As novidades são enviadas pela área do admin, por meio da função `banco/funcoes/novidades.ts` e do Resend (`banco/08-envio.sql`). As chaves do serviço ficam nos segredos do Supabase, nunca aqui.
+
 ## Código
 
 É uma página estática, sem etapa de compilação: basta abrir `index.html` por um servidor web.
