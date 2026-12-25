@@ -34,6 +34,7 @@ button{font-size:18px;font-weight:700;color:inherit;border:0;background:none;cur
 .head{display:flex;align-items:center;gap:12px;padding:16px 0}#scene,#ctl,.top,#home{padding-top:var(--st)}.head h1,.head h2{flex:1}.rd{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}.rd svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 .ck label{min-width:0}
+@media(max-width:559.980px) and (max-height:620px){#q:has(.rgt)>.nova{display:none}#q:has(.rgt) .alto{margin-block:-5px;width:32px;height:32px;min-height:32px}#q:has(.rgt) .rgt{font-size:23px}#q:has(.rgt) .exp{line-height:1.35}#q:has(.rgt) .sent{font-size:18px}#q:has(.rgt) .tr{font-size:17px}#q:has(.rgt)>*{margin-block:4px}}
 </style>
 </head>
 <body class="out">
@@ -1105,7 +1106,9 @@ const calm=()=>document.documentElement.classList.contains('calm');document.docu
 /* ---------- sons: criados na hora pelo próprio aparelho, sem arquivos nem downloads ----------
    todos usam a mesma escala, para nunca soarem desafinados; no iPhone respeitam a chave de silencioso e não param a música de quem joga */
 let AC=null;const mudo=()=>!!get('semoM'),hz=n=>440*2**((n-69)/12),
- audio=()=>{if(mudo())return null;if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C}if(AC.state!=='running')AC.resume?.()?.catch?.(()=>{});return AC},
+ audio=()=>{if(mudo())return null;if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C}
+ /* no iPhone com a chave no silencioso, só o alto-falante tocava; assim a voz automática também sai (quem não quer som desliga em Sons) */
+ try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch{}if(AC.state!=='running')AC.resume?.()?.catch?.(()=>{});return AC},
  saida=c=>{if(!c.saida){const g=c.createGain(),k=c.createDynamicsCompressor();g.gain.value=.55;g.connect(k);k.connect(c.destination);c.saida=g}return c.saida},
  osc=(c,t,f,g,v,d,a=.004)=>{const o=c.createOscillator(),e=c.createGain();o.frequency.setValueAtTime(f,t);if(g!==f)o.frequency.exponentialRampToValueAtTime(g,t+d*.8);e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(v,t+a);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e);e.connect(saida(c));o.start(t);o.stop(t+d+.02)},
  /* madeira, sino e gota: os três timbres do jogo */
@@ -1137,7 +1140,9 @@ let AC=null;const mudo=()=>!!get('semoM'),hz=n=>440*2**((n-69)/12),
    toca sozinha quando a palavra ou a frase aparece (se os sons estiverem ligados) e de novo a cada toque no alto-falante */
 const X_=l=>({ĉ:'cx',ĝ:'gx',ĥ:'hx',ĵ:'jx',ŝ:'sx',ŭ:'ux'})[l],nomeV=w=>w[0]==='#'?'g_'+w.slice(1):flat(w),
  arqV=w=>'voz/'+nomeV(w).replace(/[ĉĝĥĵŝŭ]/g,X_)+'.mp3',temV=w=>!!w,
- busca=w=>temV(w)?FITA[w]||=fetch(arqV(w)).then(x=>x.ok?x.arrayBuffer():null).catch(()=>null).then(b=>{if(!b)delete FITA[w];return b}):null,FITA={},
+ /* internet fraca: tenta de novo antes de desistir da voz */
+ baixa=(u,n)=>fetch(u).then(x=>x.ok?x.arrayBuffer():Promise.reject()).catch(()=>n?new Promise(ok=>setTimeout(ok,500)).then(()=>baixa(u,n-1)):null),
+ busca=w=>temV(w)?FITA[w]||=baixa(arqV(w),2).then(b=>{if(!b)delete FITA[w];return b}):null,FITA={},
  cala=()=>{VEZ++;try{TOCA?.stop()}catch{}TOCA=null;FAL?.pause()},
  fala=(w,espera=0)=>{cala();if(!temV(w)||mudo())return;const c=audio(),v=VEZ,t=c&&c.currentTime+espera;if(c)busca(w).then(b=>b&&c.decodeAudioData(b.slice(0))).then(b=>{if(!b||v!==VEZ)return;TOCA=c.createBufferSource();TOCA.buffer=b;TOCA.connect(c.destination);TOCA.start(Math.max(c.currentTime,t))}).catch(()=>{})},
  ouve=w=>{cala();FAL||=new Audio;FAL.src=arqV(w);FAL.play().catch(()=>{})},
@@ -1485,7 +1490,7 @@ $('cD').onclick=async()=>{if(!S.ce)return revisar();const say=t=>$('cM').textCon
 
 /* ---------- partidas ---------- */
 let Q=[],cur,total,st,ans,game,gr,miss;
-const phrase=(k,r,i)=>({k,r,i}),idF=x=>'#'+x.r+x.i,ehF=x=>/phr|fill|mon/.test(x.k);
+const phrase=(k,r,i)=>({k,r,i}),idF=x=>'#'+x.r+x.i,idR=x=>'#reg'+Math.floor(IDS.indexOf(x.r)/4),ehF=x=>/phr|fill|mon/.test(x.k);
 /* errou a frase: em vez de repeti-la, entra outra que ainda não apareceu nesta lição, do mesmo canteiro ou de plantas já cultivadas */
 let USA=new Set;
 const outra=q=>{const b=Math.floor(IDS.indexOf(q.r)/4),L=[...BEDS[b],...done().filter(r=>!BEDS[b].includes(r)).reverse()].flatMap(r=>mix([0,1,2]).map(i=>phrase(q.k,r,i))).filter(x=>!USA.has(idF(x)));return L[0]||q};
@@ -1529,13 +1534,13 @@ function play(g,r){
     Q=comPecas(L.map(w=>({k:'build',w})),new Set([...pecas(),'o','i']))}
   else Q=choice(roots().flatMap(r=>[0,1,2].map(i=>phrase(['phr','fill','mon'][(i+rnd(3))%3],r,i))),done().length>11?8:5,idF);
   USA=new Set(Q.filter(ehF).map(idF));
-  total=Q.length;for(const x of Q)for(const w of x.ws||[x.w||(ehF(x)?idF(x):'')])busca(w);$('lesson').hidden=false;document.documentElement.style.overflow='hidden';guarda();step()}
+  total=Q.length;for(const x of Q)for(const w of x.ws||[x.w||(ehF(x)?idF(x):x.k==='reg'?idR(x):'')])busca(w);$('lesson').hidden=false;document.documentElement.style.overflow='hidden';guarda();step()}
 function stop(){cala();$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'?home():menu()}
 $('quit').onclick=()=>{if(Q.length===total&&!ans)return stop();
   box('<h2>Sair agora?</h2><p>O que você fez nesta partida não será salvo.</p><div class="par"><button class="go" data-x>Continuar jogando</button><button class="soft" id="lv">Sair</button></div>');$('dlgB').style.textAlign='center';$('lv').onclick=()=>{$('dlg').close();stop()}};
 function step(){
   cur=Q[0];$('pb').style.width=(total-Q.length)/total*100+'%';if(!cur)return finish();
-  st={};ans=0;$('foot').className='';$('fb').innerHTML='';$('foot').hidden=!/meet|afx|reg/.test(cur.k);if(!$('foot').hidden)som('nova');art();K[cur.k]();if(cur.k==='meet')fala(cur.w,.6);else if(cur.k==='mean')fala(cur.w,.3);else if(cur.k==='phr')fala(idF(cur),.35);else cala();frases($('q'));$('lesson').scrollTop=0}
+  st={};ans=0;$('foot').className='';$('fb').innerHTML='';$('foot').hidden=!/meet|afx|reg/.test(cur.k);if(!$('foot').hidden)som('nova');art();K[cur.k]();if(cur.k==='meet')fala(cur.w,.6);else if(cur.k==='mean')fala(cur.w,.3);else if(cur.k==='phr')fala(idF(cur),.35);else if(cur.k==='afx')fala(cur.w,.6);else if(cur.k==='reg')fala(idR(cur),.6);else cala();frases($('q'));$('lesson').scrollTop=0}
 /* texto centralizado e curto: uma frase por linha, se todas couberem (a letra encolhe um pouco quando falta pouco).
    Se alguma não couber, ou se o texto for alinhado à esquerda, ele corre até o fim da linha, sem vazio à direita */
 const ajusta=p=>{p.classList.remove('flui','jus');p.style.letterSpacing='';p.style.fontSize='';p.style.width='100%';const f=[...p.querySelectorAll('.frz')],W=p.clientWidth-parseFloat(getComputedStyle(p).paddingLeft)*2;p.style.width='';if(W<=0)return;let k=1,g=getComputedStyle(p).textAlign!=='center';
@@ -1565,7 +1570,7 @@ const colunas=n=>DEIT.matches?(n>8?innerWidth<780?7:10:n):WIDE.matches?(n>9?7:6)
  mesa=()=>{const M=$('q').querySelector('.memo');if(!M)return;const n=M.children.length/2,k=colunas(n);M.style.setProperty('--k',k);M.style.setProperty('--r',Math.ceil(2*n/k))};
 const K={
 meet(){$('q').innerHTML=`<p class="mut nova">Palavra nova</p><div class="w nova" lang="eo">${flat(cur.w)}${alto(cur.w)}</div><p class="tr">${mean(cur.w)}</p>${novas(cur.w,pecas()).map(p=>`<p class="exp">${AF[p][1]}.</p>`).join('')}${pron(cur.w)}`},
-afx(){const p=cur.p,P=cur.w.split('-');$('q').innerHTML=`<p class="mut nova">${END.includes(p)?'Final novo':PRE.includes(p)?'Prefixo novo':'Sufixo novo'}</p><div class="w nova" lang="eo">${nomeP(p)}</div><p class="exp">${AF[p][2]}</p>${pron(p)}<div class="tiles pecas" lang="eo">${P.map(x=>`<span class="tile ${x===p?'nv':''}">${x}<small lang="pt-BR">${R[x]?R[x][0]:AF[x][0]}</small></span>`).join('')}</div>`},
+afx(){const p=cur.p,P=cur.w.split('-');$('q').innerHTML=`<p class="mut nova">${END.includes(p)?'Final novo':PRE.includes(p)?'Prefixo novo':'Sufixo novo'}</p><div class="w nova" lang="eo">${nomeP(p)}</div><p class="exp">${AF[p][2]}</p>${pron(p)}<div class="tiles pecas" lang="eo">${P.map(x=>`<span class="tile ${x===p?'nv':''}">${x}<small lang="pt-BR">${R[x]?R[x][0]:AF[x][0]}</small></span>`).join('')}</div><p class="sent" lang="eo">${flat(cur.w)}${alto(cur.w)}</p>`},
 mean(){const w=cur.w,r=root(w),m=mean(w);
   $('q').innerHTML=`<h2>O que significa?</h2><div class="w" lang="eo">${flat(w)}${alto(w)}</div>`;
   const b=W(r)[0],near=w!==b?[mean(b)]:[];
@@ -1580,7 +1585,7 @@ build(){const P=cur.w.split('-'),v=pecas(),ot=['ul','ej','et','ist','ar','mal','
     if(D.length===P.length)result(D.map(i=>N[i]).join('-')===cur.w,why(cur.w),flat(cur.w))};
   $('slot').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.splice(D.indexOf(+b.dataset.i),1);som('tira');draw()}};
   $('tiles').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.push(+b.dataset.i);som('peca',D.length);draw()}};draw()},
-reg(){const [t,x,eo,pt]=REG[Math.floor(IDS.indexOf(cur.r)/4)];$('q').innerHTML=`<p class="mut nova">Para formar frases</p><h2 class="rgt">${t}</h2><p class="exp">${x}</p><p class="sent" lang="eo">${eo}</p><p class="tr">${pt}</p>`},
+reg(){const [t,x,eo,pt]=REG[Math.floor(IDS.indexOf(cur.r)/4)];$('q').innerHTML=`<p class="mut nova">Para formar frases</p><h2 class="rgt">${t}</h2><p class="exp">${x}</p><p class="sent" lang="eo">${eo}${alto(idR(cur))}</p><p class="tr">${pt}</p>`},
 phr(){const f=frase(cur.r,cur.i),v=[...new Set(f.eo.split(' ').filter(w=>!/^la$/i.test(w)&&!sabe(w,cur.r)&&!/^(se|Esperanton)[.,]?$/.test(w)).map(w=>w.replace(/[.,?]/g,'')))];
   $('q').innerHTML=`<h2>O que a frase diz?</h2><p class="sent" lang="eo">${f.eo}${alto(idF(cur))}</p>${v.length?`<p class="gl mut">${v.map(w=>`<span><b lang="eo">${w.toLowerCase()}</b>: ${sentido(w)}</span>`).join(' · ')}</p>`:''}`;
   choose([f.pt,...f.ruim],f.pt,porque(f))},
