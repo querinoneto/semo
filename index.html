@@ -1066,7 +1066,7 @@ const aberto=()=>$('dlg').open||$('home').hidden&&(!$('lesson').hidden||atual()!
  voltar=()=>{if($('dlg').open)$('dlg').close();else if(!$('lesson').hidden)$('quit').click();else if(atual()==='cert')openMap();else menu();setTimeout(guarda,60)};
 function box(h){$('dlgB').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();guarda();$('dlg').focus();$('dlg').scrollTop=0;frases($('dlgB'))}
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('[data-x]'))$('dlg').close()});
-$('dlg').addEventListener('close',()=>{$('dlg').classList.remove('pap','bil','festa');$('dlgB').style.textAlign='';const f=after;after=null;f?.();if(MUD)setTimeout(mudou,250)});
+$('dlg').addEventListener('close',()=>{$('dlg').classList.remove('pap','bil','festa');$('dlgB').style.textAlign='';const f=after;after=null;f?.();if(MUD)setTimeout(mudou,250);if(PER)setTimeout(convite,250)});
 
 /* ---------- jardim: tela principal ---------- */
 /* [jogo, nome, cores, sementes que rende] */
@@ -1536,8 +1536,12 @@ function enter(u){U=u;visto=0;put('semoU',u);S={...fresh(),...A[u].S};$('home').
   /* quem decide se a conta é de admin é o servidor */
   ADM=0;token().then(at=>api('/rest/v1/rpc/sou_admin',{b:{},at})).then(x=>{if(U===u)ADM=x===true;if(ADM&&$('mG'))$('mG').hidden=false}).catch(()=>{});
   /* novidades por e-mail e versão dos termos aceita */
-  NOVI=null;MUD=0;(async()=>{if(get('semoQ')===u){await novidades(true);put('semoQ','')}const x=await api('/rest/v1/rpc/minha_situacao',{b:{},at:await token()});if(U!==u)return;NOVI=!!x?.novidades;if($('mW'))$('mW').setAttribute('aria-checked',NOVI);if(x?.termos&&x.termos!==TERMS){MUD=1;mudou()}})().catch(()=>{})}
+  NOVI=null;MUD=PER=0;(async()=>{if(get('semoQ')===u){await novidades(true);put('semoQ','')}const x=await api('/rest/v1/rpc/minha_situacao',{b:{},at:await token()});if(U!==u)return;NOVI=!!x?.novidades;if($('mW'))$('mW').setAttribute('aria-checked',NOVI);if(x?.termos&&x.termos!==TERMS){MUD=1;mudou()}else if(get('semoN')===u){if(NOVI)put('semoN','');else{PER=1;convite()}}})().catch(()=>{})}
 const novidades=async v=>{await api('/rest/v1/rpc/receber_novidades',{b:{quero:v,versao:TERMS},at:await token()});NOVI=v};
+/* logo depois de criar a conta, quem não marcou a caixa é perguntado uma única vez */
+function convite(){if(!PER||$('menu').hidden||!$('lesson').hidden||$('dlg').open)return;PER=0;put('semoN','');
+  box(`<svg viewBox="0 6 40 30" width="88" height="66" aria-hidden="true">${I.leter}</svg><h2>Quer receber as novidades?</h2><p>Notícias e promoções do Semo no seu e-mail. Cancele quando quiser.</p><p id="mE" role="alert"></p><button class="go" id="cS1">Sim, quero receber!</button><button class="soft" data-x>Não, obrigado</button>`);$('dlgB').style.textAlign='center';
+  $('cS1').onclick=async()=>{const b=$('cS1');b.disabled=true;$('mE').textContent='';try{await novidades(true);if($('mW'))$('mW').setAttribute('aria-checked',true);$('dlg').close()}catch(x){if(!$('mE'))return;b.disabled=false;$('mE').textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':'Não deu certo agora. Tente de novo.'}}}
 /* quem já tinha conta é avisado da mudança dos Termos e da Política, e decide na hora se quer as novidades */
 function mudou(){if(!MUD||$('menu').hidden||!$('lesson').hidden||$('dlg').open)return;MUD=0;
   box(`<h2>Atualizamos os Termos e a Política</h2><p>Agora você pode escolher receber novidades do Semo por e-mail. Também explicamos melhor como usamos os dados e quando uma conta pode ser encerrada.</p>${NOVI?'':QUERO}<p class="leg"><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a></p><p id="mE" role="alert"></p><button class="go" id="tS">Aceitar e continuar</button><button class="soft" data-x>Agora não</button>`);$('dlgB').style.textAlign='center';
@@ -1642,11 +1646,11 @@ $('aB').onclick=()=>menu();
 function out(v='',f={},t=''){clearTimeout(tick);U='';put('semoU','');S=fresh();if($('dlg').open){after=null;$('dlg').close()}$('lesson').hidden=true;document.documentElement.style.overflow='';$('home').hidden=false;document.body.classList.add('out');for(const k of['menu','map','cert','adm'])$(k).hidden=true;ADM=0;face(v,f);if(t&&$('er'))$('er').textContent=t}
 /* ao sair, envia o que falta; se não der, a cópia fica aqui e segue no próximo acesso */
 async function leave(){const u=U;if(busy)await busy;if(A[u]?.d)await sync();if(A[u]&&!A[u].d){delete A[u];put('semoA',A)}const t=SE?.at;put('semoT',SE=null);out();if(t)api('/auth/v1/logout?scope=local',{at:t}).catch(()=>{})}
-let view='',ADM=0,NOVI=null,MUD=0;
+let view='',ADM=0,NOVI=null,MUD=0,PER=0;
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const EYE='<button type="button" id="sP" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>',LB={up:'Criar conta',in:'Entrar',re:'Enviar link',nw:'Guardar senha',ok:'Continuar'},
 /* o convite para as novidades vem sempre desmarcado e separado dos Termos: sem a marca, ninguém entra na lista */
-QUERO='<div class="ck"><input type="checkbox" id="fQ"><label for="fQ">Quero receber novidades e promoções do Semo por e-mail (opcional).</label></div>',
+QUERO='<div class="ck"><input type="checkbox" id="fQ"><label for="fQ">Quero ficar por dentro das novidades no e-mail!</label></div>',
 AGE='<label>Data de nascimento<input id="fB" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" maxlength="10" aria-describedby="fBh"></label><p class="mut" id="fBh" style="font-size:14px">Só para conferir a idade. <span class="nb">Não é guardada.</span></p><div class="ck"><input type="checkbox" id="fT"><label for="fT">Aceito os <a href="termos.html" target="_blank">Termos</a> e li a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label></div>'+QUERO;
 /* devolve o que falta para aceitar o cadastro, ou nada. A data não sai do aparelho */
 const YOUNG='Para criar a conta é preciso ter 18 anos ou mais. Você pode jogar na conta de um responsável.';
@@ -1691,10 +1695,10 @@ async function sign(ev){ev.preventDefault();const v=view,up=v==='up',e=$('fE')?.
   b.disabled=true;
   try{
     if(v==='re'){await api('/auth/v1/recover?redirect_to='+HERE(),{b:{email:e}});face('in',{e});return er('Se houver uma conta com este e-mail, o link para criar outra senha chega em instantes.')}
-    if(v==='ok'){const m=ses.user.user_metadata||{},u=await api('/auth/v1/user',{m:'PUT',b:{data:{nome:(m.full_name||m.name||'').slice(0,40),termos:TERMS}},at:ses.access_token}),t={...ses,user:u};ses=null;return start(t,'',qr)}
+    if(v==='ok'){const m=ses.user.user_metadata||{},u=await api('/auth/v1/user',{m:'PUT',b:{data:{nome:(m.full_name||m.name||'').slice(0,40),termos:TERMS}},at:ses.access_token}),t={...ses,user:u};ses=null;if(!qr)put('semoN',u.email);return start(t,'',qr)}
     if(v==='nw'){const u=await api('/auth/v1/user',{m:'PUT',b:{password:pw},at:link.access_token});return start({...link,user:u})}
     const t=await api(up?'/auth/v1/signup?redirect_to='+HERE():'/auth/v1/token?grant_type=password',{b:up?{email:e,password:pw,data:{nome:n,termos:TERMS}}:{email:e,password:pw}});
-    if(t.access_token)return start(t,n,qr);
+    if(t.access_token){if(up&&!qr)put('semoN',t.user.email);return start(t,n,qr)}
     if(t.identities&&!t.identities.length)throw {c:'user_already_exists'};
     face('in',{e});er('Enviamos um link ao seu e-mail. Abra-o para ativar a conta.')
   }catch(x){b.disabled=false;er(WHY(x))}}
