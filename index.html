@@ -246,7 +246,7 @@ dialog:not(.pap){width:min(540px,100vw - 60px);padding:34px;font-size:20px}
    assim nunca se chega ao fim dela, onde sobraria uma faixa com a cor do fundo */
 html.fixo{overflow:hidden}
 @supports(height:1lvh) and (-webkit-touch-callout:none){:root{--bar:calc(100lvh - 100svh + 64px)}}
-@media(max-width:559.980px),(max-width:899.980px) and (min-height:540.020px){.hero:not(:has(form)){height:100%;margin:0 auto;padding:calc(4*var(--h)) 0 calc(1.500*var(--h));gap:0;grid-template-rows:1.200fr auto auto 1fr auto}.hero:not(:has(form)) h1{grid-row:2;font-size:min(33vw,calc(18*var(--h)),152px)}.hero:not(:has(form)) #hv{grid-row:5}.hero:not(:has(form))>p{grid-row:3;font-size:19px;line-height:1.2;margin:4px 0 14px}.hero:not(:has(form)) #hv{align-self:end}
+@media(max-width:559.980px),(max-width:899.980px) and (min-height:540.020px){.hero:not(:has(form)){height:100%;margin:0 auto;padding:calc(4*var(--h)) 0 calc(1.500*var(--h));gap:0;grid-template-rows:1fr auto auto minmax(0,.220fr) auto}.hero:not(:has(form)) h1{grid-row:2;font-size:min(33vw,calc(18*var(--h)),152px)}.hero:not(:has(form)) #hv{grid-row:5}.hero:not(:has(form))>p{grid-row:3;font-size:19px;line-height:1.2;margin:4px 0 14px}.hero:not(:has(form)) #hv{align-self:end}
 #home,#menu,#map,#cert{min-height:calc(100*var(--h) + var(--bar))}#menu,#map,#cert,#adm{padding-bottom:var(--bar)}
 .hl{margin-bottom:var(--bar)}.hl::after{content:"";position:absolute;top:calc(100% - 1px);left:0;right:0;height:calc(var(--bar) + 1px);background:var(--soil)}
 #home:has(form){grid-template-rows:1fr;overflow:hidden;background:var(--sky)}#home:has(form) .hl{position:absolute;inset:0;margin:0;height:auto}#home:has(form) .hl::after,#home:has(form) #cena{display:none}#home:has(form) #campo{display:block}
@@ -446,7 +446,10 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:128px;padding:4px 22p
 .par:not(#z#y)>.soft:not(#z,.dl){background:#e7f3d9;color:var(--btn)}.par:not(#z#y)>.soft:not(#z,.dl):hover{background:#d8ecc3}
 #hv .par:not(#z#y)>.soft:not(#z){background:var(--card)}#hv .par:not(#z#y)>:is(.go,.soft):not(#z){min-height:var(--bt);font-size:var(--bf)}
 .bol{display:inline-block;width:9px;height:9px;margin:0 7px 1px 0;border-radius:50%;background:#e5254f}#menuBtn{position:relative}#menuBtn.tem{overflow:visible}#menuBtn.tem::after,.ln.tem>span::after{content:"";position:absolute;top:-1px;right:-1px;width:15px;height:15px;border-radius:50%;background:#e5254f;border:2.500px solid #fffbe8}.ln.tem>span{position:relative}.ln.tem>span::after{width:13px;height:13px;top:-2px;right:-2px;border-color:#fff}.nav1 i.visto{background:#ffd23f;color:var(--ink)}
-.fic0{padding-right:30px}.lks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px}
+.fic0{padding-right:30px}
+/* página inicial em pé: um botão embaixo do outro, perto do nome do jogo */
+@media(orientation:portrait),(min-width:900px) and (min-height:540.020px){#hv>.par{flex-direction:column;align-items:center;gap:12px;margin:0}#hv .par:not(#z#y)>:is(.go,.soft):not(#z){flex:none;width:176px;max-width:none}}
+.lks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
