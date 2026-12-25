@@ -80,5 +80,5 @@
     for(const p of S){fila.add(p);RO.observe(p)}if(fila.size&&!pede)pede=requestAnimationFrame(roda)};
   window.enche=p=>marca(p);
   new MutationObserver(M=>{const S=new Set();for(const m of M)for(const n of m.addedNodes){if(n.isConnected)S.add(n)}S.forEach(marca)}).observe(document.documentElement,{childList:true,subtree:true});
-  const ja=()=>marca(document.body);document.fonts?.ready.then(()=>document.body&&ja());document.body?ja():addEventListener('DOMContentLoaded',ja);
+  const ja=()=>marca(document.body);document.fonts?.ready.then(()=>document.body&&ja());document.fonts?.addEventListener?.('loadingdone',()=>document.body&&ja());document.body?ja():addEventListener('DOMContentLoaded',ja);
 }
