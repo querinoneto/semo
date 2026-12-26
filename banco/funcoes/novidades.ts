@@ -58,7 +58,7 @@ if (import.meta.main) Deno.serve(async (q) => {
       const L = (await pg('admin_convites')).lista.filter((x: { email: string; conta: boolean }) => !x.conta && V.includes(x.email)).slice(0, 50).map((x: { email: string }) => x.email);
       if (!L.length) return erro('envio');
       const a = 'Seu convite para o Semo', c = SITE + '?criar', t = 'Você foi convidado para criar uma conta no Semo, o jogo para aprender Esperanto brincando.\n\nUse este mesmo e-mail na hora de criar a conta. Se não quiser participar, é só ignorar esta mensagem.';
-      await posta(L.map((para: string) => ({ from: DE, to: [para], reply_to: CONTATO, subject: a, html: carta(a, t, ['Criar conta', c], 'Semo, aprenda Esperanto brincando.'), text: `${a}\n\n${t}\n\n${c}` })), crypto.randomUUID());
+      await posta(L.map((para: string) => ({ from: DE, to: [para], reply_to: CONTATO, subject: a, html: carta(a, t, ['Criar conta', c], 'Semo, aprenda Esperanto brincando'), text: `${a}\n\n${t}\n\n${c}` })), crypto.randomUUID());
       await pg('admin_convite_enviado', { enderecos: L });
       return sai({ enviados: L.length });
     }
@@ -67,7 +67,7 @@ if (import.meta.main) Deno.serve(async (q) => {
       if (!L.length) return sai({ enviados: 0, faltam: 0 });
       const a = 'Confirme o seu e-mail', t = 'Este endereço foi inscrito para receber as novidades do Semo, o jogo para aprender Esperanto brincando.\n\nSe foi você, confirme no botão abaixo. Se não foi, ignore esta mensagem e não escreveremos de novo.';
       await posta(L.map((x: { email: string; chave: string }) => { const c = `${SITE}emails.html?c=${x.chave}`;
-        return { from: DE, to: [x.email], reply_to: CONTATO, subject: a, html: carta(a, t, ['Confirmar', c], 'Semo, aprenda Esperanto brincando.'), text: `${a}\n\n${t}\n\n${c}` }; }), `convite-${L[0].chave}-${L.length}`);
+        return { from: DE, to: [x.email], reply_to: CONTATO, subject: a, html: carta(a, t, ['Confirmar', c], 'Semo, aprenda Esperanto brincando'), text: `${a}\n\n${t}\n\n${c}` }; }), `convite-${L[0].chave}-${L.length}`);
       await pg('admin_envio_marcar', { envio: null, enderecos: L.map((x: { email: string }) => x.email) });
       return sai({ enviados: L.length, faltam: L[0].faltam - L.length });
     }
