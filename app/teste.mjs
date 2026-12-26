@@ -1,0 +1,22 @@
+import {execSync as x} from 'node:child_process';import fs from 'node:fs';
+const sh=c=>x('adb shell '+c).toString().trim(),dorme=t=>new Promise(r=>setTimeout(r,t)),P='br.app.semo';fs.mkdirSync('fotos',{recursive:true});
+const foto=n=>x(`adb exec-out screencap -p > fotos/${n}.png`),diz=(...a)=>{const l=a.join(' ');console.log(l);fs.appendFileSync('fotos/resultado.txt',l+'\n')};
+let ws,id=0,esp=new Map;
+async function liga(){for(let i=0;i<30;i++){try{const pid=sh('pidof '+P);x(`adb forward tcp:9222 localabstract:webview_devtools_remote_${pid}`);const L=await(await fetch('http://localhost:9222/json')).json();
+  ws=new WebSocket(L.find(a=>a.type==='page').webSocketDebuggerUrl);await new Promise((o,n)=>{ws.onopen=o;ws.onerror=n});ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.method==='Runtime.exceptionThrown')diz('ERRO JS',JSON.stringify(d.params.exceptionDetails).slice(0,400));esp.get(d.id)?.(d.result)};await cmd('Runtime.enable');return}catch{await dorme(1500)}}throw Error('não abriu')}
+const cmd=(method,params={})=>new Promise(o=>{esp.set(++id,o);ws.send(JSON.stringify({id,method,params}))});
+const js=async e=>{const r=await cmd('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true,userGesture:true});return r.exceptionDetails?'ERRO '+(r.exceptionDetails.exception?.description||'').slice(0,200):JSON.stringify(r.result.value)};
+const passo=async(n,f)=>{try{await f()}catch(e){diz('FALHOU',n,e.message)}};
+const abre=async()=>{sh(`am start -W -n ${P}/.MainActivity`);await liga();await dorme(2500)},volta=async()=>{sh('input keyevent 4');await dorme(900)};
+sh('settings put system screen_off_timeout 1800000');sh(`am start -n ${P}/.MainActivity`);await dorme(400);foto('00-abertura');await liga();await dorme(4000);
+foto('01-inicio');diz('navegador',await js('navigator.userAgent'),'tela',await js('[innerWidth,innerHeight,devicePixelRatio]'));
+diz('plugins',await js('Object.keys(Capacitor.Plugins)'),'margens',await js("['--st','--sb'].map(v=>{const d=document.createElement('div');d.style.height='var('+v+')';document.body.append(d);const h=d.offsetHeight;d.remove();return h})"));
+await passo('cadastro',async()=>{await js("document.querySelector('[data-v=up]').click()");await dorme(1500);foto('02-criar-conta');diz('google escondido',await js("document.getElementById('gB').hidden"));await volta();diz('voltar do cadastro mostra o início',await js("!!document.querySelector('#hv #nV')"))});
+await passo('termos',async()=>{await js("document.querySelector('a[href=\"termos.html\"]').click()");await dorme(1500);foto('03-termos');diz('termos abertos',await js("document.getElementById('ler').open"));await volta();diz('voltar fecha os termos',await js("!document.getElementById('ler').open"))});
+await passo('jardim',async()=>{await js('go(2,1,8)');await dorme(2000);foto('04-jardim');diz('fim da página',await js("[Math.round(document.getElementById('pe').getBoundingClientRect().bottom),innerHeight]"))});
+await passo('som',async()=>{diz('som',await js("fetch('voz/suno.mp3').then(r=>r.arrayBuffer()).then(b=>new AudioContext().decodeAudioData(b)).then(a=>a.duration)"))});
+await passo('mapa',async()=>{await js("ev('openMap()')");await dorme(2000);foto('05-mapa');await volta();diz('tela depois de voltar do mapa',await js("[...document.querySelectorAll('main,section,#menu,#map,#lesson')].filter(e=>e.id&&!e.hidden&&e.offsetHeight).map(e=>e.id)"));foto('06-volta-mapa')});
+await passo('certificado',async()=>{await js("go(40,10,0)");await js("ev('S.c=\"Ana Souza\";S.ce={n:\"Ana Souza\",d:ymd(),w:200,t:Date.now()};telaCert()')");await dorme(2500);foto('07-certificado');diz('salvar',await js("document.getElementById('cD').click()"));await dorme(4000);foto('08-compartilhar');sh('input keyevent 4');await dorme(1200)});
+await passo('raiz',async()=>{sh(`am force-stop ${P}`);await abre();await volta();diz('voltar no início minimiza',!sh('dumpsys window | grep mCurrentFocus').includes(P))});
+await passo('sem internet',async()=>{sh(`am force-stop ${P}`);sh('svc wifi disable');sh('svc data disable');await dorme(3000);await abre();foto('09-sem-internet');await js('go(2,1,8)');await dorme(1500);foto('10-jardim-sem-internet');diz('som sem internet',await js("fetch('voz/suno.mp3').then(r=>r.status)"),'internet',await js('navigator.onLine'));sh('svc wifi enable');sh('svc data enable')});
+diz('fechou sozinho?',sh('logcat -d -b crash | tail -5')||'não');process.exit(0);
