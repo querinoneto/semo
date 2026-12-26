@@ -431,6 +431,7 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:128px;padding:4px 22p
 @keyframes pcx{0%,48%,100%{transform:none}53%{transform:scale(1.140,.820)}59%{transform:scale(.930,1.100)}66%{transform:none}}
 @keyframes ptp{0%,48%,100%{transform:none}53%{transform:translateY(8px)}61%{transform:translateY(-20px) rotate(-16deg)}68%{transform:translateY(-17px) rotate(13deg)}75%{transform:translateY(-12px) rotate(-5deg)}81%{transform:none}84%{transform:translateY(-4px)}88%{transform:none}}
 @keyframes pbr{0%,54%,88%,100%{transform:translateY(20px) scale(.200);opacity:0}62%,78%{transform:scale(1.350);opacity:1}}
+@media(max-width:559.980px),(max-width:899.980px) and (min-height:540.020px){#pe{margin:0 auto auto}}
 @media(max-width:559.980px) and (max-height:650px){#pe{padding-bottom:5px}#pres{width:62px;height:65px}}
 @media(max-width:559.980px) and (min-height:650.020px) and (max-height:700px){#pe{padding-bottom:6px}#pres{width:67px;height:70px}}
 @media(min-width:900px),(min-width:560px) and (max-height:540px){#pe{grid-column:1/-1;position:relative;width:100%;margin:0;padding:14px 0 0}#pe #ape{width:100%}#pres{position:absolute;left:6px;bottom:0;margin:0;width:106px;height:111px}}
@@ -1229,7 +1230,21 @@ const SEED='<svg class="sd" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 
 /* número e semente nunca se separam na quebra de linha */
 const sds=n=>`<span class="nb">${n}&nbsp;${SEED}</span>`;
 const LOCK='<svg viewBox="0 0 20 22"><path d="M5.500 10V6.500a4.500 4.500 0 0 1 9 0V10" fill="none" stroke="#bfa678" stroke-width="2.600"/><rect x="3" y="9.500" width="14" height="11" rx="3" fill="#bfa678"/></svg>';
-function screen(id){for(const k of['menu','map','cert','adm'])$(k).hidden=k!==id;scrollTo(0,0);trava();guarda()}
+/* o presente e os créditos ficam sempre à vista no celular em pé: nada de contar com o tamanho do aparelho.
+   Mede o que sobra ou falta na altura visível e tira só o necessário, nesta ordem: céu, vãos, presente e botões */
+const EMPE=matchMedia('(max-width:559.980px),(max-width:899.980px) and (min-height:540.020px)');
+function cabe(){if($('menu').hidden)return;const m=$('menu'),q=(s,p)=>[...m.querySelectorAll(s)].map(e=>[e,p]),
+   ET=[[q('#plots','paddingTop'),44,1],[q('#games','paddingBottom'),4,1],[q('.head','paddingTop'),11,1],[q('.head','paddingBottom'),4,1],[q('#pres','height'),58,1],[q('.game','minHeight'),56,2],[q('#plots','paddingTop'),26,1],[q('.game','minHeight'),46,2],[q('#pe','paddingBottom'),2,1]];
+  for(const [L] of ET)for(const [e,p] of L){e.style[p]='';if(p==='minHeight')e.firstElementChild.style[p]='';if(e.id==='pres')e.style.width=''}$('pe').style.marginTop='';m.style.zoom='';
+  if(!EMPE.matches)return;
+  const t=document.createElement('i');t.style.cssText='position:absolute;visibility:hidden;height:calc(100*var(--h))';document.body.append(t);const H=Math.min(t.offsetHeight,innerHeight);t.remove();
+  const falta=()=>$('pe').getBoundingClientRect().bottom+scrollY-H;let f=falta();
+  if(f<0)$('pe').style.marginTop=Math.min(-f,14)+'px';
+  for(const [L,min,n] of ET){if(f<=.5)break;for(const [e,p] of L){const b=parseFloat(getComputedStyle(e)[p]),v=Math.min(b,Math.max(min,b-f/n-.2));e.style[p]=v+'px';if(p==='minHeight')e.firstElementChild.style[p]=v+'px';if(e.id==='pres')e.style.width=v*.95+'px'}f=falta()}
+  /* tela minúscula ou letra do aparelho muito grande: o jardim inteiro encolhe um pouco */
+  for(let z=1,i=0;f>.5&&i<5;i++){z*=H/(H+f+1);m.style.zoom=z.toFixed(3);f=falta()}}
+for(const [o,e] of[[window,'resize'],[window,'orientationchange'],[window,'pageshow'],[window.visualViewport,'resize'],[EMPE,'change']])o?.addEventListener(e,()=>{cabe();trava()});document.fonts?.ready.then(()=>{cabe();trava()});
+function screen(id){for(const k of['menu','map','cert','adm'])$(k).hidden=k!==id;scrollTo(0,0);if(id==='menu')cabe();trava();guarda()}
 /* trava a rolagem no iPhone se a tela inteira couber. O Safari pinta a área atrás da barra de baixo com o fundo da página:
    por isso o fundo é a cor do chão, e um fio fixo no alto (#ceu0) devolve o azul ao topo */
 const IOS=CSS.supports('-webkit-touch-callout','none')||/[?&]ios/.test(location.search),FIM={home:'hv',menu:'ape',map:'mapF',cert:'cM'},
