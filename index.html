@@ -453,6 +453,7 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:128px;padding:4px 22p
 /* página inicial em pé: um botão embaixo do outro, perto do nome do jogo */
 @media(orientation:portrait),(min-width:900px) and (min-height:540.020px){#hv>.par{flex-direction:column;align-items:center;gap:12px;margin:0}#hv .par:not(#z#y)>:is(.go,.soft):not(#z){flex:none;width:176px;max-width:none}}
 .lks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px}
+.sent.exm{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;font-weight:500}.sent.exm b{font-weight:inherit}.sent.exm span{grid-column:1/-1;font-size:.8em;line-height:1.25;color:var(--mut)}#q.fim #tiles,#q.fim .gl,#q.fim .opt:not(.good):not(.bad):not(.tag){display:none}#q.fim:has(.liga) h2{display:none}#q.ap .tag{min-height:38px!important;padding-block:2px}#q.fim.ap .tag{min-height:32px!important;padding-block:0}#q.ap .liga>div{gap:6px}#art[style*=height]{min-height:0!important}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -1217,7 +1218,12 @@ const aberto=()=>$('dlg').open||$('home').hidden&&(!$('lesson').hidden||atual()!
  guarda=()=>{if(aberto()&&!history.state?.g)history.pushState({...history.state,g:1},'')},
  voltar=()=>{if($('dlg').open)$('dlg').close();else if(!$('lesson').hidden)$('quit').click();else if(atual()==='cert')openMap();else menu();setTimeout(guarda,60)};
 const FX='<button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
-function box(h){$('dlgB').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();guarda();$('dlg').focus();$('dlg').scrollTop=0;frases($('dlgB'))}
+/* caixas e formulário de entrada também encolhem até caber; na área do admin, as listas rolam */
+function cabeCaixa(){const d=$('dlg'),b=$('dlgB');b.style.zoom='';if(!d.open||!$('adm').hidden||digitando())return;for(let z=.97;z>=.68&&d.scrollHeight>d.clientHeight+1;z-=.03)b.style.zoom=z.toFixed(2)}
+function cabeForm(){const e=document.querySelector('.hero');if(digitando())return;e.style.zoom='';if($('home').hidden||!view)return;for(let z=.97;z>=.68&&document.documentElement.scrollHeight>innerHeight+1;z-=.03)e.style.zoom=z.toFixed(2)}
+for(const [o,e] of[[window,'resize'],[window,'orientationchange'],[window.visualViewport,'resize']])o?.addEventListener(e,()=>{cabeCaixa();cabeForm()});document.fonts?.ready.then(()=>{cabeCaixa();cabeForm()});
+new MutationObserver(cabeCaixa).observe($('dlgB'),{childList:true,subtree:true});
+function box(h){$('dlgB').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();cabeCaixa();guarda();$('dlg').focus();$('dlg').scrollTop=0;frases($('dlgB'))}
 /* só fecha pelo lado de fora se o toque também começou lá: selecionar um texto e soltar o mouse fora não apaga o que foi escrito */
 let FORA=true;$('dlg').addEventListener('pointerdown',e=>{FORA=e.target===$('dlg')});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg')?FORA:e.target.closest('[data-x]'))$('dlg').close()});
@@ -1546,8 +1552,15 @@ const seen=(x,n)=>{S.v=S.v||{};S.v[x]=Math.max(-2,(S.v[x]||0)+n);save()};
 function choice(list,n,key=x=>x){
   const last=focus(),of=x=>x.r||(R[x]?x:root(x)),rank=a=>mix(a).map(x=>[(S.v?.[key(x)]||0)+Math.random()*1.5+(typeof x==='string'&&!X[x]&&!S.w[x]?.6:0),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   const a=rank(list.filter(x=>last.includes(of(x)))).slice(0,Math.ceil(n/2)),b=rank(list.filter(x=>!a.includes(x))).slice(0,n-a.length);return mix([...a,...b])}
-/* põe a explicação de cada peça nova logo antes da palavra que a usa */
-const comPecas=(L,v)=>L.flatMap(x=>{const n=novas(x.w,v);n.forEach(p=>v.add(p));return [...n.map(p=>({k:'afx',p,w:x.w})),x]});
+/* exemplo da peça nova: de preferência, uma palavra que não é a que vem na pergunta seguinte */
+const exemplo=(p,w,v)=>{const r=root(w),L=IDS.filter(x=>x===r||S.w[W(x)[0]]).flatMap(W).filter(y=>y!==w&&y!==W(root(y))[0]&&y.split('-').includes(p)&&!novas(y,v).some(z=>z!==p));return mix(L)[0]||w};
+/* põe a explicação de cada peça nova logo antes da palavra que a usa. Nunca duas explicações seguidas:
+   se a palavra traz duas peças novas, ou se o exemplo já é a própria palavra, entra uma pergunta sobre a peça */
+const comPecas=(L,v)=>L.flatMap(x=>{const n=novas(x.w,v),o=[];n.forEach((p,i)=>{const w=exemplo(p,x.w,v);v.add(p);o.push({k:'afx',p,w});if(i<n.length-1||w===x.w)o.push({k:'afq',p,w})});return [...o,x]});
+/* cada palavra é perguntada uma vez só por lição, e a forma da pergunta varia */
+const FORMAS=['mean','build','rev'],pergunta=(w,i)=>({k:FORMAS[i%3]==='build'&&!easy(w)?'rev':FORMAS[i%3],w});let PAL=new Set;
+/* outra palavra já conhecida, que ainda não apareceu nesta lição */
+const outraP=k=>{const w=choice((game==='cult'?known():pool()).filter(w=>!PAL.has(w)&&(k!=='build'||easy(w))),1)[0];if(!w)return;PAL.add(w);busca(w);return k==='build'?{k,w}:pergunta(w,rnd(3))};
 function play(g,r){
   game=g;gr=r;miss=0;
   if(g==='cult'){
@@ -1555,10 +1568,10 @@ function play(g,r){
     const [a,...o]=W(r),v=pecas(),n=[];a.split('-').forEach(p=>v.add(p));const v0=new Set(v);let nv=0;
     for(const w of o.filter(w=>!S.w[w])){const x=novas(w,v);if(n.length<4&&nv+x.length<=2){n.push(w);nv+=x.length;x.forEach(p=>v.add(p))}}
     n.push(...mix(o.filter(w=>S.w[w])).slice(0,4-n.length));
-    const one=n.map((w,i)=>({k:i%2&&easy(w)?'build':'mean',w})),two=mix(n.map((w,i)=>({k:one[i].k==='mean'&&easy(w)?'build':'rev',w}))).slice(0,3),
-     ap=comPecas(one,v0),m=ap.findIndex((x,i)=>x.k!=='afx'&&ap.slice(0,i+1).filter(y=>y.k!=='afx').length===Math.min(2,n.length))+1,par=[a,...n].slice(0,4);
-    par.push(...choice(known().filter(w=>!par.includes(w)),4-par.length));
-    Q=[...(isDone(r)?[]:[{k:'meet',w:a}]),{k:'rev',w:a},...ap.slice(0,m),...(!isDone(r)&&BEDS.some(b=>b[0]===r)?[{k:'reg',r}]:[]),phrase('phr',r,0),...ap.slice(m),...two,phrase('fill',r,1),{k:'pair',ws:par},phrase('mon',r,2)]}
+    /* entram também palavras de outras plantas, para revisar; as do cipó são outras ainda */
+    const de=choice(known().filter(w=>!W(r).includes(w)),6),par=de.length>3?de.slice(0,4):[],rv=de.length>3?de.slice(4):de.slice(0,2),
+     fila=n.flatMap((w,i)=>rv[i]?[w,rv[i]]:[w]).map(pergunta),ap=comPecas(fila,v0),m=ap.findIndex((x,i)=>!/^af/.test(x.k)&&ap.slice(0,i+1).filter(y=>!/^af/.test(y.k)).length===Math.min(2,fila.length))+1;
+    Q=[...(isDone(r)?[]:[{k:'meet',w:a}]),{k:'rev',w:a},...ap.slice(0,m),...(!isDone(r)&&BEDS.some(b=>b[0]===r)?[{k:'reg',r}]:[]),phrase('phr',r,0),...ap.slice(m),phrase('fill',r,1),...(par.length?[{k:'pair',ws:par}]:[]),phrase('mon',r,2)]}
   else if(g==='mem')Q=[{k:'mem',ws:deck(done().length>11?10:done().length>3?8:6)}];/* uma partida só */
   else if(g==='pair'){const v=fresca(1);Q=[{k:'pair',ws:mix([...v,...choice(pool().filter(w=>!v.includes(w)),5-v.length)])}]}/* um ciclo só */
   else if(g==='build'){const c=done().length>11?8:done().length>3?6:4,L=choice(pool().filter(w=>w.split('-').length>2),c);
@@ -1566,14 +1579,14 @@ function play(g,r){
     if(L.length<4)for(const w of roots().map(r=>W(r).find(w=>easy(w)&&!L.includes(w))))if(w&&L.length<4)L.push(w);
     Q=comPecas(L.map(w=>({k:'build',w})),new Set([...pecas(),'o','i']))}
   else Q=choice(roots().flatMap(r=>[0,1,2].map(i=>phrase(['phr','fill','mon'][(i+rnd(3))%3],r,i))),done().length>11?8:5,idF);
-  USA=new Set(Q.filter(ehF).map(idF));
+  USA=new Set(Q.filter(ehF).map(idF));PAL=new Set(Q.flatMap(x=>x.ws||(x.w&&x.k!=='afq'?[x.w]:[])));
   total=Q.length;for(const x of Q)for(const w of x.ws||[x.w||(ehF(x)?idF(x):x.k==='reg'?idR(x):'')])busca(w);$('lesson').hidden=false;document.documentElement.style.overflow='hidden';guarda();step()}
 function stop(){cala();$('q').replaceChildren();/* o que ainda ia aparecer (pares, cartas) não acontece mais */$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'?home():menu()}
 $('quit').onclick=()=>{if(Q.length===total&&!ans)return stop();
   box('<h2>Sair agora?</h2><p>O que você fez nesta partida não será salvo.</p><div class="par"><button class="go" data-x>Continuar jogando</button><button class="soft" id="lv">Sair</button></div>');$('dlgB').style.textAlign='center';$('lv').onclick=()=>{$('dlg').close();stop()}};
 function step(){
   PASSO=performance.now();cur=Q[0];$('pb').style.width=(total-Q.length)/total*100+'%';if(!cur)return finish();
-  st={};ans=0;$('foot').className='';$('fb').innerHTML='';$('foot').hidden=!/meet|afx|reg/.test(cur.k);if(!$('foot').hidden)som('nova');art();K[cur.k]();if(cur.k==='meet')fala(cur.w,.6);else if(cur.k==='mean')fala(cur.w,.3);else if(cur.k==='phr')fala(idF(cur),.35);else if(cur.k==='afx')fala(cur.w,.6);else if(cur.k==='reg')fala(idR(cur),.6);else cala();frases($('q'));$('lesson').scrollTop=0}
+  st={};ans=0;$('foot').className='';$('fb').innerHTML='';$('foot').hidden=!/meet|afx|reg/.test(cur.k);if(!$('foot').hidden)som('nova');art();K[cur.k]();if(cur.k==='meet')fala(cur.w,.6);else if(cur.k==='mean')fala(cur.w,.3);else if(cur.k==='phr')fala(idF(cur),.35);else if(cur.k==='afx')fala(cur.w,.6);else if(cur.k==='reg')fala(idR(cur),.6);else cala();frases($('q'));encaixa();$('lesson').scrollTop=0}
 /* texto centralizado e curto: uma frase por linha, se todas couberem (a letra encolhe um pouco quando falta pouco).
    Se alguma não couber, ou se o texto for alinhado à esquerda, ele corre até o fim da linha, sem vazio à direita */
 const ajusta=p=>{p.classList.remove('flui','jus');p.style.letterSpacing='';p.style.fontSize='';p.style.width='100%';const f=[...p.querySelectorAll('.frz')],W=p.clientWidth-parseFloat(getComputedStyle(p).paddingLeft)*2;p.style.width='';if(W<=0)return;let k=1,g=getComputedStyle(p).textAlign!=='center';
@@ -1584,13 +1597,23 @@ function frases(e){for(const p of e.matches('p')?[e]:e.querySelectorAll('p:not(.
 addEventListener('resize',()=>document.querySelectorAll('p:has(>.frz)').forEach(ajusta));
 /* avisos dos formulários seguem a mesma regra: uma frase por linha, no centro, ocupando a largura */
 new MutationObserver(L=>{for(const p of new Set(L.map(m=>m.target)))if(p.matches?.('p[role=alert],#cM')&&p.textContent.trim()&&!p.querySelector('.frz'))frases(p)}).observe(document.body,{childList:true,subtree:true});
+/* a partida inteira cabe na tela, sem rolar, em qualquer celular: mede o que falta e tira primeiro do desenho,
+   depois da letra. Vale para a pergunta, para as peças que se montam e para a resposta */
+function encaixa(){const L=$('lesson'),q=$('q'),A=$('art'),F=$('foot');if(L.hidden)return;
+  A.style.removeProperty('height');q.style.zoom=F.style.zoom='';q.classList.remove('ap','fim');
+  const falta=()=>L.scrollHeight-L.clientHeight,liga=q.querySelector('.liga'),
+   desenho=m=>{const f=falta(),h=A.offsetHeight;if(f>0&&h>m&&!WIDE.matches)A.style.setProperty('height',Math.max(m,h-f-1)+'px','important')},
+   letra=(e,m)=>{for(let z=(+e.style.zoom||1)-.03;z>=m&&falta()>0;z-=.03)e.style.zoom=z.toFixed(2)};
+  if(falta()>0){desenho(120);/* já respondeu: o que sobrou sem uso sai de cena para dar lugar à explicação */if(ans&&falta()>0)q.classList.add('fim');if(liga&&falta()>0)q.classList.add('ap');if(!liga)letra(q,.88);desenho(70);letra(F,.9);if(!liga)letra(q,.8);desenho(0);if(!liga)letra(q,.62);letra(F,.72)}
+  if(liga)st.red?.()}
+for(const [o,e] of[[window,'resize'],[window,'orientationchange'],[window.visualViewport,'resize']])o?.addEventListener(e,()=>encaixa());document.fonts?.ready.then(()=>encaixa());
 function result(ok,t,right=''){som(!ok?'errado':/pair|mem/.test(cur.k)?'fim':'certo');
   ans=ok?1:-1;$('foot').hidden=false;$('foot').className=ok?'fd':'fd bad';
   const vz=/rev|build/.test(cur.k)?cur.w:/fill|mon/.test(cur.k)?idF(cur):'';if(vz)fala(vz,ok?.75:.9);$('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}${vz?alto(vz):''}</h3>${!ok&&/build|mon/.test(cur.k)?`<p>A resposta é ${cur.k==='mon'?`<b class="rsp" lang="eo">${right}</b>`:`<b>${right}</b>.`}</p>`:''}<p>${t}</p>${ehF(cur)?pron(frase(cur.r,cur.i).eo):/pair|mem/.test(cur.k)?pron(t):game!=='cult'?pron(cur.w):''}`;frases($('fb'));
-  if(ok&&/mean|rev/.test(cur.k))art();if(ok&&cur.w&&game==='cult')learn(cur.w);if(!ok)miss++;
-  if(game!=='cult')for(const x of cur.ws||[cur.w||idF(cur)])seen(x,ok?1:-2);$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:calm()?'auto':'smooth'})}
+  if(ok&&/mean|rev/.test(cur.k))art();if(ok&&cur.w&&game==='cult'&&cur.k!=='afq')learn(cur.w);if(!ok)miss++;
+  if(game!=='cult'&&cur.k!=='afq')for(const x of cur.ws||[cur.w||idF(cur)])seen(x,ok?1:-2);encaixa();$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:calm()?'auto':'smooth'})}
 /* toque duplo ou Enter segurado não pula a explicação seguinte */
-let PASSO=0;$('next').onclick=e=>{if(e?.isTrusted&&performance.now()-PASSO<300)return;if(cur.k==='meet')learn(cur.w);const q=Q.shift();if(ans<0){const n=ehF(q)?outra(q):q;if(ehF(n)){USA.add(idF(n));busca(idF(n))}Q.push(n)}step()};
+let PASSO=0;$('next').onclick=e=>{if(e?.isTrusted&&performance.now()-PASSO<300)return;if(cur.k==='meet')learn(cur.w);const q=Q.shift();if(ans<0){const n=ehF(q)?outra(q):q;if(ehF(n)){USA.add(idF(n));busca(idF(n))}/* a palavra errada volta mais adiante, nunca logo em seguida */if(!ehF(q))while(Q.length<2){const f=outraP(game==='build'?'build':'');if(!f)break;Q.push(f);total++}Q.push(n)}step()};
 function choose(o,right,t,eo){
   o=mix(o);$('q').insertAdjacentHTML('beforeend',`<div class="opts" ${eo?'lang="eo"':''}>${o.map(x=>`<button class="opt">${x}</button>`).join('')}</div>`);
   const B=[...$('q').querySelectorAll('.opt')];B.forEach((b,i)=>b.onclick=()=>{if(ans)return;B[o.indexOf(right)].classList.add('good');if(o[i]!==right)b.classList.add('bad');result(o[i]===right,t,right)})}
@@ -1602,9 +1625,20 @@ const LAC='<span class="lac" role="img" aria-label="lacuna"></span>';
 /* colunas da mesa da memória; ao virar o celular, as cartas se rearrumam sem recomeçar a partida */
 const colunas=n=>DEIT.matches?(n>8?innerWidth<780?7:10:n):WIDE.matches?(n>9?7:6):4,
  mesa=()=>{const M=$('q').querySelector('.memo');if(!M)return;const n=M.children.length/2,k=colunas(n);M.style.setProperty('--k',k);M.style.setProperty('--r',Math.ceil(2*n/k))};
+/* peças de outras frases, já vistas ou do mesmo canteiro, que não repetem nem imitam nenhuma palavra da resposta */
+const miolo=w=>w.toLowerCase().replace(/[.,?]/g,'').replace(/(as|is|os|[oaei]?j?n?)$/,''),
+ intrusas=(P,r)=>{const tem=new Set(P.flatMap(x=>x.split(' ')).map(miolo)),sen=new Set(P.map(x=>sentido(x.split(' ').at(-1)))),b=Math.floor(IDS.indexOf(r)/4),vis=new Set,ord=x=>/(as|is|os)$/.test(x)?'v':/oj?n?$/.test(x)?'s':'a';
+  const L=mix([...new Set([...BEDS[b],...done()])]).flatMap(x=>[0,1,2].flatMap(i=>{const f=frase(x,i);return f.s.replace('?','').split(/ [/+] /).flatMap(o=>o.split('|').flatMap(junto)).map(p=>[p,f])}))
+   .filter(([p])=>{const w=p.split(' ').at(-1),k=miolo(w);if(!/^(la )?[^ ]+(as|is|os|[oa]j?n?)$/i.test(p)||/^(la|li|ŝi|ĝi|mi|vi|ni|ili|si|mia|via|lia|ŝia|ĝia|nia|ilia|sia|estas|estis|estos|tra|da|ha)(j?n?)$/i.test(w)||w==='Esperanton'||!sentido(w)||tem.has(k)||sen.has(sentido(w))||vis.has(k))return false;vis.add(k);return true});
+  /* um verbo, um nome e uma qualidade, para não sobrar tudo do mesmo tipo */
+  const g=k=>mix(L.filter(x=>ord(x[0])===k));const [V,N,A]=['s','v','a'].map(g),o=[];for(let i=0;i<3;i++)for(const x of[V,N,A])if(x[i])o.push(x[i]);return o};
 const K={
 meet(){$('q').innerHTML=`<p class="mut nova">Palavra nova</p><div class="w nova" lang="eo">${flat(cur.w)}${alto(cur.w)}</div><p class="tr">${mean(cur.w)}</p>${novas(cur.w,pecas()).map(p=>`<p class="exp">${AF[p][1]}.</p>`).join('')}${pron(cur.w)}`},
-afx(){const p=cur.p,P=cur.w.split('-');$('q').innerHTML=`<p class="mut nova">${END.includes(p)?'Final novo':PRE.includes(p)?'Prefixo novo':'Sufixo novo'}</p><div class="w nova" lang="eo">${nomeP(p)}</div><p class="exp">${AF[p][2]}</p>${pron(p)}<div class="tiles pecas" lang="eo">${P.map(x=>`<span class="tile ${x===p?'nv':''}">${x}<small lang="pt-BR">${R[x]?R[x][0]:AF[x][0]}</small></span>`).join('')}</div><p class="sent" lang="eo">${flat(cur.w)}${alto(cur.w)}</p>`},
+afx(){const p=cur.p,P=cur.w.split('-');$('q').innerHTML=`<p class="mut nova">${END.includes(p)?'Final novo':PRE.includes(p)?'Prefixo novo':'Sufixo novo'}</p><div class="w nova" lang="eo">${nomeP(p)}</div><p class="exp">${AF[p][2]}</p>${pron(p)}<div class="tiles pecas" lang="eo">${P.map(x=>`<span class="tile ${x===p?'nv':''}">${x}<small lang="pt-BR">${R[x]?R[x][0]:AF[x][0]}</small></span>`).join('')}</div><p class="sent exm"><b lang="eo">${flat(cur.w)}</b>${alto(cur.w)}<span>${mean(cur.w)}</span></p>`},
+/* pergunta sobre a peça que acabou de ser explicada */
+afq(){const p=cur.p,F=END.includes(p),L=[...new Set(Object.keys(AF).filter(x=>END.includes(x)===F&&AF[x][0]!==AF[p][0]).map(x=>AF[x][0]))],m=mix(L.filter(x=>!(/^tornar/.test(x)&&/^tornar/.test(AF[p][0])))).slice(0,2);
+  $('q').innerHTML=`<h2>O que ${F?'este final':PRE.includes(p)?'este prefixo':'este sufixo'} indica?</h2><div class="w" lang="eo">${nomeP(p)}</div>`;
+  choose([AF[p][0],...m].map(cap),cap(AF[p][0]),`${AF[p][1]}.`)},
 mean(){const w=cur.w,r=root(w),m=mean(w);
   $('q').innerHTML=`<h2>O que significa?</h2><div class="w" lang="eo">${flat(w)}${alto(w)}</div>`;
   const b=W(r)[0],near=w!==b?[mean(b)]:[];
@@ -1615,7 +1649,7 @@ rev(){const w=cur.w,r=root(w),b=W(r)[0],near=w!==b?[b]:[];
 build(){const P=cur.w.split('-'),v=pecas(),ot=['ul','ej','et','ist','ar','mal','eg','in'].filter(p=>!P.includes(p)),ex=mix(ot.some(p=>v.has(p))?ot.filter(p=>v.has(p)):ot)[0],N=mix([...P,ex]),D=[];
   $('q').innerHTML=`<h2>Monte “${mean(cur.w)}”</h2><div class="slot" id="slot" lang="eo"></div><div class="tiles" id="tiles" lang="eo"></div>`;
   const tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}<small lang="pt-BR">${R[N[i]]?R[N[i]][0]:AF[N[i]][0]}</small></button>`;
-  const draw=()=>{$('slot').innerHTML=D.map(i=>tl(i)).join('');$('tiles').innerHTML=N.map((_,i)=>tl(i,D.includes(i))).join('');
+  const draw=()=>{$('slot').innerHTML=D.map(i=>tl(i)).join('');$('tiles').innerHTML=N.map((_,i)=>tl(i,D.includes(i))).join('');if($('lesson').scrollHeight>$('lesson').clientHeight)encaixa();
     if(D.length===P.length)result(D.map(i=>N[i]).join('-')===cur.w,why(cur.w),flat(cur.w))};
   $('slot').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.splice(D.indexOf(+b.dataset.i),1);som('tira');draw()}};
   $('tiles').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.push(+b.dataset.i);som('peca',D.length);draw()}};draw()},
@@ -1626,12 +1660,13 @@ phr(){const f=frase(cur.r,cur.i),v=[...new Set(f.eo.split(' ').filter(w=>!/^la$/
 fill(){const f=frase(cur.r,cur.i),[s]=FR[cur.r][cur.i];
   $('q').innerHTML=`<h2>Complete a frase</h2><p class="tr">${f.pt}</p><p class="sent" lang="eo">${texto(s.replace(/\{[^}]*\}/,LAC.replace(/ /g,'\u0002'))).replace(/\u0002/g,' ')}</p>`;
   choose(f.op,f.op[0],porque(f),1)},
-/* montar a frase inteira: aceita qualquer ordem correta; uma peça sobra a partir do segundo canteiro */
+/* montar a frase inteira: aceita qualquer ordem correta. Sempre sobram peças: palavras de outras frases, com outro sentido, e,
+   a partir do segundo canteiro, também a palavra certa no final errado */
 mon(){const f=frase(cur.r,cur.i),P=f.s.replace('?','').split(/ [/+] /).flatMap(o=>o.split('|').flatMap(junto)),b=IDS.indexOf(cur.r),ex=junto(f.op[1])[0],
-  alvo=P.find(x=>x.split(' ').at(-1)===f.op[0]),sobra=b>3&&alvo?[alvo.includes(' ')?alvo.replace(f.op[0],ex):ex]:[],N=mix([...P,...sobra].map(x=>x==='Esperanton'?x:x.toLowerCase())),D=[],OK=ordens(f.s);
+  alvo=P.find(x=>x.split(' ').at(-1)===f.op[0]),sobra=[...(b>3&&alvo?[alvo.includes(' ')?alvo.replace(f.op[0],ex):ex]:[])],DE={},N0=intrusas(P,cur.r).slice(0,(P.length>4?2:3)-(b>3&&alvo?1:0)).map(([x,g])=>(DE[x.toLowerCase()]=g,x));sobra.push(...N0);const N=mix([...P,...sobra].map(x=>x==='Esperanton'?x:x.toLowerCase())),D=[],OK=ordens(f.s);
   $('q').innerHTML=`<h2>Monte a frase</h2><p class="tr">${f.pt}</p><div class="slot mfr" id="slot" lang="eo"></div><div class="tiles mfr" id="tiles" lang="eo"></div>`;
-  const sm=x=>{const w=x.split(' ').at(-1);return sabe(w,cur.r)?'':`<small lang="pt-BR">${/^la /i.test(x)?comArtigo(w,f):sentido(w)}</small>`},tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}${sm(N[i])}</button>`;
-  const draw=()=>{$('slot').innerHTML=D.map(i=>tl(i)).join('');$('tiles').innerHTML=N.map((_,i)=>tl(i,D.includes(i))).join('');
+  const sm=x=>{const w=x.split(' ').at(-1);return sabe(w,cur.r)?'':`<small lang="pt-BR">${/^la /i.test(x)?comArtigo(w,DE[x]||f):sentido(w)}</small>`},tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}${sm(N[i])}</button>`;
+  const draw=()=>{$('slot').innerHTML=D.map(i=>tl(i)).join('');$('tiles').innerHTML=N.map((_,i)=>tl(i,D.includes(i))).join('');if($('lesson').scrollHeight>$('lesson').clientHeight)encaixa();
     if(D.length===P.length)result(OK.has(D.map(i=>N[i]).join(' ').toLowerCase()),porque(f),f.eo)};
   $('slot').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.splice(D.indexOf(+b.dataset.i),1);som('tira');draw()}};
   $('tiles').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.push(+b.dataset.i);som('peca',D.length);draw()}};draw()},
@@ -1645,7 +1680,7 @@ pair(){const P=cur.ws,L=mix(P),M=mix(P),COR=['#ff5c8d','#ffb020','#7b5be0','#2d8
   const vine=(a,b,c,grow)=>{const g=el('g',{class:'ok'}),p=el('path',{d:curve(pt(a),pt(b))},g),T=p.getTotalLength();if(grow){p.style.strokeDasharray=T;p.style.setProperty('--t',T);p.classList.add('cresce')}
     for(const [f,s] of [[.3,1],[.5,-1],[.7,1]]){const q=p.getPointAtLength(T*f);el('path',{class:'fo',d:`M${q.x} ${q.y}q${4*s} ${-13*s} ${15*s} ${-11*s}q${-1*s} ${12*s} ${-15*s} ${11*s}Z`},g)}
     const e=pt(b),h=el('g',{class:'flo',transform:`translate(${e[0]} ${e[1]})`},g);h.innerHTML=`<g>${[0,72,144,216,288].map(k=>`<ellipse cy="-8" rx="5.500" ry="7.500" fill="${c}" transform="rotate(${k})"/>`).join('')}<circle r="4.500" fill="#ffd23f"/></g>`};
-  const redraw=()=>{V.replaceChildren();done.forEach(([a,b,c])=>vine(a,b,c))};
+  const redraw=st.red=()=>{V.replaceChildren();done.forEach(([a,b,c])=>vine(a,b,c))};
   new ResizeObserver(()=>{if(!drag&&done.length&&G.isConnected&&G.dataset.z&&G.dataset.z!==G.clientWidth+'')redraw();G.dataset.z=G.clientWidth}).observe(G);
   const pick=b=>{sel?.classList.remove('sel');sel=b;b?.classList.add('sel')};
   const link=(a,b,drawn)=>{pick(null);if(a.dataset.m)[a,b]=[b,a];
@@ -1700,16 +1735,16 @@ acc:{t:'O final -n',x:'Quem recebe a ação ganha <span class="nb">-n</span> no 
 pair:{t:'Pares',x:'Arraste o dedo de uma palavra em Esperanto até a tradução dela. Se preferir, toque em uma e depois na outra. Se errar, é só tentar de novo.',e:[]},
 mem:{t:'Memória',x:'Vire duas cartas por vez. Cada par tem um desenho e a palavra em Esperanto para ele. As cartas certas saem da mesa.',e:[]}};
 $('ask').onclick=()=>{
-  const k=cur.k,w=cur.w,lt=letras(w||(cur.ws?cur.ws.join(' '):ehF(cur)?frase(cur.r,cur.i).eo:'')),rs=RULE[k]?[RULE[k]]:k==='afx'?[piece(cur.p,w)]:ehF(cur)||k==='reg'?regra(cur.r):w.split('-').filter(p=>!R[p]).map(p=>piece(p,w));
+  const k=cur.k,w=cur.w,lt=letras(w||(cur.ws?cur.ws.join(' '):ehF(cur)?frase(cur.r,cur.i).eo:'')),rs=RULE[k]?[RULE[k]]:/^af/.test(k)?[piece(cur.p,k==='afx'?w:'')]:ehF(cur)||k==='reg'?regra(cur.r):w.split('-').filter(p=>!R[p]).map(p=>piece(p,w));
   box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b])=>`<li><b lang="eo">${a}</b> = ${b}</li>`).join('')}</ul>`:''}</div>`).join('')}${lt.length?`<div class="rule"><h3>Como se pronuncia</h3><p>${lt.map(somDe).join('.<br>')}.</p></div>`:''}<button class="soft" id="aP">Reportar problema</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
   $('aP').onclick=reportar};
 const regra=r=>{const b=Math.floor(IDS.indexOf(r)/4),f=i=>({t:REG[i][0],x:REG[i][1],e:[[REG[i][2],REG[i][3]]]});return b?[f(b),RULE.acc]:[RULE.acc]};
 /* o relato leva junto a tarefa que estava na tela */
-const TAREFA={meet:'Palavra nova',afx:'Explicação de uma peça',reg:'Explicação para formar frases',mean:'O que significa?',rev:'Como se diz?',build:'Montar a palavra',phr:'O que a frase diz?',fill:'Complete a frase',mon:'Monte a frase',pair:'Puxar o cipó até o par',mem:'Memória'};
+const TAREFA={meet:'Palavra nova',afx:'Explicação de uma peça',afq:'O que a peça indica?',reg:'Explicação para formar frases',mean:'O que significa?',rev:'Como se diz?',build:'Montar a palavra',phr:'O que a frase diz?',fill:'Complete a frase',mon:'Monte a frase',pair:'Puxar o cipó até o par',mem:'Memória'};
 function contexto(){if($('lesson').hidden||!cur)return '';const c=cur,so=x=>{const e=document.createElement('div');e.innerHTML=x;return e.textContent.trim()},ct=r=>`canteiro ${Math.floor(IDS.indexOf(r)/4)+1}, planta ${flat(W(r)[0])}`,q=$('q'),
    f=ehF(c)?frase(c.r,c.i):null,op=[...q.querySelectorAll('.opt:not(.tag)')].map(b=>b.textContent.trim()),pc=[...q.querySelectorAll('#tiles .tile')].map(b=>b.firstChild.textContent),mal=q.querySelector('.opt.bad'),mt=[...q.querySelectorAll('#slot .tile')].map(b=>b.firstChild.textContent);
   return [['Jogo',game==='cult'?`Cultivar, ${ct(gr)}`:({pair:'Pares',mem:'Memória',build:'Montar',phr:'Frases'})[game]],['Tarefa',`${TAREFA[c.k]} (${total-Q.length+1} de ${total})`],
-   ['Conteúdo',f?`${f.eo} = ${f.pt}`:c.ws?c.ws.map(flat).join(', '):c.k==='reg'?so(REG[Math.floor(IDS.indexOf(c.r)/4)][0]):c.k==='afx'?`${nomeP(c.p)} em ${flat(c.w)}`:`${flat(c.w)} = ${so(mean(c.w))}`],
+   ['Conteúdo',f?`${f.eo} = ${f.pt}`:c.ws?c.ws.map(flat).join(', '):c.k==='reg'?so(REG[Math.floor(IDS.indexOf(c.r)/4)][0]):/^af/.test(c.k)?`${nomeP(c.p)} em ${flat(c.w)}`:`${flat(c.w)} = ${so(mean(c.w))}`],
    ['Frase',f?`nº ${IDS.indexOf(c.r)*3+c.i+1} da lista${game==='cult'?'':`, ${ct(c.r)}`}`:''],['Opções',op.length?op.join(' / '):pc.length?pc.join(' / '):''],
    ['Resposta',ans?`${ans>0?'Acertou':'Errou'}${mal?`: ${mal.textContent.trim()}`:ans<0&&mt.length?`: ${mt.join(c.k==='mon'?' ':'')}`:''}`:op.length||pc.length||c.ws?'Ainda não respondeu':'']].filter(x=>x[1]).map(x=>`${x[0]}: ${x[1].replace(/\s+/g,' ')}`).join('\n').slice(0,600)}
 function reportar(){const tela=contexto();
@@ -1917,7 +1952,7 @@ async function gBtn(v){const el=$('gB');if(!el)return;try{await gsi();if($('gB')
 async function gIn(id_token,nonce){if($('er'))$('er').textContent='';try{const t=await api('/auth/v1/token?grant_type=id_token',{b:{provider:'google',id_token,nonce}});if(t.user.user_metadata?.termos)return start(t);ses=t;face('ok')}
   catch(x){if($('er'))$('er').textContent=x.off||fech(x)?WHY(x):'Não foi possível entrar com o Google. Tente de novo.'}}
 /* up: criar conta; in: entrar; re: pedir nova senha; nw: escolher nova senha */
-function face(v,f={}){view=v;setTimeout(trava);$('hB').hidden=!v;const up=v==='up';
+function face(v,f={}){view=v;setTimeout(trava);setTimeout(cabeForm);$('hB').hidden=!v;const up=v==='up';
   $('hv').innerHTML=!v?'<div class="par"><button class="go" data-v="up">Criar conta</button><button class="soft" data-v="in">Entrar</button></div><p class="leg"><button id="nV" type="button">Receber novidades por e-mail</button><span><a href="privacidade.html">Política de Privacidade</a><i aria-hidden="true">•</i><a href="termos.html">Termos de Uso</a></span></p>':`<form id="fm" novalidate aria-label="${LB[v]}">${(up||v==='in')&&API.google?'<div id="gB"></div><p class="or" id="gO">ou</p>':''}${v==='ok'?'<p><b>Falta só isto para criar a sua conta.</b></p>':''}${up?'<label>Nome<input id="fN" autocomplete="given-name" maxlength="40"></label>':''}${v==='nw'||v==='ok'?'':'<label>E-mail<input id="fE" type="email" autocomplete="email" autocapitalize="none"></label>'}${v==='re'||v==='ok'?'':`<label>${v==='nw'?'Nova senha':'Senha'}<span class="pw"><input id="fP" type="password" autocomplete="${v==='in'?'current':'new'}-password">${EYE}</span></label>`}${up||v==='ok'?AGE:''}<p id="er" role="alert"></p><button class="go">${LB[v]}</button></form><div class="lks">${v==='in'&&API.mail?'<button class="lnk" data-v="re">Esqueci a senha</button>':''}<button class="lnk" data-v="${v==='in'?'up':'in'}">${up?'Já tenho conta':v==='in'?'Ainda não tenho conta':'Voltar'}</button></div>`;
   if(!v)return;gBtn(v);if(up)api('/rest/v1/rpc/cadastro_aberto',{b:{}}).then(x=>{if(x===false&&view==='up'&&$('fm')&&!$('fS'))$('fm').insertAdjacentHTML('afterbegin',`<p class="susp" id="fS" role="status">${SUSP}</p>`)},()=>{});if($('fB'))$('fB').oninput=e=>{if(/^delete/.test(e.inputType))return;const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.slice(0,2)+(d.length>1?'/':'')+d.slice(2,4)+(d.length>3?'/':'')+d.slice(4)};if(f.n&&up)$('fN').value=f.n;if(f.e&&$('fE'))$('fE').value=f.e;$('fm').onsubmit=sign;if($('sP'))$('sP').onclick=e=>{e.preventDefault();const f=$('fP'),v=f.type==='password';f.type=v?'text':'password';$('sP').setAttribute('aria-pressed',v)}}
 $('hv').onclick=e=>{if(e.target.closest('#nV'))return assinar();const b=e.target.closest('[data-v]');if(!b)return;if(!view)history.pushState({f:1},'');face(b.dataset.v,{e:$('fE')?.value,n:$('fN')?.value})};
