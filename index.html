@@ -422,7 +422,7 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:128px;padding:4px 22p
 #adm :is(.go,.soft):not(#z){position:relative;min-height:38px;min-width:104px;padding:4px 16px;font-size:15px}#adm :is(.go,.soft):not(#z)::after{content:"";position:absolute;inset:-4px 0}
 #adm .bts2{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}#adm .cadx .bts2{justify-content:start}#adm .rlt .go:not(#z){width:fit-content;justify-self:start}
 @media(max-width:559.980px){#adm .cadx .bts2>*{flex:1 1 0}}
-#adm .bsc{min-height:42px;padding-top:7px;padding-bottom:7px;font-size:15px}
+#adm .bsc{min-height:42px;padding-top:7px;padding-bottom:7px;font-size:16px}
 /* ---------- presente: o livro do curso ---------- */
 #pe{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;width:min(480px,100% - 32px - 2*var(--sx));margin:auto auto 0;padding:0 0 12px}#pe #ape{width:auto;margin:0 0 0 auto;padding:0}
 #pres{position:relative;flex:none;width:82px;height:86px;margin:0 0 -2px 4px;padding:0;display:grid;place-items:center}#pres svg{width:100%;height:100%;overflow:visible;transform-origin:50% 100%;animation:pul 3.200s ease-in-out infinite}
@@ -1155,15 +1155,25 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)AC?.suspend
 /* tela larga (computador): mapa, mesa e lições têm arranjo próprio */
 const WIDE=matchMedia('(min-width:900px),(min-width:560px) and (max-height:540px)'),DEIT=matchMedia('(min-width:560px) and (max-height:540px)');/* DEIT: celular deitado */
 const save=()=>{if(A[U]){if(visto)S.u=Date.now();A[U].S=S;A[U].d=(A[U].d||0)+1;put('semoA',A);clearTimeout(tick);tick=setTimeout(sync,1500)}};
-let SE=get('semoT'),tick,busy=null,ref=null;
+let SE=get('semoT'),VELHO='',tick,busy=null,ref=null;
 const sess=t=>{SE=t&&{at:t.access_token,rt:t.refresh_token,x:Date.now()+t.expires_in*1e3,id:t.user?.id||SE?.id};put('semoT',SE)};
 async function api(path,{m='POST',b,at,h={},keep}={}){
-  let q;try{q=await fetch(API.url+path,{method:m,keepalive:!!keep,headers:{apikey:API.key,...b&&{'Content-Type':'application/json'},...at&&{Authorization:'Bearer '+at},...h},body:b&&JSON.stringify(b)})}catch{throw {off:1}}
-  const x=await q.text();let d=null;try{d=x?JSON.parse(x):null}catch{}
+  /* internet que não responde: desiste no prazo, em vez de deixar a tela esperando para sempre */
+  const T=new AbortController,lim=setTimeout(()=>T.abort(),/functions/.test(path)?12e4:25e3),vai=a=>fetch(API.url+path,{method:m,keepalive:!!keep,signal:T.signal,headers:{apikey:API.key,...b&&{'Content-Type':'application/json'},...a&&{Authorization:'Bearer '+a},...h},body:b&&JSON.stringify(b)});
+  let q,x;try{q=await vai(at);
+    /* o servidor recusou um acesso que aqui parecia válido (relógio errado, por exemplo): renova uma vez e repete */
+    if(q.status===401&&SE&&(at===VELHO||at===SE.at)){if(at===SE.at){VELHO=at;SE.x=0;put('semoT',SE)}q=await vai(await token())}
+    x=await q.text()}catch(e){throw e?.st?e:{off:1}}finally{clearTimeout(lim)}
+  let d=null;try{d=x?JSON.parse(x):null}catch{}
   if(!q.ok)throw {st:q.status,c:d?.error_code||d?.code||'',msg:d?.msg||d?.message||''};return d}
 /* renova o acesso; outra aba pode já ter renovado, por isso relê o que está guardado */
-const token=()=>{SE=get('semoT');if(!SE)return Promise.reject({st:401});if(SE.x-Date.now()>6e4)return Promise.resolve(SE.at);
+const token=()=>{SE=get('semoT');if(!SE)return Promise.reject({st:401});if(outraConta()){recomeca();return new Promise(()=>{})}
+  if(SE.x-Date.now()>6e4)return Promise.resolve(SE.at);
   return ref||=api('/auth/v1/token?grant_type=refresh_token',{b:{refresh_token:SE.rt}}).then(t=>{sess(t);return SE.at},e=>{const n=get('semoT');if(n&&n.rt!==SE?.rt&&n.x>Date.now()){SE=n;return n.at}throw e}).finally(()=>ref=null)};
+/* duas abas com contas diferentes: a que ficou para trás recomeça na conta atual, para um progresso nunca cair na conta de outra pessoa */
+const outraConta=()=>!!(U&&A[U]?.id&&SE?.id&&A[U].id!==SE.id),
+ recomeca=()=>{if(A[U]?.d){const g=get('semoA')||{};g[U]=A[U];put('semoA',g)}location.reload()};
+addEventListener('storage',e=>{if(e.key!=='semoU')return;const n=get('semoU')||'';if(n!==U&&(U||n&&!view))recomeca()});
 /* junta dois progressos sem perder nada; r marca quando a pessoa apagou tudo */
 /* a: este aparelho; b: servidor. O certificado emitido é um só: vale o que o servidor já guardou */
 const join=(a,b)=>{const o={...junta(a,b)},ce=b?.ce||a?.ce;if(ce)o.ce=ce;return o};
@@ -1180,14 +1190,17 @@ const UMDIA=864e5,seca=(r,x=S)=>(x.m?.[r]||0)>(x.g?.[r]||0),secas=()=>IDS.filter
 function murchar(x){const t=Date.now();let n=0;if(x.u&&t-x.u>UMDIA)for(const b of BEDS){const c=b.filter(r=>x.p[r]?.l);if(c.length&&!c.some(r=>seca(r,x))){(x.m??={})[mix(c)[0]]=t;n++}}
   x.u=t;visto=1;return n}
 /* baixa, junta e envia. Sem internet, fica guardado aqui e segue na próxima vez */
+const igual=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v);
 function sync(){if(busy)return busy;const u=U;if(!A[u])return Promise.resolve(false);clearTimeout(tick);
   return busy=(async()=>{const at=await token(),id=SE.id,[row]=await api('/rest/v1/progresso?select=estado&user_id=eq.'+id,{m:'GET',at});
-    if(U!==u||!A[u])return false;const m=join(S,row?.estado),n=A[u].d||0,own=JSON.stringify(S)!==JSON.stringify(m),sede=visto?0:murchar(m);
+    if(U!==u||!A[u])return false;const m=join(S,row?.estado),n=A[u].d||0,own=igual(S)!==igual(m),sede=visto?0:murchar(m);
     if(own||m.u!==S.u){for(const k in S)delete S[k];Object.assign(S,m);A[u].S=S;put('semoA',A)}
     await api('/rest/v1/progresso?on_conflict=user_id',{b:{user_id:id,estado:S},at,h:{Prefer:'resolution=merge-duplicates,return=minimal'}});
     if(A[u]&&(A[u].d||0)===n){A[u].d=0;put('semoA',A)}else if(A[u])tick=setTimeout(sync,1500);
-    if(own&&S.ce&&U===u&&!$('cert').hidden)telaCert();if((own||sede)&&U===u&&!$('menu').hidden&&!$('dlg').open)menu();if(sede&&U===u)avisar();return true})().catch(e=>{
-      if(U===u&&/^(400|401|403)$/.test(e.st)&&e.c!=='42501'){put('semoT',SE=null);out('in',{e:u},'Entre de novo para continuar guardando seu progresso.')}return false}).finally(()=>busy=null)}
+    if(own&&S.ce&&U===u&&!$('cert').hidden)telaCert();if((own||sede)&&U===u&&!$('menu').hidden&&!$('dlg').open){bed=Math.min(bed,curBed());home()}if(sede&&U===u)avisar();return true})().catch(e=>{
+      if(U===u&&/^(400|401|403)$/.test(e.st)&&e.c!=='42501'){put('semoT',SE=null);out('in',{e:u},'Entre de novo para continuar guardando seu progresso.')}
+      /* o servidor falhou ou demorou: tenta de novo daqui a pouco, sem depender de outra jogada */
+      else if(U===u&&A[u]?.d&&navigator.onLine!==false){clearTimeout(tick);tick=setTimeout(sync,3e4)}return false}).finally(()=>busy=null)}
 addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)visto=0;if(A[U]&&(!document.hidden||A[U].d))sync()});
 
 
@@ -1199,7 +1212,9 @@ const aberto=()=>$('dlg').open||$('home').hidden&&(!$('lesson').hidden||atual()!
  voltar=()=>{if($('dlg').open)$('dlg').close();else if(!$('lesson').hidden)$('quit').click();else if(atual()==='cert')openMap();else menu();setTimeout(guarda,60)};
 const FX='<button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
 function box(h){$('dlgB').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();guarda();$('dlg').focus();$('dlg').scrollTop=0;frases($('dlgB'))}
-$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('[data-x]'))$('dlg').close()});
+/* só fecha pelo lado de fora se o toque também começou lá: selecionar um texto e soltar o mouse fora não apaga o que foi escrito */
+let FORA=true;$('dlg').addEventListener('pointerdown',e=>{FORA=e.target===$('dlg')});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')?FORA:e.target.closest('[data-x]'))$('dlg').close()});
 $('dlg').addEventListener('close',()=>{$('dlg').classList.remove('pap','bil','festa');$('dlgB').style.textAlign='';const f=after;after=null;f?.();if(MUD)setTimeout(mudou,250);if(PER)setTimeout(convite,250)});
 
 /* ---------- jardim: tela principal ---------- */
@@ -1535,11 +1550,11 @@ function play(g,r){
   else Q=choice(roots().flatMap(r=>[0,1,2].map(i=>phrase(['phr','fill','mon'][(i+rnd(3))%3],r,i))),done().length>11?8:5,idF);
   USA=new Set(Q.filter(ehF).map(idF));
   total=Q.length;for(const x of Q)for(const w of x.ws||[x.w||(ehF(x)?idF(x):x.k==='reg'?idR(x):'')])busca(w);$('lesson').hidden=false;document.documentElement.style.overflow='hidden';guarda();step()}
-function stop(){cala();$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'?home():menu()}
+function stop(){cala();$('q').replaceChildren();/* o que ainda ia aparecer (pares, cartas) não acontece mais */$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'?home():menu()}
 $('quit').onclick=()=>{if(Q.length===total&&!ans)return stop();
   box('<h2>Sair agora?</h2><p>O que você fez nesta partida não será salvo.</p><div class="par"><button class="go" data-x>Continuar jogando</button><button class="soft" id="lv">Sair</button></div>');$('dlgB').style.textAlign='center';$('lv').onclick=()=>{$('dlg').close();stop()}};
 function step(){
-  cur=Q[0];$('pb').style.width=(total-Q.length)/total*100+'%';if(!cur)return finish();
+  PASSO=performance.now();cur=Q[0];$('pb').style.width=(total-Q.length)/total*100+'%';if(!cur)return finish();
   st={};ans=0;$('foot').className='';$('fb').innerHTML='';$('foot').hidden=!/meet|afx|reg/.test(cur.k);if(!$('foot').hidden)som('nova');art();K[cur.k]();if(cur.k==='meet')fala(cur.w,.6);else if(cur.k==='mean')fala(cur.w,.3);else if(cur.k==='phr')fala(idF(cur),.35);else if(cur.k==='afx')fala(cur.w,.6);else if(cur.k==='reg')fala(idR(cur),.6);else cala();frases($('q'));$('lesson').scrollTop=0}
 /* texto centralizado e curto: uma frase por linha, se todas couberem (a letra encolhe um pouco quando falta pouco).
    Se alguma não couber, ou se o texto for alinhado à esquerda, ele corre até o fim da linha, sem vazio à direita */
@@ -1556,7 +1571,8 @@ function result(ok,t,right=''){som(!ok?'errado':/pair|mem/.test(cur.k)?'fim':'ce
   const vz=/rev|build/.test(cur.k)?cur.w:/fill|mon/.test(cur.k)?idF(cur):'';if(vz)fala(vz,ok?.75:.9);$('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}${vz?alto(vz):''}</h3>${!ok&&/build|mon/.test(cur.k)?`<p>A resposta é ${cur.k==='mon'?`<b class="rsp" lang="eo">${right}</b>`:`<b>${right}</b>.`}</p>`:''}<p>${t}</p>${ehF(cur)?pron(frase(cur.r,cur.i).eo):/pair|mem/.test(cur.k)?pron(t):game!=='cult'?pron(cur.w):''}`;frases($('fb'));
   if(ok&&/mean|rev/.test(cur.k))art();if(ok&&cur.w&&game==='cult')learn(cur.w);if(!ok)miss++;
   if(game!=='cult')for(const x of cur.ws||[cur.w||idF(cur)])seen(x,ok?1:-2);$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:calm()?'auto':'smooth'})}
-$('next').onclick=()=>{if(cur.k==='meet')learn(cur.w);const q=Q.shift();if(ans<0){const n=ehF(q)?outra(q):q;if(ehF(n)){USA.add(idF(n));busca(idF(n))}Q.push(n)}step()};
+/* toque duplo ou Enter segurado não pula a explicação seguinte */
+let PASSO=0;$('next').onclick=e=>{if(e?.isTrusted&&performance.now()-PASSO<300)return;if(cur.k==='meet')learn(cur.w);const q=Q.shift();if(ans<0){const n=ehF(q)?outra(q):q;if(ehF(n)){USA.add(idF(n));busca(idF(n))}Q.push(n)}step()};
 function choose(o,right,t,eo){
   o=mix(o);$('q').insertAdjacentHTML('beforeend',`<div class="opts" ${eo?'lang="eo"':''}>${o.map(x=>`<button class="opt">${x}</button>`).join('')}</div>`);
   const B=[...$('q').querySelectorAll('.opt')];B.forEach((b,i)=>b.onclick=()=>{if(ans)return;B[o.indexOf(right)].classList.add('good');if(o[i]!==right)b.classList.add('bad');result(o[i]===right,t,right)})}
@@ -1685,7 +1701,7 @@ function reportar(){const tela=contexto();
     catch(x){if(!$('rE'))return;b.disabled=false;$('rE').textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':x.msg==='limite diario'?'Você já enviou muitos relatos hoje. Tente de novo amanhã.':'Não foi possível enviar agora. Tente de novo.'}}}
 
 /* ---------- página inicial e conta ---------- */
-function enter(u){U=u;visto=0;put('semoU',u);S={...fresh(),...A[u].S};$('home').hidden=true;document.body.classList.remove('out');menu();sync();
+function enter(u){U=u;visto=0;put('semoU',u);S={...fresh(),...A[u].S};if(SE?.id)A[u].id=SE.id;$('home').hidden=true;document.body.classList.remove('out');menu();sync();
   /* quem decide se a conta é de admin é o servidor */
   ADM=0;AVI={contas:0,relatos:0};pinga();token().then(at=>api('/rest/v1/rpc/sou_admin',{b:{},at})).then(x=>{if(U===u)ADM=x===true;presente();if(ADM&&$('mG'))$('mG').hidden=false;if(ADM)avisos()}).catch(()=>{});
   /* novidades por e-mail e versão dos termos aceita */
