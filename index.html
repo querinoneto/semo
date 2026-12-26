@@ -1485,7 +1485,7 @@ async function drawCert(){
   t('Certificado',391,'800',96,P,'#fff');
   t('Com alegria, certificamos que',492,'500',34,B);
   t(name,584,'800',84,P,'#b8124f');
-  const [y,m,d]=(ce?.d||S.f||ymd()).split('-');
+  const [y,m,d]=(ce?.d||ymd()).split('-');
   /* duas linhas de largura parecida, no mesmo corpo */
   const l1=`cultivou os dez canteiros do Semo e aprendeu ${ce?ce.w:known().length} palavras no percurso`,l2=`de introdução ao Esperanto, com conclusão em ${+d===1?'1º':+d} de ${['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][m-1]} de ${y}.`;
   let z=34;for(;z>26;z--){x.font=`500 ${z}px ${B}`;if(Math.max(x.measureText(l1).width,x.measureText(l2).width)<=1060)break}
@@ -1501,7 +1501,7 @@ $('cN').onkeydown=e=>{if(e.key==='Enter')$('cN').blur()};
 /* emissão única: a pessoa revê o nome, confirma, e dali em diante ele não muda mais */
 function revisar(){const n=$('cN').value.replace(/\s+/g,' ').trim();if(n.length<2||S.ce)return;$('cN').blur();
   box('<h2>Confira seu nome</h2><p class="nomeC"></p><p>O certificado é emitido uma única vez. Depois de confirmar, o nome não pode mais ser mudado.</p><div class="par"><button class="go" id="cS">Está certo, emitir</button><button class="soft" data-x>Corrigir</button></div>');$('dlgB').style.textAlign='center';$('dlgB').querySelector('.nomeC').textContent=n;
-  $('cS').onclick=()=>{if(S.ce)return;S.c=n;S.ce={n,d:S.f||ymd(),w:known().length,t:Date.now()};save();sync();$('dlg').close();telaCert();$('cM').textContent='Certificado emitido!';som('formatura');confete($('cert'))}}
+  $('cS').onclick=()=>{if(S.ce)return;S.c=n;/* a data do certificado é sempre a do dia da emissão */S.ce={n,d:ymd(),w:known().length,t:Date.now()};save();sync();$('dlg').close();telaCert();$('cM').textContent='Certificado emitido!';som('formatura');confete($('cert'))}}
 $('cB').onclick=()=>openMap();
 $('cD').onclick=async()=>{if(!S.ce)return revisar();const say=t=>$('cM').textContent=t,alt='Toque e segure a imagem do certificado para salvá-la.';if(!blob)return;if(!dl){const a=document.createElement('a');a.href=url;a.download='certificado-semo.png';document.body.append(a);a.click();a.remove();return say('Se o arquivo não baixar, toque e segure a imagem para salvá-la.')}
   try{await dl.save({filename:'certificado-semo.png',data:blob});say('Certificado salvo.')}catch{say('O arquivo não foi salvo. Tente de novo, ou toque e segure a imagem.')}};
