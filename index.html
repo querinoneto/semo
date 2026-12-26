@@ -470,10 +470,9 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:128px;padding:4px 22p
 /* o buquê de revisão */
 .steps[hidden]{display:none}#vT{background:var(--card);border-radius:99px;padding:2px 13px;min-height:0;font:600 15px/1.4 "Baloo 2",sans-serif;position:relative}#vT::after{content:"";position:absolute;inset:-9px 0}#vT:hover{background:#ffeaa0}
 #menu.buq #plots{display:block;padding-top:14px;text-align:center}#menu.buq #plots::before{display:none}.vaso{display:block;width:100%;height:clamp(190px,calc(43*var(--h)),400px);overflow:visible}
-.bt0{transform-box:fill-box;transform-origin:50% 100%;animation:btz 1.500s ease-in-out infinite alternate}@keyframes btz{from{transform:scale(.94)}to{transform:scale(1.120)}}
-.bq{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 0 4px}.bq p{margin:0;font-size:18px;line-height:1.2;text-align:left}.bq b{font-family:"Semo Titulo","Baloo 2",sans-serif}.bq .go{margin:0;flex:none;padding:6px 20px;min-height:var(--bt);font-size:var(--bf)}
-@media(min-width:900px),(min-width:560px) and (max-height:540px){#menu.buq .head+div{padding:0}#menu.buq #plots{padding-top:0}.vaso{height:calc(100*var(--h) - 270px)}.bq p{font-size:24px}.bq{gap:24px;padding-top:12px}}
-@media(min-width:560px) and (max-height:540px){.vaso{height:calc(100*var(--h) - 155px)}.bq p{font-size:16px}.bq{padding-top:5px;gap:14px}#vT{font-size:13px;padding:1px 11px}}
+#plots .par{padding:10px 0 2px;margin:0}
+@media(min-width:900px),(min-width:560px) and (max-height:540px){#menu.buq .head+div{padding:0}#menu.buq #plots{padding-top:0}.vaso{height:calc(100*var(--h) - 262px)}}
+@media(min-width:560px) and (max-height:540px){.vaso{height:calc(100*var(--h) - 155px)}#plots .par{padding-top:5px}#vT{font-size:13px;padding:1px 11px}}
 /* no computador, o presente fica no alto, à esquerda dos botões */
 @media(min-width:900px),(min-width:560px) and (max-height:540px){#pe{position:static}#pres{left:auto;bottom:auto;top:12px;right:calc(var(--side) + 2*var(--rd) + 78px);width:122px;height:128px}}
 @media(min-width:1500px) and (min-height:800px){#menu.buq .vaso{height:calc(100*var(--h) - 305px)}#pres{width:146px;height:153px;right:calc(var(--side) + 2*var(--rd) + 100px)}}
@@ -1228,12 +1227,14 @@ const junta=(a,b)=>{a={...fresh(),...a};b={...fresh(),...b};if((a.r||0)!==(b.r||
   if(a.b||b.b){o.b=Math.max(a.b||1,b.b||1);o.s=Math.max(0,Math.max(won(a),won(b))-COST*(o.b-1))}else o.s=Math.max(a.s||0,b.s||0);
   const f=[a.f,b.f].filter(Boolean).sort()[0];if(f)o.f=f;const av=(a.av?.[1]||0)>=(b.av?.[1]||0)?a.av:b.av;if(av)o.av=av;if(a.u||b.u)o.u=Math.max(a.u||0,b.u||0);
   for(const c of['m','g','j'])if(a[c]||b[c]){o[c]={...b[c]};for(const k in a[c])o[c][k]=Math.max(a[c][k],b[c]?.[k]||0)}
-  const Z=x=>x.q?x.q.t*6+x.q.n%5+(x.q.n>4?-1:0):-1;if(a.q||b.q)o.q=Z(a)>=Z(b)?a.q:b.q;return o};
+  delete o.q;return o};
 /* depois de 24 horas sem jogar, uma planta de cada canteiro já cultivado murcha, escolhida ao acaso.
    u: última atividade; m: quando murchou; g: quando foi regada. Só se confere depois de baixar o progresso,
    para não murchar o jardim de quem andou jogando em outro aparelho */
-const UMDIA=864e5,seca=(r,x=S)=>(x.m?.[r]||0)>(x.g?.[r]||0),secas=()=>IDS.filter(r=>isDone(r)&&seca(r));let visto=0;
-function murchar(x){const t=Date.now();let n=0;if(x.u&&t-x.u>UMDIA)for(const b of BEDS){const c=b.filter(r=>x.p[r]?.l);if(c.length&&!c.some(r=>seca(r,x))){(x.m??={})[mix(c)[0]]=t;n++}}
+const UMDIA=864e5,/* com o curso concluído, quem murcha são as flores do buquê (b0 a b9), e não mais as plantas */
+ cheio=x=>IDS.every(r=>x.p[r]?.l),seca=(r,x=S)=>(x.m?.[r]||0)>(x.g?.[r]||0)&&(/^b\d$/.test(r)||!cheio(x)),secas=()=>IDS.filter(r=>isDone(r)&&seca(r));let visto=0;
+function murchar(x){const t=Date.now();let n=0;if(x.u&&t-x.u>UMDIA&&cheio(x)){const v=[...Array(10).keys()].filter(i=>!seca('b'+i,x));if(v.length){(x.m??={})['b'+mix(v)[0]]=t;n=1}}
+  else if(x.u&&t-x.u>UMDIA)for(const b of BEDS){const c=b.filter(r=>x.p[r]?.l);if(c.length&&!c.some(r=>seca(r,x))){(x.m??={})[mix(c)[0]]=t;n++}}
   x.u=t;visto=1;return n}
 /* baixa, junta e envia. Sem internet, fica guardado aqui e segue na próxima vez */
 const igual=x=>JSON.stringify(x,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v);
@@ -1304,24 +1305,25 @@ function trava(){if(!IOS||digitando())return;const k=atual(),e=FIM[k]&&$(FIM[k])
   const ok=!!e&&(!WIDE.matches||DEIT.matches)&&e.getBoundingClientRect().bottom+scrollY<=(k==='menu'?h+1:h-6);document.documentElement.classList.toggle('fixo',ok);if(ok)scrollTo(0,0);fundo()}
 if(IOS){{const c=document.createElement('div');c.id='ceu0';document.body.append(c)}addEventListener('resize',trava);const o=new ResizeObserver(trava);for(const k of Object.values(FIM))o.observe($(k))}
 /* ---------- o buquê: a revisão de quem concluiu o curso ----------
-   Cada flor colhida é uma revisão curta (cinco palavras e três frases, de todo o curso); cinco flores fecham o buquê.
-   S.q: r, as cinco plantas; n, quantas já foram colhidas; t, buquês prontos. Vêm antes as plantas com sede e as menos praticadas */
+   Dez flores abertas, que não representam palavra nenhuma: cada revisão mistura os dez canteiros. Depois de 24 horas sem jogar,
+   uma flor murcha, e a revisão a rega. S.m e S.g guardam quando a flor b0…b9 murchou e quando foi regada */
 let BUQ=false;function menu(){bed=curBed();BUQ=full(9);home()}
-function novoBuque(){const ant=S.q?.r||[],nota=r=>(seca(r)?-99:0)+[0,1,2].reduce((s,i)=>s+(S.v?.['#'+r+i]||0),0)+W(r).reduce((s,w)=>s+(S.v?.[w]||0),0)/W(r).length+Math.random()*2,L=IDS.filter(r=>!ant.includes(r)).map(r=>[nota(r),r]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),o=[],c=new Set;
-  for(const r of L)if(o.length<5&&!c.has(CANT(r))){c.add(CANT(r));o.push(r)}S.q={r:o,n:0,t:S.q?.t||0};save()}
-const VASO=[['#7b5be0','#a98cf0'],['#e5254f','#ff8fb3'],['#1c87d6','#7cc8fa'],['#e8641c','#ffb869'],['#12897b','#6fd3c4']],LUGAR=[[200,50],[108,96],[292,96],[46,212],[354,212]];
-function buque(q,nova=-1){const [c,d]=VASO[(q.t-(q.n>4?1:0)+50)%5],pe=[200,184,216,172,228];
-  return `<path d="M96 338v26M304 338v26" stroke="#8a5a38" stroke-width="13" stroke-linecap="round"/>${LUGAR.map(([x,y],i)=>`<path d="M${pe[i]} 250Q${pe[i]+(x-200)*(i>2?.5:.25)} ${Math.min(y+88,262)} ${x} ${y}" stroke="#2c7a37" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}<path d="M176 226Q138 222 126 194q42-6 50 32ZM224 226q38-4 50-32-42-6-50 32ZM196 200q-30-14-26-42 30 8 26 42ZM206 200q30-14 26-42-30 8-26 42Z" fill="#2fa84a"/>
-  <path d="M150 232H250Q244 252 256 276 270 326 232 332H168Q130 326 144 276 156 252 150 232Z" fill="${c}"/><path d="M141 284Q200 300 259 284 262 296 261 306 200 322 139 306 138 296 141 284Z" fill="${d}"/><rect x="142" y="222" width="116" height="18" rx="9" fill="${d}"/><rect x="62" y="328" width="276" height="17" rx="8.500" fill="#b9743a"/>
-  ${LUGAR.map(([x,y],i)=>{return i<q.n?`<g transform="translate(${x-46} ${y-46}) scale(2.300)"><g class="${i===nova?'pop':''}">${FLOR[IDS.indexOf(q.r[i])]}</g></g>`
-    :`<g transform="translate(${x} ${y})"><g class="${i===q.n?'bt0':''}"><path d="M0 16Q-22 8-17-14-10-24 0-34 10-24 17-14 22 8 0 16Z" fill="#7ccf74"/><path d="M0 18Q-22 14-19-10-6-6 0 6 6-6 19-10 22 14 0 18Z" fill="#2f9e44"/></g></g>`}).join('')}`}
-const vaso=(q,nova)=>`<svg class="vaso" viewBox="0 0 400 374" role="img" aria-label="Buquê com ${q.n} de 5 flores">${buque(q,nova)}</svg>`;
-let COLHEU=-1;function home(){presente();if(!full(9))BUQ=false;if(BUQ&&S.q?.r?.length!==5)novoBuque();$('menu').classList.toggle('buq',BUQ);
+const RAMO=[[60,124,25],[340,124,30],[124,64,16],[276,64,14],[200,44,0],[104,182,9],[296,182,33],[161,120,39],[239,120,4],[200,176,21]],MURCHAS=()=>RAMO.map((_,i)=>i).filter(i=>seca('b'+i)),
+ FMUR=`${petals(6,'#cf9b94',6.300,8.500,11.500)}<circle cx="20" cy="20" r="10.500" fill="#d9b85c"/><path d="M12.500 15.500l4-2M27.500 15.500l-4-2M15.500 26.500q4.500-5 9 0" stroke="#4a3410" stroke-width="1.900" fill="none" stroke-linecap="round"/><circle cx="16" cy="19.500" r="1.800" fill="#3a2800"/><circle cx="24" cy="19.500" r="1.800" fill="#3a2800"/>`;
+function buque(sec=[],viva=[]){const pe=x=>200+(x-200)*.2;
+  /* a murcha pende para o lado de fora, na frente das outras */
+  const cai=(x,y)=>{const s=x<200?-1:1;return [x+s*16,y+34,s]};
+  return `<path d="M96 338v26M304 338v26" stroke="#8a5a38" stroke-width="13" stroke-linecap="round"/>${RAMO.map(([x,y],i)=>sec.includes(i)?'':`<path d="M${pe(x)} 250Q${200+(x-200)*.5} ${y+66} ${x} ${y}" stroke="#2c7a37" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('')}
+  <path d="M172 232Q128 236 104 208q44-14 68 24ZM228 232q44 4 68-24-44-14-68 24Z" fill="#2fa84a"/><path d="M186 226Q150 216 146 186 184 190 186 226ZM214 226q36-10 40-40-38 4-40 40Z" fill="#1f8a3b"/>
+  ${RAMO.map(([x,y,f],i)=>sec.includes(i)?'':`<g transform="translate(${x-41} ${y-41}) scale(2.050)"><g class="${viva.includes(i)?'pop':''}">${FLOR[f]}</g></g>`).join('')}
+  ${sec.map(i=>{const [x,y]=RAMO[i],[a,b,s]=cai(x,y);return `<path d="M${pe(x)} 250Q${200+(x-200)*.6} ${y+30} ${x-s*4} ${y-4} ${x+s*14} ${y-20} ${a} ${b-14}" stroke="#8d9440" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(${a} ${b}) rotate(${s*24}) scale(1.900) translate(-20 -20)">${FMUR}</g><path class="gt" d="M${a+s*16} ${b+34}q7 9 0 14-7-5 0-14Z" fill="#2196f3"/>`}).join('')}
+  <path d="M150 232H250Q244 252 256 276 270 326 232 332H168Q130 326 144 276 156 252 150 232Z" fill="#7b5be0"/><path d="M141 284Q200 300 259 284 262 296 261 306 200 322 139 306 138 296 141 284Z" fill="#a98cf0"/><rect x="142" y="222" width="116" height="18" rx="9" fill="#a98cf0"/><rect x="62" y="328" width="276" height="17" rx="8.500" fill="#b9743a"/>`}
+const vaso=(sec,viva)=>`<svg class="vaso" viewBox="0 0 400 374" role="img" aria-label="Buquê com dez flores${sec.length?`, ${sec.length} com sede`:''}">${buque(sec,viva)}</svg>`;
+let VIVAS=[];function home(){presente();if(!full(9))BUQ=false;$('menu').classList.toggle('buq',BUQ);
   const b=BEDS[bed],n=nextRoot(),cur=curBed(),nm=r=>flat(W(r)[0]);
-  if(BUQ){const q=S.q,fim=q.n>4;$('plots').innerHTML=`${vaso(q,COLHEU)}<div class="bq"><p>${fim?'<b>Buquê pronto!</b>':q.n?`<b>${q.n} de 5 flores</b>`:'<b>Buquê de revisão</b>'}</p><button class="go" id="bC">${fim?'Novo buquê':q.n?'Colher a próxima':'Colher uma flor'}</button></div>`;COLHEU=-1;
-    $('bC').onclick=()=>{if(S.q.n>4){novoBuque();home()}else play('flor',S.q.r[S.q.n])}}
+  if(BUQ){$('plots').innerHTML=`${vaso(MURCHAS(),VIVAS)}<div class="par"><button class="go" id="bC">Revisar</button></div>`;VIVAS=[];$('bC').onclick=()=>play('flor')}
   else $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?`<span class="tip">Me regue!</span>`:r===n&&!done().length?'<span class="tip">Toque aqui</span>':''}${plant(r,ok)}<b lang="eo">${sd?PINGO:''}${ok?r+'-':LOCK}</b></button>`}).join('');
-  $('bT').textContent=BUQ?S.q.t?`${S.q.t} ${S.q.t>1?'buquês prontos':'buquê pronto'}`:'Curso concluído':`Canteiro ${bed+1} de 10`;$('steps').hidden=full(9);$('vT').hidden=BUQ||!full(9);$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${full(i)?'on':i===cur?'cur':''}"></i>`).join('');
+  $('bT').textContent=BUQ?'Curso concluído':`Canteiro ${bed+1} de 10`;$('steps').hidden=full(9);$('vT').hidden=BUQ||!full(9);$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${full(i)?'on':i===cur?'cur':''}"></i>`).join('');
   $('pv').hidden=full(9)||bed===0;$('nx').hidden=full(9)||bed>=cur;
   const g=$('bGo'),lock=bed===cur&&gated(),miss=COST-(S.s||0),last=opened()>9||full(9);
   $('gate').hidden=!lock||miss<=0;$('rule1').hidden=false;g.hidden=!lock||miss>0;
@@ -1347,8 +1349,8 @@ $('apB').onclick=()=>{$('dlg').classList.add('pap','bil');box(`<svg class="sheet
   <div class="gra"><h2>Dankon!</h2><p>Quem ajuda o Semo a crescer:</p><ul class="${GRATO.length>1?'dois':''}" style="--m:${Math.ceil(GRATO.length/2)}">${GRATO.map(n=>`<li>${n}</li>`).join('')}</ul><svg viewBox="0 0 200 58" aria-hidden="true">${daisy(38,30,.8,LL)}${daisy(72,24,1,YL)}${daisy(106,18,1.250,PK)}${daisy(142,26,.95,'#ff9130')}<path d="M14 56Q100 46 186 56" stroke="#8a5a38" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div>`);som('carta')};
 const irAgua=()=>{const sc=secas();if(!sc.length)return;const v=[...Array(10)].map((_,i)=>(bed+1+i)%10).find(i=>BEDS[i].some(r=>sc.includes(r)));if(v===bed)play('cult',sc.find(r=>BEDS[bed].includes(r)));else{bed=v;home()}};
 $('agua').onclick=irAgua;
-/* quem concluiu não recebe o aviso: o buquê já traz primeiro as plantas com sede */
-function avisar(){const n=secas().length;if(!n||full(9)||!$('lesson').hidden||$('menu').hidden||$('dlg').open)return;
+function avisar(){const fl=full(9),n=fl?MURCHAS().length:secas().length;if(!n||!$('lesson').hidden||$('menu').hidden||$('dlg').open)return;
+  if(fl){box(`<div class="adeus">${SECA}</div><h2>${n>1?n+' flores murcharam':'Uma flor murchou'}</h2><p>Você ficou mais de um dia sem jogar. Revise para regar ${n>1?'as flores':'a flor'} e manter o buquê vivo.</p><div class="par"><button class="go" id="vS">Revisar</button><button class="soft" data-x>Agora não</button></div>`);$('dlgB').style.textAlign='center';$('vS').onclick=()=>{$('dlg').close();play('flor')};return}
   box(`<div class="adeus">${SECA}</div><h2>${n>1?'Suas plantas estão':'Sua planta está'} com sede</h2><p>Você ficou mais de um dia sem jogar, e ${n>1?n+'\u00a0plantas murcharam':'uma planta murchou'}. ${n>1?'Regue cada uma':'Regue-a'} para relembrar as tarefas.</p><div class="par"><button class="go" id="vS">${n>1?'Ver as plantas':'Ver a planta'}</button><button class="soft" data-x>Agora não</button></div>`);$('dlgB').style.textAlign='center';
   $('vS').onclick=()=>{$('dlg').close();const i=BEDS.findIndex(b=>b.some(r=>isDone(r)&&seca(r)));if(i>=0){bed=i;home()}}}
 /* troca de canteiro: pelas setas ou arrastando com o dedo; o canteiro acompanha o dedo e desliza para o lado */
@@ -1649,9 +1651,9 @@ function play(g,r){
      fila=ws.map((w,i)=>pergunta(w,i,b)),meio=bl[0]||fila.splice(0,2),resto=[];while(fila.length||fr.length)resto.push(...fila.splice(0,2),...fr.splice(0,1));
     const m=Math.ceil(resto.length/2);
     Q=[...(isDone(r)?[]:[{k:'meet',w:a}]),{k:'rev',w:a},...meio,...(!isDone(r)&&r in REGRA?[{k:'reg',r}]:[]),phrase('phr',r,0),...(bl[1]||[]),...resto.slice(0,m),phrase('fill',r,1),...(np?[{k:'pair',ws:par}]:[]),...resto.slice(m),phrase('mon',r,2)]}
-  else if(g==='flor'){/* a flor do buquê: cinco palavras, três delas da planta, e as três frases dela, uma tarefa de cada tipo */
-    const P=pool(),a=choice(P.filter(w=>root(w)===r),3),ws=mix([...a,...choice(P.filter(w=>root(w)!==r),5-a.length)]).map((w,i)=>pergunta(w,i,9)),fr=mix(['phr','fill','mon']),is=mix([0,1,2]);
-    Q=[ws[0],...[0,1,2].flatMap(i=>[phrase(fr[i],r,is[i]),ws[i+1]]),ws[4]]}
+  else if(g==='flor'){/* a revisão: dez perguntas, uma de cada canteiro, alternando frase e palavra, com as menos praticadas antes */
+    const P=pool(),T=mix(['phr','fill','mon','fill','mon']);
+    Q=mix([...Array(10).keys()]).map((b,i)=>i%2?pergunta(choice(P.filter(w=>CANT(root(w))===b),1)[0],i>>1,9):choice(BEDS[b].flatMap(r=>[0,1,2].map(k=>phrase(T[i/2],r,k))),1,idF)[0])}
   else{const v=NIVEL();
     if(g==='mem')Q=[{k:'mem',ws:deck([4,6,8,8,10][v])}];/* uma partida só */
     else if(g==='pair')Q=[{k:'pair',ws:separa(minhas(),[3,4,5,5,6][v])}];/* um ciclo só */
@@ -1794,14 +1796,14 @@ function finish(){
     const i=BEDS.findIndex(b=>b.includes(gr)),was=full(i);S.p[gr]={l:(S.p[gr]?.l||0)+1};rega=seca(gr);if(rega)(S.g??={})[gr]=Date.now();save();const now=!was&&full(i);bed=i;
     h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(125 0) scale(1.500)">${grow(gr,W(gr).filter(w=>S.w[w]).length/W(gr).length,1)}</g>${rega?`<g transform="translate(262 34) scale(1.700)"><g class="rega">${DR['akv-um-i']}</g></g>`:''}`)}</div>${rega?'<h2>Planta regada!</h2>':h}`;
     after=()=>now?openMap(i):menu()}
-  else if(g==='flor'){const q=S.q;if(q?.r[q.n]===gr){q.n++;if(q.n>4)q.t++;COLHEU=q.n-1}if(seca(gr))(S.g??={})[gr]=Date.now();save();
-    h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(120 0) scale(.420)">${buque(q,q.n-1)}</g>`)}</div><h2>${q.n>4?'Buquê pronto!':'Mais uma flor!'}</h2><p>${q.n>4?'Cinco plantas revisadas.':`O buquê já tem ${q.n} de 5 flores.`}</p>`}
+  else if(g==='flor'){VIVAS=MURCHAS();for(const i of VIVAS)(S.g??={})['b'+i]=Date.now();save();
+    h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(118 2) scale(.415)">${buque([],VIVAS)}</g>`)}</div><h2>${VIVAS.length>1?'Flores regadas!':VIVAS.length?'Flor regada!':'Muito bem!'}</h2><p>${VIVAS.length?'O seu buquê está vivo de novo.':miss?'O seu buquê continua vivo.':'Você acertou tudo.'}</p>`}
   else if(!miss)h+='<p>Você acertou tudo.</p>';
   if(full(9)&&!S.f){S.f=ymd();save()}
   if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev&&!rega?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
   $('lesson').hidden=true;document.documentElement.style.overflow='';if(g==='cult')home();else menu();
-  box(`${h}<div class="par"><button class="go" data-x>Continuar</button>${g==='cult'||g==='flor'&&S.q.n>4?'':`<button class="soft" id="ag">${g==='flor'?'Próxima flor':'Jogar de novo'}</button>`}</div>`);
-  som(g==='flor'?S.q.n>4?'formatura':'planta':g==='cult'?rega?'rega':'planta':/mem|pair/.test(g)?'semente':'fim');$('dlgB').style.textAlign='center';if(g==='flor'&&S.q.n>4)confete($('dlg'),34);if($('ag'))$('ag').onclick=()=>{$('dlg').close();g==='flor'?play(g,S.q.r[S.q.n]):play(g)}}
+  box(`${h}<div class="par"><button class="go" data-x>Continuar</button>${g==='cult'?'':`<button class="soft" id="ag">${g==='flor'?'Revisar mais':'Jogar de novo'}</button>`}</div>`);
+  som(g==='flor'?VIVAS.length?'rega':'planta':g==='cult'?rega?'rega':'planta':/mem|pair/.test(g)?'semente':'fim');$('dlgB').style.textAlign='center';if($('ag'))$('ag').onclick=()=>{$('dlg').close();play(g)}}
 
 /* ---------- ajuda ---------- */
 const hl=(w,p)=>w.split('-').map(x=>x===p?`<mark>${x}</mark>`:x).join('');
@@ -1824,7 +1826,7 @@ const regra=f=>{const q=QUAL[f[2]],p=q===undefined?RULE.acc:RULE[q]||deREG(q);re
 const TAREFA={meet:'Palavra nova',afx:'Explicação de uma peça',reg:'Explicação para formar frases',rev:'Como se diz?',build:'Montar a palavra',phr:'O que a frase diz?',fill:'Complete a frase',mon:'Monte a frase',pair:'Puxar o cipó até o par',mem:'Memória'};
 function contexto(){if($('lesson').hidden||!cur)return '';const c=cur,so=x=>{const e=document.createElement('div');e.innerHTML=x;return e.textContent.trim()},ct=r=>`canteiro ${Math.floor(IDS.indexOf(r)/4)+1}, planta ${flat(W(r)[0])}`,q=$('q'),
    f=ehF(c)?frase(c.r,c.i):null,op=[...q.querySelectorAll('.opt:not(.tag)')].map(b=>b.textContent.trim()),pc=[...q.querySelectorAll('#tiles .tile')].map(b=>b.firstChild.textContent),mal=q.querySelector('.opt.bad'),mt=[...q.querySelectorAll('#slot .tile')].map(b=>b.firstChild.textContent);
-  return [['Jogo',game==='cult'?`Cultivar, ${ct(gr)}`:({pair:'Pares',mem:'Memória',build:'Montar',phr:'Frases',flor:'Buquê'})[game]],['Tarefa',`${TAREFA[c.k]} (${total-Q.length+1} de ${total})`],
+  return [['Jogo',game==='cult'?`Cultivar, ${ct(gr)}`:({pair:'Pares',mem:'Memória',build:'Montar',phr:'Frases',flor:'Revisão'})[game]],['Tarefa',`${TAREFA[c.k]} (${total-Q.length+1} de ${total})`],
    ['Conteúdo',f?`${f.eo} = ${f.pt}`:c.ws?c.ws.map(flat).join(', '):c.k==='reg'?so(REG[REGRA[c.r]][0]):c.k==='afx'?`${nomeP(c.p)} em ${flat(c.w)}`:`${flat(c.w)} = ${so(mean(c.w))}`],
    ['Frase',f?`nº ${IDS.indexOf(c.r)*3+c.i+1} da lista${game==='cult'?'':`, ${ct(c.r)}`}`:''],['Opções',op.length?op.join(' / '):pc.length?pc.join(' / '):''],
    ['Resposta',ans?`${ans>0?'Acertou':'Errou'}${mal?`: ${mal.textContent.trim()}`:ans<0&&mt.length?`: ${mt.join(c.k==='mon'?' ':'')}`:''}`:op.length||pc.length||c.ws?'Ainda não respondeu':'']].filter(x=>x[1]).map(x=>`${x[0]}: ${x[1].replace(/\s+/g,' ')}`).join('\n').slice(0,600)}
