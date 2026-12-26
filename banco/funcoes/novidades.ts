@@ -1,7 +1,7 @@
 // Semo: envia as novidades pelo Resend. Só atende a conta de admin: quem decide é o banco (sou_admin).
 // Segredos da função: RESEND_API_KEY e REMETENTE (ex.: Semo <novidades@dominio>).
-const SITE = 'https://querinoneto.github.io/semo/', CONTATO = 'contato@querinoneto.com.br', LOTE = 90;
-const CORS = { 'Access-Control-Allow-Origin': 'https://querinoneto.github.io', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, prefer', 'Access-Control-Allow-Methods': 'POST, OPTIONS', Vary: 'Origin' };
+const SITE = 'https://semo.app.br/', CONTATO = 'contato@querinoneto.com.br', LOTE = 90;
+const CORS = { 'Access-Control-Allow-Origin': 'https://semo.app.br', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, prefer', 'Access-Control-Allow-Methods': 'POST, OPTIONS', Vary: 'Origin' };
 const sai = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const erro = (message: string, status = 400) => sai({ message }, status);
 const esc = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
