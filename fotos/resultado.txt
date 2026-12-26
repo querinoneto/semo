@@ -1,0 +1,15 @@
+navegador "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36" tela [360,672,2]
+plugins ["App","SystemBars","CapacitorCookies","WebView","Filesystem","Share","CapacitorHttp"] margens [0,0]
+google escondido true
+voltar do cadastro mostra o início true
+termos abertos true
+voltar fecha os termos true
+fim da página [643,672]
+lições [412,0,""]
+som 0.71
+tela depois de voltar do mapa ["menu"]
+salvar 
+voltar no início minimiza true
+entrar sem internet  true
+som sem internet 200 internet true
+fechou sozinho? não
