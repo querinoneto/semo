@@ -453,7 +453,7 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:128px;padding:4px 22p
 /* o buquê de revisão */
 .steps[hidden]{display:none}#vT{background:var(--card);border-radius:99px;padding:2px 13px;min-height:0;font:600 15px/1.4 "Baloo 2",sans-serif;position:relative}#vT::after{content:"";position:absolute;inset:-9px 0}#vT:hover{background:#ffeaa0}
 #menu.buq #plots{display:block;padding-top:14px;text-align:center}#menu.buq #plots::before{display:none}.vaso{display:block;width:100%;height:clamp(190px,calc(43*var(--h)),400px);overflow:visible}
-.flr{cursor:pointer}.bt0{transform-box:fill-box;transform-origin:50% 100%;animation:btz 1.500s ease-in-out infinite alternate}@keyframes btz{from{transform:scale(.94)}to{transform:scale(1.120)}}
+.bt0{transform-box:fill-box;transform-origin:50% 100%;animation:btz 1.500s ease-in-out infinite alternate}@keyframes btz{from{transform:scale(.94)}to{transform:scale(1.120)}}
 .bq{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 0 4px}.bq p{margin:0;font-size:18px;line-height:1.2;text-align:left}.bq b{font-family:"Semo Titulo","Baloo 2",sans-serif}.bq .go{margin:0;flex:none;padding:6px 20px;min-height:var(--bt);font-size:var(--bf)}
 @media(min-width:900px),(min-width:560px) and (max-height:540px){#menu.buq .head+div{padding:0}#menu.buq #plots{padding-top:0}.vaso{height:calc(100*var(--h) - 270px)}.bq p{font-size:24px}.bq{gap:24px;padding-top:12px}}
 @media(min-width:560px) and (max-height:540px){.vaso{height:calc(100*var(--h) - 155px)}.bq p{font-size:16px}.bq{padding-top:5px;gap:14px}#vT{font-size:13px;padding:1px 11px}}
@@ -1293,12 +1293,12 @@ let BUQ=false;function menu(){bed=curBed();BUQ=full(9);home()}
 function novoBuque(){const ant=S.q?.r||[],nota=r=>(seca(r)?-99:0)+[0,1,2].reduce((s,i)=>s+(S.v?.['#'+r+i]||0),0)+W(r).reduce((s,w)=>s+(S.v?.[w]||0),0)/W(r).length+Math.random()*2,L=IDS.filter(r=>!ant.includes(r)).map(r=>[nota(r),r]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),o=[],c=new Set;
   for(const r of L)if(o.length<5&&!c.has(CANT(r))){c.add(CANT(r));o.push(r)}S.q={r:o,n:0,t:S.q?.t||0};save()}
 const VASO=[['#7b5be0','#a98cf0'],['#e5254f','#ff8fb3'],['#1c87d6','#7cc8fa'],['#e8641c','#ffb869'],['#12897b','#6fd3c4']],LUGAR=[[200,50],[108,96],[292,96],[46,212],[354,212]];
-function buque(q,nova=-1,nomes=1){const [c,d]=VASO[(q.t-(q.n>4?1:0)+50)%5],pe=[200,184,216,172,228];
+function buque(q,nova=-1){const [c,d]=VASO[(q.t-(q.n>4?1:0)+50)%5],pe=[200,184,216,172,228];
   return `<path d="M96 338v26M304 338v26" stroke="#8a5a38" stroke-width="13" stroke-linecap="round"/>${LUGAR.map(([x,y],i)=>`<path d="M${pe[i]} 250Q${pe[i]+(x-200)*(i>2?.5:.25)} ${Math.min(y+88,262)} ${x} ${y}" stroke="#2c7a37" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}<path d="M176 226Q138 222 126 194q42-6 50 32ZM224 226q38-4 50-32-42-6-50 32ZM196 200q-30-14-26-42 30 8 26 42ZM206 200q30-14 26-42-30 8-26 42Z" fill="#2fa84a"/>
   <path d="M150 232H250Q244 252 256 276 270 326 232 332H168Q130 326 144 276 156 252 150 232Z" fill="${c}"/><path d="M141 284Q200 300 259 284 262 296 261 306 200 322 139 306 138 296 141 284Z" fill="${d}"/><rect x="142" y="222" width="116" height="18" rx="9" fill="${d}"/><rect x="62" y="328" width="276" height="17" rx="8.500" fill="#b9743a"/>
-  ${LUGAR.map(([x,y],i)=>{const r=q.r[i],w=W(r)[0],s=flat(w),L=s.length*10.400+22;return i<q.n?`<g class="flr" data-w="${w}" role="button" tabindex="0" aria-label="Ouvir ${s}"><g transform="translate(${x-46} ${y-46}) scale(2.300)"><g class="${i===nova?'pop':''}">${FLOR[IDS.indexOf(r)]}</g></g>${nomes?`<rect x="${x-L/2}" y="${y+40}" width="${L}" height="27" rx="13.500" fill="#fff0c2"/><text x="${x}" y="${y+59.500}" text-anchor="middle" lang="eo" font-family="Semo Titulo,Baloo 2,sans-serif" font-weight="700" font-size="18" fill="#17301f">${s}</text>`:''}</g>`
+  ${LUGAR.map(([x,y],i)=>{return i<q.n?`<g transform="translate(${x-46} ${y-46}) scale(2.300)"><g class="${i===nova?'pop':''}">${FLOR[IDS.indexOf(q.r[i])]}</g></g>`
     :`<g transform="translate(${x} ${y})"><g class="${i===q.n?'bt0':''}"><path d="M0 16Q-22 8-17-14-10-24 0-34 10-24 17-14 22 8 0 16Z" fill="#7ccf74"/><path d="M0 18Q-22 14-19-10-6-6 0 6 6-6 19-10 22 14 0 18Z" fill="#2f9e44"/></g></g>`}).join('')}`}
-const vaso=(q,nova,nomes)=>`<svg class="vaso" viewBox="0 0 400 374" ${nomes===0?'aria-hidden="true"':'role="group" aria-label="Buquê com '+q.n+' de 5 flores"'}>${buque(q,nova,nomes)}</svg>`;
+const vaso=(q,nova)=>`<svg class="vaso" viewBox="0 0 400 374" role="img" aria-label="Buquê com ${q.n} de 5 flores">${buque(q,nova)}</svg>`;
 let COLHEU=-1;function home(){presente();if(!full(9))BUQ=false;if(BUQ&&S.q?.r?.length!==5)novoBuque();$('menu').classList.toggle('buq',BUQ);
   const b=BEDS[bed],n=nextRoot(),cur=curBed(),nm=r=>flat(W(r)[0]);
   if(BUQ){const q=S.q,fim=q.n>4;$('plots').innerHTML=`${vaso(q,COLHEU)}<div class="bq"><p>${fim?'<b>Buquê pronto!</b>':q.n?`<b>${q.n} de 5 flores</b>`:'<b>Buquê de revisão</b>'}</p><button class="go" id="bC">${fim?'Novo buquê':q.n?'Colher a próxima':'Colher uma flor'}</button></div>`;COLHEU=-1;
@@ -1352,8 +1352,7 @@ $('pv').onclick=()=>troca(-1);$('nx').onclick=()=>troca(1);
  /* soltar o dedo depois de arrastar não conta como toque na planta */
  C.addEventListener('click',e=>{if(mexeu&&e.timeStamp-mexeu<350){e.stopPropagation();e.preventDefault()}},true)}
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)play(b.dataset.k)};
-$('plots').onclick=e=>{const c=e.target.closest('.flr'),b=e.target.closest('.plot');if(c)fala(c.dataset.w);else if(b)play('cult',b.dataset.r)};
-$('plots').onkeydown=e=>{const c=e.target.closest('.flr');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();fala(c.dataset.w)}};
+$('plots').onclick=e=>{const b=e.target.closest('.plot');if(b)play('cult',b.dataset.r)};
 $('vT').onclick=menu;
 /* avatar: um desenho do jogo, sem pessoas nem rostos, guardado com o progresso como [desenho, quando mudou] */
 const AVS=['','sun','flor','nub','mont','lum','arb','libr','kuk','donac','mond','ŝip','bicikl','dom','X:kaf-o','X:karot-o','X:ombrel-o','X:pilk-o','X:balon-o','X:tambur-o','X:fung-o','X:banan-o','X:ĉapel-o','X:aŭt-o','X:krajon-o'],COR=['#ffe794','#cbe8fd','#ffd3e0','#e3d8ff','#cdeec4'],
@@ -1601,7 +1600,7 @@ function choice(list,n,key=x=>x){
   const a=rank(list.filter(x=>last.includes(of(x)))).slice(0,Math.ceil(n/2)),b=rank(list.filter(x=>!a.includes(x))).slice(0,n-a.length);return mix([...a,...b])}
 /* bloco de uma peça nova: a explicação e, logo depois, três perguntas que aplicam essa peça em palavras diferentes.
    Só depois das três pode vir outra explicação, e cada lição tem no máximo dois blocos. Vêm primeiro as palavras da planta,
-   depois as de raízes já cultivadas; raiz ainda desconhecida só aparece para montar, com o sentido escrito em cada peça */
+   depois as de raízes já cultivadas; raiz ainda desconhecida só aparece para montar, e a palavra está em português na pergunta */
 const conhece=r=>r===gr&&game==='cult'||isDone(r),
  bloco=(p,v,fora,r0,b)=>{const V=new Set([...v,p]),n=IDS.indexOf(r0),peso=w=>{const r=root(w);return r===r0?0:isDone(r)?S.w[w]||DV[w]?2:1:3+Math.abs(IDS.indexOf(r)-n)},
   L=mix([...IDS.flatMap(W),...DVK]).filter(w=>w.split('-').includes(p)&&!fora.has(w)&&w!==rad(w)&&!novas(w,V).length).sort((a,b)=>peso(a)-peso(b));if(L.length<3)return null;
@@ -1708,7 +1707,7 @@ rev(){const w=cur.w,r=root(w),b=W(r)[0],/* as erradas são da mesma família, pa
 build(){const P=cur.w.split('-'),v=pecas(),b=DIF(),/* peças a mais: só afixos já ensinados; quem ainda não tem nenhum recebe outra raiz */ot=mix([...v].filter(p=>AF[p]&&!END.includes(p)&&!P.includes(p)&&p!=='um')),
    ex=ot.length?ot.slice(0,b<4?1:b<8?2:3):[root(W(IDS[root(cur.w)===IDS[1]?2:1])[0])],fi=P.length<3?mix(['o','a','i'].filter(p=>!P.includes(p))).slice(0,1):[],N=mix([...P,...ex,...fi]),D=[];
   $('q').innerHTML=`<h2>Monte “${mean(cur.w)}”</h2><div class="slot" id="slot" lang="eo"></div><div class="tiles" id="tiles" lang="eo"></div>`;
-  const tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}<small lang="pt-BR">${R[N[i]]?R[N[i]][0]:AF[N[i]][0]}</small></button>`;
+  const tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}</button>`;
   const draw=()=>{$('slot').innerHTML=D.map(i=>tl(i)).join('');$('tiles').innerHTML=N.map((_,i)=>tl(i,D.includes(i))).join('');if($('lesson').scrollHeight>$('lesson').clientHeight)encaixa();
     if(D.length===P.length)result(D.map(i=>N[i]).join('-')===cur.w,why(cur.w),flat(cur.w))};
   $('slot').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.splice(D.indexOf(+b.dataset.i),1);som('tira');draw()}};
@@ -1723,9 +1722,9 @@ fill(){const f=frase(cur.r,cur.i),[s]=FR[cur.r][cur.i];
 /* montar a frase inteira: aceita qualquer ordem correta. Sempre sobram peças: palavras de outras frases, com outro sentido, e,
    a partir do segundo canteiro, também a palavra certa no final errado */
 mon(){const f=frase(cur.r,cur.i),P=f.s.replace('?','').split(/ [/+] /).flatMap(o=>o.split('|').flatMap(junto)),b=IDS.indexOf(cur.r),ex=junto(f.op[1])[0],
-  alvo=P.find(x=>x.split(' ').at(-1)===f.op[0]),sobra=[...(b>3&&alvo?[alvo.includes(' ')?alvo.replace(f.op[0],ex):ex]:[])],DE={},dif=DIF(),N0=intrusas(P,cur.r).slice(0,Math.max(1,Math.min(dif<2?2:dif<6?3:4,Math.max(2,9-P.length))-(b>3&&alvo?1:0))).map(([x,g])=>(DE[x.toLowerCase()]=g,x));sobra.push(...N0);const N=mix([...P,...sobra].map(x=>x==='Esperanton'?x:x.toLowerCase())),D=[],OK=ordens(f.s);
+  alvo=P.find(x=>x.split(' ').at(-1)===f.op[0]),sobra=[...(b>3&&alvo?[alvo.includes(' ')?alvo.replace(f.op[0],ex):ex]:[])],dif=DIF(),N0=intrusas(P,cur.r).slice(0,Math.max(1,Math.min(dif<2?2:dif<6?3:4,Math.max(2,9-P.length))-(b>3&&alvo?1:0))).map(([x])=>x);sobra.push(...N0);const N=mix([...P,...sobra].map(x=>x==='Esperanton'?x:x.toLowerCase())),D=[],OK=ordens(f.s);
   $('q').innerHTML=`<h2>Monte a frase</h2><p class="tr">${f.pt}</p><div class="slot mfr" id="slot" lang="eo"></div><div class="tiles mfr" id="tiles" lang="eo"></div>`;
-  const sm=x=>`<small lang="pt-BR">${trad(x,DE[x]||f)}</small>`,tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}${sm(N[i])}</button>`;
+  const tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}</button>`;
   const draw=()=>{$('slot').innerHTML=D.map(i=>tl(i)).join('');$('tiles').innerHTML=N.map((_,i)=>tl(i,D.includes(i))).join('');if($('lesson').scrollHeight>$('lesson').clientHeight)encaixa();
     if(D.length===P.length)result(OK.has(D.map(i=>N[i]).join(' ').toLowerCase()),porque(f),f.eo)};
   $('slot').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.splice(D.indexOf(+b.dataset.i),1);som('tira');draw()}};
@@ -1779,7 +1778,7 @@ function finish(){
     h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(125 0) scale(1.500)">${grow(gr,W(gr).filter(w=>S.w[w]).length/W(gr).length,1)}</g>${rega?`<g transform="translate(262 34) scale(1.700)"><g class="rega">${DR['akv-um-i']}</g></g>`:''}`)}</div>${rega?'<h2>Planta regada!</h2>':h}`;
     after=()=>now?openMap(i):menu()}
   else if(g==='flor'){const q=S.q;if(q?.r[q.n]===gr){q.n++;if(q.n>4)q.t++;COLHEU=q.n-1}if(seca(gr))(S.g??={})[gr]=Date.now();save();
-    h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(120 0) scale(.420)">${buque(q,q.n-1,0)}</g>`)}</div><h2>${q.n>4?'Buquê pronto!':'Mais uma flor!'}</h2><p>${q.n>4?'Cinco plantas revisadas.':`O buquê já tem ${q.n} de 5 flores.`}</p>`}
+    h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(120 0) scale(.420)">${buque(q,q.n-1)}</g>`)}</div><h2>${q.n>4?'Buquê pronto!':'Mais uma flor!'}</h2><p>${q.n>4?'Cinco plantas revisadas.':`O buquê já tem ${q.n} de 5 flores.`}</p>`}
   else if(!miss)h+='<p>Você acertou tudo.</p>';
   if(full(9)&&!S.f){S.f=ymd();save()}
   if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev&&!rega?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
