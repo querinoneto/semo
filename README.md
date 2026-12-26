@@ -10,6 +10,10 @@ Cada planta é uma palavra simples, substantivo ou verbo, sem afixos. A pessoa c
 - **Praticar:** Pares, Montar, Memória e Frases usam tudo o que já foi aprendido.
 - **Mapa:** mostra a trajetória pelos canteiros.
 
+## Progressão
+
+A ordem dos afixos está em `PLANO`: cada um só chega quando já há três palavras, de raízes cultivadas, em que ele se aplica. `QTD` define quantas perguntas cada planta pede (de 4, na primeira, a 17, no canteiro 10). A prática só usa palavras de plantas cultivadas; uma palavra inédita é ensinada antes da partida.
+
 ## Contas e privacidade
 
 As contas usam o Supabase Auth, com e-mail e senha ou com a conta Google. O progresso fica na tabela `progresso`, e as regras do banco (`banco/01-progresso.sql`) só deixam cada pessoa ler e gravar a própria linha. O site não recebe nem guarda a senha: ela vai direto ao Supabase, que armazena só o hash.

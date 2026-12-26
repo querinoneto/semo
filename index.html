@@ -171,7 +171,7 @@ body.out>main{display:none!important}
 .pan{position:relative;height:190px;margin:-24px -24px 0;background:var(--sky);overflow:hidden}.pan svg{position:absolute;inset:0;width:100%;height:100%}
 dialog:focus{outline:none}.cx{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center}#dlgB>.cx svg,.cx svg{width:20px;height:20px;margin:0;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}.dg{color:#a8321a}dialog{border:0;border-radius:28px;background:var(--card);color:var(--ink);width:min(420px,calc(100vw - 32px - 2*var(--sx)));padding:24px;max-height:calc(100dvh - 32px);overflow:auto}dialog::backdrop{background:#17301f99}
 .col{display:grid;gap:14px}#dlgB>svg{width:130px;height:150px;margin:auto}
-.rule{background:#ffeaa0;border-radius:18px;padding:14px 16px}.rule ul{list-style:none;margin:8px 0 0;padding:0}.rule mark{background:#ffd23f;border-radius:5px;padding:0 3px;color:inherit}
+.rule{background:#ffeaa0;border-radius:18px;padding:14px 16px}.rule ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.rule li{display:flex;align-items:center;gap:9px}.rule li .alto{margin:0;flex:none;width:32px;height:32px;min-height:32px;background:#fffbe8}.rule li .alto svg{width:19px;height:19px}.rule mark{background:#ffd23f;border-radius:5px;padding:0;color:inherit}
 /* ---------- computador ---------- */
 @media(min-width:900px),(min-width:560px) and (max-height:540px){
 :root{--side:max(40px,calc((100vw - 1640px)/2))}
@@ -283,7 +283,7 @@ html.fixo{overflow:hidden}
 #cred{display:block;margin-top:4px;font-size:13px;font-weight:500;line-height:1.3;color:var(--mut);opacity:.8;white-space:nowrap}.hero:has(form) #cred{display:none}@media(min-width:900px),(min-width:560px) and (max-height:540px){#cred{font-size:15px}}
 /* links soltos: iguais aos de Privacidade e Termos; dentro de frases, só a cor e o peso os distinguem */
 .lnk,.leg :is(a,button){font:500 14px/1.5 "Baloo 2",sans-serif;color:var(--mut);text-decoration:none;min-height:44px}.ck a,#lC a{color:var(--btn);font-weight:700;text-decoration:none}
-.rgt{margin:0 0 8px;color:var(--btn)}.slot.mfr,.tiles.mfr{gap:8px}.mfr .tile{padding-left:12px;padding-right:12px}#fb b.rsp{white-space:normal}.exp b,.rule b{white-space:nowrap}@media(max-width:559.980px){#art.md{height:clamp(110px,calc(21*var(--h)),180px)!important}#q.lga .sent{font-size:23px}#q.lga>.tr{font-size:19px;line-height:1.35}#q.lga .opt{font-size:17px;line-height:1.25;min-height:50px;padding:7px 10px}.mfr .tile{font-size:21px;padding:7px 11px;min-width:50px}.mfr .tile small{font-size:13.500px}}.alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
+.rgt{margin:0 0 8px;color:var(--btn)}.slot.mfr,.tiles.mfr{gap:8px}.mfr .tile{padding-left:12px;padding-right:12px}#fb b.rsp{white-space:normal}.exp b,.rule p b{white-space:nowrap}@media(max-width:559.980px){#art.md{height:clamp(110px,calc(21*var(--h)),180px)!important}#q.lga .sent{font-size:23px}#q.lga>.tr{font-size:19px;line-height:1.35}#q.lga .opt{font-size:17px;line-height:1.25;min-height:50px;padding:7px 10px}.mfr .tile{font-size:21px;padding:7px 11px;min-width:50px}.mfr .tile small{font-size:13.500px}}.alto{display:inline-grid;place-items:center;vertical-align:middle;width:44px;height:44px;margin:-4px 0 0 12px;border-radius:50%;background:var(--card)}.alto svg{width:25px;height:25px;fill:none;stroke:var(--btn);stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round}.alto:active{opacity:.7}#fb .alto{width:36px;height:36px;min-height:36px;margin:-3px 0 0 9px;background:#ffffffb0}#fb .alto svg{width:21px;height:21px}
 /* ---------- telas muito estreitas: dobráveis fechados e letra ampliada pelo aparelho ---------- */
 @media(max-width:319px){.pt{padding-inline:16px}.pt p{font-size:3.900vw}.pt p+p{font-size:3.600vw}dialog:not(.pap):not(#ler){padding:20px 16px}.pan{margin:-20px -16px 0}.achou div{padding:5px;gap:5px}.achou svg{width:24px;height:24px}.achou b{font-size:14px}.achou small{font-size:12px}.plot b{font-size:14px;padding-inline:8px}}
 /* ---------- celulares em pé com pouca altura: o jardim cabe inteiro ---------- */
@@ -472,10 +472,10 @@ const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),mix=a=>
 /* pedaço: [legenda curta, frase curta para a explicação, regra completa] */
 const AF={
 mal:['contrário','<b>mal-</b> inverte o sentido','Dá à palavra o sentido contrário. Não quer dizer que a coisa seja má.'],
-ek:['começar','<b>ek-</b> mostra que a ação está começando','Mostra o começo de uma ação.'],
+ek:['começar','<b>ek-</b> mostra que a ação está começando','Mostra o começo de uma ação, ou uma ação súbita.'],
 re:['de novo','<b>re-</b> indica repetição ou volta','Indica repetição ou volta, como em “refazer”.'],
-sen:['sem','<b>sen-</b> quer dizer “sem”','Quer dizer “sem”.'],
-ge:['os dois sexos','<b>ge-</b> junta homens e mulheres','Reúne homens e mulheres na mesma palavra.'],
+sen:['sem','<b>sen-</b> quer dizer “sem”','Quer dizer “sem”: a coisa falta.'],
+ge:['os dois sexos','<b>ge-</b> junta homens e mulheres','Reúne homens e mulheres na mesma palavra, que por isso vai para o plural, com -j.'],
 bo:['por casamento','<b>bo-</b> indica parentesco por casamento','Indica parentesco que vem do casamento.'],
 sub:['embaixo','<b>sub-</b> quer dizer “embaixo”','Quer dizer “embaixo de”.'],
 tut:['todo','<b>tut-</b> quer dizer “todo”','Quer dizer “todo, inteiro”.'],
@@ -483,15 +483,15 @@ ul:['pessoa','<b>-ul-</b> indica uma pessoa','Indica uma pessoa que tem aquela c
 ej:['lugar','<b>-ej-</b> indica o lugar','Indica o lugar onde a coisa acontece ou fica.'],
 et:['pequeno','<b>-et-</b> diminui, como o nosso “-inho”','Diminui ou suaviza, como o nosso “-inho”.'],
 eg:['grande','<b>-eg-</b> aumenta, como o nosso “-ão”','Aumenta ou intensifica, como o nosso “-ão”.'],
-in:['feminino','<b>-in-</b> indica o feminino','Indica o feminino.'],
+in:['feminino','<b>-in-</b> indica o feminino','Indica o feminino, como o “-ina” de “heroína”.'],
 ist:['profissão','<b>-ist-</b> indica a profissão ou ocupação','Indica quem se dedica àquilo, em geral por profissão.'],
 ar:['conjunto','<b>-ar-</b> reúne várias coisas iguais','Junta várias coisas iguais em um conjunto.'],
-ig:['tornar','<b>-ig-</b> quer dizer “tornar assim”','Quer dizer “tornar assim” ou “fazer acontecer”.'],
+ig:['tornar','<b>-ig-</b> quer dizer “tornar assim”','Quer dizer “tornar assim” ou “fazer acontecer”: alguém causa a mudança.'],
 iĝ:['tornar-se','<b>-iĝ-</b> quer dizer “tornar-se”','Quer dizer “tornar-se”: a mudança acontece com o próprio sujeito.'],
 ant:['quem faz','<b>-ant-</b> indica quem está fazendo a ação','Indica quem está fazendo a ação, como em “estudante”.'],
-em:['tende a','<b>-em-</b> indica tendência','Indica tendência ou inclinação.'],
-ind:['merece','<b>-ind-</b> indica o que merece aquilo','Quer dizer “digno de”.'],
-um:['ligado a','<b>-um-</b> não tem sentido fixo: cria uma palavra ligada à raiz','Não tem sentido fixo. São poucas palavras, e cada uma se aprende à parte.'],
+em:['tende a','<b>-em-</b> indica tendência','Indica que a pessoa tem o costume ou o gosto de fazer aquilo.'],
+ind:['merece','<b>-ind-</b> indica o que merece aquilo','Quer dizer “digno de”: a coisa merece aquilo.'],
+um:['ligado a','<b>-um-</b> não tem sentido fixo: cria uma palavra ligada à raiz','Não tem sentido fixo: só mostra que a palavra tem a ver com a raiz. São poucas, e cada uma se aprende à parte.'],
 er:['pedacinho','<b>-er-</b> indica um pedacinho do todo','Indica uma partícula, uma unidade do todo.'],
 aĉ:['ruim','<b>-aĉ-</b> mostra que a coisa é ruim','Indica que a coisa é ruim ou malfeita.'],
 aĵ:['coisa','<b>-aĵ-</b> indica uma coisa concreta','Indica uma coisa concreta ligada à raiz.'],
@@ -499,7 +499,7 @@ ebl:['que se pode','<b>-ebl-</b> equivale ao nosso “-ível”','Indica o que p
 ec:['qualidade','<b>-ec-</b> indica a qualidade ou o estado','Indica a qualidade ou o estado de ser aquilo.'],
 il:['ferramenta','<b>-il-</b> indica a ferramenta','Indica o instrumento usado para fazer a ação.'],
 an:['membro','<b>-an-</b> indica quem faz parte','Indica o habitante ou membro de um lugar ou grupo.'],
-estr:['chefe','<b>-estr-</b> indica quem comanda','Indica quem chefia.'],
+estr:['chefe','<b>-estr-</b> indica quem comanda','Indica quem chefia ou comanda o lugar ou o grupo.'],
 o:['nome','O final <b>-o</b> indica o nome de algo','Forma um substantivo: o nome de uma pessoa, coisa ou ideia.'],
 a:['qualidade','O final <b>-a</b> indica uma qualidade','Forma um adjetivo: diz como alguma coisa é.'],
 i:['ação','O final <b>-i</b> indica uma ação','Forma o verbo no infinitivo, como “cantar” ou “comer”.'],
@@ -557,7 +557,13 @@ esper:['ter esperança','Lembra “esperar” e “esperança”.',{'esper-i':'t
 /* derivadas que só aparecem nas práticas; não entram na conta de palavras aprendidas */
 const DV={'sun-flor-o':'girassol','flor-ar-o':'conjunto de flores','libr-ist-o':'livreiro','pan-ej-o':'padaria','manĝ-il-o':'talher','urb-estr-o':'prefeito',
 /* para cada afixo ter ao menos três palavras em que se aplica */
-'sub-akv-a':'subaquático','tut-urb-a':'da cidade toda','tut-mond-e':'no mundo todo','sen-dom-ul-o':'pessoa sem casa','rid-ig-i':'fazer rir','dorm-ig-i':'fazer dormir','amik-iĝ-i':'tornar-se amigo','lern-ind-a':'que vale a pena aprender','vent-um-i':'abanar, ventilar','kuk-er-o':'migalha de bolo','libr-aĉ-o':'livro ruim','kant-aĉ-i':'cantar mal','kuir-ebl-a':'que se pode cozinhar','lern-ebl-a':'que se pode aprender','frat-ec-o':'fraternidade','lern-ej-estr-o':'diretor de escola','amik-e':'amigavelmente','san-e':'de modo saudável','ge-amik-o-j':'amigos e amigas','re-kant-i':'cantar de novo'};
+'sub-akv-a':'subaquático','tut-urb-a':'da cidade toda','tut-mond-e':'no mundo todo','sen-dom-ul-o':'pessoa sem casa','rid-ig-i':'fazer rir','dorm-ig-i':'fazer dormir','amik-iĝ-i':'tornar-se amigo','lern-ind-a':'que vale a pena aprender','vent-um-i':'abanar, ventilar','kuk-er-o':'migalha de bolo','libr-aĉ-o':'livro ruim','kant-aĉ-i':'cantar mal','kuir-ebl-a':'que se pode cozinhar','lern-ebl-a':'que se pode aprender','frat-ec-o':'fraternidade','lern-ej-estr-o':'diretor de escola','amik-e':'amigavelmente','san-e':'de modo saudável','ge-amik-o-j':'amigos e amigas','re-kant-i':'cantar de novo','mal-lum-ig-i':'escurecer, tirar a luz','lern-il-o':'material de estudo','lum-ig-il-o':'luminária','am-ant-o':'quem ama','pan-ist-in-o':'padeira','donac-e':'de presente, de graça','donac-em-a':'que gosta de dar presentes','san-iĝ-i':'sarar','kant-ebl-a':'que se pode cantar','lakt-aĵ-o':'laticínio','re-lern-i':'aprender de novo','ge-lern-ant-o-j':'alunos e alunas'};
+/* só exemplos, para a explicação do afixo não gastar uma palavra que será perguntada */
+const EX={'lun-a':'lunar','fajr-er-o':'faísca','patr-ec-o':'paternidade','patr-iĝ-i':'tornar-se pai','amik-um-i':'passar o tempo com amigos','sub-arb-a':'que fica embaixo da árvore','tut-san-a':'completamente saudável','dom-estr-o':'chefe da casa','lern-ej-an-o':'membro da escola','skrib-aĉ-i':'rabiscar','kant-ind-a':'digno de ser cantado','am-ind-ul-o':'pessoa adorável'};
+/* a ordem dos afixos: cada um chega quando já há três palavras, de raízes cultivadas, em que se aplica.
+   Do mais simples ao mais difícil, no máximo dois por planta */
+const PLANO={nub:['a'],kant:['et'],am:['ek'],libr:['eg'],lern:['ej'],arb:['ar'],san:['mal'],lum:['ig'],akv:['sen'],dom:['aĉ'],lud:['ant','il'],danc:['ist'],pan:['in'],donac:['e','em'],rid:['ind'],infan:['ul'],
+amik:['iĝ'],kuk:['er'],manĝ:['ebl'],konstru:['aĵ','re'],frat:['ge','ec'],patr:['bo'],ŝip:['estr'],mont:['an'],vent:['um'],skrib:['sub'],mond:['tut']};
 const LIT={
 'sun-flor-o':'São duas raízes: <b>sun-</b> (sol) e <b>flor-</b> (flor). A última manda no sentido: é uma flor, a do sol.',
 'esper-ant-o':'<b>-ant-</b> indica quem faz a ação. Doktoro Esperanto, “doutor que tem esperança”, foi o pseudônimo de Zamenhof. O apelido virou o nome da língua.',
@@ -579,7 +585,8 @@ const LIT={
 'rid-ind-a':'<b>-ind-</b> indica o que merece aquilo. O que merece riso é ridículo.',
 'lud-il-o':'<b>-il-</b> indica a ferramenta. O brinquedo é a ferramenta de brincar.',
 'mal-konstru-i':'<b>mal-</b> dá o sentido contrário. O contrário de construir é demolir.'};
-const IDS=Object.keys(R),BEDS=Array.from({length:10},(_,i)=>IDS.slice(i*4,i*4+4)),W=r=>Object.keys(R[r][2]),root=w=>w.split('-').find(p=>R[p]),mean=w=>X[w]?X[w][0]:R[root(w)][2][w]||DV[w],flat=w=>w.replaceAll('-','');
+const CANT=r=>Math.floor(IDS.indexOf(r)/4);
+const IDS=Object.keys(R),BEDS=Array.from({length:10},(_,i)=>IDS.slice(i*4,i*4+4)),W=r=>Object.keys(R[r][2]),root=w=>w.split('-').find(p=>R[p]),rad=w=>root(w)?W(root(w))[0]:'',mean=w=>X[w]?X[w][0]:R[root(w)]?.[2][w]||DV[w]||EX[w],flat=w=>w.replaceAll('-','');
 /* ---------- frases: três por planta, todas diferentes e fiéis à cena desenhada ----------
    "|" separa os blocos que podem trocar de lugar; " / " e " + " separam orações (com e sem vírgula);
    {certa=errada=errada} marca a lacuna. Depois vêm a tradução, a chave da explicação e as traduções erradas. */
@@ -596,7 +603,7 @@ san:[['La akvo|donas|sanon|{al=de} la amiko','A água dá saúde ao amigo.','pr'
 lum:[['La suno|donas|lumon|{al=en} la tero','O sol dá luz à terra.','pr','A terra dá luz ao sol.'],['La flava suno|brilas|{super=sub} la kampo','O sol amarelo brilha sobre o campo.','pr','O sol amarelo brilha embaixo do campo.'],['La lumo|venas|de la varma {suno=sunon}','A luz vem do sol quente.','pf','A luz vai até o sol quente.']],
 akv:[['La floro|trinkas|akvon|{el=al} la glaso','A flor bebe água do copo.','pr','A flor põe água no copo.'],['La pura akvo|estas|en la {glaso=glason}','A água limpa está no copo.','pf','A água limpa está na flor.'],['La granda floro|staras|{apud=sub} la glaso','A flor grande está ao lado do copo.','pr','A flor grande está dentro do copo.']],
 dom:[['La amiko|serĉas|la domon|{per=sen} lupeo','O amigo procura a casa com uma lupa.','pr','O amigo procura a lupa dentro da casa.'],['La vojo|iras|{al=de} la domo','O caminho vai até a casa.','pr','O caminho sai da casa.'],['La amiko|vidas|malgrandan domon|en la {kampo=kampon}','O amigo vê uma casa pequena no campo.','pf','O pequeno amigo vê uma casa no campo.']],
-lud:[['La infano|havas|multajn {ludilojn=ludilo}','A criança tem muitos brinquedos.','jn','A criança tem um brinquedo.'],['La {koloraj=kolora} kuboj|kuŝas|sur la herbo','Os cubos coloridos estão na grama.','j','O cubo colorido está na grama.'],['La infano|saltas|inter la {ludiloj=ludilojn}','A criança salta entre os brinquedos.','pf','A criança salta entre as árvores.']],
+lud:[['La infano|havas|multajn {ludilojn=ludilo}','A criança tem muitos brinquedos.','jn','A criança tem um brinquedo.'],['La {koloraj=kolora} kuboj|kuŝas|sur la herbo','Os cubos coloridos estão na grama.','j','O cubo colorido está na grama.'],['La infano|ludas|inter la {ludiloj=ludilojn}','A criança brinca entre os brinquedos.','pf','A criança brinca entre as árvores.']],
 danc:[['La amiko|lernas|novajn {dancojn=dancoj}','O amigo aprende danças novas.','jn','Os novos amigos aprendem uma dança.'],['Li|sekvas|la {spurojn=spuron}|sur la herbo','Ele segue as pegadas na grama.','jn','Ele limpa as pegadas na grama.'],['La spuroj|montras|la {dancon=danco}|al la amiko','As pegadas mostram a dança ao amigo.','n','O amigo mostra a dança às pegadas.']],
 pan:[['Malgrandaj {paneroj=panero}|falas|el la manoj','Pequenas migalhas caem das mãos.','j','Uma migalha pequena está nas mãos.'],['La infano|tenas|la panon|per la {manoj=manojn}','A criança segura o pão com as mãos.','pf','A criança põe o pão nas mãos do pai.'],['La infano|manĝas|panon|kun {fermitaj=fermita} okuloj','A criança come pão de olhos fechados.','je','A criança come pão de olhos abertos.']],
 donac:[['La amiko|donas|{belan=belajn} donacon|al la infano','O amigo dá um belo presente à criança.','an','A criança dá um belo presente ao amigo.'],['La infano|etendas|la {manojn=manoj}|al la donaco','A criança estende as mãos para o presente.','jn','A criança segura o presente com as mãos.'],['Belaj donacoj|ĝojigas|la {infanojn=infanoj}','Belos presentes alegram as crianças.','jn','As crianças dão belos presentes.']],
@@ -612,7 +619,7 @@ manĝ:[['Hieraŭ|la patro|{manĝis=manĝos=manĝas}|nur unu pecon','Ontem o pai 
 konstru:[['La frato|{konstruos=konstruis=konstruas}|novan domon|por la familio','O irmão vai construir uma casa nova para a família.','os','O irmão construiu uma casa nova para a família.','A família vai construir uma casa nova para o irmão.'],['Hieraŭ|li|{alportis=alportos=alportas}|la brikojn|al la kampo','Ontem ele trouxe os tijolos para o campo.','is','Amanhã ele vai trazer os tijolos para o campo.','Ontem ele levou os tijolos para a cidade.'],['Morgaŭ|la nova domo|{havos=havis=havas}|pordon kaj fenestron','Amanhã a casa nova terá porta e janela.','os','Ontem a casa nova tinha porta e janela.','Amanhã a casa nova terá porta, mas não janela.']],
 frat:[['La patro|{donos=donis=donas}|la manon|al la frato','O pai vai dar a mão ao irmão.','os','O pai deu a mão ao irmão.','O irmão vai dar a mão ao pai.'],['Hodiaŭ|la frato|{renkontis=renkontos=renkontas}|la patron|en la kampo','Hoje o irmão encontrou o pai no campo.','is','Hoje o irmão vai encontrar o pai no campo.','Hoje o pai encontrou o irmão na cidade.'],['Hieraŭ|la frato|{estis=estos=estas}|malproksime / sed nun li|salutas|la patron','Ontem o irmão estava longe, mas agora ele cumprimenta o pai.','is','Amanhã o irmão estará longe, mas agora ele cumprimenta o pai.','Ontem o irmão estava perto, mas agora ele está longe.']],
 kuir:[['La patro|kuiras|ovon + kaj poste|li|{manĝos=manĝis=manĝas}|ĝin','O pai cozinha um ovo e depois vai comê-lo.','os','O pai cozinhou um ovo e depois o comeu.','O pai cozinha um ovo, mas não vai comê-lo.'],['Hodiaŭ|li|{uzos=uzis=uzas}|nur unu ovon','Hoje ele vai usar só um ovo.','os','Hoje ele usou só um ovo.','Hoje ele vai usar muitos ovos.'],['La ovo|{estis=estos=estas}|en la fridujo / sed nun ĝi|estas|en la pato','O ovo estava na geladeira, mas agora está na frigideira.','is','O ovo estava na frigideira, mas agora está na geladeira.','O ovo está na geladeira e depois vai para a frigideira.']],
-urb:[['La patro|volas {trovi=trovas}|la urbon|sur la mapo','O pai quer encontrar a cidade no mapa.','inf','O pai encontrou a cidade no mapa.','O pai quer desenhar a cidade no mapa.'],['Li|rigardas|la mapon / {ĉar=sed} li|ne konas|la vojon','Ele olha o mapa porque não conhece o caminho.','car','Ele olha o mapa, mas conhece o caminho.','Ele não olha o mapa porque conhece o caminho.'],['La vojo|povas {esti=estas}|longa / sed la urbo|estas|bela','O caminho pode ser longo, mas a cidade é bonita.','inf','O caminho é bonito, mas a cidade pode ser longe.','O caminho não pode ser longo, porque a cidade é perto.']],
+urb:[['La patro|volas {trovi=trovas}|la urbon|sur la mapo','O pai quer encontrar a cidade no mapa.','inf','O pai encontrou a cidade no mapa.','O pai quer desenhar a cidade no mapa.'],['Li|rigardas|la mapon / {ĉar=sed} li|ne konas|la vojon','Ele olha o mapa porque não conhece o caminho.','car','Ele olha o mapa, mas conhece o caminho.','Ele não olha o mapa porque conhece o caminho.'],['La vojo|povas {esti=estas}|longa / sed la urbo|estas|bela','O caminho pode ser longo, mas a cidade é bonita.','inf','O caminho é bonito, mas a cidade pode ficar longe.','O caminho não pode ser longo, porque a cidade fica perto.']],
 patr:[['La patro|volas {porti=portas}|la infanon|en la brakoj','O pai quer carregar a criança nos braços.','inf','O pai carregou a criança nos braços.','O pai não pode carregar a criança nos braços.'],['La infano|ridas / {ĉar=sed} la patro|brakumas|lin','A criança ri porque o pai a abraça.','car','A criança ri, mas o pai não a abraça.','O pai ri porque a criança o abraça.'],['La infano|ne volas {foriri=foriras} / ĉar li|estas|feliĉa|kun la patro','A criança não quer ir embora porque está feliz com o pai.','inf','A criança quer ir embora porque não está feliz com o pai.','A criança não foi embora, mas não está feliz com o pai.']],
 ŝip:[['La infano|staras|sur la strando / {ĉar=sed} li|volas vidi|la ŝipon','A criança está na praia porque quer ver o navio.','car','A criança está no navio porque quer ver a praia.','A criança está na praia, mas não quer ver o navio.'],['La granda ŝipo|ne povas {halti=haltas}|ĉe la strando','O navio grande não pode parar junto à praia.','inf','O navio grande parou junto à praia.','O navio grande não quer sair da praia.'],['La infano|levas|la manon / {ĉar=sed} la ŝipo|foriras','A criança levanta a mão porque o navio vai embora.','car','A criança levanta a mão, mas o navio não a vê.','A criança abaixa a mão porque o navio chegou.']],
 vojaĝ:[['La amiko|volas {vojaĝi=vojaĝas}|per aviadilo','O amigo quer viajar de avião.','inf','O amigo viajou de avião.','O amigo não pode viajar de avião.'],['La valizo|estas|preta / {ĉar=sed} li|volas foriri|baldaŭ','A mala está pronta porque ele quer partir logo.','car','A mala está pronta, mas ele não quer partir.','A mala não está pronta porque ele partiu cedo.'],['Li|ne povas {dormi=dormas} / ĉar morgaŭ|li|vojaĝos','Ele não consegue dormir porque amanhã vai viajar.','inf','Ele dormiu bem porque ontem viajou.','Ele não vai viajar porque quer dormir.']],
@@ -645,7 +652,7 @@ ke:()=>'<b lang="eo">Ke</b> é “que”: apresenta o que se diz, se pensa ou se
 kiun:()=>'<b lang="eo">Kiun</b> é “que”. Leva <b>-n</b> porque recebe a ação seguinte.',se:()=>'<b lang="eo">Se</b> é “se”: apresenta uma condição.'};
 /* uma novidade de construção por canteiro: [título, explicação, exemplo, tradução] */
 const REG=[
-['Quem faz e quem recebe','Quem recebe a ação ganha <b>-n</b> no fim. Quem faz a ação fica sem <b>-n</b>.','Mi amas vin.','Eu amo você.'],
+['Quem faz e quem recebe','Quem recebe a ação ganha <b>-n</b> no fim. Quem faz fica sem <b>-n</b>. Com <b lang="eo">estas</b> (é, está) ninguém recebe a ação, e o <b>-n</b> não aparece.','Mi amas vin.','Eu amo você.'],
 ['Qualidades na frase','A qualidade termina em <b>-a</b> e combina com o nome. Se o nome leva <b>-n</b>, ela também leva. Com o <b>-n</b>, a ordem das palavras pode mudar.','Bonan tagon!','Bom dia!'],
 ['Onde, para onde, com quê','Preposições como <b lang="eo">en</b> (em), <b lang="eo">al</b> (para) e <b lang="eo">per</b> (com, por meio de) ligam as partes da frase. O nome depois delas fica sem <b>-n</b>.','Mi estas en la domo.','Eu estou na casa.'],
 ['Mais de um','O <b>-j</b> marca o plural, no nome e na qualidade. Se for preciso, o <b>-n</b> vem depois dele: <b>-jn</b>.','Mi vidas belajn florojn.','Eu vejo flores bonitas.'],
@@ -654,9 +661,12 @@ const REG=[
 ['Ontem e amanhã','O final da ação mostra o tempo: <b>-is</b> para o passado, <b>-as</b> para o presente e <b>-os</b> para o futuro.','Mi kantis, mi kantas, mi kantos.','Eu cantei, eu canto, eu cantarei.'],
 ['Querer, poder e dizer o motivo','Depois de <b lang="eo">volas</b> (quer), <b lang="eo">povas</b> (pode) e <b lang="eo">devas</b> (deve), a ação termina em <b>-i</b>. <b lang="eo">Ĉar</b> é “porque”.','Mi volas danci, ĉar mi estas feliĉa.','Eu quero dançar porque estou feliz.'],
 ['Quando e mais do que','<b lang="eo">Kiam</b> é “quando” e liga dois momentos. Para comparar, use <b lang="eo">pli</b> (mais) e <b lang="eo">ol</b> (do que).','Li estas pli alta ol mi.','Ele é mais alto do que eu.'],
-['Ideias dentro de ideias','<b lang="eo">Ke</b> apresenta o que se diz ou se pensa. <b lang="eo">Kiu</b> retoma alguém ou algo já dito. <b lang="eo">Se</b> apresenta uma condição.','Mi scias, ke vi parolas bone.','Eu sei que você fala bem.']];
+['Ideias dentro de ideias','<b lang="eo">Ke</b> apresenta o que se diz ou se pensa. <b lang="eo">Kiu</b> retoma alguém ou algo já dito. <b lang="eo">Se</b> apresenta uma condição.','Mi scias, ke vi parolas bone.','Eu sei que você fala bem.'],
+['Eu, você, ele, ela','<b lang="eo">Mi</b> é “eu”, <b lang="eo">vi</b> é “você”, <b lang="eo">li</b> é “ele”, <b lang="eo">ŝi</b> é “ela”, e <b lang="eo">ĝi</b> serve para as coisas. Quando recebem a ação, também ganham <b>-n</b>: <b lang="eo">lin</b>, <b lang="eo">ĝin</b>.','Ŝi vidas lin.','Ela o vê.']];
+/* em que planta cada regra é ensinada: a primeira de cada canteiro e, antes das perguntas do canteiro 6, os pronomes */
+const REGRA={...Object.fromEntries(BEDS.map((b,i)=>[b[0],i])),pord:10};
 /* sentido de cada palavra nas frases */
-const GL={};`akvo=água|al=para, a|alia=outro|alportas=traz|alportis=trouxe|alportos=trará|alta=alto|alvenos=chegará|amas=ama|amiko=amigo|apud=ao lado de|arbo=árvore|atingos=alcançará|aviadilo=avião|aŭdas=ouve|baldaŭ=logo|bela=bonito|bezonas=precisa de|biciklo=bicicleta|blanka=branco|blovas=sopra|bona=bom|bone=bem|bordo=margem|botelo=garrafa|brakumas=abraça|brako=braço|briko=tijolo|brila=brilhante|brilas=brilha|butero=manteiga|danco=dança|de=de|devas=deve, precisa|diras=diz|domo=casa|donaco=presente|donas=dá|dormas=dorme|dormi=dormir|dormis=dormiu|dorsosako=mochila|ekster=fora de|el=de dentro de|en=em|Esperanto=Esperanto|espero=esperança|estas=é, está|esti=ser, estar|estis=era, estava|estos=será, estará|etendas=estende|familio=família|fartas=passa, está|feliĉa=feliz|fenestro=janela|fermas=fecha|fermis=fechou|fermos=fechará|festo=festa|finiĝos=terminará|flaras=cheira|flava=amarelo|floro=flor|foriras=vai embora|foriri=ir embora|forta=forte|forte=com força|fosas=cava|frato=irmão|freŝa=fresco|fridujo=geladeira|funkcias=funciona|gaja=alegre|glaso=copo|granda=grande|grimpi=escalar|halti=parar|haltas=para|haltos=parará|havas=tem|havis=tinha|havos=terá|herbo=grama|hieraŭ=ontem|hodiaŭ=hoje|ilo=ferramenta|infano=criança|instruas=ensina|inter=entre|interesa=interessante|iras=vai|juna=jovem|kafo=café|kaj=e|kampo=campo|kantas=canta|kanto=canção|kantos=cantará|kial=por que|kiam=quando|kio=o que|kiu=quem, que|kolora=colorido|konas=conhece|konstruas=constrói|konstruis=construiu|konstruos=construirá|koro=coração|kovras=cobre|kredas=acredita|kreskos=crescerá|kubo=cubo|kuiras=cozinha|kuko=bolo|kun=com|kune=juntos|kuŝas=está deitado|laboras=trabalha|laboris=trabalhou|laboros=trabalhará|laca=cansado|lakto=leite|legas=lê|lernas=aprende|lernos=aprenderá|letero=carta|libro=livro|ke=que|levas=levanta|leviĝas=levanta-se|leviĝis=levantou-se|leviĝos=se levantará|li=ele|lia=dele|lito=cama|longa=longo|ludilo=brinquedo|lumo=luz|luno=lua|lupeo=lupa|malferma=aberto|malgranda=pequeno|malnova=velho|malplena=vazio|malproksima=distante|mano=mão|manĝaĵo=comida|manĝas=come|manĝis=comeu|manĝos=comerá|mapo=mapa|maro=mar|mi=eu|mia=meu|mikrofono=microfone|mondo=mundo|monto=montanha|montras=mostra|morgaŭ=amanhã|multa=muito|multe=muito|ne=não|neniam=nunca|ni=nós|nia=nosso|nokto=noite|nova=novo|nubo=nuvem|nun=agora|nur=só|ol=do que|ovo=ovo|pano=pão|parolas=fala|paroli=falar|pato=frigideira|patro=pai|peco=pedaço|pensas=pensa|per=com, por meio de|peza=pesado|plantas=planta|pli=mais|por=para|pordo=porta|portas=carrega, leva|poste=depois|povas=pode|povos=poderá|preta=pronto|pura=limpo|puŝas=empurra|puŝis=empurrou|puŝos=empurrará|rapide=rapidamente|renkontas=encontra|revenos=voltará|rido=riso|rideto=sorriso|rigardas=olha|ripari=consertar|riparas=conserta|saltas=salta|salutas=cumprimenta|sano=saúde|scias=sabe|se=se|sed=mas|sekvas=segue|sen=sem|sendos=enviará|serĉas=procura|sidas=está sentado|simpla=simples|skribas=escreve|spuro=pegada|staras=está de pé|stelo=estrela|strando=praia|sub=embaixo de|suno=sol|super=acima de|sur=sobre|tablo=mesa|teleskopo=telescópio|tenas=segura|tero=terra|tiu=aquele|trankvila=calmo|traversas=atravessa|tre=muito|trinkas=bebe|trovas=encontra|trovi=encontrar|trovos=encontrará|truo=buraco|unu=um|urbo=cidade|uzas=usa|uzis=usou|uzos=usará|valizo=mala|varma=quente|vekas=acorda|vekis=acordou|vekos=acordará|vekiĝos=acordará|venas=vem|vento=vento|veturi=ir de veículo|veturos=irá de veículo|vi=você|via=seu|vidas=vê|vidi=ver|vojaĝas=viaja|vojaĝi=viajar|vojaĝo=viagem|vojaĝos=viajará|vojo=caminho|volas=quer|ĉar=porque|ĉe=junto a|ĉesos=cessará|ĉio=tudo|ĉu=(pergunta de sim ou não)|ĝi=ele, ela|ĝojigas=alegra|ili=eles|ŝipo=navio|falas=cai|panero=migalha de pão|fermita=fechado|okulo=olho|ridas=ri|laŭte=alto, com voz forte|timigas=assusta|ruĝa=vermelho|ankoraŭ=ainda|aĉetos=comprará|aĉetis=comprou|aĉetas=compra|donos=dará|donis=deu|renkontis=encontrou|renkontos=encontrará|malproksime=longe|porti=carregar`.split('|').forEach(x=>{const[a,b]=x.split('=');GL[a]=b});
+const GL={};`akvo=água|al=para, a|alia=outro|alportas=traz|alportis=trouxe|alportos=trará|alta=alto|alvenos=chegará|amas=ama|amiko=amigo|apud=ao lado de|arbo=árvore|atingos=alcançará|aviadilo=avião|aŭdas=ouve|baldaŭ=logo|bela=bonito|bezonas=precisa de|biciklo=bicicleta|blanka=branco|blovas=sopra|bona=bom|bone=bem|bordo=margem|botelo=garrafa|brakumas=abraça|brako=braço|briko=tijolo|brila=brilhante|brilas=brilha|butero=manteiga|danco=dança|de=de|devas=deve, precisa|diras=diz|domo=casa|donaco=presente|donas=dá|dormas=dorme|dormi=dormir|dormis=dormiu|dorsosako=mochila|ekster=fora de|el=de dentro de|en=em|Esperanto=Esperanto|espero=esperança|estas=é, está|esti=ser, estar|estis=era, estava|estos=será, estará|etendas=estende|familio=família|fartas=passa, está|feliĉa=feliz|fenestro=janela|fermas=fecha|fermis=fechou|fermos=fechará|festo=festa|finiĝos=terminará|flaras=cheira|flava=amarelo|floro=flor|foriras=vai embora|foriri=ir embora|forta=forte|forte=com força|fosas=cava|frato=irmão|freŝa=fresco|fridujo=geladeira|funkcias=funciona|gaja=alegre|glaso=copo|granda=grande|grimpi=escalar|halti=parar|haltas=para|haltos=parará|havas=tem|havis=tinha|havos=terá|herbo=grama|hieraŭ=ontem|hodiaŭ=hoje|ilo=ferramenta|infano=criança|instruas=ensina|inter=entre|interesa=interessante|iras=vai|juna=jovem|kafo=café|kaj=e|kampo=campo|kantas=canta|kanto=canção|kantos=cantará|kial=por que|kiam=quando|kio=o que|kiu=quem, que|kolora=colorido|konas=conhece|konstruas=constrói|konstruis=construiu|konstruos=construirá|koro=coração|kovras=cobre|kredas=acredita|kreskos=crescerá|kubo=cubo|kuiras=cozinha|kuko=bolo|kun=com|kune=juntos|kuŝas=está deitado|laboras=trabalha|laboris=trabalhou|laboros=trabalhará|laca=cansado|lakto=leite|legas=lê|lernas=aprende|ludas=brinca|lernos=aprenderá|letero=carta|libro=livro|ke=que|levas=levanta|leviĝas=levanta-se|leviĝis=levantou-se|leviĝos=se levantará|li=ele|lia=dele|lito=cama|longa=longo|ludilo=brinquedo|lumo=luz|luno=lua|lupeo=lupa|malferma=aberto|malgranda=pequeno|malnova=velho|malplena=vazio|malproksima=distante|mano=mão|manĝaĵo=comida|manĝas=come|manĝis=comeu|manĝos=comerá|mapo=mapa|maro=mar|mi=eu|mia=meu|mikrofono=microfone|mondo=mundo|monto=montanha|montras=mostra|morgaŭ=amanhã|multa=muito|multe=muito|ne=não|neniam=nunca|ni=nós|nia=nosso|nokto=noite|nova=novo|nubo=nuvem|nun=agora|nur=só|ol=do que|ovo=ovo|pano=pão|parolas=fala|paroli=falar|pato=frigideira|patro=pai|peco=pedaço|pensas=pensa|per=com, por meio de|peza=pesado|plantas=planta|pli=mais|por=para|pordo=porta|portas=carrega, leva|poste=depois|povas=pode|povos=poderá|preta=pronto|pura=limpo|puŝas=empurra|puŝis=empurrou|puŝos=empurrará|rapide=rapidamente|renkontas=encontra|revenos=voltará|rido=riso|rideto=sorriso|rigardas=olha|ripari=consertar|riparas=conserta|saltas=salta|salutas=cumprimenta|sano=saúde|scias=sabe|se=se|sed=mas|sekvas=segue|sen=sem|sendos=enviará|serĉas=procura|sidas=está sentado|simpla=simples|skribas=escreve|spuro=pegada|staras=está de pé|stelo=estrela|strando=praia|sub=embaixo de|suno=sol|super=acima de|sur=sobre|tablo=mesa|teleskopo=telescópio|tenas=segura|tero=terra|tiu=aquele|trankvila=calmo|traversas=atravessa|tre=muito|trinkas=bebe|trovas=encontra|trovi=encontrar|trovos=encontrará|truo=buraco|unu=um|urbo=cidade|uzas=usa|uzis=usou|uzos=usará|valizo=mala|varma=quente|vekas=acorda|vekis=acordou|vekos=acordará|vekiĝos=acordará|venas=vem|vento=vento|veturi=ir de veículo|veturos=irá de veículo|vi=você|via=seu|vidas=vê|vidi=ver|vojaĝas=viaja|vojaĝi=viajar|vojaĝo=viagem|vojaĝos=viajará|vojo=caminho|volas=quer|ĉar=porque|ĉe=junto a|ĉesos=cessará|ĉio=tudo|ĉu=(pergunta de sim ou não)|ĝi=ele, ela|ĝojigas=alegra|ili=eles|ŝipo=navio|falas=cai|panero=migalha de pão|fermita=fechado|okulo=olho|ridas=ri|laŭte=alto, com voz forte|timigas=assusta|ruĝa=vermelho|ankoraŭ=ainda|aĉetos=comprará|aĉetis=comprou|aĉetas=compra|donos=dará|donis=deu|renkontis=encontrou|renkontos=encontrará|malproksime=longe|porti=carregar`.split('|').forEach(x=>{const[a,b]=x.split('=');GL[a]=b});
 const limpa=s=>s.replace(/\{([^=}]+)[^}]*\}/g,'$1'),lac=s=>/\{([^}]+)\}/.exec(s)[1].split('='),
  /* a frase escrita: vírgula entre as orações separadas por " / " */
  texto=s=>{const t=s.replace(/\|/g,' ').replace(/ \/ /g,', ').replace(/ \+ /g,' ');return /[?]$/.test(t)?t:t+'.'},
@@ -680,11 +690,11 @@ const limpa=s=>s.replace(/\{([^=}]+)[^}]*\}/g,'$1'),lac=s=>/\{([^}]+)\}/.exec(s)
   if(L.length===2&&(/^(kiam|se) /i.test(s)||/ \/ (kiam|ĉar) /.test(s)))r.push(...J([L[1],L[0]]));return new Set(r)};
 const easy=w=>w.split('-').length>2&&!w.includes('-um-');
 /* peças (afixos e finais) que já apareceram nas palavras aprendidas */
-const pecas=()=>new Set(IDS.flatMap(W).filter(w=>S.w[w]).flatMap(w=>w.split('-'))),/* o plural se aprende nas frases */novas=(w,v)=>w.split('-').filter(p=>!R[p]&&p!=='j'&&!v.has(p));
+const pecas=()=>new Set(IDS.flatMap(W).filter(w=>S.w[w]).flatMap(w=>w.split('-'))),/* o plural se aprende nas frases */novas=(w,v)=>w.split('-').filter(p=>AF[p]&&p!=='j'&&!v.has(p));
 const nomeP=p=>PRE.includes(p)?p+'-':'-'+p+(END.includes(p)?'':'-');
 /* letras com sinal: como se leem */
-const SOM={ĉ:['tch','tchau'],ĝ:['dj','adjetivo'],ĥ:['rr','carro'],ĵ:['j','janela'],ŝ:['ch','chave'],ŭ:['u','mau']},
- letras=t=>[...new Set((t.toLowerCase().match(/[ĉĝĥĵŝŭ]/g)||[]))],somDe=c=>`<b lang="eo">${c}</b> tem som de “${SOM[c][0]}”, como em “${SOM[c][1]}”`,
+const SOM={ĉ:['tch','tchau'],ĝ:['dj','adjetivo'],ĥ:['rr','carro'],ĵ:['j','janela'],ŝ:['ch','chave'],ŭ:['u','mau'],/* só na ajuda do ? */c:['ts','tsé-tsé'],j:['i','pai']},
+ letras=(t,a)=>[...new Set((t.toLowerCase().match(a?/[ĉĝĥĵŝŭcj]/g:/[ĉĝĥĵŝŭ]/g)||[]))],somDe=c=>`<b lang="eo">${c}</b> tem som de “${SOM[c][0]}”, como em “${SOM[c][1]}”`,
  pron=t=>{const l=letras(t);return l.length?`<p class="som">${l.map(somDe).join('<br>')}</p>`:''};
 /* por que a palavra significa isso */
 function why(w){
@@ -1090,7 +1100,7 @@ function art(){
   const k=cur.k;const lg=!!(k==='reg'||ehF(cur)&&frase(cur.r,cur.i).eo.split(' ').length>5);$('q').classList.toggle('lga',lg);$('art').className=lg?'md':k==='mem'?'no':k==='pair'?'sm':k==='afx'?'ax':'';let g='',sky=CLOUD;
   if(/pair|mem/.test(k))sky+=SUN,g+=at('flor',70,96,1.500)+at('lum',178,74,1.700)+at('arb',270,70,2.200);
   else if(/phr|fill|mon|reg/.test(k))sky='',g=`<g class="cena">${CENA[cur.r]()}</g>`;
-  else{const x=root(cur.w),d=pic(cur.w)||I[x];sky+=k==='meet'||gente(d)||x==='sun'||d.includes(I.sun)?'':SUN;g+=`<g class="oi" transform="translate(110 6) scale(4.500)"><g class="pop">${d}</g></g>`}
+  else{const x=root(cur.w),d=(x||X[cur.w]?pic(cur.w):'')||I[x]||X[cur.w.split('-')[0]+'-o'][2];sky+=k==='meet'||gente(d)||x==='sun'||d.includes(I.sun)?'':SUN;g+=`<g class="oi" transform="translate(110 6) scale(4.500)"><g class="pop">${d}</g></g>`}
   $('art').innerHTML=land(g,sky)}
 const gs=g=>`<svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${g}</svg>`;
 const card=(x,y,a,c,k)=>`<g transform="rotate(${a} ${x+24} ${y+32})"><rect x="${x}" y="${y}" width="48" height="64" rx="9" fill="${c}"/>${at(k,x+6,y+14,.9)}</g>`;
@@ -1531,25 +1541,34 @@ $('cD').onclick=async()=>{if(!S.ce)return revisar();const say=t=>$('cM').textCon
 
 /* ---------- partidas ---------- */
 let Q=[],cur,total,st,ans,game,gr,miss;
-const phrase=(k,r,i)=>({k,r,i}),idF=x=>'#'+x.r+x.i,idR=x=>'#reg'+Math.floor(IDS.indexOf(x.r)/4),ehF=x=>/phr|fill|mon/.test(x.k);
+const phrase=(k,r,i)=>({k,r,i}),idF=x=>'#'+x.r+x.i,idR=x=>'#reg'+REGRA[x.r],ehF=x=>/phr|fill|mon/.test(x.k);
 /* errou a frase: em vez de repeti-la, entra outra que ainda não apareceu nesta lição, do mesmo canteiro ou de plantas já cultivadas */
 let USA=new Set;
 const outra=q=>{const b=Math.floor(IDS.indexOf(q.r)/4),L=[...BEDS[b],...done().filter(r=>!BEDS[b].includes(r)).reverse()].flatMap(r=>mix([0,1,2]).map(i=>phrase(q.k,r,i))).filter(x=>!USA.has(idF(x)));return L[0]||q};
 /* Práticas cumulativas: tudo o que já foi cultivado, do primeiro canteiro ao atual.
    S.v conta quantas vezes cada item foi praticado; os menos vistos e os errados voltam antes. */
 const known=()=>done().flatMap(r=>W(r).filter(w=>S.w[w]));
-/* quem está começando pratica com as raízes do primeiro canteiro */
-const roots=()=>{const d=done();return d.length>3?d:[...new Set([...d,...BEDS[0]])]},DVK=Object.keys(DV),
- /* o que se pratica: o radical e as derivadas feitas com afixos já apresentados */
- pool=()=>{const v=pecas();return roots().flatMap(r=>[...W(r),...DVK.filter(w=>root(w)===r)].filter((w,i)=>!i||S.w[w]||!novas(w,v).length))},
+const DVK=Object.keys(DV),
+ /* níveis da prática, conforme as plantas já cultivadas: as partidas crescem e ficam mais difíceis */
+ NIVEL=()=>{const n=done().length;return n<4?0:n<12?1:n<20?2:n<30?3:4},
+ /* o que se pratica: o radical e as derivadas de plantas já cultivadas, feitas só com afixos já ensinados */
+ pool=()=>{const v=pecas();return done().flatMap(r=>[...W(r),...DVK.filter(w=>root(w)===r)].filter((w,i)=>!i||S.w[w]||!novas(w,v).length))},
+ /* palavra que a pessoa nunca viu: antes de jogar com ela, o jogo a ensina */
+ inedita=w=>X[w]?S.v?.[w]===undefined:!conhece(root(w))&&!S.w[w]&&S.v?.[w]===undefined,
  /* raízes do canteiro em que a pessoa está; se ela mal começou, vale também o anterior */
- focus=()=>{if(full(9))return [];const c=curBed(),d=c?BEDS[c].filter(isDone):BEDS[0];return d.length>1?d:[...d,...BEDS[c-1]]},
- /* novidades, uma ou outra: primeiro o que está por plantar no canteiro atual, depois as palavras extras */
- fresca=(n,ok=()=>1)=>{const c=curBed(),a=c&&!gated()?BEDS[c].filter(r=>!isDone(r)).map(r=>W(r)[0]).filter(ok):[],p=mix(a).slice(0,n);return [...p,...choice(extras().filter(ok),n-p.length)]};
-/* cartas da memória: uma novidade por rodada; o resto sai das raízes cultivadas, com preferência pelas derivadas; cabem até 9 letras */
-const deck=(n,not=[])=>{const ok=w=>pic(w)&&(X[w]||MEMO.has(w)||!DR[w])&&flat(w).length<10&&!not.includes(w),nb=w=>w===W(root(w))[0],P=pool().filter(ok),
-  v=fresca(1,ok),d=choice(P.filter(w=>!nb(w)),Math.ceil((n-1)*.65)),b=choice(P.filter(nb),n-1-d.length),a=[...v,...d,...b],l=()=>n-a.length;
-  if(l()>0)a.push(...choice(P.filter(w=>!a.includes(w)),l()));if(l()>0)a.push(...choice(extras().filter(w=>ok(w)&&!a.includes(w)),l()));return mix(a)};
+ focus=()=>{if(full(9))return [];const c=curBed(),d=BEDS[c].filter(isDone);return d.length>1||!c?d:[...d,...BEDS[c-1]]},
+ /* as próximas raízes do percurso, para quem ainda não tem palavras bastantes para uma partida */
+ proximas=(n,ok=()=>1)=>IDS.filter(r=>!isDone(r)).map(r=>W(r)[0]).filter(ok).slice(0,n),
+ /* uma novidade por partida, ensinada antes: a próxima palavra do canteiro aberto ou uma das palavras extras */
+ fresca=(ok=()=>1)=>{const c=curBed(),a=!gated()?BEDS[c].filter(r=>!isDone(r)).map(r=>W(r)[0]).filter(ok):[];return a.length&&rnd(2)?[mix(a)[0]]:choice(extras().filter(ok),1)},
+ /* junta n palavras: as conhecidas e uma novidade; quem está começando completa com as próximas do percurso */
+ junta5=(n,ok=()=>1)=>{const P=pool().filter(ok);if(P.length<n-1){const b=[...P];return mix([...b,...proximas(Math.max(3,Math.min(n,b.length+3))-b.length,w=>ok(w)&&!b.includes(w))])}
+  const v=fresca(w=>ok(w)&&!P.includes(w));return mix([...v,...choice(P,n-v.length)])};
+/* cartas da memória: preferem as derivadas; cabem até 9 letras */
+const deck=n=>{const ok=w=>pic(w)&&(X[w]||MEMO.has(w)||!DR[w])&&flat(w).length<10,nb=w=>w===W(root(w))[0],P=pool().filter(ok);
+  if(P.length<n-1)n=Math.max(4,P.length+1);if(P.length<n-1)return mix([...P,...proximas(n-P.length,ok)]);
+  const v=fresca(w=>ok(w)&&!P.includes(w)),d=choice(P.filter(w=>!nb(w)),Math.ceil((n-v.length)*[.2,.4,.55,.65,.75][NIVEL()])),b=choice(P.filter(nb),n-v.length-d.length),a=[...v,...d,...b];
+  if(a.length<n)a.push(...choice(P.filter(w=>!a.includes(w)),n-a.length));return mix(a)};
 const seen=(x,n)=>{S.v=S.v||{};S.v[x]=Math.max(-2,(S.v[x]||0)+n);save()};
 function choice(list,n,key=x=>x){
   const last=focus(),of=x=>x.r||(R[x]?x:root(x)),rank=a=>mix(a).map(x=>[(S.v?.[key(x)]||0)+Math.random()*1.5+(typeof x==='string'&&!X[x]&&!S.w[x]?.6:0),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -1557,32 +1576,47 @@ function choice(list,n,key=x=>x){
 /* bloco de uma peça nova: a explicação e, logo depois, três perguntas que aplicam essa peça em palavras diferentes.
    Só depois das três pode vir outra explicação, e cada lição tem no máximo dois blocos. Vêm primeiro as palavras da planta,
    depois as de raízes já cultivadas; raiz ainda desconhecida só aparece para montar, com o sentido escrito em cada peça */
-const conhece=r=>r===gr||isDone(r),
- bloco=(p,v,fora,r0,k)=>{const V=new Set([...v,p]),n=IDS.indexOf(r0),peso=w=>{const r=root(w),i=IDS.indexOf(r);return r===r0?0:isDone(r)?1:Math.floor(i/4)===Math.floor(n/4)?2:3+Math.abs(i-n)},
-  L=mix([...IDS.flatMap(W),...DVK]).filter(w=>w.split('-').includes(p)&&!fora.has(w)&&w!==W(root(w))[0]&&!novas(w,V).length).sort((a,b)=>peso(a)-peso(b));if(L.length<3)return null;
-  const q=L.slice(0,3);v.add(p);q.forEach(w=>fora.add(w));return [{k:'afx',p,w:L[3]||q[2]},...q.map((w,i)=>({k:k||(conhece(root(w))&&(i%2<1||!easy(w))?'rev':'build'),w}))]};
-/* cada palavra é perguntada uma vez só por lição, e a resposta é sempre em Esperanto: escolher ou montar a palavra */
-const pergunta=(w,i)=>({k:i%2&&easy(w)?'build':'rev',w});let PAL=new Set;
+const conhece=r=>r===gr&&game==='cult'||isDone(r),
+ bloco=(p,v,fora,r0,b)=>{const V=new Set([...v,p]),n=IDS.indexOf(r0),peso=w=>{const r=root(w);return r===r0?0:isDone(r)?S.w[w]||DV[w]?2:1:3+Math.abs(IDS.indexOf(r)-n)},
+  L=mix([...IDS.flatMap(W),...DVK]).filter(w=>w.split('-').includes(p)&&!fora.has(w)&&w!==rad(w)&&!novas(w,V).length).sort((a,b)=>peso(a)-peso(b));if(L.length<3)return null;
+  const q=L.slice(0,3),ex=L[3]&&conhece(root(L[3]))?L[3]:Object.keys(EX).find(w=>w.split('-').includes(p)&&!novas(w,V).length)||L[3]||q[2];v.add(p);[...q,ex].forEach(w=>fora.add(w));return [{k:'afx',p,w:ex},...q.map((w,i)=>conhece(root(w))?pergunta(w,i,b):{k:'build',w})]};
+/* cada palavra é perguntada uma vez só por lição, e a resposta é sempre em Esperanto: escolher ou montar a palavra.
+   Montar é mais difícil: aparece pouco nos primeiros canteiros e quase sempre nos últimos */
+const pergunta=(w,i,b=9)=>({k:easy(w)&&(b<2?i%3===1:b<5?i%2===1:b<8?i%3!==0:i%4!==0)?'build':'rev',w});let PAL=new Set;
+/* em que canteiro está a dificuldade: o da planta, na lição; o das plantas já cultivadas, na prática */
+const DIF=()=>game==='cult'?CANT(gr):Math.min(9,Math.floor(done().length/4));
+/* quantas perguntas cada planta pede: começa em quatro e cresce de canteiro em canteiro */
+const QTD=r=>{const b=CANT(r);return b?8+b:[4,5,7,7][IDS.indexOf(r)]};
 /* outra palavra já conhecida, que ainda não apareceu nesta lição */
-const outraP=k=>{const w=choice((game==='cult'?known():pool()).filter(w=>!PAL.has(w)&&(k!=='build'||easy(w))),1)[0];if(!w)return;PAL.add(w);busca(w);return k==='build'?{k,w}:pergunta(w,rnd(2))};
+const outraP=k=>{const w=choice((game==='cult'?known():pool()).filter(w=>!PAL.has(w)&&(k!=='build'||easy(w)||!NIVEL())),1)[0];if(!w)return;PAL.add(w);busca(w);return k==='build'?{k,w}:pergunta(w,rnd(4),DIF())};
+/* que tarefa a frase pede: entender, completar e, aos poucos, montar inteira */
+const tarefa=(i,b)=>(b<2?['phr','phr','fill']:b<4?['phr','fill','fill','mon']:b<7?['fill','mon','phr','mon']:['mon','fill','mon','mon','phr'])[i%(b<2?3:b<7?4:5)];
 function play(g,r){
   game=g;gr=r;miss=0;
   if(g==='cult'){
-    /* a planta apresenta o radical simples; os afixos vêm em blocos, no máximo dois por lição */
-    const [a,...o]=W(r),v=pecas(),fora=new Set([a]),bl=[];a.split('-').forEach(p=>v.add(p));
-    for(const w of o.filter(w=>!S.w[w])){const x=novas(w,v);if(bl.length<2&&x.length===1){const b=bloco(x[0],v,fora,r);if(b)bl.push(b)}}
-    /* o resto da planta, primeiro o que falta aprender; e palavras de outras plantas, para revisar */
-    const n=o.filter(w=>!fora.has(w)&&!novas(w,v).length),resto=[...n.filter(w=>!S.w[w]),...mix(n.filter(w=>S.w[w]))].slice(0,bl.length?2:4),
-     de=choice(known().filter(w=>!W(r).includes(w)&&!fora.has(w)),6),par=de.length>3?de.slice(0,4):[],rv=(de.length>3?de.slice(4):de).slice(0,bl.length>1?0:2),
-     fila=resto.flatMap((w,i)=>rv[i]?[w,rv[i]]:[w]).concat(rv.slice(resto.length)).map(pergunta),um=bl[0]||fila.splice(0,2);
-    Q=[...(isDone(r)?[]:[{k:'meet',w:a}]),{k:'rev',w:a},...um,...(!isDone(r)&&BEDS.some(b=>b[0]===r)?[{k:'reg',r}]:[]),phrase('phr',r,0),...(bl[1]||[]),...fila,phrase('fill',r,1),...(par.length?[{k:'pair',ws:par}]:[]),phrase('mon',r,2)]}
-  else if(g==='mem')Q=[{k:'mem',ws:deck(done().length>11?10:done().length>3?8:6)}];/* uma partida só */
-  else if(g==='pair'){const v=fresca(1);Q=[{k:'pair',ws:mix([...v,...choice(pool().filter(w=>!v.includes(w)),5-v.length)])}]}/* um ciclo só */
-  else if(g==='build'){const v=new Set([...pecas(),'o','i']),c=done().length>11?8:done().length>3?6:4,L=choice(pool().filter(w=>w.split('-').length>2&&!novas(w,v).length),c),fora=new Set(L),bl=[];
-    /* quem está começando ainda não viu afixos bastantes: aprende um ou dois aqui, cada um com três palavras para montar */
-    if(L.length<4)for(const w of roots().flatMap(W)){const x=novas(w,v);if(bl.length<2&&x.length===1&&x[0]!=='um'&&!END.includes(x[0])){const b=bloco(x[0],v,fora,root(w),'build');if(b)bl.push(b)}}
-    Q=[...L.map(w=>({k:'build',w})),...bl.flat()]}
-  else Q=choice(roots().flatMap(r=>[0,1,2].map(i=>phrase(['phr','fill','mon'][(i+rnd(3))%3],r,i))),done().length>11?8:5,idF);
+    /* a planta apresenta o radical simples; os afixos vêm em blocos, no máximo dois por lição, na ordem do PLANO */
+    const [a,...o]=W(r),b=CANT(r),n=QTD(r),v=pecas(),fora=new Set([a]),bl=[];a.split('-').forEach(p=>v.add(p));
+    for(const p of IDS.slice(0,IDS.indexOf(r)+1).flatMap(x=>PLANO[x]||[]))if(!v.has(p)&&bl.length<Math.min(2,Math.floor((n-4)/3))){const x=bloco(p,v,fora,r,b);if(x)bl.push(x)}
+    /* o que sobra: palavras da planta, palavras que faltam das anteriores, revisão, frases já vistas e o cipó */
+    const pode=w=>!fora.has(w)&&!novas(w,v).length,ant=done().filter(x=>x!==r),R0=n-4-3*bl.length;
+    const falta=[...o.filter(w=>pode(w)&&!S.w[w]),...ant.flatMap(x=>W(x).filter(w=>pode(w)&&!S.w[w]))],
+     ja=[...ant.flatMap(x=>W(x).filter(w=>pode(w)&&S.w[w])),...o.filter(w=>pode(w)&&S.w[w])],
+     nf=Math.min(R0>2?b<2?0:b<4?1:b<7?2:3:0,ant.length*3),np=R0-nf>2&&b&&ja.length>=4+Math.max(0,R0-nf-1-falta.length)?1:0,nw=R0-nf-np,
+     rv=choice(ja,nw+8),ws=[...falta,...rv].slice(0,nw),par=np?rv.filter(w=>!ws.includes(w)).slice(0,b>6?5:4):[];
+    const fr=mix(ant.flatMap(x=>[0,1,2].map(i=>[x,i]))).slice(0,nf).map(([x,i],k)=>phrase(tarefa(rnd(5)+k,b),x,i)),
+     fila=ws.map((w,i)=>pergunta(w,i,b)),meio=bl[0]||fila.splice(0,2),resto=[];while(fila.length||fr.length)resto.push(...fila.splice(0,2),...fr.splice(0,1));
+    const m=Math.ceil(resto.length/2);
+    Q=[...(isDone(r)?[]:[{k:'meet',w:a}]),{k:'rev',w:a},...meio,...(!isDone(r)&&r in REGRA?[{k:'reg',r}]:[]),phrase('phr',r,0),...(bl[1]||[]),...resto.slice(0,m),phrase('fill',r,1),...(np?[{k:'pair',ws:par}]:[]),...resto.slice(m),phrase('mon',r,2)]}
+  else{const v=NIVEL();
+    if(g==='mem')Q=[{k:'mem',ws:deck([4,6,8,8,10][v])}];/* uma partida só */
+    else if(g==='pair')Q=[{k:'pair',ws:junta5([3,4,5,5,6][v])}];/* um ciclo só */
+    else if(g==='build'){/* no começo, só raiz e final; depois, palavras cada vez maiores */
+      const n=[4,5,6,7,8][v],c=w=>w.split('-').length,P=pool(),L=P.filter(w=>c(w)>2),G=L.filter(w=>c(w)>3||w.split('-').some(p=>AF[p]&&!END.includes(p)&&!/^(et|eg|ej|ar|ek)$/.test(p)));
+      let z=L.length<n?junta5(n,w=>!X[w]):v>2?[...choice(G,Math.ceil(n*(v-1)/4))]:[];if(L.length>=n)z=mix([...z,...choice(L.filter(w=>!z.includes(w)),n-z.length)]);Q=z.map(w=>({k:'build',w}))}
+    else{/* frases só de plantas cultivadas; quem não tem nenhuma aprende antes a regra do -n */
+      const n=[4,5,6,7,8][v],rs=done().length?done():[IDS[0]];Q=choice(rs.flatMap(r=>[0,1,2].map(i=>phrase('phr',r,i))),n,idF).map((x,i)=>({...x,k:tarefa(i+rnd(2),DIF())}));if(!done().length)Q.unshift({k:'reg',r:IDS[0]})}
+    /* nada é cobrado sem ter sido ensinado: a palavra inédita é apresentada antes */
+    Q.unshift(...[...new Set(Q.flatMap(x=>x.ws||(x.w?[x.w]:[])))].filter(inedita).map(w=>({k:'meet',w})))}
   USA=new Set(Q.filter(ehF).map(idF));PAL=new Set(Q.flatMap(x=>x.ws||(x.w?[x.w]:[])));
   total=Q.length;for(const x of Q)for(const w of x.ws||[x.w||(ehF(x)?idF(x):x.k==='reg'?idR(x):'')])busca(w);$('lesson').hidden=false;document.documentElement.style.overflow='hidden';guarda();step()}
 function stop(){cala();$('q').replaceChildren();/* o que ainda ia aparecer (pares, cartas) não acontece mais */$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'?home():menu()}
@@ -1617,7 +1651,7 @@ function result(ok,t,right=''){som(!ok?'errado':/pair|mem/.test(cur.k)?'fim':'ce
   if(ok&&cur.k==='rev')art();if(ok&&cur.w&&game==='cult'&&W(root(cur.w)).includes(cur.w)&&conhece(root(cur.w)))learn(cur.w);if(!ok)miss++;
   if(game!=='cult')for(const x of cur.ws||[cur.w||idF(cur)])seen(x,ok?1:-2);encaixa();$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:calm()?'auto':'smooth'})}
 /* toque duplo ou Enter segurado não pula a explicação seguinte */
-let PASSO=0;$('next').onclick=e=>{if(e?.isTrusted&&performance.now()-PASSO<300)return;if(cur.k==='meet')learn(cur.w);const q=Q.shift();if(ans<0){const n=ehF(q)?outra(q):q;if(ehF(n)){USA.add(idF(n));busca(idF(n))}/* a palavra errada volta mais adiante, nunca logo em seguida */if(!ehF(q))while(Q.length<2){const f=outraP(game==='build'?'build':'');if(!f)break;Q.push(f);total++}Q.push(n)}step()};
+let PASSO=0;$('next').onclick=e=>{if(e?.isTrusted&&performance.now()-PASSO<300)return;if(cur.k==='meet'){if(game==='cult')learn(cur.w);else seen(cur.w,0)}const q=Q.shift();if(ans<0){const n=ehF(q)?outra(q):q;if(ehF(n)){USA.add(idF(n));busca(idF(n))}/* a palavra errada volta mais adiante, nunca logo em seguida */if(!ehF(q))while(Q.length<2){let f=outraP(game==='build'?'build':'');/* sem outra palavra conhecida, entra uma frase */if(!f&&!Q.length){f=outra({k:'phr',r:(done()[0]||IDS[0])});if(f.i===undefined)break;USA.add(idF(f));busca(idF(f))}if(!f)break;Q.push(f);total++}Q.push(n)}step()};
 function choose(o,right,t,eo){
   o=mix(o);$('q').insertAdjacentHTML('beforeend',`<div class="opts" ${eo?'lang="eo"':''}>${o.map(x=>`<button class="opt">${x}</button>`).join('')}</div>`);
   const B=[...$('q').querySelectorAll('.opt')];B.forEach((b,i)=>b.onclick=()=>{if(ans)return;B[o.indexOf(right)].classList.add('good');if(o[i]!==right)b.classList.add('bad');result(o[i]===right,t,right)})}
@@ -1627,7 +1661,7 @@ const porque=f=>PQ[f.q](`<b lang="eo">${f.op[0]}</b>`);
 const MURCHA=`<svg viewBox="0 0 60 60" role="img" aria-label="Flor triste"><path d="M46 56Q51 22 38 11 30 5 24 15" stroke="#2c7a37" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M47 44q12-2 11 10-10 2-11-10Z" fill="#2fa84a"/><path d="M34 57h24" stroke="#8a5a38" stroke-width="4" stroke-linecap="round"/><g transform="translate(-1 8) rotate(-12 20 20)">${petals(6,'#ff8fb3',6.500,8.500,11.500)}<circle cx="20" cy="20" r="10" fill="#ffd23f"/><path d="M13.500 15.500l3.500-1.500M26.500 15.500 23 14M16 26q4-4.500 8 0" stroke="#5b3f00" stroke-width="1.700" fill="none" stroke-linecap="round"/><circle cx="16" cy="19" r="1.600" fill="#3a2800"/><circle cx="24" cy="19" r="1.600" fill="#3a2800"/></g><path d="M15 32q4 5 0 7.500-4-2.500 0-7.500Z" fill="#2196f3"/><path d="M12 45q3.500 4.500 0 6.500-3.500-2 0-6.500Z" fill="#2196f3"/></svg>`;
 const LAC='<span class="lac" role="img" aria-label="lacuna"></span>';
 /* colunas da mesa da memória; ao virar o celular, as cartas se rearrumam sem recomeçar a partida */
-const colunas=n=>DEIT.matches?(n>8?innerWidth<780?7:10:n):WIDE.matches?(n>9?7:6):4,
+const colunas=n=>n<5?4:DEIT.matches?(n>8?innerWidth<780?7:10:n):WIDE.matches?(n>9?7:6):4,
  mesa=()=>{const M=$('q').querySelector('.memo');if(!M)return;const n=M.children.length/2,k=colunas(n);M.style.setProperty('--k',k);M.style.setProperty('--r',Math.ceil(2*n/k))};
 /* peças de outras frases, já vistas ou do mesmo canteiro, que não repetem nem imitam nenhuma palavra da resposta */
 const miolo=w=>w.toLowerCase().replace(/[.,?]/g,'').replace(/(as|is|os|[oaei]?j?n?)$/,''),
@@ -1637,19 +1671,20 @@ const miolo=w=>w.toLowerCase().replace(/[.,?]/g,'').replace(/(as|is|os|[oaei]?j?
   /* um verbo, um nome e uma qualidade, para não sobrar tudo do mesmo tipo */
   const g=k=>mix(L.filter(x=>ord(x[0])===k));const [V,N,A]=['s','v','a'].map(g),o=[];for(let i=0;i<3;i++)for(const x of[V,N,A])if(x[i])o.push(x[i]);return o};
 const K={
-meet(){$('q').innerHTML=`<p class="mut nova">Palavra nova</p><div class="w nova" lang="eo">${flat(cur.w)}${alto(cur.w)}</div><p class="tr">${mean(cur.w)}</p>${novas(cur.w,pecas()).map(p=>`<p class="exp">${AF[p][1]}.</p>`).join('')}${pron(cur.w)}`},
-afx(){const p=cur.p,P=cur.w.split('-');$('q').innerHTML=`<p class="mut nova">${END.includes(p)?'Final novo':PRE.includes(p)?'Prefixo novo':'Sufixo novo'}</p><div class="w nova" lang="eo">${nomeP(p)}</div><p class="exp">${AF[p][2]}</p>${pron(p)}<div class="tiles pecas" lang="eo">${P.map(x=>`<span class="tile ${x===p?'nv':''}">${x}<small lang="pt-BR">${R[x]?R[x][0]:AF[x][0]}</small></span>`).join('')}</div><p class="sent exm"><b lang="eo">${flat(cur.w)}</b>${alto(cur.w)}<span>${mean(cur.w)}</span></p>`},
-rev(){const w=cur.w,r=root(w),b=W(r)[0],/* as erradas são da mesma família, para a escolha depender do afixo */near=w!==b?mix(W(r).filter(x=>x!==w&&mean(x)!==mean(w))).slice(0,2):[];
+meet(){$('q').innerHTML=`<p class="mut nova">Palavra nova</p><div class="w nova" lang="eo">${flat(cur.w)}${alto(cur.w)}</div><p class="tr">${mean(cur.w)}</p>${novas(cur.w,pecas()).filter(p=>AF[p]&&(game==='cult'||!X[cur.w])).map(p=>`<p class="exp">${AF[p][1]}.</p>`).join('')}${pron(cur.w)}`},
+afx(){const p=cur.p,P=cur.w.split('-');$('q').innerHTML=`<p class="mut nova">${END.includes(p)?'Final novo':PRE.includes(p)?'Prefixo novo':'Sufixo novo'}</p><div class="w nova" lang="eo">${nomeP(p)}</div><p class="exp">${AF[p][2]}</p>${pron(p)}<div class="tiles pecas" lang="eo">${P.map(x=>`<span class="tile ${x===p?'nv':''}">${x}<small lang="pt-BR">${R[x]?R[x][0]:AF[x]?AF[x][0]:X[x+'-o'][0]}</small></span>`).join('')}</div><p class="sent exm"><b lang="eo">${flat(cur.w)}</b>${alto(cur.w)}<span>${mean(cur.w)}</span></p>`},
+rev(){const w=cur.w,r=root(w),b=W(r)[0],/* as erradas são da mesma família, para a escolha depender do afixo */v=pecas(),n=DIF()<3?2:3,M=w!==b?mix(W(r).filter(x=>x!==w&&mean(x)!==mean(w))):[],near=[...M.filter(x=>!novas(x,v).length),...M.filter(x=>novas(x,v).length)].slice(0,n);
   $('q').innerHTML=`<h2>Como se diz?</h2><div class="w">${mean(w)}</div>`;
-  choose([w,...near,...mix(IDS.filter(x=>x!==r)).slice(0,2-near.length).map(x=>W(x)[0])].map(flat),flat(w),why(w),1)},
-build(){const P=cur.w.split('-'),v=pecas(),ot=['ul','ej','et','ist','ar','mal','eg','in'].filter(p=>!P.includes(p)),ex=mix(ot.some(p=>v.has(p))?ot.filter(p=>v.has(p)):ot)[0],fi=P.length<3?mix(['o','a','i'].filter(p=>!P.includes(p))).slice(0,1):[],N=mix([...P,ex,...fi]),D=[];
+  const viz=mix(IDS.filter(x=>x!==r)).sort((x,y)=>conhece(y)-conhece(x));choose([w,...near,...viz.slice(0,n-near.length).map(x=>W(x)[0])].map(flat),flat(w),why(w),1)},
+build(){const P=cur.w.split('-'),v=pecas(),b=DIF(),/* peças a mais: só afixos já ensinados; quem ainda não tem nenhum recebe outra raiz */ot=mix([...v].filter(p=>AF[p]&&!END.includes(p)&&!P.includes(p)&&p!=='um')),
+   ex=ot.length?ot.slice(0,b<4?1:b<8?2:3):[root(W(IDS[root(cur.w)===IDS[1]?2:1])[0])],fi=P.length<3?mix(['o','a','i'].filter(p=>!P.includes(p))).slice(0,1):[],N=mix([...P,...ex,...fi]),D=[];
   $('q').innerHTML=`<h2>Monte “${mean(cur.w)}”</h2><div class="slot" id="slot" lang="eo"></div><div class="tiles" id="tiles" lang="eo"></div>`;
-  const tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}<small lang="pt-BR">${R[N[i]]?R[N[i]][0]:AF[N[i]][0]}</small></button>`;
+  const tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}${/* a legenda some das peças já aprendidas, primeiro das raízes e depois dos afixos */v.has(N[i])&&b>(R[N[i]]?3:5)?'':`<small lang="pt-BR">${R[N[i]]?R[N[i]][0]:AF[N[i]][0]}</small>`}</button>`;
   const draw=()=>{$('slot').innerHTML=D.map(i=>tl(i)).join('');$('tiles').innerHTML=N.map((_,i)=>tl(i,D.includes(i))).join('');if($('lesson').scrollHeight>$('lesson').clientHeight)encaixa();
     if(D.length===P.length)result(D.map(i=>N[i]).join('-')===cur.w,why(cur.w),flat(cur.w))};
   $('slot').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.splice(D.indexOf(+b.dataset.i),1);som('tira');draw()}};
   $('tiles').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.push(+b.dataset.i);som('peca',D.length);draw()}};draw()},
-reg(){const [t,x,eo,pt]=REG[Math.floor(IDS.indexOf(cur.r)/4)];$('q').innerHTML=`<p class="mut nova">Para formar frases</p><h2 class="rgt">${t}</h2><p class="exp">${x}</p><p class="sent" lang="eo">${eo}${alto(idR(cur))}</p><p class="tr">${pt}</p>`},
+reg(){const [t,x,eo,pt]=REG[REGRA[cur.r]];$('q').innerHTML=`<p class="mut nova">Para formar frases</p><h2 class="rgt">${t}</h2><p class="exp">${x}</p><p class="sent" lang="eo">${eo}${alto(idR(cur))}</p><p class="tr">${pt}</p>`},
 phr(){const f=frase(cur.r,cur.i),v=[...new Set(f.eo.split(' ').filter(w=>!/^la$/i.test(w)&&!sabe(w,cur.r)&&!/^(se|Esperanton)[.,]?$/.test(w)).map(w=>w.replace(/[.,?]/g,'')))];
   $('q').innerHTML=`<h2>O que a frase diz?</h2><p class="sent" lang="eo">${f.eo}${alto(idF(cur))}</p>${v.length?`<p class="gl mut">${v.map(w=>`<span><b lang="eo">${w.toLowerCase()}</b>: ${sentido(w)}</span>`).join(' · ')}</p>`:''}`;
   choose([f.pt,...f.ruim],f.pt,porque(f))},
@@ -1659,14 +1694,14 @@ fill(){const f=frase(cur.r,cur.i),[s]=FR[cur.r][cur.i];
 /* montar a frase inteira: aceita qualquer ordem correta. Sempre sobram peças: palavras de outras frases, com outro sentido, e,
    a partir do segundo canteiro, também a palavra certa no final errado */
 mon(){const f=frase(cur.r,cur.i),P=f.s.replace('?','').split(/ [/+] /).flatMap(o=>o.split('|').flatMap(junto)),b=IDS.indexOf(cur.r),ex=junto(f.op[1])[0],
-  alvo=P.find(x=>x.split(' ').at(-1)===f.op[0]),sobra=[...(b>3&&alvo?[alvo.includes(' ')?alvo.replace(f.op[0],ex):ex]:[])],DE={},N0=intrusas(P,cur.r).slice(0,(P.length>4?2:3)-(b>3&&alvo?1:0)).map(([x,g])=>(DE[x.toLowerCase()]=g,x));sobra.push(...N0);const N=mix([...P,...sobra].map(x=>x==='Esperanton'?x:x.toLowerCase())),D=[],OK=ordens(f.s);
+  alvo=P.find(x=>x.split(' ').at(-1)===f.op[0]),sobra=[...(b>3&&alvo?[alvo.includes(' ')?alvo.replace(f.op[0],ex):ex]:[])],DE={},dif=DIF(),N0=intrusas(P,cur.r).slice(0,Math.max(1,Math.min(dif<2?2:dif<6?3:4,Math.max(2,9-P.length))-(b>3&&alvo?1:0))).map(([x,g])=>(DE[x.toLowerCase()]=g,x));sobra.push(...N0);const N=mix([...P,...sobra].map(x=>x==='Esperanton'?x:x.toLowerCase())),D=[],OK=ordens(f.s);
   $('q').innerHTML=`<h2>Monte a frase</h2><p class="tr">${f.pt}</p><div class="slot mfr" id="slot" lang="eo"></div><div class="tiles mfr" id="tiles" lang="eo"></div>`;
   const sm=x=>{const w=x.split(' ').at(-1);return sabe(w,cur.r)?'':`<small lang="pt-BR">${/^la /i.test(x)?comArtigo(w,DE[x]||f):sentido(w)}</small>`},tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}${sm(N[i])}</button>`;
   const draw=()=>{$('slot').innerHTML=D.map(i=>tl(i)).join('');$('tiles').innerHTML=N.map((_,i)=>tl(i,D.includes(i))).join('');if($('lesson').scrollHeight>$('lesson').clientHeight)encaixa();
     if(D.length===P.length)result(OK.has(D.map(i=>N[i]).join(' ').toLowerCase()),porque(f),f.eo)};
   $('slot').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.splice(D.indexOf(+b.dataset.i),1);som('tira');draw()}};
   $('tiles').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.push(+b.dataset.i);som('peca',D.length);draw()}};draw()},
-pair(){const P=cur.ws,L=mix(P),M=mix(P),COR=['#ff5c8d','#ffb020','#7b5be0','#2d8fdd','#e8641c'],NS='http://www.w3.org/2000/svg';let sel=null,drag=null,n=0;const done=[];
+pair(){const P=cur.ws,L=mix(P),M=mix(P),COR=['#ff5c8d','#ffb020','#7b5be0','#2d8fdd','#e8641c','#12a594'],NS='http://www.w3.org/2000/svg';let sel=null,drag=null,n=0;const done=[];
   const tag=(w,m)=>`<button class="opt tag" data-w="${w}" ${m?'data-m="1"':'lang="eo"'}><span>${m?mean(w):flat(w)}</span></button>`;
   $('q').innerHTML=`<h2>Puxe o cipó até o par</h2><div class="liga"><svg class="cipo" aria-hidden="true"></svg><div>${L.map(w=>tag(w)).join('')}</div><div>${M.map(w=>tag(w,1)).join('')}</div></div>`;
   const G=$('q').querySelector('.liga'),V=G.querySelector('.cipo');
@@ -1680,7 +1715,7 @@ pair(){const P=cur.ws,L=mix(P),M=mix(P),COR=['#ff5c8d','#ffb020','#7b5be0','#2d8
   new ResizeObserver(()=>{if(!drag&&done.length&&G.isConnected&&G.dataset.z&&G.dataset.z!==G.clientWidth+'')redraw();G.dataset.z=G.clientWidth}).observe(G);
   const pick=b=>{sel?.classList.remove('sel');sel=b;b?.classList.add('sel')};
   const link=(a,b,drawn)=>{pick(null);if(a.dataset.m)[a,b]=[b,a];
-    if(a.dataset.w===b.dataset.w){som('cipo');fala(a.dataset.w,.4);const c=COR[n%5];a.classList.add('good');b.classList.add('good');a.disabled=b.disabled=true;a.style.setProperty('--n',c);done.push([a,b,c]);vine(a,b,c,!drawn);
+    if(a.dataset.w===b.dataset.w){som('cipo');fala(a.dataset.w,.4);const c=COR[n%6];a.classList.add('good');b.classList.add('good');a.disabled=b.disabled=true;a.style.setProperty('--n',c);done.push([a,b,c]);vine(a,b,c,!drawn);
       if(++n===P.length){const x=[...P].sort((a,b)=>b.length-a.length)[0];setTimeout(()=>{if(G.isConnected&&!ans)result(true,`Repare em <b lang="eo">${flat(x)}</b>. ${why(x)}`)},700)}}
     else{som('naopar');const p=el('path',{class:'nao',d:curve(pt(a),pt(b))});for(const x of[a,b])x.classList.add('bad');setTimeout(()=>{p.remove();for(const x of[a,b])x.classList.remove('bad')},650)}};
   const tap=b=>{if(!sel||sel===b||sel.dataset.m===b.dataset.m)som('pega');if(!sel)pick(b);else if(sel===b)pick(null);else if(sel.dataset.m===b.dataset.m)pick(b);else link(sel,b)};
@@ -1725,22 +1760,27 @@ function finish(){
 
 /* ---------- ajuda ---------- */
 const hl=(w,p)=>w.split('-').map(x=>x===p?`<mark>${x}</mark>`:x).join('');
-const piece=(p,skip)=>{const ex=IDS.flatMap(W).filter(w=>w!==skip&&w.split('-').includes(p)),kn=ex.filter(w=>S.w[w]);return {t:`${nomeP(p)}: ${AF[p][0]}`,x:AF[p][2],e:[...mix(kn),...mix(ex.filter(w=>!S.w[w]))].slice(0,2).map(w=>[hl(w,p),mean(w)])}};
+const piece=(p,skip)=>{const ex=IDS.flatMap(W).filter(w=>w!==skip&&w.split('-').includes(p)),kn=ex.filter(w=>S.w[w]);return {t:`${nomeP(p)}: ${AF[p][0]}`,x:AF[p][2],/* exemplos: os já aprendidos; na falta deles, os mais curtos */e:[...mix(kn),...ex.filter(w=>!S.w[w]).sort((a,b)=>a.split('-').length-b.split('-').length)].slice(0,2).map(w=>[hl(w,p),mean(w),w])}};
 const RULE={
-acc:{t:'O final -n',x:'Quem recebe a ação ganha <span class="nb">-n</span> no fim. É o acusativo. Por isso a ordem das palavras pode mudar sem mudar o sentido.',e:[['La infano amas la floro<mark>n</mark>','A criança ama a flor'],['La floro<mark>n</mark> amas la infano','A criança ama a flor']]},
+acc:{t:'O final -n',x:'Quem recebe a ação ganha <span class="nb">-n</span> no fim. É o acusativo. Por isso a ordem das palavras pode mudar sem mudar o sentido.',e:[['La infano amas la floro<mark>n</mark>','A criança ama a flor','#flor0'],['La floro<mark>n</mark> amas la infano','A criança ama a flor','#acc']]},
 pair:{t:'Pares',x:'Arraste o dedo de uma palavra em Esperanto até a tradução dela. Se preferir, toque em uma e depois na outra. Se errar, é só tentar de novo.',e:[]},
+est:{t:'Dizer como algo é',x:'<b lang="eo">Estas</b> é “é” ou “está” e serve para todas as pessoas. O que vem depois só descreve, e por isso não leva <span class="nb">-n</span>.',e:[['La suno estas bela','O sol é bonito','#sun1'],['Mi estas en la domo','Eu estou na casa','#reg2']]},
+dir:{t:'Preposição com -n',x:'Depois da preposição, o nome fica sem <span class="nb">-n</span>. A exceção é o movimento para dentro de um lugar: aí o <span class="nb">-n</span> aparece.',e:[['Li kuras en la domo','Ele corre dentro da casa','#dir0'],['Li kuras en la domo<mark>n</mark>','Ele corre para dentro da casa','#dir1']]},
 mem:{t:'Memória',x:'Vire duas cartas por vez. Cada par tem um desenho e a palavra em Esperanto para ele. As cartas certas saem da mesa.',e:[]}};
 $('ask').onclick=()=>{
-  const k=cur.k,w=cur.w,lt=letras(w||(cur.ws?cur.ws.join(' '):ehF(cur)?frase(cur.r,cur.i).eo:'')),rs=RULE[k]?[RULE[k]]:k==='afx'?[piece(cur.p,w)]:ehF(cur)||k==='reg'?regra(cur.r):w.split('-').filter(p=>!R[p]).map(p=>piece(p,w));
-  box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b])=>`<li><b lang="eo">${a}</b> = ${b}</li>`).join('')}</ul>`:''}</div>`).join('')}${lt.length?`<div class="rule"><h3>Como se pronuncia</h3><p>${lt.map(somDe).join('.<br>')}.</p></div>`:''}<button class="soft" id="aP">Reportar problema</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
+  const k=cur.k,w=cur.w,lt=letras(w||(cur.ws?cur.ws.join(' '):ehF(cur)?frase(cur.r,cur.i).eo:k==='reg'?REG[REGRA[cur.r]][2]:''),1),rs=RULE[k]?[RULE[k]]:k==='afx'?[piece(cur.p,w)]:k==='reg'?[deREG(REGRA[cur.r])]:ehF(cur)?regra(FR[cur.r][cur.i]):w.split('-').filter(p=>AF[p]).map(p=>piece(p,w));
+  box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b,v])=>`<li>${alto(v)}<span><b lang="eo">${a}</b> = ${b}</span></li>`).join('')}</ul>`:''}</div>`).join('')}${lt.length?`<div class="rule"><h3>Como se pronuncia</h3><p>${lt.map(somDe).join('.<br>')}.</p></div>`:''}<button class="soft" id="aP">Reportar problema</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
   $('aP').onclick=reportar};
-const regra=r=>{const b=Math.floor(IDS.indexOf(r)/4),f=i=>({t:REG[i][0],x:REG[i][1],e:[[REG[i][2],REG[i][3]]]});return b?[f(b),RULE.acc]:[RULE.acc]};
+const deREG=i=>({t:REG[i][0],x:REG[i][1],e:[[REG[i][2],REG[i][3],'#reg'+i]]}),
+ QUAL={e:'est',an:1,ol:1,pr:2,pf:2,j:3,je:3,jn:3,pos:4,ne:4,sed:4,kaj:4,cu:5,ki:5,kio:5,pn:10,is:6,os:6,inf:7,car:7,kiam:8,olc:8,ke:9,kiu:9,kiun:9,se:9};
+/* primeiro a regra que a frase exercita; depois, uma que a completa */
+const regra=f=>{const q=QUAL[f[2]],p=q===undefined?RULE.acc:RULE[q]||deREG(q);return [p,...(q===2?[RULE.dir]:q===undefined?[]:/[aeiou]j?n\b/.test(limpa(f[0]))?[RULE.acc]:[])]};
 /* o relato leva junto a tarefa que estava na tela */
 const TAREFA={meet:'Palavra nova',afx:'Explicação de uma peça',reg:'Explicação para formar frases',rev:'Como se diz?',build:'Montar a palavra',phr:'O que a frase diz?',fill:'Complete a frase',mon:'Monte a frase',pair:'Puxar o cipó até o par',mem:'Memória'};
 function contexto(){if($('lesson').hidden||!cur)return '';const c=cur,so=x=>{const e=document.createElement('div');e.innerHTML=x;return e.textContent.trim()},ct=r=>`canteiro ${Math.floor(IDS.indexOf(r)/4)+1}, planta ${flat(W(r)[0])}`,q=$('q'),
    f=ehF(c)?frase(c.r,c.i):null,op=[...q.querySelectorAll('.opt:not(.tag)')].map(b=>b.textContent.trim()),pc=[...q.querySelectorAll('#tiles .tile')].map(b=>b.firstChild.textContent),mal=q.querySelector('.opt.bad'),mt=[...q.querySelectorAll('#slot .tile')].map(b=>b.firstChild.textContent);
   return [['Jogo',game==='cult'?`Cultivar, ${ct(gr)}`:({pair:'Pares',mem:'Memória',build:'Montar',phr:'Frases'})[game]],['Tarefa',`${TAREFA[c.k]} (${total-Q.length+1} de ${total})`],
-   ['Conteúdo',f?`${f.eo} = ${f.pt}`:c.ws?c.ws.map(flat).join(', '):c.k==='reg'?so(REG[Math.floor(IDS.indexOf(c.r)/4)][0]):c.k==='afx'?`${nomeP(c.p)} em ${flat(c.w)}`:`${flat(c.w)} = ${so(mean(c.w))}`],
+   ['Conteúdo',f?`${f.eo} = ${f.pt}`:c.ws?c.ws.map(flat).join(', '):c.k==='reg'?so(REG[REGRA[c.r]][0]):c.k==='afx'?`${nomeP(c.p)} em ${flat(c.w)}`:`${flat(c.w)} = ${so(mean(c.w))}`],
    ['Frase',f?`nº ${IDS.indexOf(c.r)*3+c.i+1} da lista${game==='cult'?'':`, ${ct(c.r)}`}`:''],['Opções',op.length?op.join(' / '):pc.length?pc.join(' / '):''],
    ['Resposta',ans?`${ans>0?'Acertou':'Errou'}${mal?`: ${mal.textContent.trim()}`:ans<0&&mt.length?`: ${mt.join(c.k==='mon'?' ':'')}`:''}`:op.length||pc.length||c.ws?'Ainda não respondeu':'']].filter(x=>x[1]).map(x=>`${x[0]}: ${x[1].replace(/\s+/g,' ')}`).join('\n').slice(0,600)}
 function reportar(){const tela=contexto();
