@@ -665,6 +665,11 @@ const limpa=s=>s.replace(/\{([^=}]+)[^}]*\}/g,'$1'),lac=s=>/\{([^}]+)\}/.exec(s)
  perm=a=>a.length<2?[a]:a.flatMap((x,i)=>perm([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p])),
  varia=c=>{const o=[c];for(let i=0;i<c.length-1;i++)if(/^[^ ]{2,}aj?n?$/.test(c[i])&&/oj?n?$/.test(c[i+1]))o.push([...c.slice(0,i),c[i+1],c[i],...c.slice(i+2)]);return o},
  /* todas as ordens corretas: os blocos de cada oração trocam de lugar, mas a palavra que abre a oração fica no início */
+ /* a peça com “la” traz o artigo também em português: la infano = a criança; la bonan (kanton) = a boa */
+ FEMI=t=>t!=='mapa'&&/(a|ção|gem|vem|dade|úde)$|^(flor|luz|mão|noite|árvore)$/.test(t),
+ comArtigo=(w,f)=>{const x=w.toLowerCase().replace(/[.,?]/g,''),pl=/jn?$/.test(x);let t=sentido(x),fe;
+  if(/aj?n?$/.test(x)){const L=f.eo.toLowerCase().replace(/[.,?]/g,'').split(' '),k=L.findIndex(y=>y.replace(/n$/,'')===x.replace(/n$/,'')),n=/oj?n?$/.test(L[k+1]||'')?sentido(L[k+1]):'',m=t==='bom'?'boa':t.replace(/o$/,'a');fe=n?FEMI(n):f.pt.toLowerCase().includes(m);if(fe)t=m}else fe=FEMI(t);
+  return `${fe?'a':'o'}${pl?'s':''} ${t}${pl?'s':''}`},
  ordens=s=>{const L=s.replace('?','').split(/ [/+] /).map(o=>{const B=o.split('|').map(junto),p=PRIM.test(B[0][0])?B[0].splice(0,1):[];
    return perm(B.filter(b=>b.length)).flatMap(P=>P.reduce((A,b)=>A.flatMap(a=>varia(b).map(v=>[...a,...v])),[p]))}),
   J=X=>X.reduce((A,o)=>A.flatMap(a=>o.map(v=>[...a,...v])),[[]]).map(x=>x.join(' ').toLowerCase()),r=J(L);
@@ -1487,8 +1492,6 @@ async function drawCert(){
   t(l1,662,'500',z,B,undefined,1200);t(l2,710,'500',z,B,undefined,1200);
   t('José Querino de Macêdo Neto',990,'700',36,P);
   t('Fundador do Semo',1029,'500',28,B);
-  /* antes de emitir, é só uma prévia */
-  if(!ce){x.save();x.translate(800,640);x.rotate(-.34);x.textAlign='center';x.font=`800 330px ${P}`;x.fillStyle='rgba(255,255,255,.42)';x.fillText('PRÉVIA',0,110);x.restore()}
   c.toBlob(b=>{if(me!==turn||!b)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('cI').src=url;$('cI').alt=`Certificado de ${name}`;$('cD').disabled=!ce&&$('cN').value.trim().length<2},'image/png')}
 function openCert(){if(!full(9)&&!S.ce)return;if(!S.f&&!S.ce){S.f=ymd();save()}telaCert();screen('cert');som('abre')}
 /* sem emissão: nome e prévia; depois de emitido: só a imagem e o botão de baixar */
@@ -1612,7 +1615,7 @@ fill(){const f=frase(cur.r,cur.i),[s]=FR[cur.r][cur.i];
 mon(){const f=frase(cur.r,cur.i),P=f.s.replace('?','').split(/ [/+] /).flatMap(o=>o.split('|').flatMap(junto)),b=IDS.indexOf(cur.r),ex=junto(f.op[1])[0],
   alvo=P.find(x=>x.split(' ').at(-1)===f.op[0]),sobra=b>3&&alvo?[alvo.includes(' ')?alvo.replace(f.op[0],ex):ex]:[],N=mix([...P,...sobra].map(x=>x==='Esperanton'?x:x.toLowerCase())),D=[],OK=ordens(f.s);
   $('q').innerHTML=`<h2>Monte a frase</h2><p class="tr">${f.pt}</p><div class="slot mfr" id="slot" lang="eo"></div><div class="tiles mfr" id="tiles" lang="eo"></div>`;
-  const sm=x=>{const w=x.split(' ').at(-1);return sabe(w,cur.r)?'':`<small lang="pt-BR">${sentido(w)}</small>`},tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}${sm(N[i])}</button>`;
+  const sm=x=>{const w=x.split(' ').at(-1);return sabe(w,cur.r)?'':`<small lang="pt-BR">${/^la /i.test(x)?comArtigo(w,f):sentido(w)}</small>`},tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}${sm(N[i])}</button>`;
   const draw=()=>{$('slot').innerHTML=D.map(i=>tl(i)).join('');$('tiles').innerHTML=N.map((_,i)=>tl(i,D.includes(i))).join('');
     if(D.length===P.length)result(OK.has(D.map(i=>N[i]).join(' ').toLowerCase()),porque(f),f.eo)};
   $('slot').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.splice(D.indexOf(+b.dataset.i),1);som('tira');draw()}};
