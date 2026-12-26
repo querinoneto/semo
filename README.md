@@ -12,7 +12,7 @@ Cada planta é uma palavra simples, substantivo ou verbo, sem afixos. A pessoa c
 
 ## Progressão
 
-A ordem dos afixos está em `PLANO`: cada um só chega quando já há três palavras, de raízes cultivadas, em que ele se aplica. `QTD` define quantas perguntas cada planta pede (de 4, na primeira, a 17, no canteiro 10). A prática só usa palavras de plantas cultivadas; uma palavra inédita é ensinada antes da partida.
+A ordem dos afixos está em `PLANO`: cada um só chega quando já há três palavras, de raízes cultivadas, em que ele se aplica. `QTD` define quantas perguntas cada planta pede (de 4, na primeira, a 17, no canteiro 10). A prática só usa palavras de plantas cultivadas, e nunca apresenta palavra nova a quem já tem pelo menos três.
 
 ## Contas e privacidade
 
