@@ -1,21 +1,21 @@
 :root{color-scheme:light;color-scheme:only light}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#17301f;font:500 15px/1.65 "Baloo 2",system-ui,sans-serif;overflow-wrap:break-word}
+body{margin:0;background:#fff;color:#17301f;font:500 16.5px/1.65 "Baloo 2",system-ui,sans-serif;overflow-wrap:break-word}
 h1,h2,.logo,.go{font-family:"Baloo 2","Trebuchet MS",sans-serif;line-height:1.25}
 header,main,footer{width:min(560px,100% - 48px);margin:auto}
 header{text-align:center;padding:28px 0 8px}
 .logo{display:inline-flex;align-items:center;min-height:44px;font-size:22px;font-weight:800;text-decoration:none;color:#1c5a35}
-h1{font-size:23px;font-weight:700;margin:10px 0 2px}
-header p{margin:0;font-size:14px;color:#4c6353}
+h1{font-size:26px;font-weight:700;margin:10px 0 4px}
+header p{margin:0;font-size:15px;color:#4c6353}
 main{padding:12px 0 32px}
-h2{font-size:17px;font-weight:700;margin:28px 0 5px;color:#1c5a35}
-h3{font-size:15px;font-weight:700;margin:14px 0 3px}
+h2{font-size:19px;font-weight:700;margin:32px 0 7px;color:#1c5a35}
+h3{font-size:16.5px;font-weight:700;margin:16px 0 4px}
 main p:not(.c,.vt){text-align:justify}p{margin:0 0 10px}ul,ol{margin:0 0 10px;padding-left:20px}li{margin-bottom:5px;text-align:justify}
 a{color:#1c5a35;font-weight:600;text-decoration:none}footer a{color:#4c6353;font-weight:500}
 :focus-visible{outline:3px solid #17301f;outline-offset:2px}
 .c{text-align:center}
 .go{display:inline-flex;align-items:center;min-height:44px;padding:6px 26px;border-radius:99px;background:#1c5a35;color:#fffbe8;font-size:17px;font-weight:700;text-decoration:none}
 footer{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;padding:14px 0 24px;border-top:1px solid #d4e3d3;font-size:14px}footer a{display:inline-flex;align-items:center;min-height:44px}
-.cl p{margin:0 0 9px}.cl .n{font-weight:700}.cl h2{font-size:16px}
+.cl p{margin:0 0 9px}.cl .n{font-weight:700}.cl h2{font-size:18px}
 .vt{display:flex;align-items:center;gap:4px;width:fit-content;min-height:44px;margin:-12px 0 0 -6px;font-weight:700;text-decoration:none}.vt svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 button.go{border:0;cursor:pointer}.lk{border:0;background:none;cursor:pointer;min-height:44px;padding:0 14px;color:#4c6353;font:500 15px/1.4 "Baloo 2",system-ui,sans-serif}[hidden]{display:none!important}
