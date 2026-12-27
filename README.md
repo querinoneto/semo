@@ -32,6 +32,8 @@ O banco guarda uma cópia diária das contas e do progresso (`banco/07-copia.sql
 
 As novidades são enviadas pela área do admin, por meio da função `banco/funcoes/novidades.ts` e do Brevo (`banco/08-envio.sql`). As chaves do serviço ficam nos segredos do Supabase, nunca aqui.
 
+“Esqueci minha senha” usa a função `banco/funcoes/senha.ts`, com os limites de pedidos em `banco/14-senha.sql`. O modelo visual de todos os e-mails está em `banco/funcoes/carta.ts`, publicado junto com cada função.
+
 ## Código
 
 É uma página estática, sem etapa de compilação: basta abrir `index.html` por um servidor web.
