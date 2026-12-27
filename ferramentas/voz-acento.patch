@@ -14,7 +14,7 @@ index c646289..27b7fe2 100644
    }
  
 diff --git a/src/core/str_hts_engine_impl.cpp b/src/core/str_hts_engine_impl.cpp
-index 3240baa..1d7f338 100644
+index 3240baa..f7f6287 100644
 --- a/src/core/str_hts_engine_impl.cpp
 +++ b/src/core/str_hts_engine_impl.cpp
 @@ -57,6 +57,11 @@ void HTS_SStreamSet_set_mean(HTS_SStreamSet * sss, size_t stream_index, size_t s
@@ -29,7 +29,7 @@ index 3240baa..1d7f338 100644
  namespace RHVoice
  {
    str_hts_engine_impl::str_hts_engine_impl(const voice_info& info):
-@@ -147,6 +152,7 @@ if(output->is_stopped())
+@@ -147,11 +152,13 @@ if(output->is_stopped())
          apply_break_times();
   if(units_flag)
     copy_units();
@@ -37,7 +37,13 @@ index 3240baa..1d7f338 100644
      restore_params();
      if(!HTS_Engine_generate_parameter_sequence(engine.get()))
        throw synthesis_error();
-@@ -283,6 +289,120 @@ if(output->is_stopped())
+ if(output->is_stopped())
+       return;
++    entoa();
+     set_frame_ranges();
+     set_label_timing();
+         save_params();
+@@ -283,6 +290,234 @@ if(output->is_stopped())
        }
    }
  
@@ -48,14 +54,16 @@ index 3240baa..1d7f338 100644
 +    const char* e=std::getenv("SEMO_ACENTO");
 +    if(!e)
 +      return;
-+    double A=2.5,B=2.5,D=1.15,G=1.5;
-+    std::sscanf(e,"%lf,%lf,%lf,%lf",&A,&B,&D,&G);
++    double A=5,B=3,D=1.7,G=2.5,H=0.8;
++    std::sscanf(e,"%lf,%lf,%lf,%lf,%lf",&A,&B,&D,&G,&H);
 +    const double st=std::log(2.0)/12,db=std::log(10.0)/20;
 +    const auto ns=HTS_Engine_get_nstate(engine.get());
-+    struct som{std::size_t i;int lado;bool vogal;double f;};
++    struct som{std::size_t i;int lado;bool vogal;double f;double q;};
 +    std::vector<som> v;
 +    const item* atual=nullptr;
 +    bool antes=false;
++    int palavra=0;
++    vogais.clear();
 +    const auto fecha=[&]()
 +      {
 +        double t=-1e9,a=-1e9,d=-1e9;
@@ -82,24 +90,42 @@ index 3240baa..1d7f338 100644
 +              }
 +          }
 +        const bool uma=a<-1e8&&d<-1e8;
++        /* H encurta as vogais fracas; a forte dura pelo menos D vezes a mais longa das anteriores, sem passar do dobro do que era */
++        double qa=0,qt=0;
++        for(const auto& x: v)
++          if(x.vogal&&x.lado<0)
++            qa=std::max(qa,x.q*H);
++          else if(x.vogal&&x.lado==0)
++            qt=x.q;
++        const double R=qt>0?std::min(std::max(1.05,34.0/qt),std::min(2.0,std::max(a>-1e8?1.45:1.15,D*qa/qt))):1;
 +        for(const auto& x: v)
 +          for(std::size_t s=0;s<ns;++s)
 +            {
 +              const auto k=x.i*ns+s;
-+              engine->sss.sstream[1].mean[k][0]+=x.lado==0?sT:x.lado<0?sa:sd;
++              (void)sT;(void)sa;(void)sd;
 +              if(x.lado<0&&t>-1e8)
 +                engine->sss.sstream[0].mean[k][0]-=G*0.5*db;
++              if(x.lado!=0&&x.vogal&&t>-1e8)
++                {
++                  const std::size_t n=std::max<std::size_t>(1,static_cast<std::size_t>(engine->sss.duration[k]*(x.lado<0?H:0.5+0.5*H)+0.5));
++                  engine->sss.total_frame+=n-engine->sss.duration[k];
++                  engine->sss.duration[k]=n;
++                }
 +              if(x.lado==0&&!uma)
 +                {
 +                  engine->sss.sstream[0].mean[k][0]+=G*db;
 +                  if(x.vogal)
 +                    {
-+                      const std::size_t n=std::max<std::size_t>(1,static_cast<std::size_t>(engine->sss.duration[k]*D+0.5));
++                      const std::size_t n=std::max<std::size_t>(1,static_cast<std::size_t>(engine->sss.duration[k]*R+0.5));
 +                      engine->sss.total_frame+=n-engine->sss.duration[k];
 +                      engine->sss.duration[k]=n;
 +                    }
 +                }
 +            }
++        for(const auto& x: v)
++          if(x.vogal)
++            vogais.push_back({x.i,t>-1e8&&!uma?x.lado:9,palavra});
++        ++palavra;
 +        v.clear();
 +      };
 +    auto it=input->lbegin();
@@ -141,7 +167,7 @@ index 3240baa..1d7f338 100644
 +        if(fraca)
 +          lado=-1;
 +        const std::string nome=seg.get("name").as<std::string>();
-+        som x{i,lado,nome.size()==1&&std::string("aeiou").find(nome)!=std::string::npos,0};
++        som x{i,lado,nome.size()==1&&std::string("aeiou").find(nome)!=std::string::npos,0,0};
 +        double soma=0,n=0;
 +        for(std::size_t s=0;s<ns;++s)
 +          {
@@ -150,15 +176,109 @@ index 3240baa..1d7f338 100644
 +            n+=engine->sss.duration[k];
 +          }
 +        x.f=n>0?soma/n:0;
++        x.q=n;
 +        v.push_back(x);
 +      }
 +    fecha();
 +  }
 +
++  /* Semo: redesenha a melodia ja pronta. Em cada palavra, a vogal forte sobe e as outras descem em relacao a media dela;
++     entre uma vogal e outra, a mudanca e gradual. A melodia da frase continua a mesma */
++  void str_hts_engine_impl::entoa()
++  {
++    const char* e=std::getenv("SEMO_ACENTO");
++    if(!e||vogais.empty())
++      return;
++    double A=5,B=6;
++    std::sscanf(e,"%lf,%lf",&A,&B);
++    const double st=std::log(2.0)/12;
++    const auto ns=HTS_Engine_get_nstate(engine.get());
++    const std::size_t total=HTS_PStreamSet_get_total_frame(&engine->pss);
++    std::vector<double*> f(total,nullptr);
++    std::size_t j=0;
++    for(std::size_t i=0;i<total;++i)
++      if(HTS_PStreamSet_get_msd_flag(&engine->pss, 1, i))
++        f[i]=&(engine->pss.pstream[1].par[j++][0]);
++    struct ponto{double centro,media,desvio;std::size_t a,b;bool ok;};
++    std::vector<ponto> P;
++    std::size_t lab=0,pos=0;
++    for(const auto& v: vogais)
++      {
++        while(lab<v.lab)
++          {
++            for(std::size_t s=0;s<ns;++s)
++              pos+=engine->sss.duration[lab*ns+s];
++            ++lab;
++          }
++        std::size_t len=0;
++        for(std::size_t s=0;s<ns;++s)
++          len+=engine->sss.duration[lab*ns+s];
++        double soma=0;std::size_t n=0;
++        for(std::size_t i=pos;i<pos+len&&i<total;++i)
++          if(f[i])
++            {
++              soma+=*f[i];
++              ++n;
++            }
++        P.push_back({pos+len*0.45,n?soma/n:0,0,pos,pos+len,n>0});
++      }
++    for(std::size_t i=0;i<vogais.size();)
++      {
++        std::size_t k=i;double soma=0;std::size_t n=0;bool forte=false,pre=false;
++        for(;k<vogais.size()&&vogais[k].palavra==vogais[i].palavra;++k)
++          {
++            if(P[k].ok)
++              {
++                soma+=P[k].media;
++                ++n;
++              }
++            forte=forte||vogais[k].lado==0;
++            pre=pre||vogais[k].lado<0;
++          }
++        if(forte&&n)
++          for(std::size_t q=i;q<k;++q)
++            if(P[q].ok)
++              {
++                const double m=soma/n,topo=m+(pre?A*0.55:B*0.4)*st;
++                const double alvo=vogais[q].lado==0?topo:topo-(vogais[q].lado<0?A:B)*st;
++                P[q].desvio=alvo-P[q].media;
++              }
++        i=k;
++      }
++    for(std::size_t i=0;i<total;++i)
++      if(f[i])
++        {
++          std::size_t k=0;
++          while(k<P.size()&&P[k].centro<i)
++            ++k;
++          double d,m;
++          if(k==0)
++            {
++              d=P.front().desvio;
++              m=P.front().media;
++            }
++          else if(k==P.size())
++            {
++              d=P.back().desvio;
++              m=P.back().media;
++            }
++          else
++            {
++              /* o salto acontece fora das vogais: dentro delas, o desvio e o da propria vogal */
++              const double x0=std::min<double>(P[k-1].b,P[k].a),x1=std::max<double>(P[k-1].b,P[k].a);
++              const double w=i<x0?0:i>=x1?1:(i-x0+0.5)/(x1-x0);
++              d=P[k-1].desvio*(1-w)+P[k].desvio*w;
++              m=P[k-1].media*(1-w)+P[k].media*w;
++            }
++          /* guarda so um pouco do sobe e desce original, para a silaba forte nao afundar no meio */
++          *f[i]=m+d+(*f[i]-m)*0.3;
++        }
++  }
++
    void str_hts_engine_impl::copy_units()
    {
      const auto ns=HTS_Engine_get_nstate(engine.get());
-@@ -381,6 +501,14 @@ if(output->is_stopped())
+@@ -381,6 +616,14 @@ if(output->is_stopped())
             lab->set_length(len);
             lab->set_duration(len*fp);
             pos+=len;
@@ -174,14 +294,17 @@ index 3240baa..1d7f338 100644
             fs+=ns;
           }
 diff --git a/src/include/core/str_hts_engine_impl.hpp b/src/include/core/str_hts_engine_impl.hpp
-index 0726dd3..9855775 100644
+index 0726dd3..f1534b8 100644
 --- a/src/include/core/str_hts_engine_impl.hpp
 +++ b/src/include/core/str_hts_engine_impl.hpp
-@@ -66,6 +66,7 @@ struct par_mat_mem_t
+@@ -66,6 +66,10 @@ struct par_mat_mem_t
      void restore_params();
      void check_units();
      void copy_units();
 +    void acentua();
++    void entoa();
++    struct vogal_t{std::size_t lab;int lado;int palavra;};
++    std::vector<vogal_t> vogais;
      void apply_break_times();
      void maybe_patch_model(_HTS_Model* mod, const std::string& patch_path);
  

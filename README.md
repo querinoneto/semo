@@ -54,4 +54,4 @@ Projeto criado e mantido por José Querino de Macêdo Neto.
 
 ## Voz: a sílaba forte
 
-Os áudios de `voz/` saem do RHVoice (voz Spomenka) com a correção de `ferramentas/voz-acento.patch`. No original, a regra de sílabas não reconhece as vogais do Esperanto: cada palavra vira uma sílaba só, e a força cai na primeira. A correção divide as sílabas e, com `SEMO_ACENTO="3,2,1.15,1.5"`, deixa a penúltima mais aguda, mais longa e mais intensa do que as outras.
+Os áudios de `voz/` saem do RHVoice (voz Spomenka) com a correção de `ferramentas/voz-acento.patch`. No original, a regra de sílabas não reconhece as vogais do Esperanto: cada palavra vira uma sílaba só, e a força cai na primeira. A correção divide as sílabas e, com `SEMO_ACENTO="4.5,5,1.7,2.5,0.8"`, deixa a penúltima mais aguda, mais longa e mais intensa do que as outras.
