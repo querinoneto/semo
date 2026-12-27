@@ -32,7 +32,7 @@ A [Política de Privacidade](privacidade.html), os [Termos de Uso](termos.html) 
 
 O banco guarda uma cópia diária das contas e do progresso (`banco/07-copia.sql`). `select copia.restaurar()` traz de volta só o que falta, sem mexer no que existe. Quem apaga a conta sai também dessa cópia.
 
-A área do admin fica em `painel.js` e `painel.css`, carregados só quando ela é aberta. É um menu curto, com uma coisa por tela: Pessoas, Relatos, E-mails, Recado no jogo, Bilhete e Livro, mais duas chaves (jogo no ar e criação de contas). Tudo passa por funções do banco que conferem quem está pedindo (`banco/10`, `15`, `16` e `17`).
+A área do admin fica em `painel.js` e `painel.css`, carregados só quando ela é aberta. É um menu curto, com uma coisa por tela: Pessoas, Dados, Relatos, E-mails, Recado no jogo, Bilhete e Livro, mais duas chaves (jogo no ar e criação de contas). Tudo passa por funções do banco que conferem quem está pedindo (`banco/10`, `15`, `16`, `17` e `18`).
 
 Os e-mails automáticos (7 dias sem jogar, repetido a cada semana, e o agradecimento pelo certificado) são escolhidos pelo banco e enviados por `banco/funcoes/automaticos.ts`. O relógio do banco chama a função de hora em hora, com uma senha que serve uma vez só. Só recebe quem autorizou as novidades, e toda mensagem leva o link de cancelamento.
 
