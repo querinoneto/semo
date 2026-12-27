@@ -32,6 +32,8 @@ A [Política de Privacidade](privacidade.html), os [Termos de Uso](termos.html) 
 
 O banco guarda uma cópia diária das contas e do progresso (`banco/07-copia.sql`). `select copia.restaurar()` traz de volta só o que falta, sem mexer no que existe. Quem apaga a conta sai também dessa cópia.
 
+A área do admin fica em `painel.js` e `painel.css`, carregados só quando ela é aberta. Tudo o que ela lê e muda passa por funções do banco que conferem quem está pedindo (`banco/15-comando.sql`): recados dentro do jogo, jogos em pausa, sementes em dobro, correções de tradução, livro, bilhete, apoiadores, anotações e histórico.
+
 As novidades são enviadas pela área do admin, por meio da função `banco/funcoes/novidades.ts` e do Brevo (`banco/08-envio.sql`). As chaves do serviço ficam nos segredos do Supabase, nunca aqui.
 
 “Esqueci minha senha” usa a função `banco/funcoes/senha.ts`, com os limites de pedidos em `banco/14-senha.sql`. O modelo visual de todos os e-mails está em `banco/funcoes/carta.ts`, publicado junto com cada função.

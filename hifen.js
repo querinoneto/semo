@@ -64,7 +64,7 @@
           for(let i=j-1;i>=0;i--){const a=i?q[i-1]:null,x0=a?a.e:g.ini,l0=a?a.l+(a.t===1?1:0):0,s0=a?a.s+(a.t===1?1:0):0,
              w=u.d-x0+(u.l-l0)*ls*fs+(u.t===2?hw:0);if(w>W){if(j-i>1||i===0)break;continue}
             if(D[i]===Infinity)continue;const ne=u.s-s0,so=(W-w)/fs;
-            let c=ult?(w<2.2*fs&&i?2.5:0):(ne>0?(so/ne/.12)**4:so<.3?0:400+so*40)+.12;
+            let c=ult?(w<2.2*fs&&i?a.t===2?8:2.5:0):(ne>0?(so/ne/.12)**4:so<.3?0:400+so*40)+.12;
             if(u.t===4)c+=3;if(u.t===2)c+=u.h+(a&&a.t===2?.4:0);
             if(D[i]+c<D[j]){D[j]=D[i]+c;A[j]=i}}}
         if(D[n]===Infinity){tot=Infinity;break}
@@ -84,5 +84,5 @@
     for(const p of S){fila.add(p);RO.observe(p)}if(fila.size&&!pede)pede=requestAnimationFrame(roda)};
   window.enche=p=>marca(p);
   new MutationObserver(M=>{const S=new Set();for(const m of M)for(const n of m.addedNodes){if(n.isConnected)S.add(n)}S.forEach(marca)}).observe(document.documentElement,{childList:true,subtree:true});
-  const ja=()=>marca(document.body);document.fonts?.ready.then(()=>document.body&&ja());document.fonts?.addEventListener?.('loadingdone',()=>document.body&&ja());document.body?ja():addEventListener('DOMContentLoaded',ja);
+  const ja=()=>{larg.clear();marca(document.body)};/* letra que acabou de chegar tem outra medida */document.fonts?.ready.then(()=>document.body&&ja());document.fonts?.addEventListener?.('loadingdone',()=>document.body&&ja());document.body?ja():addEventListener('DOMContentLoaded',ja);
 }
