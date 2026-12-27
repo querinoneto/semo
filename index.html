@@ -1225,8 +1225,8 @@ const outraConta=()=>!!(U&&A[U]?.id&&SE?.id&&A[U].id!==SE.id),
  recomeca=()=>{if(A[U]?.d){const g=get('semoA')||{};g[U]=A[U];put('semoA',g)}location.reload()};
 addEventListener('storage',e=>{if(e.key!=='semoU')return;const n=get('semoU')||'';if(n!==U&&(U||n&&!view))recomeca()});
 /* junta dois progressos sem perder nada; r marca quando a pessoa apagou tudo */
-/* a: este aparelho; b: servidor. O certificado emitido é um só: vale o que o servidor já guardou */
-const join=(a,b)=>{const o={...junta(a,b)},ce=b?.ce||a?.ce;if(ce)o.ce=ce;return o};
+/* a: este aparelho; b: servidor. O certificado é um só e quem o emite é o servidor: vale o que ele guardou */
+const join=(a,b)=>{const o={...junta(a,b)};delete o.ce;if(b?.ce)o.ce=b.ce;return o};
 const junta=(a,b)=>{a={...fresh(),...a};b={...fresh(),...b};if((a.r||0)!==(b.r||0))return (a.r||0)>(b.r||0)?a:b;
   const o={...b,...a,p:{...b.p},w:{...b.w,...a.w},v:{...b.v}},won=x=>(x.s||0)+COST*((x.b||1)-1);
   for(const k in a.p)o.p[k]={l:Math.max(a.p[k].l||0,b.p[k]?.l||0)};for(const k in a.v||{})o.v[k]=Math.max(a.v[k],b.v?.[k]??-9);
@@ -1596,7 +1596,14 @@ $('cN').onkeydown=e=>{if(e.key==='Enter')$('cN').blur()};
 /* emissão única: a pessoa revê o nome, confirma, e dali em diante ele não muda mais */
 function revisar(){const n=$('cN').value.replace(/\s+/g,' ').trim();if(n.length<2||S.ce)return;$('cN').blur();
   box('<h2>Confira seu nome</h2><p class="nomeC"></p><p>O certificado é emitido uma única vez. Depois de confirmar, o nome não pode mais ser mudado.</p><div class="par"><button class="go" id="cS">Está certo, emitir</button><button class="soft" data-x>Corrigir</button></div>');$('dlgB').style.textAlign='center';$('dlgB').querySelector('.nomeC').textContent=n;
-  $('cS').onclick=()=>{if(S.ce)return;S.c=n;/* a data do certificado é sempre a do dia da emissão */S.ce={n,d:ymd(),w:known().length,t:Date.now()};save();sync();$('dlg').close();telaCert();$('cM').textContent='Certificado emitido!';som('formatura');confete($('cert'))}}
+  $('cS').onclick=async()=>{if(S.ce)return;const u=U,say=x=>{if(U===u)$('cM').textContent=x};S.c=n;save();$('dlg').close();$('cD').disabled=true;say('Emitindo…');
+    let ce;try{ce=await emitir(n)}catch{if(U!==u||!SE)return;$('cD').disabled=false;return say('Não foi possível emitir agora. Confira a internet e tente de novo.')}
+    if(U!==u)return;if(!ce){$('cD').disabled=false;return say('Ainda não deu para emitir. Pratique mais um pouco e tente de novo.')}
+    S.ce=ce;save();telaCert();say('Certificado emitido!');if(!$('cert').hidden){som('formatura');confete($('cert'))}}}
+/* o servidor confere o percurso, põe a data e devolve o certificado; sem ele na resposta, não foi emitido */
+async function emitir(n){if(!A[U])return{n,d:ymd(),w:known().length,t:Date.now()};
+  while(busy)await busy;if(!await sync())throw 0;if(S.ce)return S.ce;const at=await token();
+  const [row]=await api('/rest/v1/progresso?on_conflict=user_id&select=estado',{b:{user_id:SE.id,estado:{...S,ce:{n}}},at,h:{Prefer:'resolution=merge-duplicates,return=representation'}});return row?.estado?.ce}
 $('cB').onclick=()=>openMap();
 $('cD').onclick=async()=>{if(!S.ce)return revisar();const say=t=>$('cM').textContent=t,alt='Toque e segure a imagem do certificado para salvá-la.';if(!blob)return;if(!dl){const a=document.createElement('a');a.href=url;a.download='certificado-semo.png';document.body.append(a);a.click();a.remove();return say('Se o arquivo não baixar, toque e segure a imagem para salvá-la.')}
   try{await dl.save({filename:'certificado-semo.png',data:blob});say('Certificado salvo.')}catch{say('O arquivo não foi salvo. Tente de novo, ou toque e segure a imagem.')}};
