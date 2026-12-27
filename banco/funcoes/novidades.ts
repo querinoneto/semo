@@ -21,13 +21,13 @@ export const carta = (titulo: string, texto: string, botao: [string, string], ro
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#d3f3c6"><tr><td class="fora" align="center" style="padding:0">
 <table role="presentation" class="quadro" width="100%" cellpadding="0" cellspacing="0" bgcolor="#a5e2f7" style="max-width:600px;background:#a5e2f7;border-collapse:separate">
 <tr><td class="topo" align="center" style="font-size:0;line-height:0"><a href="${SITE}" style="text-decoration:none;color:#17301f"><img class="topo" src="${SITE}email/topo.png" width="600" alt="Semo" style="display:block;width:100%;max-width:600px;height:auto;border:0;${F}font-size:40px;line-height:1.5;color:#17301f"></a></td></tr>
-<tr><td class="lado" style="padding:0 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="card" bgcolor="#fffbe8" style="background:#fffbe8;border-radius:24px;padding:26px 22px;${F}font-weight:500;color:#17301f;font-size:18px;line-height:1.5">
-<h1 style="${F}font-weight:700;font-size:28px;line-height:1.2;margin:0 0 16px;color:#17301f;text-align:center;text-wrap:balance">${esc(titulo)}</h1>
+<tr><td class="lado" style="padding:0 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="card" bgcolor="#fffbe8" style="background:#fffbe8;border-radius:24px;padding:26px 22px;${F}font-weight:500;color:#17301f;font-size:15.5px;line-height:1.5">
+<h1 style="${F}font-weight:700;font-size:25px;line-height:1.2;margin:0 0 16px;color:#17301f;text-align:center;text-wrap:balance">${esc(titulo)}</h1>
 ${texto.split(/\n{2,}/).map((p) => `<p style="margin:0 0 14px;text-align:justify">${link(p.trim()).replace(/\n/g, '<br>')}</p>`).join('')}
-<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:22px auto 4px"><tr><td bgcolor="#1c5a35" style="background:#1c5a35;border-radius:99px"><a href="${botao[1]}" style="display:block;padding:11px 30px;${F}font-size:19px;font-weight:700;line-height:1.3;color:#fffbe8;text-decoration:none">${esc(botao[0])}</a></td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:22px auto 4px"><tr><td bgcolor="#1c5a35" style="background:#1c5a35;border-radius:99px"><a href="${botao[1]}" style="display:block;padding:11px 30px;${F}font-size:17px;font-weight:700;line-height:1.3;color:#fffbe8;text-decoration:none">${esc(botao[0])}</a></td></tr></table>
 </td></tr></table></td></tr>
 <tr><td style="font-size:0;line-height:0"><img src="${SITE}email/chao.png" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>
-<tr><td class="terra" align="center" bgcolor="#8a5a38" style="background:#8a5a38;padding:6px 22px 24px;${F}font-weight:500;font-size:15px;line-height:1.5;color:#fffbe8;text-align:center">${rodape}</td></tr>
+<tr><td class="terra" align="center" bgcolor="#8a5a38" style="background:#8a5a38;padding:6px 22px 24px;${F}font-weight:500;font-size:12px;line-height:1.5;color:#efdcc6;text-align:center">${rodape}</td></tr>
 </table></td></tr></table></body></html>`;
 
 type Carta = { para: string; assunto: string; html: string; texto: string; cancela?: string };
@@ -69,7 +69,7 @@ if (import.meta.main) Deno.serve(async (q) => {
     };
     const msg = (para: string, chave: string, a: string, t: string): Carta => {
       const c = `${SITE}emails.html?c=${chave}`;
-      return { para, assunto: a, cancela: c, html: carta(a, t, ['Abrir o Semo', SITE], `Você recebe este e-mail porque pediu as novidades do Semo.<br><a href="${c}" style="color:#fffbe8;text-decoration:underline">Cancelar inscrição</a>`),
+      return { para, assunto: a, cancela: c, html: carta(a, t, ['Abrir o Semo', SITE], `Você recebe este e-mail porque pediu as novidades do Semo.<br><a href="${c}" style="color:#efdcc6;text-decoration:underline">Cancelar inscrição</a>`),
         texto: `${a}\n\n${t}\n\n${SITE}\n\nVocê recebe este e-mail porque pediu as novidades do Semo.\nCancelar inscrição: ${c}` };
     };
     const ok = (a: string, t: string) => a.trim().length >= 3 && a.length <= 120 && !/[\r\n]/.test(a) && t.trim().length >= 3 && t.length <= 8000;
