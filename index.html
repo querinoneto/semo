@@ -372,7 +372,7 @@ dialog:not(.pap):not(#ler){width:min(500px,calc(100vw - 32px - 2*var(--sx)));max
 @media(max-width:339px){#rule1{font-size:min(14px,4.300vw);white-space:nowrap}}
 @media(min-width:560px) and (max-width:720px) and (max-height:540px){#rule1{font-size:min(12.500px,2.150vw);white-space:nowrap}}
 @media(min-width:900px) and (max-width:1240px) and (min-height:540.020px){#menu h3{font-size:25px!important}}
-#menu>.wrap{position:relative;z-index:1}.plot:disabled b{grid-auto-flow:column}.plot:disabled b::before{content:"\200b"}
+#plots .tip{top:calc(var(--y,26%) - 40px)}@media(min-width:560px) and (max-height:540px){#plots .tip{top:calc(var(--y,26%) - 32px)}}#menu>.wrap{position:relative;z-index:1}.plot:disabled b{grid-auto-flow:column}.plot:disabled b::before{content:"\200b"}
 p[role=alert]:not(:empty){width:100%;margin:2px 0 4px;text-align:center;line-height:1.400}
 .rd.ouro{background:#ffd23f;animation:chama 1.700s ease-in-out infinite}
 
@@ -974,11 +974,10 @@ const FLOR=(()=>{const gi=(n,d,a=0)=>Array.from({length:n},(_,i)=>`<g transform=
  pts([[13,13],[20,10],[27,13],[10,20],[17,19],[24,19],[30,20],[13,27],[20,27],[27,27]],4.600,'#ff8fc0')+pts([[13,13],[20,10],[27,13],[17,19],[24,19]],2,'#ffd0e4')+pts([[13,27],[20,28],[27,27],[10,21],[30,21]],2,'#e05a98'), /* trevo */
  gi(20,e(1.900,7.500,11.500,'#ffb020'),0)+gi(16,e(1.900,6,8,'#ffd257'),9)+gi(10,e(1.700,4,4.500,'#ffe99a')), /* crisântemo */
  gi(3,la('#fff'),0)+gi(3,fo(5,'#f0c3ff',4),60)+p('M20 18Q12 20 15 28 20 32 25 28 28 20 20 18Z','#c2349b')+b(20,20,2.800,'#ffd23f')]})(); /* orquídea */
-/* balão de pensamento */
-const BALAO=(d,z=.7,ax=20,ay=20,x=62,y=23)=>`<g fill="#fff">${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${(x+12.500*Math.cos(i*.7854)).toFixed(1)}" cy="${(y+12*Math.sin(i*.7854)).toFixed(1)}" r="9"/>`).join('')}<circle cx="${x}" cy="${y}" r="15"/></g><g transform="translate(${x-ax*z} ${y-ay*z}) scale(${z})">${d}</g>`;
-function grow(r,k,op,cl='sway',w=''){const D=w&&DR[w]&&!gente(DR[w])&&DR[w],cy=80-k*10,c=2+Math.round(k*2),L=[],z=.8+k*.18;
+/* a planta cresce com as palavras aprendidas: haste mais alta, mais folhas e flor maior */
+function grow(r,k,op,cl='sway'){const cy=70-k*20,c=2+Math.round(k*2),L=[],z=1.05+k*.33;
   for(let i=0;i<c;i++)L.push(lf(50,113-(i+.4)*(113-cy-15)/c,i%2?1:-1,i%2?'#1f8a3b':'#2fa84a'));
-  return `${SOIL}<g class="${cl}"><path d="M50 118V${cy}" stroke="#2c7a37" stroke-width="5" stroke-linecap="round"/>${L.join('')}${op?`<g class="oi" transform="translate(${50-20*z} ${cy-20*z}) scale(${z})"><g class="pop">${FLOR[IDS.indexOf(r)]}</g></g><circle cx="46.500" cy="45" r="2.900" fill="#fff"/><circle cx="44" cy="50.500" r="1.800" fill="#fff"/>${BALAO(D||SIM[r]||I[r],.76)}`:`<path d="M50 ${cy-16}q15 14 0 28-15-14 0-28Z" fill="#ff8fb3"/><path d="M38 ${cy+2}q12 16 24 0-2 16-12 16t-12-16Z" fill="#2c7a37"/>`}</g>`}
+  return `${SOIL}<g class="${cl}"><path d="M50 118V${cy}" stroke="#2c7a37" stroke-width="5" stroke-linecap="round"/>${L.join('')}${op?`<g class="oi" transform="translate(${50-20*z} ${cy-20*z}) scale(${z})"><g class="pop">${FLOR[IDS.indexOf(r)]}</g></g>`:`<path d="M50 ${cy-16}q15 14 0 28-15-14 0-28Z" fill="#ff8fb3"/><path d="M38 ${cy+2}q12 16 24 0-2 16-12 16t-12-16Z" fill="#2c7a37"/>`}</g>`}
 const GOTA='<path d="M10 1q8 10 6 16a6.500 6.500 0 0 1-12 0Q2 11 10 1Z" fill="#2196f3"/>',PINGO=`<svg class="pg" viewBox="0 0 20 24" aria-hidden="true">${GOTA}</svg>`;
 /* planta com sede: caule caído, folhas secas, flor triste e terra rachada */
 const SECA=`<svg viewBox="8 0 84 130" aria-hidden="true"><ellipse cx="50" cy="118" rx="34" ry="9" fill="#a57a52"/><g class="mole"><path d="M50 118Q45 84 48 62 52 40 66 46 74 50 73 60" stroke="#8d9440" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M48 98q-13-3-21 13 16 3 21-13ZM48 84q13-2 21 14-17 2-21-14Z" fill="#b59a45"/><g transform="translate(52 52) rotate(14 20 20)">${petals(6,'#d9a0a6',6.300,8.500,11.500)}<circle cx="20" cy="20" r="10.500" fill="#e8c65a"/><path d="M12.500 15.500l4-2M27.500 15.500l-4-2M15.500 26.500q4.500-5 9 0" stroke="#4a3410" stroke-width="1.900" fill="none" stroke-linecap="round"/><circle cx="16" cy="19.500" r="1.800" fill="#3a2800"/><circle cx="24" cy="19.500" r="1.800" fill="#3a2800"/></g><path class="gt" d="M67 78q4.500 6 0 9-4.500-3 0-9Z" fill="#2196f3"/></g></svg>`;
@@ -1329,7 +1328,7 @@ const vaso=(sec,viva)=>`<svg class="vaso" viewBox="0 0 400 374" aria-hidden="fal
 let VIVAS=[];function home(){presente();BUQ=full(9)&&!VIS;$('menu').classList.toggle('buq',BUQ);
   const b=BEDS[bed],n=nextRoot(),cur=curBed(),nm=r=>flat(W(r)[0]);
   if(BUQ){$('plots').innerHTML=`${vaso(MURCHAS(),VIVAS)}<div class="par"><button class="go" id="bC">Revisar</button></div>`;VIVAS=[];$('bC').onclick=()=>play('flor')}
-  else $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:r===n&&isDone(r)?`aria-label="${nm(r)}: ${S.p[r].l===2?'continuar':'adubar'}"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?`<span class="tip">Me regue!</span>`:r===n&&!done().length?'<span class="tip">Toque aqui</span>':r===n&&isDone(r)?`<span class="tip">${S.p[r].l===2?'Tem mais!':'Me adube!'}</span>`:''}${plant(r,ok)}<b lang="eo">${sd?PINGO:''}${ok?r+'-':LOCK}</b></button>`}).join('');
+  else $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:r===n&&isDone(r)?`aria-label="${nm(r)}: ${S.p[r].l===2?'continuar':'adubar'}"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?'<span class="tip" style="--y:26%">Me regue!</span>':r===n&&!done().length?'<span class="tip" style="--y:44%">Toque aqui</span>':r===n&&isDone(r)?`<span class="tip" style="--y:${(28.6-15.6*W(r).filter(w=>S.w[w]).length/W(r).length).toFixed(1)}%">${S.p[r].l===2?'Tem mais!':'Me adube!'}</span>`:''}${plant(r,ok)}<b lang="eo">${sd?PINGO:''}${ok?r+'-':LOCK}</b></button>`}).join('');
   $('bT').hidden=BUQ;$('bT').textContent=`Canteiro ${bed+1} de 10`;$('steps').hidden=full(9);$('vT').hidden=BUQ||!full(9);$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${pronto(i)?'on':i===cur?'cur':''}"></i>`).join('');
   $('pv').hidden=full(9)||bed===0;$('nx').hidden=full(9)||bed>=cur;
   const g=$('bGo'),lock=bed===cur&&gated(),miss=COST-(S.s||0),last=opened()>9||full(9);
