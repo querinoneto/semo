@@ -32,7 +32,9 @@ A [Política de Privacidade](privacidade.html), os [Termos de Uso](termos.html) 
 
 O banco guarda uma cópia diária das contas e do progresso (`banco/07-copia.sql`). `select copia.restaurar()` traz de volta só o que falta, sem mexer no que existe. Quem apaga a conta sai também dessa cópia.
 
-A área do admin fica em `painel.js` e `painel.css`, carregados só quando ela é aberta. Tudo o que ela lê e muda passa por funções do banco que conferem quem está pedindo (`banco/15-comando.sql`): recados dentro do jogo, jogos em pausa, sementes em dobro, correções de tradução, livro, bilhete, apoiadores, anotações e histórico.
+A área do admin fica em `painel.js` e `painel.css`, carregados só quando ela é aberta. São três telas: Painel (todos os dados do jogo e as contas), Correio (relatos, e-mails e recados) e Ajustes. Tudo passa por funções do banco que conferem quem está pedindo (`banco/15-comando.sql` e `banco/16-automaticos.sql`).
+
+Os e-mails automáticos (7 dias sem jogar, repetido a cada semana, e o agradecimento pelo certificado) são escolhidos pelo banco e enviados por `banco/funcoes/automaticos.ts`. O relógio do banco chama a função de hora em hora, com uma senha que serve uma vez só. Só recebe quem autorizou as novidades, e toda mensagem leva o link de cancelamento.
 
 As novidades são enviadas pela área do admin, por meio da função `banco/funcoes/novidades.ts` e do Brevo (`banco/08-envio.sql`). As chaves do serviço ficam nos segredos do Supabase, nunca aqui.
 

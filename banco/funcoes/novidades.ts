@@ -1,14 +1,10 @@
 // Semo: envia as novidades pelo Brevo. Só atende a conta de admin: quem decide é o banco (sou_admin).
 // Segredo da função: BREVO_API_KEY. Opcional: REMETENTE_EMAIL, se o remetente confirmado no Brevo for outro.
-import { carta, CONTATO, SITE } from './carta.ts';
+import { carta, type Carta, CONTATO, type Leitor, mensagem, PARA, posta as uma, SITE } from './carta.ts';
 const LOTE = 90, RODADAS = 3;
 const CORS = { 'Access-Control-Allow-Origin': 'https://semo.app.br', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, prefer', 'Access-Control-Allow-Methods': 'POST, OPTIONS', Vary: 'Origin' };
 const sai = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const erro = (message: string, status = 400) => sai({ message }, status);
-// erros que valem para a conta toda: não adianta seguir com o resto da fila
-const PARA = ['chave', 'ip', 'ativar', 'limite', 'remetente'];
-
-type Carta = { para: string; assunto: string; html: string; texto: string; cancela?: string };
 
 if (import.meta.main) Deno.serve(async (q) => {
   if (q.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -21,41 +17,27 @@ if (import.meta.main) Deno.serve(async (q) => {
   };
   try {
     if (!au || (await pg('sou_admin')) !== true) return erro('acesso negado', 403);
-    const { acao, assunto = '', texto = '', envio, enderecos } = await q.json();
+    const { acao, assunto = '', texto = '', botao = '', grupo = '', envio, enderecos } = await q.json();
     const K = Deno.env.get('BREVO_API_KEY')?.trim(), DE = Deno.env.get('REMETENTE_EMAIL')?.trim() || CONTATO;
     if (!K) return erro('falta configurar', 503);
     // uma mensagem por pessoa: ninguém vê o endereço de ninguém, e cada uma leva o próprio link de cancelamento
-    const uma = async (x: Carta): Promise<string> => {
-      const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': K, 'Content-Type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ sender: { name: 'Semo', email: DE }, to: [{ email: x.para }], replyTo: { email: CONTATO }, subject: x.assunto, htmlContent: x.html, textContent: x.texto, ...(x.cancela ? { headers: { 'List-Unsubscribe': `<${x.cancela}>` } } : {}) }) });
-      if (r.ok) { await r.body?.cancel(); return ''; }
-      const t = await r.text(); console.error('brevo', r.status, t.slice(0, 300));
-      if (/\bIP\b/.test(t) && r.status === 401) return 'ip';
-      if (/activated|activation|disabled|suspended/i.test(t)) return 'ativar';
-      return r.status === 401 || r.status === 403 ? 'chave' : r.status === 429 || r.status === 402 || /credit|limit/i.test(t) ? 'limite' : /sender/i.test(t) ? 'remetente' : 'brevo';
-    };
     // envia de 10 em 10 e anota quem recebeu, mesmo que o resto falhe; um endereço recusado não para a fila
     const posta = async (L: Carta[], anota?: (e: string[]) => Promise<unknown>) => {
       let foram = 0, mal = '';
       for (let i = 0; i < L.length && !PARA.includes(mal); i += 10) {
-        const P = L.slice(i, i + 10), R = await Promise.all(P.map((x) => uma(x).catch(() => 'brevo'))), S = P.filter((_, j) => !R[j]).map((x) => x.para);
+        const P = L.slice(i, i + 10), R = await Promise.all(P.map((x) => uma(K, DE, x).catch(() => 'brevo'))), S = P.filter((_, j) => !R[j]).map((x) => x.para);
         if (S.length) { foram += S.length; await anota?.(S); }
         mal = R.find((x) => PARA.includes(x)) ?? R.find(Boolean) ?? mal;
       }
       if (!foram) throw new Error(mal || 'brevo');
       return { foram, mal };
     };
-    const msg = (para: string, chave: string, a: string, t: string): Carta => {
-      const c = `${SITE}emails.html?c=${chave}`;
-      return { para, assunto: a, cancela: c, html: carta(a, t, ['Abrir o Semo', SITE], `Você recebe este e-mail porque pediu as novidades do Semo.<br><a href="${c}" style="color:#f3e3cf;text-decoration:underline">Cancelar inscrição</a>`),
-        texto: `${a}\n\n${t}\n\n${SITE}\n\nVocê recebe este e-mail porque pediu as novidades do Semo.\nCancelar inscrição: ${c}` };
-    };
     const ok = (a: string, t: string) => a.trim().length >= 3 && a.length <= 120 && !/[\r\n]/.test(a) && t.trim().length >= 3 && t.length <= 8000;
 
     if (acao === 'teste') { // vai só para o próprio admin
       if (!ok(assunto, texto)) return erro('texto');
       const eu = await (await fetch(`${B}/auth/v1/user`, { headers: { authorization: au, apikey: ak } })).json();
-      await posta([msg(eu.email, '', '[Teste] ' + assunto.trim(), texto.trim())]);
+      await posta([mensagem(eu.email, '', '[Teste] ' + assunto.trim(), texto.trim(), String(botao).slice(0, 30), { nome: eu.user_metadata?.nome ?? eu.user_metadata?.full_name ?? '', plantas: 30, fora: 7 })]);
       return sai({ enviados: 1 });
     }
     if (acao === 'chamar') { // convite para criar conta: só a quem o admin já liberou e ainda não tem conta
@@ -68,7 +50,7 @@ if (import.meta.main) Deno.serve(async (q) => {
     }
     if (acao === 'enviar') { // envio novo, ou a continuação de um que passou do limite do dia
       if (!envio && !ok(assunto, texto)) return erro('texto');
-      const id = envio ?? await pg('admin_envio_criar', { assunto, texto }), [e] = await pg('admin_envio_texto', { envio: id });
+      const id = envio ?? await pg('admin_envio_criar', { assunto, texto, grupo }), [e] = await pg('admin_envio_texto', { envio: id });
       if (!e) return erro('envio');
       let enviados = 0, faltam = 0;
       for (let k = 0; k < RODADAS; k++) {
@@ -76,7 +58,7 @@ if (import.meta.main) Deno.serve(async (q) => {
         faltam = L[0]?.faltam ?? 0;
         if (!L.length) break;
         try {
-          const { foram, mal } = await posta(L.map((x: { email: string; chave: string }) => msg(x.email, x.chave, e.assunto, e.texto)), (S) => pg('admin_envio_marcar', { envio: id, enderecos: S }));
+          const { foram, mal } = await posta(L.map((x: Leitor & { email: string; chave: string }) => mensagem(x.email, x.chave, e.assunto, e.texto, '', x)), (S) => pg('admin_envio_marcar', { envio: id, enderecos: S }));
           enviados += foram; faltam -= foram;
           if (mal) break;
         } catch (x) { if (!enviados) throw x; break; }
