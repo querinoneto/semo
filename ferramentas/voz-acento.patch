@@ -1,0 +1,187 @@
+diff --git a/src/core/esperanto.cpp b/src/core/esperanto.cpp
+index c646289..27b7fe2 100644
+--- a/src/core/esperanto.cpp
++++ b/src/core/esperanto.cpp
+@@ -101,6 +101,10 @@ namespace RHVoice
+     std::vector<std::string> transcription;
+     const std::string& name=word.get("name").as<std::string>();
+     g2p_fst.translate(str::utf8_string_begin(name),str::utf8_string_end(name),std::back_inserter(transcription));
++    /* syl.fst so reconhece vogais com a marca 0 ou 1; sem ela, a palavra inteira vira uma silaba */
++    for(std::string& x: transcription)
++      if(x=="a"||x=="e"||x=="i"||x=="o"||x=="u")
++        x+="0";
+     return transcription;
+   }
+ 
+diff --git a/src/core/str_hts_engine_impl.cpp b/src/core/str_hts_engine_impl.cpp
+index 3240baa..1d7f338 100644
+--- a/src/core/str_hts_engine_impl.cpp
++++ b/src/core/str_hts_engine_impl.cpp
+@@ -57,6 +57,11 @@ void HTS_SStreamSet_set_mean(HTS_SStreamSet * sss, size_t stream_index, size_t s
+ void HTS_SStreamSet_set_vari(HTS_SStreamSet * sss, size_t stream_index, size_t state_index, size_t vector_index, double f);
+ }
+ 
++#include <cstdlib>
++#include <cstdio>
++#include <cmath>
++#include <algorithm>
++#include <set>
+ namespace RHVoice
+ {
+   str_hts_engine_impl::str_hts_engine_impl(const voice_info& info):
+@@ -147,6 +152,7 @@ if(output->is_stopped())
+         apply_break_times();
+  if(units_flag)
+    copy_units();
++    acentua();
+     restore_params();
+     if(!HTS_Engine_generate_parameter_sequence(engine.get()))
+       throw synthesis_error();
+@@ -283,6 +289,120 @@ if(output->is_stopped())
+       }
+   }
+ 
++  /* Semo: em cada palavra, a silaba forte fica mais aguda do que as outras, um pouco mais longa e mais intensa.
++     SEMO_ACENTO: distancia minima ate as anteriores e ate as seguintes, em semitons; duracao e ganho (dB) da vogal forte */
++  void str_hts_engine_impl::acentua()
++  {
++    const char* e=std::getenv("SEMO_ACENTO");
++    if(!e)
++      return;
++    double A=2.5,B=2.5,D=1.15,G=1.5;
++    std::sscanf(e,"%lf,%lf,%lf,%lf",&A,&B,&D,&G);
++    const double st=std::log(2.0)/12,db=std::log(10.0)/20;
++    const auto ns=HTS_Engine_get_nstate(engine.get());
++    struct som{std::size_t i;int lado;bool vogal;double f;};
++    std::vector<som> v;
++    const item* atual=nullptr;
++    bool antes=false;
++    const auto fecha=[&]()
++      {
++        double t=-1e9,a=-1e9,d=-1e9;
++        for(const auto& x: v)
++          if(x.vogal)
++            {
++              double& m=x.lado==0?t:x.lado<0?a:d;
++              m=std::max(m,x.f);
++            }
++        double sa=0,sd=0,sT=0;
++        if(t>-1e8)
++          {
++            if(a>-1e8)
++              {
++                const double falta=std::max(0.0,a+A*st-t);
++                sT=falta*0.65;
++                sa=-falta*0.35;
++              }
++            if(d>-1e8)
++              {
++                const double falta=std::max(0.0,d+B*st-(t+sT));
++                sT+=falta*0.5;
++                sd=-falta*0.5;
++              }
++          }
++        const bool uma=a<-1e8&&d<-1e8;
++        for(const auto& x: v)
++          for(std::size_t s=0;s<ns;++s)
++            {
++              const auto k=x.i*ns+s;
++              engine->sss.sstream[1].mean[k][0]+=x.lado==0?sT:x.lado<0?sa:sd;
++              if(x.lado<0&&t>-1e8)
++                engine->sss.sstream[0].mean[k][0]-=G*0.5*db;
++              if(x.lado==0&&!uma)
++                {
++                  engine->sss.sstream[0].mean[k][0]+=G*db;
++                  if(x.vogal)
++                    {
++                      const std::size_t n=std::max<std::size_t>(1,static_cast<std::size_t>(engine->sss.duration[k]*D+0.5));
++                      engine->sss.total_frame+=n-engine->sss.duration[k];
++                      engine->sss.duration[k]=n;
++                    }
++                }
++            }
++        v.clear();
++      };
++    auto it=input->lbegin();
++    std::advance(it, engine->extra.view_pos_in_utt);
++    std::size_t i=0;
++    for(auto lab=engine->label.head;lab!=nullptr && it!=input->lend();lab=lab->next, ++it, ++i)
++      {
++        const auto& seg=it->get_segment();
++        if(!seg.in("SylStructure"))
++          {
++            fecha();
++            atual=nullptr;
++            antes=false;
++            continue;
++          }
++        const item& syl=seg.as("SylStructure").parent();
++        const item& w=syl.parent();
++        /* artigo, conjuncao e preposicao curtos nao tem forca propria: apoiam-se na palavra seguinte */
++        static const std::set<std::string> fracas={"la","kaj","de","al","en","el","per","por","kun","sen","sur","sub","\xc4\x89" "e","da","ke"};
++        const bool fraca=fracas.count(w.get("name").as<std::string>())>0;
++        if(&w!=atual)
++          {
++            if(!antes)
++              fecha();
++            atual=&w;
++            antes=fraca;
++          }
++        int lado=-1;
++        for(const item* x=&syl;;x=&(x->prev()))
++          {
++            if(x->has_feature("stress")&&x->get("stress").as<std::string>()=="1")
++              {
++                lado=x==&syl?0:1;
++                break;
++              }
++            if(!x->has_prev())
++              break;
++          }
++        if(fraca)
++          lado=-1;
++        const std::string nome=seg.get("name").as<std::string>();
++        som x{i,lado,nome.size()==1&&std::string("aeiou").find(nome)!=std::string::npos,0};
++        double soma=0,n=0;
++        for(std::size_t s=0;s<ns;++s)
++          {
++            const auto k=i*ns+s;
++            soma+=engine->sss.sstream[1].mean[k][0]*engine->sss.duration[k];
++            n+=engine->sss.duration[k];
++          }
++        x.f=n>0?soma/n:0;
++        v.push_back(x);
++      }
++    fecha();
++  }
++
+   void str_hts_engine_impl::copy_units()
+   {
+     const auto ns=HTS_Engine_get_nstate(engine.get());
+@@ -381,6 +501,14 @@ if(output->is_stopped())
+            lab->set_length(len);
+            lab->set_duration(len*fp);
+            pos+=len;
++           if(const char* o=std::getenv("SEMO_TEMPOS"))
++             {
++               FILE* h=std::fopen(o,"a");
++               const auto& sg=lab->get_segment();
++               const bool t=sg.in("SylStructure")&&sg.as("SylStructure").parent().has_feature("stress")&&sg.as("SylStructure").parent().get("stress").as<std::string>()=="1";
++               std::fprintf(h,"%s %d %d %d\n",sg.get("name").as<std::string>().c_str(),(int)(lab->get_time()),(int)(len*fp),(int)t);
++               std::fclose(h);
++             }
+            ++lab;
+            fs+=ns;
+          }
+diff --git a/src/include/core/str_hts_engine_impl.hpp b/src/include/core/str_hts_engine_impl.hpp
+index 0726dd3..9855775 100644
+--- a/src/include/core/str_hts_engine_impl.hpp
++++ b/src/include/core/str_hts_engine_impl.hpp
+@@ -66,6 +66,7 @@ struct par_mat_mem_t
+     void restore_params();
+     void check_units();
+     void copy_units();
++    void acentua();
+     void apply_break_times();
+     void maybe_patch_model(_HTS_Model* mod, const std::string& patch_path);
+ 
