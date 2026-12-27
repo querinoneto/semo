@@ -1,12 +1,14 @@
-// Semo: envia as novidades pelo Resend. Só atende a conta de admin: quem decide é o banco (sou_admin).
-// Segredos da função: RESEND_API_KEY e REMETENTE (ex.: Semo <novidades@dominio>).
-const SITE = 'https://semo.app.br/', CONTATO = 'contato@querinoneto.com.br', LOTE = 90;
+// Semo: envia as novidades pelo Brevo. Só atende a conta de admin: quem decide é o banco (sou_admin).
+// Segredo da função: BREVO_API_KEY. Opcional: REMETENTE_EMAIL, se o remetente confirmado no Brevo for outro.
+const SITE = 'https://semo.app.br/', CONTATO = 'contato@querinoneto.com.br', LOTE = 90, RODADAS = 3;
 const CORS = { 'Access-Control-Allow-Origin': 'https://semo.app.br', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, prefer', 'Access-Control-Allow-Methods': 'POST, OPTIONS', Vary: 'Origin' };
 const sai = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const erro = (message: string, status = 400) => sai({ message }, status);
 const esc = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const F = "font-family:'Baloo 2',Nunito,Verdana,sans-serif;";
 const link = (t: string) => esc(t).replace(/https:\/\/[^\s<]+[^\s<.,;:!?)]/g, (u) => `<a href="${u}" style="color:#1c5a35;font-weight:bold">${u}</a>`);
+// erros que valem para a conta toda: não adianta seguir com o resto da fila
+const PARA = ['chave', 'ip', 'ativar', 'limite', 'remetente'];
 
 export const carta = (titulo: string, texto: string, botao: [string, string], rodape: string) =>
   `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(titulo)}</title></head><body style="margin:0;background:#a6e2f7">
@@ -21,6 +23,8 @@ ${texto.split(/\n{2,}/).map((p) => `<p style="margin:0 0 14px">${link(p.trim()).
 <tr><td align="center" style="padding:18px 12px 0;${F}font-size:13px;line-height:1.5;color:#17301f">${rodape}</td></tr>
 </table></td></tr></table></body></html>`;
 
+type Carta = { para: string; assunto: string; html: string; texto: string; cancela?: string };
+
 if (import.meta.main) Deno.serve(async (q) => {
   if (q.method === 'OPTIONS') return new Response(null, { headers: CORS });
   if (q.method !== 'POST') return erro('metodo', 405);
@@ -33,24 +37,40 @@ if (import.meta.main) Deno.serve(async (q) => {
   try {
     if (!au || (await pg('sou_admin')) !== true) return erro('acesso negado', 403);
     const { acao, assunto = '', texto = '', envio, enderecos } = await q.json();
-    const K = Deno.env.get('RESEND_API_KEY'), DE = Deno.env.get('REMETENTE');
-    if (!K || !DE) return erro('falta configurar', 503);
-    const posta = async (L: Record<string, unknown>[], chave: string) => {
-      const r = await fetch('https://api.resend.com/emails/batch', { method: 'POST', headers: { authorization: `Bearer ${K}`, 'Content-Type': 'application/json', 'Idempotency-Key': chave }, body: JSON.stringify(L) });
-      if (!r.ok) { console.error('resend', r.status, await r.text()); throw new Error(r.status === 429 ? 'limite' : 'resend'); }
+    const K = Deno.env.get('BREVO_API_KEY')?.trim(), DE = Deno.env.get('REMETENTE_EMAIL')?.trim() || CONTATO;
+    if (!K) return erro('falta configurar', 503);
+    // uma mensagem por pessoa: ninguém vê o endereço de ninguém, e cada uma leva o próprio link de cancelamento
+    const uma = async (x: Carta): Promise<string> => {
+      const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': K, 'Content-Type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ sender: { name: 'Semo', email: DE }, to: [{ email: x.para }], replyTo: { email: CONTATO }, subject: x.assunto, htmlContent: x.html, textContent: x.texto, ...(x.cancela ? { headers: { 'List-Unsubscribe': `<${x.cancela}>` } } : {}) }) });
+      if (r.ok) { await r.body?.cancel(); return ''; }
+      const t = await r.text(); console.error('brevo', r.status, t.slice(0, 300));
+      if (/\bIP\b/.test(t) && r.status === 401) return 'ip';
+      if (/activated|activation|disabled|suspended/i.test(t)) return 'ativar';
+      return r.status === 401 || r.status === 403 ? 'chave' : r.status === 429 || r.status === 402 || /credit|limit/i.test(t) ? 'limite' : /sender/i.test(t) ? 'remetente' : 'brevo';
     };
-    const msg = (para: string, chave: string, a: string, t: string) => {
+    // envia de 10 em 10 e anota quem recebeu, mesmo que o resto falhe; um endereço recusado não para a fila
+    const posta = async (L: Carta[], anota?: (e: string[]) => Promise<unknown>) => {
+      let foram = 0, mal = '';
+      for (let i = 0; i < L.length && !PARA.includes(mal); i += 10) {
+        const P = L.slice(i, i + 10), R = await Promise.all(P.map((x) => uma(x).catch(() => 'brevo'))), S = P.filter((_, j) => !R[j]).map((x) => x.para);
+        if (S.length) { foram += S.length; await anota?.(S); }
+        mal = R.find((x) => PARA.includes(x)) ?? R.find(Boolean) ?? mal;
+      }
+      if (!foram) throw new Error(mal || 'brevo');
+      return { foram, mal };
+    };
+    const msg = (para: string, chave: string, a: string, t: string): Carta => {
       const c = `${SITE}emails.html?c=${chave}`;
-      return { from: DE, to: [para], reply_to: CONTATO, subject: a, headers: { 'List-Unsubscribe': `<${c}>` },
-        html: carta(a, t, ['Abrir o Semo', SITE], `Você recebe este e-mail porque pediu as novidades do Semo.<br><a href="${c}" style="color:#17301f">Cancelar inscrição</a>`),
-        text: `${a}\n\n${t}\n\n${SITE}\n\nVocê recebe este e-mail porque pediu as novidades do Semo.\nCancelar inscrição: ${c}` };
+      return { para, assunto: a, cancela: c, html: carta(a, t, ['Abrir o Semo', SITE], `Você recebe este e-mail porque pediu as novidades do Semo.<br><a href="${c}" style="color:#17301f">Cancelar inscrição</a>`),
+        texto: `${a}\n\n${t}\n\n${SITE}\n\nVocê recebe este e-mail porque pediu as novidades do Semo.\nCancelar inscrição: ${c}` };
     };
     const ok = (a: string, t: string) => a.trim().length >= 3 && a.length <= 120 && !/[\r\n]/.test(a) && t.trim().length >= 3 && t.length <= 8000;
 
     if (acao === 'teste') { // vai só para o próprio admin
       if (!ok(assunto, texto)) return erro('texto');
       const eu = await (await fetch(`${B}/auth/v1/user`, { headers: { authorization: au, apikey: ak } })).json();
-      await posta([msg(eu.email, '', '[Teste] ' + assunto.trim(), texto.trim())], crypto.randomUUID());
+      await posta([msg(eu.email, '', '[Teste] ' + assunto.trim(), texto.trim())]);
       return sai({ enviados: 1 });
     }
     if (acao === 'chamar') { // convite para criar conta: só a quem o admin já liberou e ainda não tem conta
@@ -58,32 +78,29 @@ if (import.meta.main) Deno.serve(async (q) => {
       const L = (await pg('admin_convites')).lista.filter((x: { email: string; conta: boolean }) => !x.conta && V.includes(x.email)).slice(0, 50).map((x: { email: string }) => x.email);
       if (!L.length) return erro('envio');
       const a = 'Seu convite para o Semo', c = SITE + '?criar', t = 'Você foi convidado para criar uma conta no Semo, o jogo para aprender Esperanto brincando.\n\nUse este mesmo e-mail na hora de criar a conta. Se não quiser participar, é só ignorar esta mensagem.';
-      await posta(L.map((para: string) => ({ from: DE, to: [para], reply_to: CONTATO, subject: a, html: carta(a, t, ['Criar conta', c], 'Semo, aprenda Esperanto brincando'), text: `${a}\n\n${t}\n\n${c}` })), crypto.randomUUID());
-      await pg('admin_convite_enviado', { enderecos: L });
-      return sai({ enviados: L.length });
-    }
-    if (acao === 'convidar') { // pede a confirmação do endereço, uma única vez
-      const L = await pg('admin_envio_lote', { envio: null, maximo: LOTE });
-      if (!L.length) return sai({ enviados: 0, faltam: 0 });
-      const a = 'Confirme o seu e-mail', t = 'Este endereço foi inscrito para receber as novidades do Semo, o jogo para aprender Esperanto brincando.\n\nSe foi você, confirme no botão abaixo. Se não foi, ignore esta mensagem e não escreveremos de novo.';
-      await posta(L.map((x: { email: string; chave: string }) => { const c = `${SITE}emails.html?c=${x.chave}`;
-        return { from: DE, to: [x.email], reply_to: CONTATO, subject: a, html: carta(a, t, ['Confirmar', c], 'Semo, aprenda Esperanto brincando'), text: `${a}\n\n${t}\n\n${c}` }; }), `convite-${L[0].chave}-${L.length}`);
-      await pg('admin_envio_marcar', { envio: null, enderecos: L.map((x: { email: string }) => x.email) });
-      return sai({ enviados: L.length, faltam: L[0].faltam - L.length });
+      const { foram } = await posta(L.map((para: string) => ({ para, assunto: a, html: carta(a, t, ['Criar conta', c], 'Semo, aprenda Esperanto brincando'), texto: `${a}\n\n${t}\n\n${c}` })), (e) => pg('admin_convite_enviado', { enderecos: e }));
+      return sai({ enviados: foram });
     }
     if (acao === 'enviar') { // envio novo, ou a continuação de um que passou do limite do dia
       if (!envio && !ok(assunto, texto)) return erro('texto');
       const id = envio ?? await pg('admin_envio_criar', { assunto, texto }), [e] = await pg('admin_envio_texto', { envio: id });
       if (!e) return erro('envio');
-      const L = await pg('admin_envio_lote', { envio: id, maximo: LOTE });
-      if (!L.length) return sai({ envio: id, enviados: 0, faltam: 0 });
-      await posta(L.map((x: { email: string; chave: string }) => msg(x.email, x.chave, e.assunto, e.texto)), `envio-${id}-${L[0].chave}-${L.length}`);
-      await pg('admin_envio_marcar', { envio: id, enderecos: L.map((x: { email: string }) => x.email) });
-      return sai({ envio: id, enviados: L.length, faltam: L[0].faltam - L.length });
+      let enviados = 0, faltam = 0;
+      for (let k = 0; k < RODADAS; k++) {
+        const L = await pg('admin_envio_lote', { envio: id, maximo: LOTE });
+        faltam = L[0]?.faltam ?? 0;
+        if (!L.length) break;
+        try {
+          const { foram, mal } = await posta(L.map((x: { email: string; chave: string }) => msg(x.email, x.chave, e.assunto, e.texto)), (S) => pg('admin_envio_marcar', { envio: id, enderecos: S }));
+          enviados += foram; faltam -= foram;
+          if (mal) break;
+        } catch (x) { if (!enviados) throw x; break; }
+      }
+      return sai({ envio: id, enviados, faltam });
     }
     return erro('acao');
   } catch (x) {
     const m = (x as Error).message; console.error(m);
-    return erro(['limite', 'resend'].includes(m) ? m : 'falhou', m === 'limite' ? 429 : 502);
+    return erro([...PARA, 'brevo'].includes(m) ? m : 'falhou', m === 'limite' ? 429 : 502);
   }
 });

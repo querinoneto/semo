@@ -30,7 +30,7 @@ A [Política de Privacidade](privacidade.html), os [Termos de Uso](termos.html) 
 
 O banco guarda uma cópia diária das contas e do progresso (`banco/07-copia.sql`). `select copia.restaurar()` traz de volta só o que falta, sem mexer no que existe. Quem apaga a conta sai também dessa cópia.
 
-As novidades são enviadas pela área do admin, por meio da função `banco/funcoes/novidades.ts` e do Resend (`banco/08-envio.sql`). As chaves do serviço ficam nos segredos do Supabase, nunca aqui.
+As novidades são enviadas pela área do admin, por meio da função `banco/funcoes/novidades.ts` e do Brevo (`banco/08-envio.sql`). As chaves do serviço ficam nos segredos do Supabase, nunca aqui.
 
 ## Código
 
@@ -42,7 +42,7 @@ O trecho de *La Vojo*, de L. L. Zamenhof (1896), está em domínio público.
 
 Os efeitos sonoros são criados pelo próprio navegador.
 
-As palavras e as frases são faladas pela voz Spomenka, em Esperanto, do sintetizador livre [RHVoice](https://github.com/RHVoice/RHVoice). A voz foi feita a partir das gravações de Spomenka Štimec, com áudio de Sergey Parshakov e Tomasz Bilecki e treinamento de Zvonimir Stanecic ([licença GPL v3](https://github.com/RHVoice/spomenka-epo)). Os arquivos ficam em `voz/`: um por palavra e um por frase, em cada ordem.
+As palavras e as frases são faladas pela voz Spomenka, em Esperanto, do sintetizador livre [RHVoice](https://github.com/RHVoice/RHVoice). A voz foi feita a partir das gravações de Spomenka Štimec, com áudio de Sergey Parshakov e Tomasz Bilecki e treinamento de Zvonimir Stanecic ([licença GPL v3](https://github.com/RHVoice/spomenka-epo)). Os arquivos ficam em `voz/`: um por palavra e um por frase.
 
 ## Autoria
 

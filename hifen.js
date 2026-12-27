@@ -10,7 +10,7 @@
    FORA='h1,h2,h3,button,textarea,select,option,svg,script,style,.qm,.sent,[data-livre]';
   /* sílabas: ao menos a letras antes e d depois do hífen */
   const divide=(w,a,d)=>w.replace(SIL,(m,x,i)=>{const p=i+x.length;return p<a||w.length-p<d?m:m+SHY}),
-   silabas=(t,min,a,d)=>t.replace(/[^\s\u00a0]+/g,x=>/[@/\d]|[\wÀ-ÿ]\.[\wÀ-ÿ]/.test(x)?x:x.replace(new RegExp(`[A-Za-zÀ-ÿ]{${min},}`,'g'),w=>w===w.toUpperCase()?w:divide(w,a,d)));
+   silabas=(t,min,a,d)=>t.replace(/[^\s\u00a0]+/g,x=>/[@/\d]|[\wÀ-ÿ]\.[\wÀ-ÿ]/.test(x)?x:x.replace(new RegExp(`[A-Za-zÀ-ÿ]{${min},}`,'g'),w=>w===w.toUpperCase()||w==='Semo'?w:divide(w,a,d)));
   const limpo=t=>t.replace(/[\u00ad\u2060\u200b]/g,''),guarda=new WeakMap(),feito=new WeakMap();
   const nos=e=>{const T=document.createTreeWalker(e,4),L=[];while(T.nextNode())L.push(T.currentNode);return L};
   const bloco=n=>{let e=n.parentElement;while(e&&/^(inline|contents)/.test(getComputedStyle(e).display))e=e.parentElement;return e};
@@ -40,18 +40,19 @@
     const hw=mede('-',fonte[0]),vis=c=>c!==' '&&c!==SHY&&c!==WJ&&c!=='\n',segs=[];
     let ant=-1,letras=0,esp=0,ini=null,Q=[];
     const fecha=()=>{if(ant>=0&&ini!==null)segs.push({ini,Q:[...Q,{k:-1,d:K[ant][3],e:0,l:letras,s:esp,t:0}]});ini=null};
+    const conta=(k,d)=>{let j=k+d,m=0;while(K[j]&&/[A-Za-zÀ-ÿ\u00ad]/.test(K[j][1])){if(K[j][1]!==SHY)m++;j+=d}return m};
     /* pontos onde a linha pode acabar: espaço, sílaba, hífen que a palavra já tem, ou endereço longo */
     for(let k=0;k<K.length;k++){if(corte.has(k))fecha();const c=K[k][1];if(!vis(c))continue;
       if(ini===null){ini=K[k][2];Q=[];letras=0;esp=0}
       else{let tipo=0,onde=-1;for(let j=ant+1;j<k;j++){if(K[j][1]===' '){tipo=1;onde=j}else if(K[j][1]===SHY&&!tipo){tipo=2;onde=j}}
         const a1=K[ant],a2=K[ant-1]||[0,''],a3=K[ant-2]||[0,''],L=/[\wÀ-ÿ]/;
         if(!tipo&&k===ant+1){if(a1[1]==='-'&&L.test(c)&&L.test(a2[1])&&L.test(a3[1])&&!eo[a1[0]]){tipo=3;onde=ant}
-          else if(/[@./]/.test(a1[1])&&/[a-z]/i.test(c)&&/[a-z\d]/i.test(a2[1])){tipo=4;onde=ant}}
+          /* endereço longo: depois de @, de barra ou de ponto, mas sem deixar só o final (com, br) na outra linha */
+          else if(/[@./]/.test(a1[1])&&/[a-z]/i.test(c)&&/[a-z\d]/i.test(a2[1])&&(a1[1]!=='.'||conta(ant,1)>3)){tipo=4;onde=ant}}
         if(tipo&&junto[K[onde][0]]&&K[k][0]===K[onde][0])tipo=0;
         if(tipo){Q.push({k:onde,d:a1[3],e:K[k][2],l:letras,s:esp,t:tipo});if(tipo===1){esp++;letras++}}}
       letras++;ant=k}
     fecha();
-    const conta=(k,d)=>{let j=k+d,m=0;while(K[j]&&/[A-Za-zÀ-ÿ\u00ad]/.test(K[j][1])){if(K[j][1]!==SHY)m++;j+=d}return m};
     const OP=[0,-.004,.004,-.008,.008,-.012,.012,.016,.02,.024,.03,.036];let me=null;
     for(const g of segs)for(const u of g.Q)if(u.t===2)u.h=.35+(conta(u.k,-1)<3?.35:0)+(conta(u.k,1)<3?.6:0);
     for(const ls of OP){let tot=Math.abs(ls)*22,qs=[];
