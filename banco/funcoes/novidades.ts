@@ -20,7 +20,7 @@ export const carta = (titulo: string, texto: string, botao: [string, string], ro
 <body style="margin:0;padding:0;background:#d3f3c6"><div style="display:none;max-height:0;overflow:hidden">${esc(texto.replace(/\s+/g, ' ').slice(0, 110))}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#d3f3c6"><tr><td class="fora" align="center" style="padding:0">
 <table role="presentation" class="quadro" width="100%" cellpadding="0" cellspacing="0" bgcolor="#a5e2f7" style="max-width:600px;background:#a5e2f7;border-collapse:separate">
-<tr><td class="topo" align="center" style="font-size:0;line-height:0"><a href="${SITE}"><img class="topo" src="${SITE}email/topo.png" width="600" alt="Semo" style="display:block;width:100%;max-width:600px;height:auto;border:0;${F}font-size:40px;line-height:1.5;color:#17301f"></a></td></tr>
+<tr><td class="topo" align="center" style="font-size:0;line-height:0"><a href="${SITE}" style="text-decoration:none;color:#17301f"><img class="topo" src="${SITE}email/topo.png" width="600" alt="Semo" style="display:block;width:100%;max-width:600px;height:auto;border:0;${F}font-size:40px;line-height:1.5;color:#17301f"></a></td></tr>
 <tr><td class="lado" style="padding:0 16px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="card" bgcolor="#fffbe8" style="background:#fffbe8;border-radius:24px;padding:26px 22px;${F}font-weight:500;color:#17301f;font-size:18px;line-height:1.5">
 <h1 style="${F}font-weight:700;font-size:28px;line-height:1.2;margin:0 0 16px;color:#17301f;text-align:center;text-wrap:balance">${esc(titulo)}</h1>
 ${texto.split(/\n{2,}/).map((p) => `<p style="margin:0 0 14px;text-align:justify">${link(p.trim()).replace(/\n/g, '<br>')}</p>`).join('')}
