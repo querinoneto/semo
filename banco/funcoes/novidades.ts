@@ -1,6 +1,6 @@
 // Semo: envia as novidades pelo Brevo. Só atende a conta de admin: quem decide é o banco (sou_admin).
 // Segredo da função: BREVO_API_KEY. Opcional: REMETENTE_EMAIL, se o remetente confirmado no Brevo for outro.
-const SITE = 'https://semo.app.br/', CONTATO = 'contato@querinoneto.com.br', LOTE = 90, RODADAS = 3;
+const SITE = 'https://semo.app.br/', CONTATO = 'suporte@semo.app.br', LOTE = 90, RODADAS = 3;
 const CORS = { 'Access-Control-Allow-Origin': 'https://semo.app.br', 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, prefer', 'Access-Control-Allow-Methods': 'POST, OPTIONS', Vary: 'Origin' };
 const sai = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const erro = (message: string, status = 400) => sai({ message }, status);

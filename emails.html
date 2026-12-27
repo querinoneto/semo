@@ -18,10 +18,10 @@
 <p id="m" role="status"></p>
 <p><button class="go" id="a" hidden></button></p>
 <p><button class="lk" id="b" hidden></button></p>
-<noscript><p>Para cancelar, escreva para <a href="mailto:contato@querinoneto.com.br?subject=Cancelar%20novidades%20do%20Semo">contato@querinoneto.com.br</a>.</p></noscript>
+<noscript><p>Para cancelar, escreva para <a href="mailto:suporte@semo.app.br?subject=Cancelar%20novidades%20do%20Semo">suporte@semo.app.br</a>.</p></noscript>
 </main>
 <script>
-const $=i=>document.getElementById(i),C=new URLSearchParams(location.search).get('c')||'',CT='Escreva para contato@querinoneto.com.br e resolvemos para você.';
+const $=i=>document.getElementById(i),C=new URLSearchParams(location.search).get('c')||'',CT='Escreva para suporte@semo.app.br e resolvemos para você.';
 const rpc=async(f,b)=>{const r=await fetch('https://pxnztbxmgfixhxekggvt.supabase.co/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:'sb_publishable_85XkoLwxSBRJAVE40w45tg_xE4L_YkY','Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw 0;return r.json()};
 const botao=(i,t,q,msg)=>{const x=$(i);x.hidden=!t;x.textContent=t;x.onclick=async()=>{$('a').disabled=$('b').disabled=true;try{if(!await rpc('mudar_inscricao',{codigo:C,quero:q}))throw 0;$('m').textContent=msg;$('a').hidden=$('b').hidden=true}catch{$('m').textContent='Não deu certo agora. '+CT}$('a').disabled=$('b').disabled=false}};
 (async()=>{let d=null;try{if(/^[0-9a-f-]{36}$/i.test(C))d=await rpc('ver_inscricao',{codigo:C})}catch{$('e').textContent='';$('m').textContent='Não foi possível abrir agora. Confira a internet e tente de novo.';return}
@@ -30,6 +30,6 @@ const botao=(i,t,q,msg)=>{const x=$(i);x.hidden=!t;x.textContent=t;x.onclick=asy
   if(!d.ativa){$('m').textContent='Você não recebe novidades do Semo.';botao('b','Voltar a receber',true,vem)}
   else{$('m').textContent='Você recebe novidades e promoções do Semo.';botao('a','Cancelar inscrição',false,sai)}})();
 </script>
-<footer><a href="./">Jogar</a><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="excluir-conta.html">Excluir conta</a><a href="mailto:contato@querinoneto.com.br">Contato</a></footer>
+<footer><a href="./">Jogar</a><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="excluir-conta.html">Excluir conta</a><a href="mailto:suporte@semo.app.br">Contato</a></footer>
 <script src="hifen.js"></script></body>
 </html>
