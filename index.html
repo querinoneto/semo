@@ -1656,7 +1656,7 @@ const DVK=Object.keys(DV),
  /* junta n palavras já aprendidas; só quem mal começou, e tem menos de três, completa com as próximas do percurso */
  separa=(P,n,ok=()=>1)=>{P=P.filter(ok);return P.length>2?choice(P,Math.min(n,P.length)):mix([...P,...proximas(3-P.length,w=>ok(w)&&!P.includes(w))])};
 /* cartas da memória: preferem as derivadas; cabem até 9 letras */
-const deck=n=>{const ok=w=>pic(w)&&(X[w]||MEMO.has(w)||!DR[w])&&flat(w).length<10,nb=w=>w===W(root(w))[0],P=minhas().filter(ok);
+const deck=n=>{const ok=w=>pic(w)&&(X[w]||MEMO.has(w)||!DR[w])&&flat(w).length<10,nb=w=>!X[w]&&w===W(root(w))[0],P=minhas().filter(ok);
   if(P.length<=n)return separa(P,n,ok);
   const d=choice(P.filter(w=>!nb(w)),Math.ceil(n*[.2,.4,.55,.65,.75][NIVEL()])),a=[...d,...choice(P.filter(nb),n-d.length)];
   if(a.length<n)a.push(...choice(P.filter(w=>!a.includes(w)),n-a.length));return mix(a)};
