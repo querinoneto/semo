@@ -33,7 +33,7 @@ const diz=(t,ruim)=>{A.querySelector('.aviso1')?.remove();clearTimeout(relogio);
 
 /* ---------- dados ---------- */
 async function carrega(){const x=await rpc('admin_tudo');if(!x||!Array.isArray(x.pessoas))throw 0;D=x;const hj=dia(Date.now());
-  P=x.pessoas.map(c=>{const n=c.n??c.p.length,ult=c.ult??c.dias?.at(-1)??'';return {...c,nome:c.nome||'Sem nome',eu:(c.email||'').toLowerCase()===J.eu().toLowerCase(),n,ult,fora:entre(ult||dia(c.criada),hj)}}).sort((a,b)=>b.ult.localeCompare(a.ult)||b.criada.localeCompare(a.criada))}
+  P=x.pessoas.map(c=>({...c,nome:c.nome||'Sem nome',eu:(c.email||'').toLowerCase()===J.eu().toLowerCase(),fora:entre(c.ult||dia(c.criada),hj)})).sort((a,b)=>b.ult.localeCompare(a.ult)||b.criada.localeCompare(a.criada))}
 const refaz=async()=>{const y=scrollY;await carrega();ir(sec,arg);scrollTo(0,y)};
 
 /* ---------- moldura: o menu e a tela escolhida. No celular aparece um de cada vez; no computador, lado a lado ---------- */
@@ -86,7 +86,7 @@ const GR={'':['Todos os inscritos',null,'Novidade no Semo','Olá, {nome}!\n\nTem
 const emails=()=>{const E=D.envio||{};return [[E.faltam?h('div.lista',h('div.li',h('span',h('b','Último envio'),h('small',E.faltam===1?'Falta 1 e-mail':`Faltam ${nn(E.faltam)} e-mails`)),bt('lk','Continuar',async()=>{let y;try{y=await posta({acao:'enviar',envio:E.id})}catch(x){throw falhaE(x)}await refaz();diz(foram(y))}))):null,
    h('h2','Automáticos'),h('div.lista',D.automaticos.map(a=>{const c=chave('',a.ativo,v=>salvaA(a,{ativo:v}));c.setAttribute('aria-label',AUTO[a.tipo]);return h('div.li',h('button.nm',{onclick:()=>ir('auto',a)},AUTO[a.tipo]),c)}))],h('button.lk',{onclick:()=>ir('escrever')},'Escrever')]};
 let G='';const RASC={};
-const escrever=()=>{const s=h('input',{maxlength:120}),t=h('textarea',{rows:10,maxlength:8000}),n=k=>k?P.filter(x=>x.novidades&&GR[k][1](x)).length:D.inscritos??D.novidades.filter(x=>!x.cancelado).length,
+const escrever=()=>{const s=h('input',{maxlength:120}),t=h('textarea',{rows:10,maxlength:8000}),n=k=>k?P.filter(x=>x.novidades&&GR[k][1](x)).length:D.inscritos,
    g=h('select',Object.keys(GR).map(k=>h('option',{value:k,selected:k===G},`${GR[k][0]} (${nn(n(k))})`))),mostra=()=>{[s.value,t.value]=RASC[G]||GR[G].slice(2)};s.oninput=t.oninput=()=>{RASC[G]=[s.value,t.value]};g.onchange=()=>{G=g.value;mostra()};mostra();
    return [h('div.frm',campo('Para',g),campo('Assunto',s),campo('Mensagem',t),h('div.acoes',bt('go','Enviar',async()=>{const x=le(s,t),q=n(G);if(!q)throw 'Ninguém deste grupo recebe e-mails.';let y;
       if(await pede(`Enviar para ${pl(q,'pessoa','pessoas')}?`,x.assunto,'Enviar',async()=>{try{y=await posta({acao:'enviar',...x,grupo:G})}catch(e){throw falhaE(e)}},0)){delete RASC[G];await carrega();ir('emails');diz(foram(y))}}),testar(()=>le(s,t))))]},
@@ -130,7 +130,7 @@ const livro=()=>{const L={url:'',antes:'R$ 129,90',preco:'R$ 27,90',...J.jogo().
   return [h('div.frm',campo('Endereço de compra',u),h('div.duas',campo('Preço',p),campo('Preço antigo',a)),h('div.acoes',bt('go','Salvar',async()=>{const x={url:u.value.trim(),preco:p.value.trim(),antes:a.value.trim(),ver:true};if(x.url&&!/^https:\/\/\S+$/.test(x.url))throw 'O endereço precisa começar com https://';await muda({livro:x},'Mudou o livro');diz('Salvo')})))]};
 
 const PAG={pessoas:{t:'Pessoas',f:pessoas},relatos:{t:'Relatos',f:relatos},emails:{t:'E-mails',f:emails},escrever:{t:'Escrever e-mail',f:escrever,v:'emails'},auto:{t:'',f:auto,v:'emails'},recado:{t:'Recado no jogo',f:recado},bilhete:{t:'Bilhete',f:bilhete},livro:{t:'Livro',f:livro}};
-const estilo=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='painel.css?v=3';l.onload=ok;l.onerror=()=>{l.remove();no({off:1})};document.head.append(l)});
+const estilo=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='painel.css?v=4';l.onload=ok;l.onerror=()=>{l.remove();no({off:1})};document.head.append(l)});
 async function abre(){const u=J.eu();try{await estilo;if(!D||!tela1||!A.contains(tela1))A.replaceChildren(h('p.carrega','Abrindo…'));await carrega();if(J.eu()!==u||!J.vivo())return;if(!tela1||!A.contains(tela1))A.replaceChildren(menu1=h('div.menu1'),tela1=h('section.tela1'));ir()}
   catch(x){if(J.eu()!==u||!J.vivo())return;A.replaceChildren(h('div.carrega',h('p',falha(x)),h('div.acoes',h('button.go',{onclick:abre},'Tentar de novo'),h('button.lk',{onclick:()=>J.menu()},'Voltar ao jogo'))))}}
 
