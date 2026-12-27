@@ -1260,7 +1260,7 @@ function sync(){if(busy)return busy;const u=U;if(!A[u])return Promise.resolve(fa
       if(U===u&&/^(400|401|403)$/.test(e.st)&&!/^(42501|2\w{4}|P\d{4})$/.test(e.c)){put('semoT',SE=null);out('in',{e:u},'Entre de novo para continuar guardando seu progresso.')}
       /* o servidor falhou ou demorou: tenta de novo daqui a pouco, sem depender de outra jogada */
       else if(U===u&&A[u]?.d&&navigator.onLine!==false){clearTimeout(tick);tick=setTimeout(sync,3e4)}return false}).finally(()=>busy=null)}
-addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)visto=0;if(A[U]&&(!document.hidden||A[U].d))sync()});
+addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden){visto=0;/* voltou ao jogo: de novo no buquê */if(VIS&&U&&$('home').hidden&&!$('menu').hidden&&$('lesson').hidden&&!$('dlg').open)menu()}if(A[U]&&(!document.hidden||A[U].d))sync()});
 
 
 const learn=w=>{S.w[w]=1;save()},isDone=r=>!!S.p[r]?.l,done=()=>IDS.filter(isDone),COST=25,opened=()=>S.b||(S.b=done().length?curBed()+1:1),gated=()=>!full(9)&&curBed()>=opened(),
@@ -1299,7 +1299,7 @@ function box(h,c=''){$('dlg').className=c;document.querySelectorAll('#dlg .conf,
 let FORA=true;$('dlg').addEventListener('pointerdown',e=>{FORA=e.target===$('dlg')});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg')?FORA:e.target.closest('[data-x]'))$('dlg').close()});
 /* c: aparência da janela. O aviso de que uma janela fechou chega depois; se outra já abriu no lugar, ele não vale para ela */
-$('dlg').addEventListener('close',()=>{if($('dlg').open)return;$('dlg').className='';const f=after;after=null;f?.();if(MUD)setTimeout(mudou,250);if(PER)setTimeout(convite,250)});
+$('dlg').addEventListener('close',()=>{if($('dlg').open)return;$('dlg').className='';const f=after;after=null;f?.();if(U&&full(9)&&!BUQ&&!VIS&&!$('menu').hidden&&$('lesson').hidden)menu();if(MUD)setTimeout(mudou,250);if(PER)setTimeout(convite,250)});
 
 /* ---------- jardim: tela principal ---------- */
 /* [jogo, nome, cores, sementes que rende] */
@@ -1343,7 +1343,8 @@ if(IOS){{const c=document.createElement('div');c.id='ceu0';document.body.append(
 /* ---------- o buquê: a revisão de quem concluiu o curso ----------
    Dez flores abertas, que não representam palavra nenhuma: cada revisão mistura os dez canteiros. Depois de 24 horas sem jogar,
    uma flor murcha, e a revisão a rega. S.m e S.g guardam quando a flor b0…b9 murchou e quando foi regada */
-let BUQ=false;function menu(){bed=curBed();BUQ=full(9);home()}
+/* com o curso concluído, a página inicial é sempre o buquê; um canteiro só aparece quando a pessoa o abre pelo mapa (VIS) */
+let BUQ=false,VIS=false;function menu(){bed=curBed();VIS=false;home()}
 const RAMO=[[60,124,25],[340,124,30],[124,64,16],[276,64,14],[200,44,0],[104,182,9],[296,182,33],[161,120,39],[239,120,4],[200,176,21]],MURCHAS=()=>RAMO.map((_,i)=>i).filter(i=>seca('b'+i)),
  FMUR=`${petals(6,'#cf9b94',6.300,8.500,11.500)}<circle cx="20" cy="20" r="10.500" fill="#d9b85c"/><path d="M12.500 15.500l4-2M27.500 15.500l-4-2M15.500 26.500q4.500-5 9 0" stroke="#4a3410" stroke-width="1.900" fill="none" stroke-linecap="round"/><circle cx="16" cy="19.500" r="1.800" fill="#3a2800"/><circle cx="24" cy="19.500" r="1.800" fill="#3a2800"/>`;
 function buque(sec=[],viva=[]){const pe=x=>200+(x-200)*.2;
@@ -1355,7 +1356,7 @@ function buque(sec=[],viva=[]){const pe=x=>200+(x-200)*.2;
   ${sec.map(i=>{const [x,y]=RAMO[i],[a,b,s]=cai(x,y);return `<path d="M${pe(x)} 250Q${200+(x-200)*.6} ${y+30} ${x-s*4} ${y-4} ${x+s*14} ${y-20} ${a} ${b-14}" stroke="#8d9440" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(${a} ${b}) rotate(${s*24}) scale(1.900) translate(-20 -20)">${FMUR}</g><path class="gt" d="M${a+s*16} ${b+34}q7 9 0 14-7-5 0-14Z" fill="#2196f3"/>`}).join('')}
   <path d="M150 232H250Q244 252 256 276 270 326 232 332H168Q130 326 144 276 156 252 150 232Z" fill="#7b5be0"/><path d="M141 284Q200 300 259 284 262 296 261 306 200 322 139 306 138 296 141 284Z" fill="#a98cf0"/><rect x="142" y="222" width="116" height="18" rx="9" fill="#a98cf0"/><rect x="62" y="328" width="276" height="17" rx="8.500" fill="#b9743a"/><g transform="rotate(-7 200 282)"><path d="M168 254 232 253 233 284 232 313 169 314 167 284Z" fill="#fff"/><path d="M167 284 233 284 232 313 169 314Z" fill="#edf3f4"/><path d="M178 266h44M178 275h36M178 294h40M178 303h26" stroke="#9fb4bd" stroke-width="3" stroke-linecap="round"/><rect x="184" y="245" width="32" height="13" rx="2" fill="#ffe27a"/></g>`}
 const vaso=(sec,viva)=>`<svg class="vaso" viewBox="0 0 400 374" aria-hidden="false"><g class="vz" role="button" tabindex="0" aria-label="Buquê com dez flores${sec.length?`, ${sec.length} com sede`:''}. Abrir o bilhete">${buque(sec,viva)}</g></svg>`;
-let VIVAS=[];function home(){presente();if(!full(9))BUQ=false;$('menu').classList.toggle('buq',BUQ);
+let VIVAS=[];function home(){presente();BUQ=full(9)&&!VIS;$('menu').classList.toggle('buq',BUQ);
   const b=BEDS[bed],n=nextRoot(),cur=curBed(),nm=r=>flat(W(r)[0]);
   if(BUQ){$('plots').innerHTML=`${vaso(MURCHAS(),VIVAS)}<div class="par"><button class="go" id="bC">Revisar</button></div>`;VIVAS=[];$('bC').onclick=()=>play('flor')}
   else $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:r===n&&isDone(r)?`aria-label="${nm(r)}: ${S.p[r].l===2?'continuar':'adubar'}"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?`<span class="tip">Me regue!</span>`:r===n&&!done().length?'<span class="tip">Toque aqui</span>':r===n&&isDone(r)?`<span class="tip">${S.p[r].l===2?'Tem mais!':'Me adube!'}</span>`:''}${plant(r,ok)}<b lang="eo">${sd?PINGO:''}${ok?r+'-':LOCK}</b></button>`}).join('');
@@ -1560,7 +1561,7 @@ function openMap(just=-1){
   $('mapT').textContent=all?S.ce?'Curso concluído!':'Seu certificado':just>=0?`Canteiro ${just+1} completo!`:`Canteiro ${cur+1}`;
   $('mapS').textContent=all?S.ce?'Ver meu certificado':'Toque para emitir':just>=0?`Continuar no canteiro ${cur+1}`:nD?`${nD} de 4 plantas cultivadas`:'Voltar às atividades';$('mapG').onclick=all?openCert:menu;screen('map');fly2();if(all){const t=$('tr');t.onclick=festa;t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();festa()}}}
   $('map').classList.toggle('fest',just===9);if(just===9){confete($('map'));som('canteiro');setTimeout(festa,calm()?700:3600)}else if(just>=0)som('canteiro')}
-const node=e=>{const g=e.target.closest('.nd');if(g){bed=+g.dataset.b;BUQ=false;home()}};
+const node=e=>{const g=e.target.closest('.nd');if(g){bed=+g.dataset.b;VIS=full(9);home()}};
 $('mapA').onclick=node;$('mapA').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();node(e)}};
 let RW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==RW){RW=innerWidth;if(!$('map').hidden&&!WIDE.matches)openMap()}});
 /* ao mudar entre tela estreita e larga, o mapa é refeito */
@@ -1752,7 +1753,7 @@ function play(g,r){
     Q.unshift(...[...new Set(Q.flatMap(x=>x.ws||(x.w?[x.w]:[])))].filter(inedita).map(w=>({k:'meet',w})))}
   USA=new Set(Q.filter(ehF).map(idF));PAL=new Set(Q.flatMap(x=>x.ws||(x.w?[x.w]:[])));
   total=Q.length;for(const x of Q)for(const w of x.ws||[x.w||(ehF(x)?idF(x):x.k==='reg'?idR(x):'')])busca(w);$('lesson').hidden=false;document.documentElement.style.overflow='hidden';guarda();step()}
-function stop(){cala();$('q').replaceChildren();/* o que ainda ia aparecer (pares, cartas) não acontece mais */$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'?home():menu()}
+function stop(){cala();$('q').replaceChildren();/* o que ainda ia aparecer (pares, cartas) não acontece mais */$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'&&!full(9)?home():menu()}
 $('quit').onclick=()=>{if(Q.length===total&&!ans)return stop();
   box('<h2>Sair agora?</h2><p>O que você fez nesta partida não será salvo.</p><div class="par"><button class="go" data-x>Continuar jogando</button><button class="soft" id="lv">Sair</button></div>');$('dlgB').style.textAlign='center';$('lv').onclick=()=>{$('dlg').close();stop()}};
 function step(){
@@ -1902,7 +1903,7 @@ function finish(){
   /* o que as próximas lições vão treinar mais, porque a pessoa errou aqui e ainda não firmou */
   const tr=[...ERR].filter(k=>dif(k)>=FRACO).sort((a,b)=>dif(b)-dif(a)).slice(0,2);if(tr.length)h+=`<p>Você vai treinar mais: ${tr.map(k=>k[0]==='-'?`<b class="nb" lang="eo">${nomeP(k.slice(1))}</b>`:`“${REG[+k.slice(1)][0]}”`).join(' e ')}.</p>`;
   if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev&&!rega&&!fixa?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
-  $('lesson').hidden=true;document.documentElement.style.overflow='';if(g==='cult')home();else menu();
+  $('lesson').hidden=true;document.documentElement.style.overflow='';if(g==='cult'&&!full(9))home();else menu();
   box(`${h}<div class="par"><button class="go" data-x>Continuar</button>${g==='cult'?'':`<button class="soft" id="ag">${g==='flor'?'Revisar mais':'Jogar de novo'}</button>`}</div>`);
   som(g==='flor'?VIVAS.length?'rega':'planta':g==='cult'?rega?'rega':'planta':/mem|pair/.test(g)?'semente':'fim');$('dlgB').style.textAlign='center';if($('ag'))$('ag').onclick=()=>{$('dlg').close();play(g)}}
 
