@@ -404,9 +404,9 @@ p[role=alert]:not(:empty){width:100%;margin:2px 0 4px;text-align:center;line-hei
 .kf select{font:500 17px/1.4 "Baloo 2",sans-serif;width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:14px;color:var(--ink)}
 @media(max-width:350px){.nav1 button{font-size:13px}.num{padding:11px}.num b{font-size:30px}.frr{grid-template-columns:1fr}select.bsc{max-width:none}}
 @media(min-width:900px),(min-width:560px) and (max-height:540px){#adm .wrap{width:min(1080px,100% - 48px - 2*var(--sx))}.nav1 .wrap{gap:6px}.nav1 button{grid-auto-flow:column;justify-content:center;align-items:center;gap:9px;font-size:17px;min-height:46px;padding:6px}.nav1 i{position:static}.adnms{grid-template-columns:repeat(4,1fr);grid-column:1/-1;gap:16px}.afz{grid-column:1/-1;grid-auto-flow:column;grid-auto-columns:1fr}.grd{grid-template-columns:1fr 1fr;gap:16px}.crt{padding:20px 22px}#crM{grid-column:1/-1}#crM .adcol{height:190px}.grd>.crt:last-child{grid-column:1/-1}.ctr{grid-template-columns:auto auto;justify-content:space-between}.num b{font-size:42px;line-height:44px}.num span:not(.ico){font-size:18px}.num .ico{width:48px;height:48px}.num{grid-template-columns:1fr 48px;padding:18px}.num .ico svg{width:34px;height:34px}.rls{grid-template-columns:repeat(auto-fill,minmax(400px,1fr));align-items:start}#aV>.sgm{justify-self:start}.env{grid-template-columns:auto 1fr auto;align-items:center}.env .bts2{width:auto}.lst.crt{padding:8px 22px!important}.frr{grid-template-columns:minmax(0,420px) auto;justify-content:start}}
-.susp{background:#ffe9b0;color:#5c3f00;border-radius:16px;padding:10px 14px;margin:0;font:500 16px/1.35 "Baloo 2",sans-serif;text-align:justify}.cadx{display:grid;gap:12px}.cadx .bts2{margin:0}.cadx .bts2 button{padding-left:14px;padding-right:14px;white-space:nowrap}.cadx header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.susp{background:#ffe9b0;color:#5c3f00;border-radius:16px;padding:10px 14px;margin:0 0 10px;font:500 15px/1.35 "Baloo 2",sans-serif;text-align:justify}.cadx{display:grid;gap:12px}.cadx .bts2{margin:0}.cadx .bts2 button{padding-left:14px;padding-right:14px;white-space:nowrap}.cadx header{display:flex;align-items:center;justify-content:space-between;gap:10px}
 @media(min-width:560px) and (max-height:540px){#dlgB .adeus svg{height:clamp(84px,calc(30*var(--h)),150px)!important;width:auto}}
-#adm .go,#adm .soft,body:has(#adm:not([hidden])) #dlgB :is(.go,.soft){font-family:"Baloo 2",sans-serif;font-weight:500}#adm h1,#adm h2,#adm h3,body:has(#adm:not([hidden])) #dlgB h2{font-family:"Baloo 2",sans-serif;font-weight:600}#adm .lb1 b,body:has(#adm:not([hidden])) #dlgB .kf label{font-weight:500}
+#adm .go,#adm .soft{font-family:"Baloo 2",sans-serif;font-weight:600}#adm h1,#adm h2,#adm h3,body:has(#adm:not([hidden])) #dlgB h2{font-family:"Baloo 2",sans-serif;font-weight:600}#adm .lb1 b,body:has(#adm:not([hidden])) #dlgB .kf label{font-weight:500}
 /* ---------- escala única dos botões ----------
    Um botão cheio por tela ou janela; o que só dispensa é texto. O tamanho vem de --bt (altura) e --bf (letra).
    No admin eles são menores, mas a área de toque continua com 44px (::after). */
@@ -414,10 +414,9 @@ p[role=alert]:not(:empty){width:100%;margin:2px 0 4px;text-align:center;line-hei
 @media(min-width:900px) and (min-height:540.020px){:root{--rd:50px;--bt:46px;--bf:18px;--ot:56px;--of:21px}}
 @media(min-width:1500px) and (min-height:800px){:root{--rd:60px;--bt:54px;--bf:21px;--ot:68px;--of:25px}}
 @media(min-width:560px) and (max-height:540px){:root{--rd:42px;--bt:40px;--bf:16px;--ot:42px;--of:17px}}
-body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:128px;padding:4px 22px;font-size:var(--bf);line-height:1.2}
-#hv>:is(.go,.soft):not(#z){width:auto;min-width:calc(var(--bf)*9.500)}
-#dlgB :is(.go,.soft):not(#z){min-width:min(164px,100%)}
-#dlgB:has(.go) .soft[data-x]:not(#z){background:none;color:var(--mut);font-weight:500;font-size:calc(var(--bf) - 1px);margin-top:-4px}#dlgB:has(.go) .soft[data-x]:not(#z):hover{color:var(--btn);translate:none}
+/* um padrão só para todos: mesma letra, mesma altura e mesma largura, estejam sozinhos ou em par */
+body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:min(176px,100%);padding:4px 18px;font:600 var(--bf)/1.2 "Baloo 2",sans-serif}
+#dlgB:has(.go) .soft[data-x]:not(#z,.par>*){background:none;color:var(--mut);font-weight:500;font-size:calc(var(--bf) - 1px);margin-top:-4px}#dlgB:has(.go) .soft[data-x]:not(#z,.par>*):hover{color:var(--btn);translate:none}
 .opt:not(#z){min-height:var(--ot)!important;font-size:var(--of);padding:7px 12px;border-radius:16px}.two .opt:not(#z),#q.lga .opt:not(#z){font-size:calc(var(--of) - 2px)}
 @media(min-height:540.020px){.mcard,.mcard.ouro{grid-template-columns:44px 1fr 36px;gap:12px;padding:10px 14px;border-radius:22px}.mcard .mi{width:44px;height:44px}.mcard .mi svg{width:28px;height:28px}.mcard .mg{width:36px;height:36px}.mcard .mt b,.mcard.ouro .mt b{font-size:19px}.mcard .mt small,.mcard.ouro .mt small{font-size:15px}.mcard.ouro{grid-template-columns:54px 1fr 36px;border-width:3px}.mcard.ouro .miu svg,.mcard.tem .miu svg{width:54px;height:44px}#mapF .mcard{width:min(100%,360px)}}
 :is(.head,.lt) .rd:not(#z){width:var(--rd);height:var(--rd);min-height:0}@media(min-width:900px) and (min-height:540.020px){#q .alto{width:46px;height:46px;margin-left:12px}#q .alto svg{width:26px;height:26px}}
@@ -446,10 +445,10 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:128px;padding:4px 22p
 .festa:has(.txL) .cenaL{height:clamp(150px,calc(28*var(--h)),240px)}
 @media(max-width:559.980px) and (max-height:650px){.festa:has(.txL) .cenaL{height:128px}.festa .txL{padding:10px 20px 14px;gap:6px}.festa .txL p:not(.preco,#mE){font-size:15px}}
 @media(min-width:560px) and (max-height:540px){.cenaL{height:min(290px,calc(100dvh - 24px),41vw)}#dlgB .txL h2{font-size:20px}.festa:has(.txL) .cenaL{height:100%;min-height:240px}.festa .txF .preco{font-size:25px}.preco small{font-size:14px}.festa .txL{padding:8px 16px 12px;gap:5px}.festa .txL p:not(.preco,#mE){font-size:14px;line-height:1.300}}
-/* dois botões sempre ficam lado a lado, na mesma medida (um pouco abaixo de --bt e --bf) e com a mesma letra; se não couberem, um embaixo do outro */
-.par{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;margin-top:4px}.par:not(#z#y)>:is(.go,.soft):not(#z){flex:1 1 0;min-width:max-content;max-width:142px;margin:0;padding:3px 14px;min-height:calc(var(--bt) - 4px);font:600 calc(var(--bf) - 1px)/1.2 "Baloo 2",sans-serif}.par:not(#z#y)>*{position:relative}.par>*::after{content:"";position:absolute;inset:-4px 0}@media(max-width:350px){.par:not(#z#y)>:is(.go,.soft):not(#z){max-width:166px;padding:3px 10px;font-size:15px}.par{gap:8px}}@media(min-width:1500px) and (min-height:800px){.par:not(#z#y)>:is(.go,.soft):not(#z){max-width:190px}}
+/* dois botões sempre ficam lado a lado, na mesma medida e com a mesma letra dos outros; se não couberem, um embaixo do outro */
+.par{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;margin-top:4px}.par:not(#z#y)>:is(.go,.soft):not(#z){flex:1 1 0;min-width:max-content;max-width:176px;margin:0;padding:4px 9px}.par:not(#z#y)>*{position:relative}.par>*::after{content:"";position:absolute;inset:-4px 0}@media(max-width:350px){.par:not(#z#y)>:is(.go,.soft):not(#z){padding:4px 8px}.par{gap:8px}}@media(min-width:1500px) and (min-height:800px){.par:not(#z#y)>:is(.go,.soft):not(#z){max-width:190px}}
 .par:not(#z#y)>.soft:not(#z,.dl){background:#e7f3d9;color:var(--btn)}.par:not(#z#y)>.soft:not(#z,.dl):hover{background:#d8ecc3}
-#hv .par:not(#z#y)>.soft:not(#z){background:var(--card)}#hv .par:not(#z#y)>:is(.go,.soft):not(#z){min-height:var(--bt);font-size:var(--bf)}
+#hv .par:not(#z#y)>.soft:not(#z){background:var(--card)}
 .bol{display:inline-block;width:9px;height:9px;margin:0 7px 1px 0;border-radius:50%;background:#e5254f}#menuBtn{position:relative}#menuBtn.tem{overflow:visible}#menuBtn.tem::after,.ln.tem>span::after{content:"";position:absolute;top:-1px;right:-1px;width:15px;height:15px;border-radius:50%;background:#e5254f;border:2.500px solid #fffbe8}.ln.tem>span{position:relative}.ln.tem>span::after{width:13px;height:13px;top:-2px;right:-2px;border-color:#fff}.nav1 i.visto{background:#ffd23f;color:var(--ink)}
 .fic0{padding-right:30px}
 /* página inicial em pé: um botão embaixo do outro, perto do nome do jogo */
@@ -1266,11 +1265,19 @@ const aberto=()=>$('dlg').open||$('home').hidden&&(!$('lesson').hidden||atual()!
 const FX='<button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
 /* caixas e formulário de entrada também encolhem até caber; na área do admin, as listas rolam */
 function cabeCaixa(){const d=$('dlg'),b=$('dlgB');b.style.zoom='';if(!d.open||!$('adm').hidden||digitando())return;for(let z=.97;z>=.68&&d.scrollHeight>d.clientHeight+1;z-=.03)b.style.zoom=z.toFixed(2)}
-function cabeForm(){const e=document.querySelector('.hero');if(digitando())return;e.style.zoom='';if($('home').hidden||!view)return;
-  /* conta só o que importa, do logotipo ao último botão: a altura da página inteira engana quando as barras do navegador se mexem */
-  const p=document.createElement('i');p.style.cssText='position:absolute;visibility:hidden;height:calc(100*var(--h) - var(--st) - var(--sb))';document.body.append(p);const H=p.offsetHeight-16;p.remove();
-  const alto=()=>$('hv').getBoundingClientRect().bottom-e.querySelector('h1').getBoundingClientRect().top;
-  for(let z=.97;z>=.68&&alto()>H;z-=.03)e.style.zoom=z.toFixed(2)}
+let formCabe=true,formAlt=0;
+function cabeForm(){const e=document.querySelector('.hero');if(digitando())return;e.style.zoom='';formCabe=true;if($('home').hidden||!view)return;
+  /* conta só o que importa, do logotipo ao último botão: a altura da página inteira engana quando as barras do navegador se mexem.
+     A medida é feita uma vez, sem redução, porque o Safari e o Chrome dão números diferentes para o que já está reduzido */
+  const p=document.createElement('i'),s=getComputedStyle(e);p.style.cssText='position:absolute;visibility:hidden;height:calc(100*var(--h) - var(--st) - var(--sb))';document.body.append(p);
+  const H=p.offsetHeight-parseFloat(s.paddingTop)-parseFloat(s.paddingBottom)-2,A=$('hv').getBoundingClientRect().bottom-e.querySelector('h1').getBoundingClientRect().top;p.remove();
+  if(A>H){const q=document.createElement('i');q.style.cssText='position:absolute;visibility:hidden;height:100px';e.append(q);
+    /* a largura cresce por dentro ao reduzir, e o texto ocupa menos linhas: fica a maior medida em que tudo cabe */
+    let z=.97;const alto=()=>($('hv').getBoundingClientRect().bottom-e.querySelector('h1').getBoundingClientRect().top)*z*100/q.getBoundingClientRect().height;
+    for(e.style.zoom=z;z>.68&&alto()>H;)e.style.zoom=z=+(z-.03).toFixed(2);formCabe=alto()<=H;q.remove()}
+  formAlt=$('hv').getBoundingClientRect().height;trava()}
+/* o botão do Google e o aviso de cadastro suspenso chegam depois da tela: a conta é refeita quando a altura muda */
+new ResizeObserver(()=>{if(view&&!$('home').hidden&&Math.abs($('hv').getBoundingClientRect().height-formAlt)>1)cabeForm()}).observe($('hv'));
 /* os desenhos que passam da borda nunca fazem a tela escorregar para o lado, nem ao focar um campo */
 document.addEventListener('scroll',e=>{const x=e.target;if(/^(home|menu|map|mapA|campo)$/.test(x.id)&&x.scrollLeft)x.scrollLeft=0},true);
 for(const [o,e] of[[window,'resize'],[window,'orientationchange'],[window.visualViewport,'resize']])o?.addEventListener(e,()=>{cabeCaixa();cabeForm()});document.fonts?.ready.then(()=>{cabeCaixa();cabeForm()});
@@ -1319,7 +1326,7 @@ document.addEventListener('focusin',()=>{if(digitando())document.documentElement
 document.addEventListener('focusout',()=>{for(const t of[60,350,800])setTimeout(()=>{if(!digitando())trava()},t)});
 window.visualViewport?.addEventListener('resize',()=>{if(!digitando())trava()});
 function trava(){if(!IOS||digitando())return;const k=atual(),e=FIM[k]&&$(FIM[k]),p=document.createElement('i');p.style.cssText='position:absolute;visibility:hidden;height:calc(100*var(--h))';document.body.append(p);const h=p.offsetHeight;p.remove();
-  const ok=!!e&&(!WIDE.matches||DEIT.matches)&&e.getBoundingClientRect().bottom+scrollY<=(k==='menu'?h+1:h-6);document.documentElement.classList.toggle('fixo',ok);if(ok)scrollTo(0,0);fundo()}
+  const ok=!!e&&(!WIDE.matches||DEIT.matches)&&(k==='home'&&view?formCabe:e.getBoundingClientRect().bottom+scrollY<=(k==='menu'?h+1:h-6));document.documentElement.classList.toggle('fixo',ok);if(ok)scrollTo(0,0);fundo()}
 if(IOS){{const c=document.createElement('div');c.id='ceu0';document.body.append(c)}addEventListener('resize',trava);const o=new ResizeObserver(trava);for(const k of Object.values(FIM))o.observe($(k))}
 /* ---------- o buquê: a revisão de quem concluiu o curso ----------
    Dez flores abertas, que não representam palavra nenhuma: cada revisão mistura os dez canteiros. Depois de 24 horas sem jogar,
@@ -2083,7 +2090,7 @@ $('lB').onclick=()=>history.back();$('ler').oncancel=e=>{e.preventDefault();hist
 document.addEventListener('click',e=>{const a=e.target.closest('a[href$=".html"]'),u=a?.getAttribute('href');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!/^(privacidade|termos|excluir-conta)\.html$/.test(u))return;e.preventDefault();ler(u)});
 addEventListener('popstate',()=>{if($('ler').open){$('ler').close();return}if(aberto())return voltar();if(!$('home').hidden&&view){ses=null;face('')}});
 /* o banco recusa a conta nova quando o cadastro está suspenso e o e-mail não foi convidado */
-const SUSP='A criação de contas está suspensa por enquanto. Se você recebeu um convite, use o e-mail convidado.',fech=x=>/saving new user|suspenso/.test(x?.msg||'');
+const SUSP='A criação de contas está suspensa por enquanto. Se você foi convidado, use o e-mail do convite.',fech=x=>/saving new user|suspenso/.test(x?.msg||'');
 const WHY=x=>fech(x)?($('fS')?'Este e-mail não foi convidado.':SUSP):x.off?'Sem internet. Confira a conexão e tente de novo.':/already|exists/.test(x.c+x.msg)?'Já existe uma conta com este e-mail. Toque em “Já tenho conta”.':/invalid_cred|invalid_grant/.test(x.c)?'E-mail ou senha incorretos.':/weak/.test(x.c)?'Escolha uma senha mais difícil de adivinhar.':/same_password/.test(x.c)?'Escolha uma senha diferente da anterior.':/not_confirmed/.test(x.c)?'Abra o link que enviamos ao seu e-mail e depois entre.':/email.*invalid|validation/.test(x.c)?'Confira o e-mail: ele não foi aceito.':x.st===429?'Muitas tentativas seguidas. Espere um pouco e tente de novo.':'Algo deu errado. Tente de novo daqui a pouco.';
 /* guarda a sessão e junta o que já existia neste navegador */
 function start(t,n='',qr=false){sess(t);const u=t.user,e=u.email;if(qr)put('semoQ',e);const o=A[e],g=get('semo1');A[e]={n:u.user_metadata?.nome||n||o?.n||'',S:o?.S||(!Object.keys(A).length&&g?.p?{...fresh(),...g}:fresh()),d:1};put('semoA',A);enter(e)}

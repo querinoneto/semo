@@ -55,7 +55,8 @@
         if(tipo){Q.push({k:onde,d:a1[3],e:K[k][2],l:letras,s:esp,t:tipo});if(tipo===1){esp++;letras++}}}
       letras++;ant=k}
     fecha();
-    const OP=[0,-.004,.004,-.008,.008,-.012,.012,.016,.02,.024,.03,.036];let me=null;
+    /* o espaço entre as letras quase não muda: aberto demais, o texto fica ralo */
+    const OP=[0,-.004,.004,-.008,.008,-.012,.012];let me=null;
     for(const g of segs)for(const u of g.Q)if(u.t===2)u.h=.35+(conta(u.k,-1)<3?.35:0)+(conta(u.k,1)<3?.6:0);
     for(const ls of OP){let tot=Math.abs(ls)*22,qs=[];
       for(const g of segs){const q=g.Q,n=q.length,D=Array(n+1).fill(Infinity),A=Array(n+1).fill(-1);D[0]=0;
