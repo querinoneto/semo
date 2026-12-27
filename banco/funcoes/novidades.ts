@@ -10,7 +10,7 @@ const F = "font-family:'Baloo 2',Nunito,'Trebuchet MS',Verdana,sans-serif;";
 // texto ajustado nos dois lados, com as palavras divididas por sílaba (hífen que só aparece quando a linha quebra). O Esperanto não se divide.
 const SIL = /([aeiouáàâãéêíóôõúü][bcdfghjklmnpqrstvwxyzç]*?)(?=(?:[bcdfgptv][lr]|[cln]h|[qg]u|[bcdfghjklmnpqrstvwxyzç])[aeiouáàâãéêíóôõúü])/gi;
 const silabas = (t: string) => t.replace(/[^\s]+/g, (x) => /[@/\dĉĝĥĵŝŭ&;<>]|\w\.\w/i.test(x) ? x : x.replace(/[A-Za-zÀ-ÿ]{5,}/g, (w) => w === w.toUpperCase() || w === 'Semo' ? w : w.replace(SIL, (m, a, k) => { const p = k + a.length; return p < 2 || w.length - p < 2 ? m : m + '\u00ad'; })));
-const link = (t: string) => t.split(/(https:\/\/[^\s<]+[^\s<.,;:!?)])/).map((x, i) => i % 2 ? `<a href="${esc(x)}" style="color:#1c5a35;text-decoration:underline;word-break:break-word">${esc(x)}</a>` : esc(silabas(x))).join('');
+const link = (t: string) => t.split(/(https:\/\/[^\s<]+[^\s<.,;:!?)])/).map((x, i) => i % 2 ? `<a href="${esc(x)}" style="color:#1c5a35;text-decoration:underline;word-break:break-word">${esc(x)}</a>` : esc(silabas(x)).replace(/e-mails?/gi, '<span style="white-space:nowrap">$&</span>')).join('');
 // erros que valem para a conta toda: não adianta seguir com o resto da fila
 const PARA = ['chave', 'ip', 'ativar', 'limite', 'remetente'];
 
@@ -27,7 +27,7 @@ ${texto.split(/\n{2,}/).map((p) => `<p style="margin:0 0 14px;text-align:justify
 <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:22px auto 4px"><tr><td bgcolor="#1c5a35" style="background:#1c5a35;border-radius:99px"><a href="${botao[1]}" style="display:block;padding:11px 30px;${F}font-size:17px;font-weight:700;line-height:1.3;color:#fffbe8;text-decoration:none">${esc(botao[0])}</a></td></tr></table>
 </td></tr></table></td></tr>
 <tr><td style="font-size:0;line-height:0"><img src="${SITE}email/chao.png" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>
-<tr><td class="terra" align="center" bgcolor="#8a5a38" style="background:#8a5a38;padding:6px 22px 24px;${F}font-weight:500;font-size:12px;line-height:1.5;color:#efdcc6;text-align:center">${rodape}</td></tr>
+<tr><td class="terra" align="center" bgcolor="#8a5a38" style="background:#8a5a38;padding:6px 22px 24px;${F}font-weight:500;font-size:12px;line-height:1.5;color:#f3e3cf;text-align:center">${rodape}</td></tr>
 </table></td></tr></table></body></html>`;
 
 type Carta = { para: string; assunto: string; html: string; texto: string; cancela?: string };
@@ -69,7 +69,7 @@ if (import.meta.main) Deno.serve(async (q) => {
     };
     const msg = (para: string, chave: string, a: string, t: string): Carta => {
       const c = `${SITE}emails.html?c=${chave}`;
-      return { para, assunto: a, cancela: c, html: carta(a, t, ['Abrir o Semo', SITE], `Você recebe este e-mail porque pediu as novidades do Semo.<br><a href="${c}" style="color:#efdcc6;text-decoration:underline">Cancelar inscrição</a>`),
+      return { para, assunto: a, cancela: c, html: carta(a, t, ['Abrir o Semo', SITE], `Você recebe este e-mail porque pediu as novidades do Semo.<br><a href="${c}" style="color:#f3e3cf;text-decoration:underline">Cancelar inscrição</a>`),
         texto: `${a}\n\n${t}\n\n${SITE}\n\nVocê recebe este e-mail porque pediu as novidades do Semo.\nCancelar inscrição: ${c}` };
     };
     const ok = (a: string, t: string) => a.trim().length >= 3 && a.length <= 120 && !/[\r\n]/.test(a) && t.trim().length >= 3 && t.length <= 8000;
