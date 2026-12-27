@@ -12,7 +12,9 @@ Cada planta é uma palavra simples, substantivo ou verbo, sem afixos. A pessoa c
 
 ## Progressão
 
-A ordem dos afixos está em `PLANO`: cada um só chega quando já há três palavras, de raízes cultivadas, em que ele se aplica. `QTD` define quantas perguntas cada planta pede (de 4, na primeira, a 17, no canteiro 10). A prática só usa palavras de plantas cultivadas, e nunca apresenta palavra nova a quem já tem pelo menos três.
+Uma novidade por vez. Cada lição de plantar traz, no máximo, um afixo ou uma regra de frase, e depois dela vem a lição de adubar, que só fixa o que foi ensinado. A planta seguinte abre depois disso. `PLANO` guarda a ordem dos afixos: cada um chega quando já há três palavras, de raízes cultivadas, em que se aplica. Quatro plantas têm dois afixos, e o segundo só aparece depois de fixado o primeiro. `QTD` e `QTA` definem quantas perguntas há ao plantar e ao adubar.
+
+O jogo acompanha o que cada pessoa erra. `S.k` guarda, por palavra, afixo, regra e frase, a quantidade de respostas, a dificuldade (os erros recentes pesam mais) e a hora de revisar. `culpa()` compara a resposta com a certa para saber se o erro foi da palavra, do afixo ou da regra. `peso()` ordena os exercícios: primeiro o que a pessoa mais erra, depois o que está na hora de revisar, e só então o resto. O que ela acertou volta em intervalos cada vez maiores. O erro volta na mesma lição de outro jeito, no máximo duas vezes, ou três se a palavra ainda não foi aprendida.
 
 ## Contas e privacidade
 

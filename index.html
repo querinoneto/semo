@@ -593,11 +593,12 @@ const DV={'sun-flor-o':'girassol','flor-ar-o':'conjunto de flores','libr-ist-o':
 /* para cada afixo ter ao menos três palavras em que se aplica */
 'sub-akv-a':'subaquático','tut-urb-a':'da cidade toda','tut-mond-e':'no mundo todo','sen-dom-ul-o':'pessoa sem casa','rid-ig-i':'fazer rir','dorm-ig-i':'fazer dormir','amik-iĝ-i':'tornar-se amigo','lern-ind-a':'que vale a pena aprender','vent-um-i':'abanar, ventilar','kuk-er-o':'migalha de bolo','libr-aĉ-o':'livro ruim','kant-aĉ-i':'cantar mal','kuir-ebl-a':'que se pode cozinhar','lern-ebl-a':'que se pode aprender','frat-ec-o':'fraternidade','lern-ej-estr-o':'diretor de escola','amik-e':'amigavelmente','san-e':'de modo saudável','ge-amik-o-j':'amigos e amigas','re-kant-i':'cantar de novo','mal-lum-ig-i':'escurecer, tirar a luz','lern-il-o':'material de estudo','lum-ig-il-o':'luminária','am-ant-o':'quem ama','pan-ist-in-o':'padeira','donac-e':'de presente, de graça','donac-em-a':'que gosta de dar presentes','san-iĝ-i':'sarar','kant-ebl-a':'que se pode cantar','lakt-aĵ-o':'laticínio','re-lern-i':'aprender de novo','ge-lern-ant-o-j':'alunos e alunas'};
 /* só exemplos, para a explicação do afixo não gastar uma palavra que será perguntada */
-const EX={'lun-a':'lunar','fajr-er-o':'faísca','patr-ec-o':'paternidade','patr-iĝ-i':'tornar-se pai','amik-um-i':'passar o tempo com amigos','sub-arb-a':'que fica embaixo da árvore','tut-san-a':'completamente saudável','dom-estr-o':'chefe da casa','lern-ej-an-o':'membro da escola','skrib-aĉ-i':'rabiscar','kant-ind-a':'digno de ser cantado','am-ind-ul-o':'pessoa adorável'};
-/* a ordem dos afixos: cada um chega quando já há três palavras, de raízes cultivadas, em que se aplica.
-   Do mais simples ao mais difícil, no máximo dois por planta */
-const PLANO={nub:['a'],kant:['et'],am:['ek'],libr:['eg'],lern:['ej'],arb:['ar'],san:['mal'],lum:['ig'],akv:['sen'],dom:['aĉ'],lud:['ant','il'],danc:['ist'],pan:['in'],donac:['e','em'],rid:['ind'],infan:['ul'],
-amik:['iĝ'],kuk:['er'],manĝ:['ebl'],konstru:['aĵ','re'],frat:['ge','ec'],patr:['bo'],ŝip:['estr'],mont:['an'],vent:['um'],skrib:['sub'],mond:['tut']};
+const EX={'lun-a':'lunar','fajr-er-o':'faísca','patr-ec-o':'paternidade','patr-iĝ-i':'tornar-se pai','amik-um-i':'passar o tempo com amigos','sub-arb-a':'que fica embaixo da árvore','tut-san-a':'completamente saudável','dom-estr-o':'chefe da casa','lern-ej-an-o':'membro da escola','skrib-aĉ-i':'rabiscar','kant-ind-a':'digno de ser cantado','am-ind-ul-o':'pessoa adorável','san-ul-o':'pessoa saudável'};
+/* a escala do aprendizado: uma novidade por vez. Cada lição de plantar traz, no máximo, um afixo ou uma regra de frase, nunca os dois;
+   depois dela vem a de adubar, só para fixar. A planta que abre o canteiro traz a regra, e as outras, os afixos.
+   Cada afixo chega quando já há três palavras, de raízes cultivadas, em que se aplica. Quem tem dois ensina o segundo só depois de fixar o primeiro */
+const PLANO={nub:['a'],kant:['et'],libr:['eg'],lern:['ek'],arb:['ar'],lum:['mal'],akv:['sen'],dom:['ej','ul'],danc:['ist'],pan:['in'],donac:['ant','aĉ'],infan:['ind'],lakt:['ig','il'],
+kuk:['er'],bicikl:['iĝ'],dorm:['em','e'],konstru:['re'],frat:['aĵ'],kuir:['ebl'],patr:['ge'],ŝip:['bo'],vojaĝ:['estr'],mont:['an'],stel:['ec'],vent:['um'],parol:['sub'],mond:['tut']};
 const LIT={
 'sun-flor-o':'São duas raízes: <b>sun-</b> (sol) e <b>flor-</b> (flor). A última manda no sentido: é uma flor, a do sol.',
 'esper-ant-o':'<b>-ant-</b> indica quem faz a ação. Doktoro Esperanto, “doutor que tem esperança”, foi o pseudônimo de Zamenhof. O apelido virou o nome da língua.',
@@ -725,7 +726,7 @@ const limpa=s=>s.replace(/\{([^=}]+)[^}]*\}/g,'$1'),lac=s=>/\{([^}]+)\}/.exec(s)
   if(L.length===2&&(/^(kiam|se) /i.test(s)||/ \/ (kiam|ĉar) /.test(s)))r.push(...J([L[1],L[0]]));return new Set(r)};
 const easy=w=>w.split('-').length>2&&!w.includes('-um-');
 /* peças (afixos e finais) que já apareceram nas palavras aprendidas */
-const pecas=()=>new Set(IDS.flatMap(W).filter(w=>S.w[w]).flatMap(w=>w.split('-'))),/* o plural se aprende nas frases */novas=(w,v)=>w.split('-').filter(p=>AF[p]&&p!=='j'&&!v.has(p));
+const pecas=()=>new Set([...IDS.flatMap(W).filter(w=>S.w[w]).flatMap(w=>w.split('-')),...Object.keys(S.k||{}).filter(k=>k[0]==='-').map(k=>k.slice(1))]),/* o plural se aprende nas frases */novas=(w,v)=>w.split('-').filter(p=>AF[p]&&p!=='j'&&!v.has(p));
 const nomeP=p=>PRE.includes(p)?p+'-':'-'+p+(END.includes(p)?'':'-');
 /* letras com sinal: como se leem */
 const SOM={ĉ:['tch','tchau'],ĝ:['dj','adjetivo'],ĥ:['rr','carro'],ĵ:['j','janela'],ŝ:['ch','chave'],ŭ:['u','mau'],/* só na ajuda do ? */c:['ts','tsé-tsé'],j:['i','pai']},
@@ -1236,6 +1237,8 @@ const junta=(a,b)=>{a={...fresh(),...a};b={...fresh(),...b};if((a.r||0)!==(b.r||
   if(a.b||b.b){o.b=Math.max(a.b||1,b.b||1);o.s=Math.max(0,Math.max(won(a),won(b))-COST*(o.b-1))}else o.s=Math.max(a.s||0,b.s||0);
   const f=[a.f,b.f].filter(Boolean).sort()[0];if(f)o.f=f;const av=(a.av?.[1]||0)>=(b.av?.[1]||0)?a.av:b.av;if(av)o.av=av;if(a.u||b.u)o.u=Math.max(a.u||0,b.u||0);
   for(const c of['m','g','j'])if(a[c]||b[c]){o[c]={...b[c]};for(const k in a[c])o[c][k]=Math.max(a[c][k],b[c]?.[k]||0)}
+  /* domínio de cada item: vale o registro com mais respostas */
+  if(a.k||b.k){o.k={...b.k};for(const x in a.k){const y=o.k[x],z=a.k[x];if(!y||z[0]>y[0]||z[0]===y[0]&&z[4]>=y[4])o.k[x]=z}}
   delete o.q;return o};
 /* depois de 24 horas sem jogar, uma planta de cada canteiro já cultivado murcha, escolhida ao acaso.
    u: última atividade; m: quando murchou; g: quando foi regada. Só se confere depois de baixar o progresso,
@@ -1260,7 +1263,12 @@ function sync(){if(busy)return busy;const u=U;if(!A[u])return Promise.resolve(fa
 addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)visto=0;if(A[U]&&(!document.hidden||A[U].d))sync()});
 
 
-const learn=w=>{S.w[w]=1;save()},isDone=r=>!!S.p[r]?.l,done=()=>IDS.filter(isDone),COST=25,opened=()=>S.b||(S.b=done().length?curBed()+1:1),gated=()=>!full(9)&&curBed()>=opened(),nextRoot=()=>gated()?undefined:IDS.find(r=>!isDone(r)),full=i=>BEDS[i].every(isDone),curBed=()=>{const i=BEDS.findIndex(b=>!b.every(isDone));return i<0?9:i};
+const learn=w=>{S.w[w]=1;save()},isDone=r=>!!S.p[r]?.l,done=()=>IDS.filter(isDone),COST=25,opened=()=>S.b||(S.b=done().length?curBed()+1:1),gated=()=>!full(9)&&curBed()>=opened(),
+ /* etapas de cada planta: plantar e adubar; com dois afixos, mais duas; sem novidade, só plantar */
+ passos=r=>PLANO[r]?PLANO[r].length*2:r in REGRA?2:1,
+ /* a última planta cultivada, se ainda falta fixar o que ela ensinou: a seguinte só abre depois */
+ pend=()=>{const r=done().at(-1);return r&&S.p[r].l<passos(r)?r:undefined},pronto=i=>full(i)&&!BEDS[i].includes(pend()),
+ nextRoot=()=>pend()||(gated()?undefined:IDS.find(r=>!isDone(r))),full=i=>BEDS[i].every(isDone),curBed=()=>{const f=pend();if(f)return CANT(f);const i=BEDS.findIndex(b=>!b.every(isDone));return i<0?9:i};
 let after=null;
 /* o botão de voltar do aparelho fecha o que está aberto por cima do jardim, em vez de sair do site e perder a partida */
 const aberto=()=>$('dlg').open||$('home').hidden&&(!$('lesson').hidden||atual()!=='menu'),
@@ -1350,8 +1358,8 @@ const vaso=(sec,viva)=>`<svg class="vaso" viewBox="0 0 400 374" aria-hidden="fal
 let VIVAS=[];function home(){presente();if(!full(9))BUQ=false;$('menu').classList.toggle('buq',BUQ);
   const b=BEDS[bed],n=nextRoot(),cur=curBed(),nm=r=>flat(W(r)[0]);
   if(BUQ){$('plots').innerHTML=`${vaso(MURCHAS(),VIVAS)}<div class="par"><button class="go" id="bC">Revisar</button></div>`;VIVAS=[];$('bC').onclick=()=>play('flor')}
-  else $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?`<span class="tip">Me regue!</span>`:r===n&&!done().length?'<span class="tip">Toque aqui</span>':''}${plant(r,ok)}<b lang="eo">${sd?PINGO:''}${ok?r+'-':LOCK}</b></button>`}).join('');
-  $('bT').hidden=BUQ;$('bT').textContent=`Canteiro ${bed+1} de 10`;$('steps').hidden=full(9);$('vT').hidden=BUQ||!full(9);$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${full(i)?'on':i===cur?'cur':''}"></i>`).join('');
+  else $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:r===n&&isDone(r)?`aria-label="${nm(r)}: ${S.p[r].l===2?'continuar':'adubar'}"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?`<span class="tip">Me regue!</span>`:r===n&&!done().length?'<span class="tip">Toque aqui</span>':r===n&&isDone(r)?`<span class="tip">${S.p[r].l===2?'Tem mais!':'Me adube!'}</span>`:''}${plant(r,ok)}<b lang="eo">${sd?PINGO:''}${ok?r+'-':LOCK}</b></button>`}).join('');
+  $('bT').hidden=BUQ;$('bT').textContent=`Canteiro ${bed+1} de 10`;$('steps').hidden=full(9);$('vT').hidden=BUQ||!full(9);$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${pronto(i)?'on':i===cur?'cur':''}"></i>`).join('');
   $('pv').hidden=full(9)||bed===0;$('nx').hidden=full(9)||bed>=cur;
   const g=$('bGo'),lock=bed===cur&&gated(),miss=COST-(S.s||0),last=opened()>9||full(9);
   $('gate').hidden=!lock||miss<=0;$('rule1').hidden=false;g.hidden=!lock||miss>0;
@@ -1361,7 +1369,7 @@ let VIVAS=[];function home(){presente();if(!full(9))BUQ=false;$('menu').classLis
   {const o=full(9)&&!S.ce,m=$('mapBtn');m.classList.toggle('ouro',o);m.setAttribute('aria-label',o?'Ver a trajetória e emitir o certificado':'Ver a trajetória')}
   /* as sementes servem para abrir canteiros; com todos abertos, saem da tela */
   $('pts').hidden=last;$('pts').innerHTML=sds(S.s||0);$('pts').setAttribute('aria-label',`${S.s||0} sementes`);
-  const kn=known().length;$('rule1').innerHTML=lock?'Cada prática rende sementes.':last?`Com as ${kn} palavras que você já aprendeu.`:`4 plantas e ${sds(COST)} abrem o próximo canteiro.`;
+  const kn=known().length;$('rule1').innerHTML=lock?'Cada prática rende sementes.':n&&n===pend()&&bed===cur?'Adube a planta para fixar o que aprendeu.':last?`Com as ${kn} palavras que você já aprendeu.`:`4 plantas e ${sds(COST)} abrem o próximo canteiro.`;
   const sc=secas(),fora=sc.filter(r=>!b.includes(r)),aq=$('agua');aq.hidden=full(9)||!sc.length;$('rule1').hidden||=!aq.hidden;aq.innerHTML=`${PINGO}<span>${sc.length===1?'1 planta com sede':sc.length+' plantas com sede'}</span>`;
   $('games').innerHTML=MENU.map(([k,t,c,x,v])=>`<button class="game" data-k="${k}" style="--c:${c};--d:${x}">${GI[k]}<span><b>${t}</b>${last?'':`<small>${sds('+'+v)}</small>`}</span></button>`).join('');
   $('menuBtn').innerHTML=avatar();screen('menu')}
@@ -1544,9 +1552,9 @@ function openMap(just=-1){
     :`<g transform="translate(0 ${200*(1-KY)}) scale(1 ${KY})"><path d="M-600 150Q-200 90 60 140C160 159 260 150 360 132 560 96 760 110 960 140V560H-600Z" fill="var(--hill)"/><path d="M-600 330Q0 280 180 318T960 320V560H-600Z" fill="#a3dd90"/><path d="M-600 450Q80 416 200 440T960 440V900H-600Z" fill="var(--g)"/></g><circle cx="140" cy="62" r="25" fill="#ffd23f"/><path d="M22 58q7-19 26-14 10-15 28-4 19-3 19 18z" fill="#fff"/>`;
   const line=(i,c,w,x='')=>`<path d="${seg(i)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" ${x}/>`;
   $('mapA').innerHTML=`<svg viewBox="${d?'30 44 1220 512':w?'0 0 1280 560':`0 ${MT} 360 ${MH}`}"${w?'':` style="height:${alt}px"`} preserveAspectRatio="xMidYMax meet" role="group" aria-label="Mapa com 10 canteiros">${back}${PLANE(w?1.450:.86)}${deco}
-  ${PT.slice(1).map((_,i)=>line(i,'#fffbe8',w?20:17)).join('')}${PT.slice(1).map((_,i)=>full(i)?line(i,'var(--trail)',w?9:7.500,i===just?'class="draw" pathLength="1"':''):'').join('')}
+  ${PT.slice(1).map((_,i)=>line(i,'#fffbe8',w?20:17)).join('')}${PT.slice(1).map((_,i)=>pronto(i)?line(i,'var(--trail)',w?9:7.500,i===just?'class="draw" pathLength="1"':''):'').join('')}
   <path d="${END10()}" stroke="#fffbe8" stroke-width="${w?20:17}" fill="none" stroke-linecap="round"/>${all?`<path d="${END10()}" stroke="var(--trail)" stroke-width="7" fill="none" stroke-linecap="round" ${just===9?'class="draw" pathLength="1"':''}/>`:''}<g id="tr" ${all?'role="button" tabindex="0" pointer-events="all" aria-label="Ver a festa de novo"':'role="img" aria-label="Árvore do seu progresso"'} transform="${w?'translate(1050 258) scale(1.300)':`translate(${MX(TX)} ${TY})`}">${tree(just>=0?just*4/40:done().length/40)}</g>
-  ${PT.map(([x,y],i)=>{const f=full(i),c=i===cur&&!f,on=f||c;return `<g ${on?`pointer-events="all" class="nd" data-b="${i}" role="button" tabindex="0" aria-label="Canteiro ${i+1}${f?', completo':', atual'}"`:`aria-label="Canteiro ${i+1}, bloqueado" role="img"`}><g class="${i===just?'pop':i===just+1&&just>=0?'late':''}"><circle cx="${x}" cy="${y}" r="${on?R1+8:R0}" fill="none"/><circle cx="${x}" cy="${y}" r="${on?R1:R0}" fill="${f?'#8a5a38':c?'#1c5a35':'#dcebcb'}" stroke="${f||c?'#fff':'#a9c79b'}" stroke-width="4"/>${f?`<g class="fl9" style="--i:${i}">${SPROUT(x,y,d?1.500:w?1.250:1.070*z)}</g>`:`<text x="${x}" y="${y+(c?9:7)*zN}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${(c?26:19)*zN}" fill="${c?'#fff':'#55704f'}">${i+1}</text>`}${BEDS[i].some(q=>isDone(q)&&seca(q))?`<g transform="translate(${x+R1*.45} ${y-R1*1.350})"><circle cx="10" cy="12" r="14" fill="#fffbe8"/>${GOTA}</g>`:''}</g></g>`}).join('')}<g transform="${w?'translate(168 25) scale(1.350)':''}">${NOTE}<g id="dust"></g><g id="mt" role="button" tabindex="0" aria-label="Montanha">${MOUNT}</g></g></svg>`;egg();if(just>=0)growTree(just*4/40,(just*4+4)/40);
+  ${PT.map(([x,y],i)=>{const f=pronto(i),c=i===cur&&!f,on=f||c;return `<g ${on?`pointer-events="all" class="nd" data-b="${i}" role="button" tabindex="0" aria-label="Canteiro ${i+1}${f?', completo':', atual'}"`:`aria-label="Canteiro ${i+1}, bloqueado" role="img"`}><g class="${i===just?'pop':i===just+1&&just>=0?'late':''}"><circle cx="${x}" cy="${y}" r="${on?R1+8:R0}" fill="none"/><circle cx="${x}" cy="${y}" r="${on?R1:R0}" fill="${f?'#8a5a38':c?'#1c5a35':'#dcebcb'}" stroke="${f||c?'#fff':'#a9c79b'}" stroke-width="4"/>${f?`<g class="fl9" style="--i:${i}">${SPROUT(x,y,d?1.500:w?1.250:1.070*z)}</g>`:`<text x="${x}" y="${y+(c?9:7)*zN}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${(c?26:19)*zN}" fill="${c?'#fff':'#55704f'}">${i+1}</text>`}${BEDS[i].some(q=>isDone(q)&&seca(q))?`<g transform="translate(${x+R1*.45} ${y-R1*1.350})"><circle cx="10" cy="12" r="14" fill="#fffbe8"/>${GOTA}</g>`:''}</g></g>`}).join('')}<g transform="${w?'translate(168 25) scale(1.350)':''}">${NOTE}<g id="dust"></g><g id="mt" role="button" tabindex="0" aria-label="Montanha">${MOUNT}</g></g></svg>`;egg();if(just>=0)growTree(just*4/40,(just*4+4)/40);
   const nD=BEDS[cur].filter(isDone).length;
   {const o=all&&!S.ce;$('mapG').classList.toggle('ouro',o);$('mapG').querySelector('.miu').innerHTML=all?MINI:'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6Q33 18 28 29 20 37 12 29 7 18 20 6Z" fill="#f3c987"/></svg>';$('mapG').classList.toggle('tem',all)}
   $('mapT').textContent=all?S.ce?'Curso concluído!':'Seu certificado':just>=0?`Canteiro ${just+1} completo!`:`Canteiro ${cur+1}`;
@@ -1628,11 +1636,40 @@ $('cD').onclick=async()=>{if(!S.ce)return revisar();const say=t=>$('cM').textCon
 /* ---------- partidas ---------- */
 let Q=[],cur,total,st,ans,game,gr,miss;
 const phrase=(k,r,i)=>({k,r,i}),idF=x=>'#'+x.r+x.i,idR=x=>'#reg'+REGRA[x.r],ehF=x=>/phr|fill|mon/.test(x.k);
-/* errou a frase: em vez de repeti-la, entra outra que ainda não apareceu nesta lição, do mesmo canteiro ou de plantas já cultivadas */
-let USA=new Set;
-const outra=q=>{const b=Math.floor(IDS.indexOf(q.r)/4),L=[...BEDS[b],...done().filter(r=>!BEDS[b].includes(r)).reverse()].flatMap(r=>mix([0,1,2]).map(i=>phrase(q.k,r,i))).filter(x=>!USA.has(idF(x)));return L[0]||q};
-/* Práticas cumulativas: tudo o que já foi cultivado, do primeiro canteiro ao atual.
-   S.v conta quantas vezes cada item foi praticado; os menos vistos e os errados voltam antes. */
+let USA=new Set,PAL=new Set;
+/* ---------- o que a pessoa domina ----------
+   S.k guarda um registro por palavra (sun-o), afixo (-et), regra de frase (§3) e frase (#sun0): [respostas, dificuldade, degrau, lição, dia].
+   Dificuldade: de 0 a 100. Cada erro a aproxima de 100 e cada acerto a reduz; os erros recentes pesam mais do que os antigos.
+   Degrau: sobe a cada acerto na hora de revisar e volta a zero no erro. Quanto mais alto, mais tarde o item reaparece.
+   Quem acerta não refaz logo: o item só volta depois do intervalo, contado em lições ou em dias, o que vier antes */
+const DEGL=[0,4,10,20,36,60,90],DEGD=[0,1,3,7,15,30,60],FRACO=20,
+ DIA=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),AULA=()=>Object.values(S.j||{}).reduce((a,b)=>a+b,0),
+ dif=k=>S.k?.[k]?.[1]||(!S.k?.[k]&&S.v?.[k]<0?40:0),
+ vence=k=>{const e=S.k?.[k];return !!e&&(!e[2]||AULA()-e[3]>=DEGL[e[2]]||DIA()-e[4]>=DEGD[e[2]])},
+ anota=(k,ok)=>{const o=S.k??={},e=o[k]||[0,dif(k),0,0,0],hora=!e[0]||vence(k);
+   o[k]=[e[0]+1,Math.round(e[1]*.6+(ok?0:40)),ok?hora?Math.min(6,e[2]+1):e[2]:0,AULA(),DIA()]},
+ afs=w=>w.split('-').filter(p=>AF[p]&&!'oij'.includes(p)),
+ regraDe=x=>{const q=QUAL[FR[x.r][x.i][2]];return '§'+(typeof q==='number'?q:0)},
+ chave=x=>typeof x==='string'?x:x.w||idF(x),temas=x=>typeof x==='string'||x.w?afs(x.w||x).map(p=>'-'+p):[regraDe(x)],
+ /* quanto vale a pena treinar este item agora: primeiro o que a pessoa mais erra, depois o que está na hora de revisar,
+    depois o que ela ainda não treinou e, por último, o que acertou há mais tempo */
+ peso=(x,vis={})=>{const k=chave(x),e=S.k?.[k],velho=e?Math.min(20,AULA()-e[3]):20,f=dif(k);let v=f>=FRACO?100+f:!e?30:vence(k)?50+Math.min(20,AULA()-e[3]-DEGL[e[2]]):velho;
+   for(const t of temas(x)){const n=vis[t]||0,d=dif(t);if(d>=FRACO&&n<3)v=Math.max(v,75+d*.7+velho-12*n);else if(!n&&vence(t))v=Math.max(v,38+velho)}return v},
+ /* escolhe n itens, sem gastar a lição inteira com um assunto só */
+ choice=(list,n)=>{const o=[],vis={},L=mix(list);while(o.length<n&&L.length){let m=-1,j=0;L.forEach((x,i)=>{const v=peso(x,vis)+Math.random()*4-(typeof x==='object'?14*(vis.fr||0):6*(vis.pa||0));if(v>m||!i){m=v;j=i}});
+   const [x]=L.splice(j,1);o.push(x);temas(x).forEach(t=>vis[t]=(vis[t]||0)+1);const c=typeof x==='object'?'fr':'pa';vis[c]=(vis[c]||0)+1}return mix(o)};
+/* de quem é o erro: compara a resposta dada com a certa. Raiz trocada: a palavra; afixo trocado, faltando ou fora do lugar: o afixo; frase: a regra */
+let ERR=new Set,MAIS1=0;
+const culpa=()=>{if(ehF(cur))return [regraDe(cur),idF(cur)];const w=cur.w,P=w.split('-');
+  const Z=cur.k==='build'?st.esc||[]:(IDS.flatMap(W).find(x=>flat(x)===st.esc)||'').split('-');
+  if(!Z.includes(root(w)))return [w];const A=afs(w).filter(p=>!Z.includes(p)),B=Z.filter(p=>AF[p]&&!'oij'.includes(p)&&!P.includes(p)),junto=[...A,...B];
+  return [w,...(junto.length?junto:Z.length===P.length&&[...Z].sort().join()===[...P].sort().join()?afs(w):[]).map(p=>'-'+p)]},
+ registra=ok=>{if(cur.k==='mem')return;if(cur.ws)return cur.ws.forEach(w=>anota(w,!st.err?.has(w)));
+   if(!ok){for(const k of culpa()){anota(k,0);if(/^[-§]/.test(k))ERR.add(k)}cur.mal=culpa().find(k=>k[0]==='-')}else for(const k of[chave(cur),...temas(cur)])anota(k,1)};
+/* errou a frase: em vez de repeti-la, entra outra que treina a mesma regra e ainda não apareceu nesta lição */
+const outra=q=>{const b=CANT(q.r),t=regraDe(q),G=[...new Set([q.r,...(game==='cult'?[gr]:[]),...done().reverse()])],L=[...G,...BEDS[b].filter(r=>!G.includes(r))].flatMap(r=>mix([0,1,2]).map(i=>phrase(q.k,r,i))).filter(x=>!USA.has(idF(x)));
+  return L.find(x=>regraDe(x)===t&&G.includes(x.r))||L[0]||q};
+/* Práticas cumulativas: tudo o que já foi cultivado, do primeiro canteiro ao atual */
 const known=()=>done().flatMap(r=>W(r).filter(w=>S.w[w]));
 const DVK=Object.keys(DV),
  /* níveis da prática, conforme as plantas já cultivadas: as partidas crescem e ficam mais difíceis */
@@ -1643,8 +1680,6 @@ const DVK=Object.keys(DV),
  minhas=()=>[...pool().filter(w=>!DV[w]||S.w[w]||S.v?.[w]!==undefined),...Object.keys(X).filter(w=>S.v?.[w]!==undefined)],
  /* palavra que a pessoa nunca viu: antes de jogar com ela, o jogo a ensina */
  inedita=w=>X[w]?S.v?.[w]===undefined:!conhece(root(w))&&!S.w[w]&&S.v?.[w]===undefined,
- /* raízes do canteiro em que a pessoa está; se ela mal começou, vale também o anterior */
- focus=()=>{if(full(9))return [];const c=curBed(),d=BEDS[c].filter(isDone);return d.length>1||!c?d:[...d,...BEDS[c-1]]},
  /* as próximas raízes do percurso, para quem ainda não tem palavras bastantes para uma partida */
  proximas=(n,ok=()=>1)=>IDS.filter(r=>!isDone(r)).map(r=>W(r)[0]).filter(ok).slice(0,n),
  /* junta n palavras já aprendidas; só quem mal começou, e tem menos de três, completa com as próximas do percurso */
@@ -1654,10 +1689,8 @@ const deck=n=>{const ok=w=>pic(w)&&(X[w]||MEMO.has(w)||!DR[w])&&flat(w).length<1
   if(P.length<=n)return separa(P,n,ok);
   const d=choice(P.filter(w=>!nb(w)),Math.ceil(n*[.2,.4,.55,.65,.75][NIVEL()])),a=[...d,...choice(P.filter(nb),n-d.length)];
   if(a.length<n)a.push(...choice(P.filter(w=>!a.includes(w)),n-a.length));return mix(a)};
-const seen=(x,n)=>{S.v=S.v||{};S.v[x]=Math.max(-2,(S.v[x]||0)+n);save()};
-function choice(list,n,key=x=>x){
-  const last=focus(),of=x=>x.r||(R[x]?x:root(x)),rank=a=>mix(a).map(x=>[(S.v?.[key(x)]||0)+Math.random()*1.5+(typeof x==='string'&&!X[x]&&!S.w[x]?.6:0),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  const a=rank(list.filter(x=>last.includes(of(x)))).slice(0,Math.ceil(n/2)),b=rank(list.filter(x=>!a.includes(x))).slice(0,n-a.length);return mix([...a,...b])}
+/* marca que a pessoa já viu a palavra inteira */
+const seen=x=>{S.v=S.v||{};S.v[x]??=0;save()};
 /* bloco de uma peça nova: a explicação e, logo depois, três perguntas que aplicam essa peça em palavras diferentes.
    Só depois das três pode vir outra explicação, e cada lição tem no máximo dois blocos. Vêm primeiro as palavras da planta,
    depois as de raízes já cultivadas; raiz ainda desconhecida só aparece para montar, e a palavra está em português na pergunta */
@@ -1667,34 +1700,46 @@ const conhece=r=>r===gr&&game==='cult'||isDone(r),
   const q=L.slice(0,3),ex=L[3]&&conhece(root(L[3]))?L[3]:Object.keys(EX).find(w=>w.split('-').includes(p)&&!novas(w,V).length)||L[3]||q[2];v.add(p);[...q,ex].forEach(w=>fora.add(w));return [{k:'afx',p,w:ex},...q.map((w,i)=>conhece(root(w))?pergunta(w,i,b):{k:'build',w})]};
 /* cada palavra é perguntada uma vez só por lição, e a resposta é sempre em Esperanto: escolher ou montar a palavra.
    Montar é mais difícil: aparece pouco nos primeiros canteiros e quase sempre nos últimos */
-const pergunta=(w,i,b=9)=>({k:easy(w)&&(b<2?i%3===1:b<5?i%2===1:b<8?i%3!==0:i%4!==0)?'build':'rev',w});let PAL=new Set;
+const pergunta=(w,i,b=9)=>({k:easy(w)&&(b<2?i%3===1:b<5?i%2===1:b<8?i%3!==0:i%4!==0)?'build':'rev',w});
 /* em que canteiro está a dificuldade: o da planta, na lição; o das plantas já cultivadas, na prática */
 const DIF=()=>game==='cult'?CANT(gr):Math.min(9,Math.floor(done().length/4));
-/* quantas perguntas cada planta pede: começa em quatro e cresce de canteiro em canteiro */
-const QTD=r=>{const b=CANT(r);return b?8+b:[4,5,7,7][IDS.indexOf(r)]};
-/* outra palavra já conhecida, que ainda não apareceu nesta lição */
-const outraP=k=>{const w=choice((game==='cult'?known():pool()).filter(w=>!PAL.has(w)&&(k!=='build'||easy(w)||!NIVEL())),1)[0];if(!w)return;PAL.add(w);busca(w);return k==='build'?{k,w}:pergunta(w,rnd(4),DIF())};
+/* quantas perguntas cada lição pede, ao plantar e ao adubar: começa em quatro e cresce de canteiro em canteiro */
+const QTD=r=>{const b=CANT(r);return b?8+Math.floor((b-1)/2):[4,5,7,7][IDS.indexOf(r)]},QTA=r=>{const b=CANT(r);return b?6+Math.floor((b+1)/3):[4,5,5,6][IDS.indexOf(r)]};
+/* palavra que treina o mesmo afixo, já conhecida e ainda não usada nesta lição; sem afixo em jogo, a que mais precisa de treino */
+const reforco=(p,k)=>{const v=pecas(),L=[...new Set([...known(),...pool()])].filter(w=>!PAL.has(w)&&!novas(w,v).length&&(k!=='build'||easy(w)||!NIVEL())&&(!p||w.split('-').includes(p))),w=choice(L,1)[0];if(!w)return;PAL.add(w);busca(w);return k==='build'?{k,w}:pergunta(w,rnd(4),DIF())};
 /* que tarefa a frase pede: entender, completar e, aos poucos, montar inteira */
 const tarefa=(i,b)=>(b<2?['phr','phr','fill']:b<4?['phr','fill','fill','mon']:b<7?['fill','mon','phr','mon']:['mon','fill','mon','mon','phr'])[i%(b<2?3:b<7?4:5)];
+/* a lição da planta. Plantar (l=0): a palavra nova e uma novidade. Adubar: só fixação do que foi ensinado por último.
+   Quem tem dois afixos repete o par. Depois disso, a planta só serve para revisar. Fora da novidade, quem manda é o que a pessoa precisa treinar */
+function licao(r){
+  const l=S.p[r]?.l||0,[a,...o]=W(r),b=CANT(r),v=pecas(),fora=new Set,nova=!l,extra=l===2&&passos(r)===4,ensina=nova||extra,n=ensina?QTD(r):QTA(r),ant=done().filter(x=>x!==r),i0=IDS.indexOf(r);
+  if(nova){fora.add(a);a.split('-').forEach(p=>v.add(p))}
+  /* uma novidade só; quem trocou de percurso no meio recebe aos poucos os afixos que faltam */
+  let bl=null;if(ensina&&!(nova&&r in REGRA)||!ensina&&!(l<passos(r)))for(const p of[...IDS.slice(0,i0).flatMap(x=>PLANO[x]||[]),...(PLANO[r]||[]).slice(0,nova?1:2)])if(!v.has(p)&&!bl)bl=bloco(p,v,fora,r,b);
+  const pode=w=>!fora.has(w)&&!novas(w,v).length,raiz=[r,...ant],regra=nova&&r in REGRA;
+  /* o que se fixa ao adubar: o afixo, em palavras de preferência ainda não acertadas, ou a regra, em outra tarefa */
+  let nuc=[];if(!ensina){const p=l<passos(r)?(PLANO[r]||[])[l>>1]:0;
+    if(p&&v.has(p)){nuc=choice([...raiz.flatMap(W),...DVK.filter(w=>raiz.includes(root(w)))].filter(w=>pode(w)&&w.split('-').includes(p)),3);nuc.forEach(w=>fora.add(w));nuc=nuc.map((w,i)=>({k:easy(w)&&(b>2||i%2)?'build':'rev',w}))}
+    else if(l<passos(r))nuc=[phrase(b<2?'fill':'mon',r,0),phrase('phr',r,1),phrase(b?'mon':'phr',r,2)].slice(0,2);
+    else nuc=[phrase(tarefa(rnd(5),b),r,rnd(3)),...W(r).filter(pode).slice(0,1).map(w=>(fora.add(w),pergunta(w,1,b)))]}
+  const R=n-(nova?4:0)-(bl?3:0)-nuc.length,falta=raiz.flatMap(x=>W(x).filter(w=>pode(w)&&!S.w[w])),nf=Math.min(falta.length,Math.ceil(R*.6)),novasW=falta.slice(0,nf);novasW.forEach(w=>fora.add(w));
+  /* a revisão junta palavras e frases já treinadas, na ordem do que esta pessoa mais precisa */
+  const vF=new Set(nuc.filter(ehF).map(idF)),P=[...raiz.flatMap(W).filter(w=>pode(w)&&S.w[w]),...DVK.filter(w=>raiz.includes(root(w))&&pode(w)&&S.k?.[w])],F=ant.flatMap(x=>[0,1,2].map(i=>phrase('',x,i))).filter(x=>!vF.has(idF(x)));
+  let resta=R-nf,par=null;if(resta>2&&b&&P.length>=9){const ws=choice(P.filter(w=>flat(w).length<13),b>6?5:4);ws.forEach(w=>fora.add(w));par={k:'pair',ws};resta--}
+  const rev=choice([...P.filter(pode),...F],resta);if(rev.length<resta){const s=[...falta.slice(nf),...raiz.flatMap(W),...DVK.filter(w=>raiz.includes(root(w)))].filter(w=>pode(w)&&!rev.includes(w));rev.push(...mix([...new Set(s)]).slice(0,resta-rev.length))}
+  const meio=mix([...novasW,...rev]).map((x,i)=>typeof x==='string'?pergunta(x,i,b):{...x,k:tarefa(rnd(5)+i,b)}),m=Math.ceil(meio.length/2);
+  if(par)meio.splice(m,0,par);
+  if(nova)return [{k:'meet',w:a},{k:'rev',w:a},...(regra?[{k:'reg',r},phrase('phr',r,0),...meio.slice(0,m),phrase('fill',r,1),...meio.slice(m),phrase('mon',r,2)]
+    :[phrase('phr',r,0),...(bl||[]),...meio.slice(0,m),phrase('fill',r,1),...meio.slice(m),phrase('mon',r,2)])];
+  if(extra)return [...meio.splice(0,1),...(bl||[]),...meio];
+  /* ao adubar, o que se fixa aparece espalhado, e não de uma vez */
+  const S0=[...(bl||[])];nuc.forEach((x,i)=>{S0.push(x);S0.push(...meio.splice(0,Math.ceil(meio.length/(nuc.length-i))))});return [...S0,...meio]}
 function play(g,r){
-  game=g;gr=r;miss=0;
-  if(g==='cult'){
-    /* a planta apresenta o radical simples; os afixos vêm em blocos, no máximo dois por lição, na ordem do PLANO */
-    const [a,...o]=W(r),b=CANT(r),n=QTD(r),v=pecas(),fora=new Set([a]),bl=[];a.split('-').forEach(p=>v.add(p));
-    for(const p of IDS.slice(0,IDS.indexOf(r)+1).flatMap(x=>PLANO[x]||[]))if(!v.has(p)&&bl.length<Math.min(2,Math.floor((n-4)/3))){const x=bloco(p,v,fora,r,b);if(x)bl.push(x)}
-    /* o que sobra: palavras da planta, palavras que faltam das anteriores, revisão, frases já vistas e o cipó */
-    const pode=w=>!fora.has(w)&&!novas(w,v).length,ant=done().filter(x=>x!==r),R0=n-4-3*bl.length;
-    const falta=[...o.filter(w=>pode(w)&&!S.w[w]),...ant.flatMap(x=>W(x).filter(w=>pode(w)&&!S.w[w]))],
-     ja=[...ant.flatMap(x=>W(x).filter(w=>pode(w)&&S.w[w])),...o.filter(w=>pode(w)&&S.w[w])],
-     nf=Math.min(R0>2?b<2?0:b<4?1:b<7?2:3:0,ant.length*3),np=R0-nf>2&&b&&ja.length>=4+Math.max(0,R0-nf-1-falta.length)?1:0,nw=R0-nf-np,
-     rv=choice(ja,nw+8),ws=[...falta,...rv].slice(0,nw),par=np?rv.filter(w=>!ws.includes(w)).slice(0,b>6?5:4):[];
-    const fr=mix(ant.flatMap(x=>[0,1,2].map(i=>[x,i]))).slice(0,nf).map(([x,i],k)=>phrase(tarefa(rnd(5)+k,b),x,i)),
-     fila=ws.map((w,i)=>pergunta(w,i,b)),meio=bl[0]||fila.splice(0,2),resto=[];while(fila.length||fr.length)resto.push(...fila.splice(0,2),...fr.splice(0,1));
-    const m=Math.ceil(resto.length/2);
-    Q=[...(isDone(r)?[]:[{k:'meet',w:a}]),{k:'rev',w:a},...meio,...(!isDone(r)&&r in REGRA?[{k:'reg',r}]:[]),phrase('phr',r,0),...(bl[1]||[]),...resto.slice(0,m),phrase('fill',r,1),...(np?[{k:'pair',ws:par}]:[]),...resto.slice(m),phrase('mon',r,2)]}
+  game=g;gr=r;miss=MAIS1=0;ERR=new Set;
+  if(g==='cult')Q=licao(r);
   else if(g==='flor'){/* a revisão: dez perguntas, uma de cada canteiro, alternando frase e palavra, com as menos praticadas antes */
     const P=pool(),T=mix(['phr','fill','mon','fill','mon']);
-    Q=mix([...Array(10).keys()]).map((b,i)=>i%2?pergunta(choice(P.filter(w=>CANT(root(w))===b),1)[0],i>>1,9):choice(BEDS[b].flatMap(r=>[0,1,2].map(k=>phrase(T[i/2],r,k))),1,idF)[0])}
+    Q=mix([...Array(10).keys()]).map((b,i)=>i%2?pergunta(choice(P.filter(w=>CANT(root(w))===b),1)[0],i>>1,9):choice(BEDS[b].flatMap(r=>[0,1,2].map(k=>phrase(T[i/2],r,k))),1)[0])}
   else{const v=NIVEL();
     if(g==='mem')Q=[{k:'mem',ws:deck([4,6,8,8,10][v])}];/* uma partida só */
     else if(g==='pair')Q=[{k:'pair',ws:separa(minhas(),[3,4,5,5,6][v])}];/* um ciclo só */
@@ -1702,7 +1747,7 @@ function play(g,r){
       const n=[4,5,6,7,8][v],c=w=>w.split('-').length,P=pool(),L=P.filter(w=>c(w)>2),G=L.filter(w=>c(w)>3||w.split('-').some(p=>AF[p]&&!END.includes(p)&&!/^(et|eg|ej|ar|ek)$/.test(p)));
       let z=L.length<n?separa(P,n):v>2?[...choice(G,Math.ceil(n*(v-1)/4))]:[];if(L.length>=n)z=mix([...z,...choice(L.filter(w=>!z.includes(w)),n-z.length)]);Q=z.map(w=>({k:'build',w}))}
     else{/* frases só de plantas cultivadas; quem não tem nenhuma aprende antes a regra do -n */
-      const n=[4,5,6,7,8][v],rs=done().length?done():[IDS[0]];Q=choice(rs.flatMap(r=>[0,1,2].map(i=>phrase('phr',r,i))),n,idF).map((x,i)=>({...x,k:tarefa(i+rnd(2),DIF())}));if(!done().length)Q.unshift({k:'reg',r:IDS[0]})}
+      const n=[4,5,6,7,8][v],rs=done().length?done():[IDS[0]];Q=choice(rs.flatMap(r=>[0,1,2].map(i=>phrase('phr',r,i))),n).map((x,i)=>({...x,k:tarefa(i+rnd(2),DIF())}));if(!done().length)Q.unshift({k:'reg',r:IDS[0]})}
     /* nada é cobrado sem ter sido ensinado: a palavra inédita é apresentada antes */
     Q.unshift(...[...new Set(Q.flatMap(x=>x.ws||(x.w?[x.w]:[])))].filter(inedita).map(w=>({k:'meet',w})))}
   USA=new Set(Q.filter(ehF).map(idF));PAL=new Set(Q.flatMap(x=>x.ws||(x.w?[x.w]:[])));
@@ -1737,12 +1782,23 @@ function result(ok,t,right=''){som(!ok?'errado':/pair|mem/.test(cur.k)?'fim':'ce
   ans=ok?1:-1;$('foot').hidden=false;$('foot').className=ok?'fd':'fd bad';
   const vz=/rev|build/.test(cur.k)?cur.w:/fill|mon/.test(cur.k)?idF(cur):'';if(vz)fala(vz,ok?.75:.9);$('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}${vz?alto(vz):''}</h3>${!ok&&/build|mon/.test(cur.k)?`<p>A resposta é ${cur.k==='mon'?`<b class="rsp" lang="eo">${right}</b>`:`<b>${right}</b>.`}</p>`:''}<p>${t}</p>${ehF(cur)?pron(frase(cur.r,cur.i).eo):/pair|mem/.test(cur.k)?pron(t):game!=='cult'?pron(cur.w):''}`;frases($('fb'));
   if(ok&&cur.k==='rev')art();if(ok&&cur.w&&game==='cult'&&W(root(cur.w)).includes(cur.w)&&conhece(root(cur.w)))learn(cur.w);if(!ok)miss++;
-  if(game!=='cult')for(const x of cur.ws||[cur.w||idF(cur)])seen(x,ok?1:-2);encaixa();$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:calm()?'auto':'smooth'})}
+  registra(ok);for(const x of cur.ws||[cur.w].filter(Boolean))seen(x);save();encaixa();$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:calm()?'auto':'smooth'})}
+/* o que a pessoa errou volta na mesma lição, duas perguntas adiante e de outro jeito: outra palavra com o mesmo afixo,
+   outra frase com a mesma regra ou a mesma palavra em outra tarefa. Depois de duas voltas, fica para as próximas lições */
+function devolve(q){const t=(q.t||0)+1,p=q.mal?.slice(1),falta=q.w&&game==='cult'&&!S.w[q.w]&&R[root(q.w)][2][q.w]&&conhece(root(q.w));let x;
+  /* há um limite: quem está com muita dificuldade não fica preso numa lição sem fim; o resto fica para as próximas */
+  if(t>(falta?3:2)||MAIS1>=(falta?9:6))return;MAIS1++;
+  if(ehF(q)){x=outra(q);USA.add(idF(x));busca(idF(x))}
+  else x=p&&!falta&&reforco(p,game==='build'?'build':'')||{k:game==='build'||q.k==='rev'&&easy(q.w)?'build':'rev',w:q.w};
+  const mesma=x.w?x.w===q.w:idF(x)===idF(q);x={...x,t,mal:undefined};
+  /* no fim da lição, algo do mesmo assunto entra no meio, para a resposta não vir de memória */
+  if(!Q.length&&mesma){let f=reforco(p,game==='build'?'build':'')||reforco(0,game==='build'?'build':'');if(!f){f=outra(phrase('phr',done()[0]||IDS[0],0));if(USA.has(idF(f)))f=0;else{USA.add(idF(f));busca(idF(f))}}if(f){Q.push(f);total++}}
+  let i=Math.min(2,Q.length);while(i<Q.length&&/meet|afx|reg/.test(Q[i-1]?.k))i++;Q.splice(i,0,x)}
 /* toque duplo ou Enter segurado não pula a explicação seguinte */
-let PASSO=0;$('next').onclick=e=>{if(e?.isTrusted&&performance.now()-PASSO<300)return;if(cur.k==='meet'){if(game==='cult')learn(cur.w);else seen(cur.w,0)}const q=Q.shift();if(ans<0){const n=ehF(q)?outra(q):q;if(ehF(n)){USA.add(idF(n));busca(idF(n))}/* a palavra errada volta mais adiante, nunca logo em seguida */if(!ehF(q))while(Q.length<2){let f=outraP(game==='build'?'build':'');/* sem outra palavra conhecida, entra uma frase */if(!f&&!Q.length){f=outra({k:'phr',r:(done()[0]||IDS[0])});if(f.i===undefined)break;USA.add(idF(f));busca(idF(f))}if(!f)break;Q.push(f);total++}Q.push(n)}step()};
+let PASSO=0;$('next').onclick=e=>{if(e?.isTrusted&&performance.now()-PASSO<300)return;if(cur.k==='meet'){if(game==='cult')learn(cur.w);else seen(cur.w)}const q=Q.shift();if(ans<0)devolve(q);step()};
 function choose(o,right,t,eo){
   o=mix(o);$('q').insertAdjacentHTML('beforeend',`<div class="opts" ${eo?'lang="eo"':''}>${o.map(x=>`<button class="opt">${x}</button>`).join('')}</div>`);
-  const B=[...$('q').querySelectorAll('.opt')];B.forEach((b,i)=>b.onclick=()=>{if(ans)return;B[o.indexOf(right)].classList.add('good');if(o[i]!==right)b.classList.add('bad');result(o[i]===right,t,right)})}
+  const B=[...$('q').querySelectorAll('.opt')];B.forEach((b,i)=>b.onclick=()=>{if(ans)return;st.esc=o[i];B[o.indexOf(right)].classList.add('good');if(o[i]!==right)b.classList.add('bad');result(o[i]===right,t,right)})}
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 const porque=f=>PQ[f.q](`<b lang="eo">${f.op[0]}</b>`);
 /* flor murcha e chorosa, na despedida de quem apaga a conta */
@@ -1771,7 +1827,7 @@ build(){const P=cur.w.split('-'),v=pecas(),b=DIF(),/* peças a mais: só afixos 
   $('q').innerHTML=`<h2>Monte a palavra</h2><div class="w">${mean(cur.w)}</div><div class="slot" id="slot" lang="eo"></div><div class="tiles" id="tiles" lang="eo"></div>`;
   const tl=(i,off)=>`<button class="tile" data-i="${i}" ${off?'disabled':''}>${N[i]}</button>`;
   const draw=()=>{$('slot').innerHTML=D.map(i=>tl(i)).join('');$('tiles').innerHTML=N.map((_,i)=>tl(i,D.includes(i))).join('');if($('lesson').scrollHeight>$('lesson').clientHeight)encaixa();foca();
-    if(D.length===P.length)result(D.map(i=>N[i]).join('-')===cur.w,why(cur.w),flat(cur.w))};
+    if(D.length===P.length)st.esc=D.map(i=>N[i]),result(st.esc.join('-')===cur.w,why(cur.w),flat(cur.w))};
   $('slot').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.splice(D.indexOf(+b.dataset.i),1);som('tira');draw()}};
   $('tiles').onclick=e=>{const b=e.target.closest('button');if(b&&!ans){D.push(+b.dataset.i);som('peca',D.length);draw()}};draw()},
 reg(){const [t,x,eo,pt]=REG[REGRA[cur.r]];$('q').innerHTML=`<p class="mut nova">Para formar frases</p><h2 class="rgt">${t}</h2><p class="exp">${x}</p><p class="sent" lang="eo">${eo}${alto(idR(cur))}</p><p class="tr">${pt}</p>`},
@@ -1807,7 +1863,7 @@ pair(){const P=cur.ws,L=mix(P),M=mix(P),COR=['#ff5c8d','#ffb020','#7b5be0','#2d8
   const link=(a,b,drawn)=>{pick(null);if(a.dataset.m)[a,b]=[b,a];
     if(a.dataset.w===b.dataset.w){som('cipo');fala(a.dataset.w,.4);const c=COR[n%6];a.classList.add('good');b.classList.add('good');a.disabled=b.disabled=true;a.style.setProperty('--n',c);done.push([a,b,c]);vine(a,b,c,!drawn);
       if(++n===P.length){const x=[...P].sort((a,b)=>b.length-a.length)[0];setTimeout(()=>{if(G.isConnected&&!ans)result(true,`Repare em <b lang="eo">${flat(x)}</b>. ${why(x)}`)},700)}}
-    else{som('naopar');const p=el('path',{class:'nao',d:curve(pt(a),pt(b))});for(const x of[a,b])x.classList.add('bad');setTimeout(()=>{p.remove();for(const x of[a,b])x.classList.remove('bad')},650)}};
+    else{(st.err??=new Set).add(a.dataset.w).add(b.dataset.w);som('naopar');const p=el('path',{class:'nao',d:curve(pt(a),pt(b))});for(const x of[a,b])x.classList.add('bad');setTimeout(()=>{p.remove();for(const x of[a,b])x.classList.remove('bad')},650)}};
   const tap=b=>{if(!sel||sel===b||sel.dataset.m===b.dataset.m)som('pega');if(!sel)pick(b);else if(sel===b)pick(null);else if(sel.dataset.m===b.dataset.m)pick(b);else link(sel,b)};
   const over=(x,y)=>{const t=document.elementFromPoint(x,y)?.closest?.('.tag');return t&&G.contains(t)&&!t.disabled&&t.dataset.m!==drag.b.dataset.m?t:null};
   G.onpointerdown=e=>{const b=e.target.closest('.tag');if(!b||b.disabled||drag)return;drag={b,x:e.clientX,y:e.clientY,id:e.pointerId};try{G.setPointerCapture(e.pointerId)}catch{}};
@@ -1834,16 +1890,18 @@ mem(){const P=cur.ws,n=P.length,C=mix(P.flatMap(w=>[[w,0],[w,1]])),cols=colunas(
     else setTimeout(()=>{if(live()){som('naopar');down(x);down(y)}busy=0},1100)})}};
 const BACK=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V18" stroke="#c9f2bd" stroke-width="3.500" stroke-linecap="round"/><path d="M20 25Q8 26 7 13q13-1 13 12ZM20 19q1-13 14-13 0 13-14 13Z" fill="#c9f2bd"/></svg>`;
 function finish(){
-  let h='<h2>Muito bem!</h2>';let rega=0;const g=game,pay=opened()<10,rev=g==='cult'&&isDone(gr),pt=rev?1:WEIGHT[g];/* planta já cultivada vale só um ponto de revisão */if(pay)S.s=(S.s||0)+pt;(S.j??={})[g]=(S.j[g]||0)+1;save();
+  let h='<h2>Muito bem!</h2>';let rega=0;const g=game,pay=opened()<10,l0=g==='cult'?S.p[gr]?.l||0:0,rev=!!l0,fixa=rev&&l0<passos(gr),pt=rev?1:WEIGHT[g];/* planta já cultivada vale só um ponto de revisão */if(pay)S.s=(S.s||0)+pt;(S.j??={})[g]=(S.j[g]||0)+1;save();
   if(g==='cult'){
-    const i=BEDS.findIndex(b=>b.includes(gr)),was=full(i);S.p[gr]={l:(S.p[gr]?.l||0)+1};rega=seca(gr);if(rega)(S.g??={})[gr]=Date.now();save();const now=!was&&full(i);bed=i;
-    h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(125 0) scale(1.500)">${grow(gr,W(gr).filter(w=>S.w[w]).length/W(gr).length,1)}</g>${rega?`<g transform="translate(262 34) scale(1.700)"><g class="rega">${DR['akv-um-i']}</g></g>`:''}`)}</div>${rega?'<h2>Planta regada!</h2>':h}`;
+    const i=BEDS.findIndex(b=>b.includes(gr)),was=pronto(i);S.p[gr]={l:(S.p[gr]?.l||0)+1};rega=seca(gr);if(rega)(S.g??={})[gr]=Date.now();save();const now=!was&&pronto(i);bed=i;
+    h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(125 0) scale(1.500)">${grow(gr,W(gr).filter(w=>S.w[w]).length/W(gr).length,1)}</g>${rega?`<g transform="translate(262 34) scale(1.700)"><g class="rega">${DR['akv-um-i']}</g></g>`:''}`)}</div>${rega?'<h2>Planta regada!</h2>':fixa&&l0!==2?'<h2>Planta adubada!</h2>':h}`;
     after=()=>now?openMap(i):menu()}
   else if(g==='flor'){VIVAS=MURCHAS();for(const i of VIVAS)(S.g??={})['b'+i]=Date.now();save();
     h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(118 2) scale(.415)">${buque([],VIVAS)}</g>`)}</div><h2>${VIVAS.length>1?'Flores regadas!':VIVAS.length?'Flor regada!':'Muito bem!'}</h2><p>${VIVAS.length?'O seu buquê está vivo de novo.':miss?'O seu buquê continua vivo.':'Você acertou tudo.'}</p>`}
   else if(!miss)h+='<p>Você acertou tudo.</p>';
   if(full(9)&&!S.f){S.f=ymd();save()}
-  if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev&&!rega?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
+  /* o que as próximas lições vão treinar mais, porque a pessoa errou aqui e ainda não firmou */
+  const tr=[...ERR].filter(k=>dif(k)>=FRACO).sort((a,b)=>dif(b)-dif(a)).slice(0,2);if(tr.length)h+=`<p>Você vai treinar mais: ${tr.map(k=>k[0]==='-'?`<b class="nb" lang="eo">${nomeP(k.slice(1))}</b>`:`“${REG[+k.slice(1)][0]}”`).join(' e ')}.</p>`;
+  if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev&&!rega&&!fixa?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
   $('lesson').hidden=true;document.documentElement.style.overflow='';if(g==='cult')home();else menu();
   box(`${h}<div class="par"><button class="go" data-x>Continuar</button>${g==='cult'?'':`<button class="soft" id="ag">${g==='flor'?'Revisar mais':'Jogar de novo'}</button>`}</div>`);
   som(g==='flor'?VIVAS.length?'rega':'planta':g==='cult'?rega?'rega':'planta':/mem|pair/.test(g)?'semente':'fim');$('dlgB').style.textAlign='center';if($('ag'))$('ag').onclick=()=>{$('dlg').close();play(g)}}
