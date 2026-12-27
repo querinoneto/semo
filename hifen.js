@@ -40,6 +40,8 @@
     const hw=mede('-',fonte[0]),vis=c=>c!==' '&&c!==SHY&&c!==WJ&&c!=='\n',segs=[];
     let ant=-1,letras=0,esp=0,ini=null,Q=[];
     const fecha=()=>{if(ant>=0&&ini!==null)segs.push({ini,Q:[...Q,{k:-1,d:K[ant][3],e:0,l:letras,s:esp,t:0}]});ini=null};
+    /* tamanho do endereço inteiro: os curtos, como suporte@semo.app.br, não se quebram */
+    const inteiro=k=>{let a=k,b=k;while(K[a-1]&&/\S/.test(K[a-1][1]))a--;while(K[b+1]&&/\S/.test(K[b+1][1]))b++;return b-a+1};
     const conta=(k,d)=>{let j=k+d,m=0;while(K[j]&&/[A-Za-zÀ-ÿ\u00ad]/.test(K[j][1])){if(K[j][1]!==SHY)m++;j+=d}return m};
     /* pontos onde a linha pode acabar: espaço, sílaba, hífen que a palavra já tem, ou endereço longo */
     for(let k=0;k<K.length;k++){if(corte.has(k))fecha();const c=K[k][1];if(!vis(c))continue;
@@ -48,7 +50,7 @@
         const a1=K[ant],a2=K[ant-1]||[0,''],a3=K[ant-2]||[0,''],L=/[\wÀ-ÿ]/;
         if(!tipo&&k===ant+1){if(a1[1]==='-'&&L.test(c)&&L.test(a2[1])&&L.test(a3[1])&&!eo[a1[0]]){tipo=3;onde=ant}
           /* endereço longo: depois de @, de barra ou de ponto, mas sem deixar só o final (com, br) na outra linha */
-          else if(/[@./]/.test(a1[1])&&/[a-z]/i.test(c)&&/[a-z\d]/i.test(a2[1])&&(a1[1]!=='.'||conta(ant,1)>3)){tipo=4;onde=ant}}
+          else if(/[@./]/.test(a1[1])&&/[a-z]/i.test(c)&&/[a-z\d]/i.test(a2[1])&&(a1[1]!=='.'||conta(ant,1)>3)&&inteiro(ant)>24){tipo=4;onde=ant}}
         if(tipo&&junto[K[onde][0]]&&K[k][0]===K[onde][0])tipo=0;
         if(tipo){Q.push({k:onde,d:a1[3],e:K[k][2],l:letras,s:esp,t:tipo});if(tipo===1){esp++;letras++}}}
       letras++;ant=k}
