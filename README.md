@@ -14,6 +14,8 @@ Cada planta é uma palavra simples, substantivo ou verbo, sem afixos. A pessoa c
 
 Uma novidade por vez. Cada lição de plantar traz, no máximo, um afixo ou uma regra de frase, e depois dela vem a lição de adubar, que só fixa o que foi ensinado. A planta seguinte abre depois disso. `PLANO` guarda a ordem dos afixos: cada um chega quando já há três palavras, de raízes cultivadas, em que se aplica. Quatro plantas têm dois afixos, e o segundo só aparece depois de fixado o primeiro. `QTD` e `QTA` definem quantas perguntas há ao plantar e ao adubar.
 
+As frases crescem com o jardim. Do terceiro canteiro em diante, parte dos exercícios dá lugar a `TEXTOS`: textos de duas ou três frases com uma lacuna (canteiros 3 a 5), conversas em que falta uma palavra e, depois, uma fala inteira (6 a 8), e parágrafos e cartas com duas ou três lacunas (9 e 10). São dois por planta: um aparece ao plantar e o outro, ao adubar. Tocar em uma palavra mostra o sentido dela; a tradução completa só vem depois da resposta. Quem erra recebe outro texto, e não o mesmo.
+
 O jogo acompanha o que cada pessoa erra. `S.k` guarda, por palavra, afixo, regra e frase, a quantidade de respostas, a dificuldade (os erros recentes pesam mais) e a hora de revisar. `culpa()` compara a resposta com a certa para saber se o erro foi da palavra, do afixo ou da regra. `peso()` ordena os exercícios: primeiro o que a pessoa mais erra, depois o que está na hora de revisar, e só então o resto. O que ela acertou volta em intervalos cada vez maiores. O erro volta na mesma lição de outro jeito, no máximo duas vezes, ou três se a palavra ainda não foi aprendida.
 
 ## Contas e privacidade
@@ -59,3 +61,5 @@ Projeto criado e mantido por José Querino de Macêdo Neto.
 ## Voz: a sílaba forte
 
 Os áudios de `voz/` saem do RHVoice (voz Spomenka) com a correção de `ferramentas/voz-acento.patch`. No original, a regra de sílabas não reconhece as vogais do Esperanto: cada palavra vira uma sílaba só, e a força cai na primeira. A correção divide as sílabas e, com `SEMO_ACENTO="4.5,5,1.7,2.5,0.8"`, deixa a penúltima mais aguda, mais longa e mais intensa do que as outras.
+
+Os textos e as conversas são gravados por `ferramentas/grava-textos.py`, em arquivos como `voz/g_amikt0.mp3`. Nas conversas, a voz é a mesma, com um tom um pouco diferente para cada personagem.
