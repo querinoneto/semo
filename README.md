@@ -24,6 +24,8 @@ As contas usam o Supabase Auth, com e-mail e senha ou com a conta Google. O prog
 
 O navegador mantém uma cópia do progresso para dar para jogar sem internet. Quando a conexão volta, as duas versões são juntadas. A pessoa pode apagar o progresso ou a conta inteira no próprio jogo.
 
+O cadastro pede o Estado e a cidade (ou o país e a cidade, fora do Brasil), guardados com o nome, nos dados da conta. A lista de municípios está em `cidades.json`, e a pessoa corrige os dela em “Onde você mora”.
+
 As novidades por e-mail só chegam a quem autoriza, em uma caixa separada do cadastro (sempre desmarcada), no menu da conta ou na página inicial. A tabela `novidades` (`banco/05-novidades.sql`) guarda a data, a origem e a versão do texto aceito. Toda mensagem deve levar o link `emails.html?c=CHAVE` da pessoa, que confirma ou cancela a inscrição sem precisar entrar.
 
 A chave que aparece em `index.html` é a pública (`sb_publishable_`), feita para ficar no navegador.
