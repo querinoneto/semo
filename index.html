@@ -2103,7 +2103,7 @@ function assinar(){box(`<h2>Novidades do Semo</h2><p>Receba notícias e promoç�
    à conta autorizada, e não ficam guardados no aparelho */
 let PN=null;
 async function admin(){const u=U;screen('adm');if(!PN){$('adm').innerHTML='<p style="text-align:center;padding:36vh 20px 0">Abrindo…</p>';
-   try{const m=await import('./painel.js?v=5');PN||=m.painel({$,api,token,box,menu,put,flat,mean,nomeP,frase,AF,FR,REG,IDS,UFS,paises,nomeRaiz:r=>flat(W(r)[0]),trocar:aplica,
+   try{const m=await import('./painel.js?v=6');PN||=m.painel({$,api,token,box,menu,put,flat,mean,nomeP,frase,AF,FR,REG,IDS,UFS,paises,nomeRaiz:r=>flat(W(r)[0]),trocar:aplica,
      eu:()=>U,vivo:()=>!$('adm').hidden,avi:()=>AVI,visto:(aba,ate)=>{AVI[aba]=0;pinga();api1('admin_visto_marcar',{aba,ate}).catch(()=>{})},jogo:()=>JOGO,bilhete:()=>JOGO.bilhete?.length?JOGO.bilhete:BILHETE0})}
    catch{if(U===u&&!$('adm').hidden){$('adm').innerHTML='<div style="text-align:center;padding:32vh 20px 0;display:grid;gap:14px;justify-items:center"><p>Não foi possível abrir. Confira a internet.</p><div class="par"><button class="go" id="aT">Tentar de novo</button><button class="soft" id="aV0">Voltar ao jogo</button></div></div>';$('aT').onclick=admin;$('aV0').onclick=menu}return}}
   if(U===u&&!$('adm').hidden)PN.abre()}

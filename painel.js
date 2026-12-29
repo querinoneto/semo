@@ -1,5 +1,5 @@
 /* Semo: área do admin. Um menu curto e uma coisa por tela. Só mostra e pede; quem decide se a conta pode é o banco, em cada função
-   (banco/10 e 15 a 18). J é o que o jogo empresta: janelas, a conexão, o bilhete e os nomes das palavras.
+   (banco/10 e 15 a 19). J é o que o jogo empresta: janelas, a conexão, o bilhete e os nomes das palavras.
    Nada do que chega do servidor vira código: entra sempre como texto. */
 export function painel(J){
 const {$,token,box}=J,A=$('adm'),rpc=async(f,b={})=>J.api('/rest/v1/rpc/'+f,{b,at:await token()});
@@ -32,7 +32,7 @@ const diz=(t,ruim)=>{A.querySelector('.aviso1')?.remove();clearTimeout(relogio);
  chave=(t,v,f,cor,d)=>{const b=h('button.ln',{role:'switch','aria-checked':String(!!v),'aria-label':d?null:t,onclick:async()=>{const n=b.getAttribute('aria-checked')!=='true';b.disabled=true;b.setAttribute('aria-checked',String(n));try{if(await f(n)===0)b.setAttribute('aria-checked',String(!n));else diz('Salvo')}catch(e){b.setAttribute('aria-checked',String(!n));diz(falha(e),1)}b.disabled=false}},d&&h('span',{st:'background:'+cor},ico(d)),d&&t,h('i.sw'));return b};
 
 /* ---------- dados ---------- */
-async function carrega(){const x=await rpc('admin_tudo');if(!x||!Array.isArray(x.pessoas))throw 0;D=x;DD=null;const hj=dia(Date.now());
+async function carrega(){const x=await rpc('admin_tudo');if(!x||!Array.isArray(x.pessoas))throw 0;D=x;DA?.velho();const hj=dia(Date.now());
   P=x.pessoas.map(c=>({...c,nome:c.nome||'Sem nome',eu:(c.email||'').toLowerCase()===J.eu().toLowerCase(),fora:entre(c.ult||dia(c.criada),hj)})).sort((a,b)=>b.ult.localeCompare(a.ult)||b.criada.localeCompare(a.criada))}
 const refaz=async()=>{const y=scrollY;await carrega();ir(sec,arg);scrollTo(0,y)};
 
@@ -130,41 +130,13 @@ const bilhete=()=>{const E=h('div.papel',{contenteditable:'true',role:'textbox',
 const livro=()=>{const L={url:'',antes:'R$ 129,90',preco:'R$ 27,90',...J.jogo().livro},u=h('input',{value:L.url,placeholder:'https://',inputmode:'url'}),p=h('input',{value:L.preco,maxlength:20}),a=h('input',{value:L.antes,maxlength:20});
   return [h('div.frm',campo('Endereço de compra',u),h('div.duas',campo('Preço',p),campo('Preço antigo',a)),h('div.acoes',bt('go','Salvar',async()=>{const x={url:u.value.trim(),preco:p.value.trim(),antes:a.value.trim(),ver:true};if(x.url&&!/^https:\/\/\S+$/.test(x.url))throw 'O endereço precisa começar com https://';await muda({livro:x},'Mudou o livro');diz('Salvo')})))]};
 
-/* ---------- dados: só totais, nunca uma pessoa ---------- */
-let DD=null,aba='uso',per='dia';
-const pc=(a,b)=>b?`${Math.round(a/b*100)}%`:'0%',MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],br=x=>x.slice(8)+'/'+x.slice(5,7),antes=x=>{const e=new Date(x+'T12:00:00Z');e.setUTCDate(e.getUTCDate()-1);return e.toISOString().slice(0,10)},
- abas=(L,v,f,r,c='')=>h('div.abas'+c,{role:'group','aria-label':r},L.map(([k,t])=>h('button',{'aria-pressed':String(k===v),onclick:()=>f(k)},t))),
- quadro=(t,...k)=>h('section.qd1',h('h2',t),k),
- /* colunas: a leitura no alto mostra a coluna escolhida, por toque, mouse ou teclado. L = [rótulo do eixo, nome por extenso, número] */
- colunas=(t,L,um,uns,ini=L.length-1)=>{const mx=Math.max(1,...L.map(x=>x[2])),lei=h('p.lei',{role:'status'}),B=h('div.cols1',L.map((x,i)=>h('button',{'aria-label':`${x[1]}: ${pl(x[2],um,uns)}`,onclick:()=>le2(i),onpointerenter:()=>le2(i),onfocus:()=>le2(i)},h('span',h('i',{st:`height:${x[2]?Math.max(3,x[2]/mx*100):0}%`})),h('small',x[0])))),
-   le2=i=>{[...B.children].forEach((b,k)=>b.classList.toggle('on',k===i));lei.replaceChildren(h('b',nn(L[i][2])),` ${L[i][2]===1?um:uns}`,h('small',L[i][1]))};le2(ini);return quadro(t,lei,B)},
- /* barras deitadas. L = [nome, tamanho, texto à direita] */
- barras=(t,L,mx=Math.max(1,...L.map(x=>x[1])))=>quadro(t,h('div.brs',L.map(([a,n,x])=>h('div',h('span',{'data-livre':true},a),h('span',x),h('i',h('i',{st:`width:${Math.min(100,n/mx*100)}%`})))))),
- numero=(n,t)=>h('div',h('b',n),h('small',t));
-const JOGOS={cult:'Cultivar',pair:'Pares',mem:'Memória',build:'Montar',phr:'Frases',flor:'Revisão'},
- nomeK=k=>{if(k[0]==='-')return [J.nomeP(k.slice(1)),J.AF[k.slice(1)]?.[0]];if(k[0]==='§')return [J.REG[+k.slice(1)]?.[0]];if(k[0]==='#'){const m=/^#(\D+)(\d)$/.exec(k),f=m&&J.FR[m[1]]?.[m[2]]&&J.frase(m[1],+m[2]);return f?[f.eo,f.pt]:[]}return [J.flat(k),J.mean(k)]},
- limpo=x=>{const e=new DOMParser().parseFromString(String(x||''),'text/html');return e.body.textContent.trim()};
-const VER={
- uso:()=>{const S=DD.series.filter(x=>x.k===per),nome=(x,i)=>per==='mes'?[MES[+x.a.slice(5,7)-1],`${MES[+x.a.slice(5,7)-1]} de ${x.a.slice(0,4)}`]:per==='dia'?[i===S.length-1?'hoje':(S.length-1-i)%7===0||S.length<9?br(x.a):'',br(x.a)]:[S.length<7||(S.length-1-i)%2===0?br(x.a):'',`${br(x.a)} a ${br(antes(x.b))}`],
-   col=k=>S.map((x,i)=>[...nome(x,i),+x[k]]),tem=DD.series.some(x=>+x.partidas),G=Object.entries(DD.jogos).sort((a,b)=>b[1]-a[1]),tot=G.reduce((s,x)=>s+x[1],0),W=['seg','ter','qua','qui','sex','sáb','dom'],WL=['segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado','domingo'];
-   return [h('div.nums',numero(nn(DD.contas),'contas'),numero(nn(DD.ativas),`jogaram em 7 dias. Nos 7 anteriores, ${nn(DD.antes)}`),numero(nn(DD.ativas28),'jogaram em 28 dias'),numero(pc(DD.novidades,DD.contas),'recebem os e-mails')),
-    abas([['dia','Dia'],['semana','Semana'],['mes','Mês']],per,k=>{per=k;ir('dados')},'Período','.peq'),
-    h('div.grade',colunas('Pessoas que jogaram',col('jogaram'),'pessoa','pessoas'),colunas('Contas novas',col('novas'),'conta','contas'),tem&&colunas('Partidas concluídas',col('partidas'),'partida','partidas'),
-     colunas('Dias da semana mais jogados',DD.semana.map((n,i)=>[W[i],WL[i],n]),'dia de jogo','dias de jogo',DD.semana.indexOf(Math.max(...DD.semana))),tot>0&&barras('Partidas por tipo',G.map(([k,n])=>[JOGOS[k],n,`${nn(n)} (${pc(n,tot)})`])))]},
- volta:()=>{const F=[['1 dia',1,1],['2 a 3 dias',2,3],['4 a 7 dias',4,7],['8 a 14 dias',8,14],['15 a 30 dias',15,30],['Mais de 30',31,1e9]].map(([t,a,b])=>[t,DD.vezes.filter(n=>n>=a&&n<=b).length]),V=DD.volta.filter(x=>x.de),q=DD.vezes.filter(Boolean),md=q.length?q.reduce((s,n)=>s+n,0)/q.length:0;
-   return [h('div.nums',numero(md.toLocaleString('pt-BR',{maximumFractionDigits:1}),'dias de jogo por pessoa, em média'),numero(pc(q.filter(n=>n>1).length,q.length),'jogaram em mais de um dia')),
-    h('div.grade',V.length>0&&barras('Voltaram a jogar',V.map(x=>[x.d===1?'1 dia depois ou mais':`${x.d} dias depois ou mais`,x.n/x.de,`${x.n} de ${x.de} (${pc(x.n,x.de)})`]),1),barras('Dias de jogo por pessoa',F.map(([t,n])=>[t,n,pl(n,'pessoa','pessoas')])),
-     DD.emails.length>0&&barras('Voltaram até 7 dias depois do e-mail automático',DD.emails.map(x=>[AUTO[x.tipo],x.v/x.n,`${x.v} de ${x.n} (${pc(x.v,x.n)})`]),1))]},
- curso:()=>{const N=DD.plantas,t=DD.contas,f=(a,n)=>[a,n,`${nn(n)} (${pc(n,t)})`],em=i=>N.filter(n=>n>0&&n<40&&Math.floor(n/4)===i).length;
-   return [h('div.nums',numero(pc(DD.comecaram,t),'começaram o curso'),numero(pc(N.filter(n=>n>=40).length,t),'concluíram'),numero(nn(DD.certificados),+DD.certificados===1?'certificado':'certificados')),
-    h('div.grade',barras('Até onde chegaram',[f('Criaram a conta',t),f('Começaram',DD.comecaram),...[...Array(10)].map((_,i)=>f(`Completaram o canteiro ${i+1}`,N.filter(n=>n>=4*i+4).length))],t),
-     barras('Onde estão agora',[['Não começaram',N.filter(n=>!n).length],...[...Array(10)].map((_,i)=>[`Canteiro ${i+1}`,em(i)]),['Concluíram',N.filter(n=>n>=40).length]].map(([a,n])=>[a,n,nn(n)])))]},
- erros:()=>{const T=DD.erros.filter(x=>+x.dif>0).map(x=>({...x,nm:nomeK(x.item).map(limpo)})).filter(x=>x.nm[0]),L=[['Palavras',k=>!/^[-§#]/.test(k)],['Afixos',k=>k[0]==='-'],['Frases',k=>k[0]==='#'],['Regras',k=>k[0]==='§']].map(([t,g])=>[t,T.filter(x=>g(x.item)).slice(0,8)]).filter(x=>x[1].length);
-   return L.length?[h('p.nota','Índice de dificuldade: 0 é sem erros, 100 é errar sempre.'),h('div.grade',L.map(([t,v])=>barras(t,v.map(x=>[[h('b',x.nm[0]),x.nm[1]&&h('small',' '+x.nm[1])],+x.dif,`${x.dif} (${pl(x.pessoas,'pessoa','pessoas')})`]),100)))]:[h('p.vazio','Ainda não há respostas registradas.')]}};
-const dados=()=>[DD?[abas([['uso','Uso'],['volta','Retorno'],['curso','Curso'],['erros','Dificuldades']],aba,k=>{aba=k;ir('dados')},'Análise'),VER[aba]()]:[h('p.vazio','Abrindo…'),(rpc('admin_dados').then(x=>{DD=x;if(sec==='dados'&&J.vivo())ir('dados')}).catch(x=>{if(sec==='dados')diz(falha(x),1)}),null)]];
+/* ---------- dados: filtros, análises, cruzamentos e planilhas ficam em outro arquivo, baixado só quando esta tela abre ---------- */
+let DA=null;
+const dados=()=>{const e=h('div',DA?DA.box:h('p.vazio','Abrindo…'));setTimeout(async()=>{try{if(!DA){const m=await import('./dados.js?v=1');DA||=m.dados({J,h,ico,rpc,diz,falha,AUTO,pessoas:()=>P})}
+   if(e.isConnected&&sec==='dados'){if(!DA.box.isConnected)e.replaceChildren(DA.box);DA.mostra()}}catch{if(e.isConnected)e.replaceChildren(h('p.vazio','Não foi possível abrir. Confira a internet.'),h('button.lk',{onclick:()=>ir('dados')},'Tentar de novo'))}});return [e]};
 
 const PAG={pessoas:{t:'Pessoas',f:pessoas},dados:{t:'Dados',f:dados},relatos:{t:'Relatos',f:relatos},emails:{t:'E-mails',f:emails},escrever:{t:'Escrever e-mail',f:escrever,v:'emails'},auto:{t:'',f:auto,v:'emails'},recado:{t:'Recado no jogo',f:recado},bilhete:{t:'Bilhete',f:bilhete},livro:{t:'Livro',f:livro}};
-const estilo=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='painel.css?v=5';l.onload=ok;l.onerror=()=>{l.remove();no({off:1})};document.head.append(l)});
+const estilo=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='painel.css?v=6';l.onload=ok;l.onerror=()=>{l.remove();no({off:1})};document.head.append(l)});
 async function abre(){const u=J.eu();try{await estilo;if(!D||!tela1||!A.contains(tela1))A.replaceChildren(h('p.carrega','Abrindo…'));await carrega();if(J.eu()!==u||!J.vivo())return;if(!tela1||!A.contains(tela1))A.replaceChildren(menu1=h('div.menu1'),tela1=h('section.tela1'));ir()}
   catch(x){if(J.eu()!==u||!J.vivo())return;A.replaceChildren(h('div.carrega',h('p',falha(x)),h('div.acoes',h('button.go',{onclick:abre},'Tentar de novo'),h('button.lk',{onclick:()=>J.menu()},'Voltar ao jogo'))))}}
 
