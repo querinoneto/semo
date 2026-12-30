@@ -22,7 +22,7 @@ Deno.serve(async (q) => {
   const faz = async () => {
     try {
       if ((await pede('/rest/v1/rpc/senha_pedir', { endereco: email, origem: ip })) !== true) return;
-      // menor de 13 anos entra com nome de usuário: o link vai para o responsável
+      // menor de 14 anos entra com nome de usuário: o link vai para o responsável
       const jog = /^jogador\+(.+)@semo\.app\.br$/.exec(email)?.[1], para = jog ? await pede('/rest/v1/rpc/senha_destino', { endereco: email }) : email;
       if (!para) return;
       const { hashed_token: h } = await pede('/auth/v1/admin/generate_link', { type: 'recovery', email });

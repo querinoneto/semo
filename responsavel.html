@@ -6,7 +6,7 @@
 <script>/* dentro da página de outra pessoa, o Semo não abre: vai para o endereço dele */if(top!==self&&!window.claude){document.documentElement.style.display='none';try{top.location=location.href}catch{}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <title>Área do responsável | Semo</title>
-<meta name="description" content="Autorizar e acompanhar a conta de um menor de 18 anos no Semo.">
+<meta name="description" content="Autorizar e acompanhar a conta de quem tem menos de 14 anos no Semo.">
 <meta name="color-scheme" content="only light"><meta name="theme-color" content="#a5e2f7">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
@@ -43,7 +43,7 @@ select{width:100%;font:500 17px/1.4 "Baloo 2",sans-serif;padding:10px 14px;borde
 <script>
 const $=i=>document.getElementById(i),C=new URLSearchParams(location.search).get('c')||'',V='5.0 (2026-12-30)',CT='Escreva para suporte@semo.app.br e resolvemos para você.';let D=null;
 const rpc=async(f,b)=>{const r=await fetch('https://pxnztbxmgfixhxekggvt.supabase.co/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:'sb_publishable_85XkoLwxSBRJAVE40w45tg_xE4L_YkY','Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw 0;return r.json()};
-const mostra=s=>{for(const k of['pede','ve','cf'])$(k).hidden=k!==s;$('m').textContent=''},min=s=>{const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')},IDADE={c:'menos de 13 anos',a:'de 13 a 15 anos',j:'16 ou 17 anos'};
+const mostra=s=>{for(const k of['pede','ve','cf'])$(k).hidden=k!==s;$('m').textContent=''},min=s=>{const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')},IDADE={c:'menos de 14 anos'};
 const faz=async(f,ok)=>{const B=[...document.querySelectorAll('main button,main select')];B.forEach(x=>x.disabled=true);try{if(!await f())throw 0;ok()}catch{$('m').textContent='Não deu certo agora. '+CT}B.forEach(x=>x.disabled=false);$('sim').disabled=!$('k').checked},
  fim=t=>{mostra('');$('e').textContent='';$('m').textContent=t},nome=()=>D.nome||'Esta pessoa',
  ver=()=>{$('t').textContent=D.nome?'Conta de '+D.nome:'Área do responsável';$('e').textContent=D.ok?'Autorizada em '+D.desde.split('-').reverse().join('/'):'Falta a sua autorização';

@@ -21,7 +21,7 @@ function prepara(x){B=x;APR={};const P=new Map(Q.pessoas().map(p=>[p.id,p])),hj=
   C=x.contas.map(c=>{const p=P.get(c.id)||{},d=c.d||[],m=(c.m||[]).map(v=>({dia:v[0],pa:v[1],re:v[2],se:v[3],ho:v[4]||{},ap:v[5]})),ult=d.at(-1)||'',fora=entre(ult||c.c,hj),ap=m.findLast?.(v=>v.ap)?.ap||[...m].reverse().find(v=>v.ap)?.ap||'';
     return {...c,d,m,j:c.j||{},pl:c.pl||[],au:c.au||[],nome:p.nome||'Sem nome',email:p.email||'',eu:!!p.eu,ult,fora,vida:VIDA[fora<=7?0:fora<=30?1:2],etapa:ETAPA[c.n>=40?11:c.n?Math.floor(c.n/4)+1:0],
       estado:UF[c.uf]||(c.uf==='EX'?FORA:SEMI),regiao:REGU[c.uf]||(c.uf==='EX'?FORA:SEMI),cidade:c.ci?(UF[c.uf]?`${c.ci}, ${c.uf}`:`${c.ci}, ${PAIS[c.pa]||'exterior'}`):SEMI,pais:UF[c.uf]?'Brasil':PAIS[c.pa]||SEMI,
-      entrada:c.g?c.sn?'Google e senha':'Google':'E-mail e senha',mail:c.e?'Recebe':'Não recebe',ap:APAR[ap]||'Sem registro',termo:c.t||'Não aceitou',novo:/^[45]\./.test(c.t||''),faixa:{c:'Menos de 13 anos',a:'13 a 15 anos',j:'16 e 17 anos'}[c.jv]||'18 anos ou mais',aut:c.jv?c.jp?'Falta autorizar':'Autorizada':'Não precisa'}})}
+      entrada:c.g?c.sn?'Google e senha':'Google':'E-mail e senha',mail:c.e?'Recebe':'Não recebe',ap:APAR[ap]||'Sem registro',termo:c.t||'Não aceitou',novo:/^[45]\./.test(c.t||''),faixa:{c:'Menos de 14 anos',a:'14 a 17 anos'}[c.jv]||'18 anos ou mais',aut:c.jv==='c'?c.jp?'Falta autorizar':'Autorizada':'Não precisa'}})}
 
 /* ---------- filtros: o período vale para a atividade; os outros escolhem o grupo de pessoas ---------- */
 const PER=[['7','7 dias'],['28','28 dias'],['90','90 dias'],['0','Tudo'],['x','Escolher']],ZERO={estado:'',cidade:'',etapa:'',vida:'',entrada:'',mail:'',ap:'',termo:'',faixa:'',eu:''};
@@ -31,7 +31,7 @@ const inicio=()=>C.reduce((a,c)=>c.c<a?c.c:a,B.hoje),
  grupo=()=>C.filter(c=>(!F.estado||c.estado===F.estado)&&(!F.cidade||c.cidade===F.cidade)&&(!F.etapa||(F.etapa==='*'?c.n>0&&c.n<40:c.etapa===F.etapa))&&(!F.vida||c.vida===F.vida)&&(!F.entrada||c.entrada===F.entrada)&&(!F.mail||c.mail===F.mail)&&(!F.ap||c.ap===F.ap)&&(!F.termo||(F.termo==='4')===c.novo)&&(!F.faixa||c.faixa===F.faixa)&&(!F.eu||!c.eu)),
  op=(L,v)=>L.map(x=>{const [k,t]=Array.isArray(x)?x:[x,x];return h('option',{value:k,selected:k===v},t)}),
  unicos=k=>[...new Set(C.map(c=>c[k]))].sort((a,b)=>(a===SEMI)-(b===SEMI)||a.localeCompare(b,'pt-BR'));
-const IDS_=['Menos de 13 anos','13 a 15 anos','16 e 17 anos','18 anos ou mais'];const DIZ={estado:x=>x,cidade:x=>x,etapa:x=>x==='*'?'Em andamento':x,vida:x=>x,entrada:x=>x,mail:x=>x+' e-mails',ap:x=>x,termo:x=>x==='4'?'Aceitou os Termos atuais':'Não aceitou os Termos atuais',faixa:x=>x,eu:()=>'Sem a minha conta'};
+const IDS_=['Menos de 14 anos','14 a 17 anos','18 anos ou mais'];const DIZ={estado:x=>x,cidade:x=>x,etapa:x=>x==='*'?'Em andamento':x,vida:x=>x,entrada:x=>x,mail:x=>x+' e-mails',ap:x=>x,termo:x=>x==='4'?'Aceitou os Termos atuais':'Não aceitou os Termos atuais',faixa:x=>x,eu:()=>'Sem a minha conta'};
 function filtros(){const campo=(t,k,L,todos='Todas')=>h('label.cp',h('span',t),h('select',{onchange:e=>{F[k]=e.target.value;if(k==='estado')F.cidade='';pinta(k==='estado')}},op([['',todos],...L],F[k]))),q=Object.keys(ZERO).filter(k=>F[k]),
    data=(t,k)=>h('label.cp',h('span',t),h('input',{type:'date',value:F[k],min:inicio(),max:B.hoje,onchange:e=>{F[k]=e.target.value;pinta(0)}}));
   return h('div.fil',abas(PER,F.per,k=>{if(k==='x'&&F.per!=='x')[F.de,F.ate]=janela();F.per=k;pinta(1)},'Período','.peq'),F.per==='x'&&h('div.duas',data('De','de'),data('Até','ate')),

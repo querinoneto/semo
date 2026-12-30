@@ -33,7 +33,7 @@ const diz=(t,ruim)=>{A.querySelector('.aviso1')?.remove();clearTimeout(relogio);
 
 /* ---------- dados ---------- */
 async function carrega(){const x=await rpc('admin_tudo');if(!x||!Array.isArray(x.pessoas))throw 0;D=x;DA?.velho();const hj=dia(Date.now());
-  P=x.pessoas.map(c=>({...c,email:(c.email||'').replace(/^jogador\+(.+)@semo\.app\.br$/,'usuário $1 (menor de 13 anos)'),nome:c.nome||'Sem nome',eu:(c.email||'').toLowerCase()===J.eu().toLowerCase(),fora:entre(c.ult||dia(c.criada),hj)})).sort((a,b)=>b.ult.localeCompare(a.ult)||b.criada.localeCompare(a.criada))}
+  P=x.pessoas.map(c=>({...c,email:(c.email||'').replace(/^jogador\+(.+)@semo\.app\.br$/,'usuário $1 (menor de 14 anos)'),nome:c.nome||'Sem nome',eu:(c.email||'').toLowerCase()===J.eu().toLowerCase(),fora:entre(c.ult||dia(c.criada),hj)})).sort((a,b)=>b.ult.localeCompare(a.ult)||b.criada.localeCompare(a.criada))}
 const refaz=async()=>{const y=scrollY;await carrega();ir(sec,arg);scrollTo(0,y)};
 
 /* ---------- moldura: o menu e a tela escolhida. No celular aparece um de cada vez; no computador, lado a lado ---------- */
