@@ -33,7 +33,7 @@ const diz=(t,ruim)=>{A.querySelector('.aviso1')?.remove();clearTimeout(relogio);
 
 /* ---------- dados ---------- */
 async function carrega(){const x=await rpc('admin_tudo');if(!x||!Array.isArray(x.pessoas))throw 0;D=x;DA?.velho();const hj=dia(Date.now());
-  P=x.pessoas.map(c=>({...c,email:(c.email||'').replace(/^jogador\+(.+)@semo\.app\.br$/,'usuário $1 (menor de 14 anos)'),nome:c.nome||'Sem nome',eu:(c.email||'').toLowerCase()===J.eu().toLowerCase(),fora:entre(c.ult||dia(c.criada),hj)})).sort((a,b)=>b.ult.localeCompare(a.ult)||b.criada.localeCompare(a.criada))}
+  P=x.pessoas.map(c=>({...c,email:c.email?c.email.replace(/^jogador\+(.+)@semo\.app\.br$/,'usuário $1 (menor de 14 anos)'):`E-mail protegido (${c.jv==='c'?'menor de 14 anos':'14 a 17 anos'})`,nome:c.nome||'Sem nome',eu:(c.email||'').toLowerCase()===J.eu().toLowerCase(),fora:entre(c.ult||dia(c.criada),hj)})).sort((a,b)=>b.ult.localeCompare(a.ult)||b.criada.localeCompare(a.criada))}
 const refaz=async()=>{const y=scrollY;await carrega();ir(sec,arg);scrollTo(0,y)};
 
 /* ---------- moldura: o menu e a tela escolhida. No celular aparece um de cada vez; no computador, lado a lado ---------- */
@@ -71,7 +71,7 @@ const pessoas=()=>{const L=h('div.lista'),v=D.convites.lista.filter(c=>!c.conta)
 /* ---------- relatos ---------- */
 const relatos=()=>[D.relatos.length?D.relatos.map(x=>{const cx=(x.tela||'').split('\n').map(l=>{const i=l.indexOf(': ');return i>0?[l.slice(0,i),l.slice(i+2)]:['Onde',l]}).filter(l=>l[1]);
   return h('article',h('p.li',h('b',x.nome||'Sem nome'),h('small',haD(dia(x.criado)))),h('blockquote',{'data-livre':true},x.texto),cx.length?h('dl',cx.map(([a,b])=>h('div',h('dt',a),h('dd',b)))):null,
-   h('div.acoes',!/@semo\.app\.br$/.test(x.email)&&h('a.lk',{href:`mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Sobre o seu relato no Semo')}&body=${encodeURIComponent(`Olá, ${pri(x.nome)}!\n\n\n\nVocê escreveu:\n${x.texto}`)}`},'Responder'),bt('lk','Resolver',async()=>{await rpc('admin_resolver',{relato:x.id});J.avi().relatos=Math.max(0,J.avi().relatos-1);await refaz();diz('Relato resolvido e apagado')})))}):h('p.vazio','Nenhum relato.')];
+   h('div.acoes',x.email&&!/@semo\.app\.br$/.test(x.email)&&h('a.lk',{href:`mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Sobre o seu relato no Semo')}&body=${encodeURIComponent(`Olá, ${pri(x.nome)}!\n\n\n\nVocê escreveu:\n${x.texto}`)}`},'Responder'),bt('lk','Resolver',async()=>{await rpc('admin_resolver',{relato:x.id});J.avi().relatos=Math.max(0,J.avi().relatos-1);await refaz();diz('Relato resolvido e apagado')})))}):h('p.vazio','Nenhum relato.')];
 
 /* ---------- e-mails ---------- */
 /* os mesmos grupos da função admin_envio_criar, no banco. {nome} vira o primeiro nome de quem recebe */
