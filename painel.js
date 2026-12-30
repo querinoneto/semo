@@ -33,7 +33,7 @@ const diz=(t,ruim)=>{A.querySelector('.aviso1')?.remove();clearTimeout(relogio);
 
 /* ---------- dados ---------- */
 async function carrega(){const x=await rpc('admin_tudo');if(!x||!Array.isArray(x.pessoas))throw 0;D=x;DA?.velho();const hj=dia(Date.now());
-  P=x.pessoas.map(c=>({...c,nome:c.nome||'Sem nome',eu:(c.email||'').toLowerCase()===J.eu().toLowerCase(),fora:entre(c.ult||dia(c.criada),hj)})).sort((a,b)=>b.ult.localeCompare(a.ult)||b.criada.localeCompare(a.criada))}
+  P=x.pessoas.map(c=>({...c,email:(c.email||'').replace(/^jogador\+(.+)@semo\.app\.br$/,'usuário $1 (menor de 13 anos)'),nome:c.nome||'Sem nome',eu:(c.email||'').toLowerCase()===J.eu().toLowerCase(),fora:entre(c.ult||dia(c.criada),hj)})).sort((a,b)=>b.ult.localeCompare(a.ult)||b.criada.localeCompare(a.criada))}
 const refaz=async()=>{const y=scrollY;await carrega();ir(sec,arg);scrollTo(0,y)};
 
 /* ---------- moldura: o menu e a tela escolhida. No celular aparece um de cada vez; no computador, lado a lado ---------- */
@@ -71,7 +71,7 @@ const pessoas=()=>{const L=h('div.lista'),v=D.convites.lista.filter(c=>!c.conta)
 /* ---------- relatos ---------- */
 const relatos=()=>[D.relatos.length?D.relatos.map(x=>{const cx=(x.tela||'').split('\n').map(l=>{const i=l.indexOf(': ');return i>0?[l.slice(0,i),l.slice(i+2)]:['Onde',l]}).filter(l=>l[1]);
   return h('article',h('p.li',h('b',x.nome||'Sem nome'),h('small',haD(dia(x.criado)))),h('blockquote',{'data-livre':true},x.texto),cx.length?h('dl',cx.map(([a,b])=>h('div',h('dt',a),h('dd',b)))):null,
-   h('div.acoes',h('a.lk',{href:`mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Sobre o seu relato no Semo')}&body=${encodeURIComponent(`Olá, ${pri(x.nome)}!\n\n\n\nVocê escreveu:\n${x.texto}`)}`},'Responder'),bt('lk','Resolver',async()=>{await rpc('admin_resolver',{relato:x.id});J.avi().relatos=Math.max(0,J.avi().relatos-1);await refaz();diz('Relato resolvido e apagado')})))}):h('p.vazio','Nenhum relato.')];
+   h('div.acoes',!/@semo\.app\.br$/.test(x.email)&&h('a.lk',{href:`mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Sobre o seu relato no Semo')}&body=${encodeURIComponent(`Olá, ${pri(x.nome)}!\n\n\n\nVocê escreveu:\n${x.texto}`)}`},'Responder'),bt('lk','Resolver',async()=>{await rpc('admin_resolver',{relato:x.id});J.avi().relatos=Math.max(0,J.avi().relatos-1);await refaz();diz('Relato resolvido e apagado')})))}):h('p.vazio','Nenhum relato.')];
 
 /* ---------- e-mails ---------- */
 /* os mesmos grupos da função admin_envio_criar, no banco. {nome} vira o primeiro nome de quem recebe */
@@ -132,7 +132,7 @@ const livro=()=>{const L={url:'',antes:'R$ 129,90',preco:'R$ 27,90',...J.jogo().
 
 /* ---------- dados: filtros, análises, cruzamentos e planilhas ficam em outro arquivo, baixado só quando esta tela abre ---------- */
 let DA=null;
-const dados=()=>{const e=h('div',DA?DA.box:h('p.vazio','Abrindo…'));setTimeout(async()=>{try{if(!DA){const m=await import('./dados.js?v=1');DA||=m.dados({J,h,ico,rpc,diz,falha,AUTO,pessoas:()=>P})}
+const dados=()=>{const e=h('div',DA?DA.box:h('p.vazio','Abrindo…'));setTimeout(async()=>{try{if(!DA){const m=await import('./dados.js?v=2');DA||=m.dados({J,h,ico,rpc,diz,falha,AUTO,pessoas:()=>P})}
    if(e.isConnected&&sec==='dados'){if(!DA.box.isConnected)e.replaceChildren(DA.box);DA.mostra()}}catch{if(e.isConnected)e.replaceChildren(h('p.vazio','Não foi possível abrir. Confira a internet.'),h('button.lk',{onclick:()=>ir('dados')},'Tentar de novo'))}});return [e]};
 
 const PAG={pessoas:{t:'Pessoas',f:pessoas},dados:{t:'Dados',f:dados},relatos:{t:'Relatos',f:relatos},emails:{t:'E-mails',f:emails},escrever:{t:'Escrever e-mail',f:escrever,v:'emails'},auto:{t:'',f:auto,v:'emails'},recado:{t:'Recado no jogo',f:recado},bilhete:{t:'Bilhete',f:bilhete},livro:{t:'Livro',f:livro}};

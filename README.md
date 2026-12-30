@@ -26,6 +26,8 @@ O navegador mantém uma cópia do progresso para dar para jogar sem internet. Qu
 
 O cadastro pede o Estado e a cidade (ou o país e a cidade, fora do Brasil), guardados com o nome, nos dados da conta. A lista de municípios está em `cidades.json`, e a pessoa corrige os dela em “Onde você mora”.
 
+Menores de 18 anos podem ter conta com a autorização do responsável, como no Duolingo. O cadastro pede a data (que não sai do aparelho) e, se for menor, o e-mail do responsável; menos de 13 anos entra com nome de usuário, guardado como `jogador+nome@semo.app.br`, endereço que não recebe nada. A função `responsavel` envia o link da página `responsavel.html`, em que o adulto autoriza, acompanha, muda o limite por dia ou apaga a conta. Tudo fica em `banco/20-menores.sql`: a tabela `menores` manda, e não os dados da conta; sem autorização, o banco não aceita progresso, e em 7 dias a conta é apagada. Essas contas ficam fora das novidades, da planilha da Liga, da oferta do livro e das plantas que murcham.
+
 As novidades por e-mail só chegam a quem autoriza, em uma caixa separada do cadastro (sempre desmarcada), no menu da conta ou na página inicial. A tabela `novidades` (`banco/05-novidades.sql`) guarda a data, a origem e a versão do texto aceito. Toda mensagem deve levar o link `emails.html?c=CHAVE` da pessoa, que confirma ou cancela a inscrição sem precisar entrar.
 
 A chave que aparece em `index.html` é a pública (`sb_publishable_`), feita para ficar no navegador.

@@ -22,12 +22,15 @@ Deno.serve(async (q) => {
   const faz = async () => {
     try {
       if ((await pede('/rest/v1/rpc/senha_pedir', { endereco: email, origem: ip })) !== true) return;
+      // menor de 13 anos entra com nome de usuário: o link vai para o responsável
+      const jog = /^jogador\+(.+)@semo\.app\.br$/.exec(email)?.[1], para = jog ? await pede('/rest/v1/rpc/senha_destino', { endereco: email }) : email;
+      if (!para) return;
       const { hashed_token: h } = await pede('/auth/v1/admin/generate_link', { type: 'recovery', email });
       if (!h) throw new Error('sem link');
-      const c = SITE + '#senha=' + encodeURIComponent(h), a = 'Sua nova senha no Semo';
-      const t = 'Recebemos um pedido para trocar a senha da sua conta. Toque no botão e escolha uma nova.\n\nO link vale por uma hora e só pode ser usado uma vez.\n\nSe não foi você, ignore esta mensagem: a sua senha continua a mesma.';
+      const c = SITE + '#senha=' + encodeURIComponent(h), a = jog ? 'Nova senha para a conta no Semo' : 'Sua nova senha no Semo';
+      const t = (jog ? `Recebemos um pedido para trocar a senha da conta “${jog}”, da qual você é responsável.` : 'Recebemos um pedido para trocar a senha da sua conta.') + ' Toque no botão e escolha uma nova.\n\nO link vale por uma hora e só pode ser usado uma vez.\n\nSe não foi você, ignore esta mensagem: a sua senha continua a mesma.';
       const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': K, 'Content-Type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ sender: { name: 'Semo', email: CONTATO }, to: [{ email }], replyTo: { email: CONTATO }, subject: a, htmlContent: carta(a, t, ['Criar nova senha', c], 'O Semo nunca pede a sua senha por e-mail.'), textContent: `${a}\n\n${t}\n\n${c}` }) });
+        body: JSON.stringify({ sender: { name: 'Semo', email: CONTATO }, to: [{ email: para }], replyTo: { email: CONTATO }, subject: a, htmlContent: carta(a, t, ['Criar nova senha', c], 'O Semo nunca pede a sua senha por e-mail.'), textContent: `${a}\n\n${t}\n\n${c}` }) });
       if (!r.ok) throw new Error('brevo ' + r.status + ' ' + (await r.text()).slice(0, 200));
       await r.body?.cancel();
     } catch (x) { console.error((x as Error).message); }

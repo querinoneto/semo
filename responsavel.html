@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="just">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src https://pxnztbxmgfixhxekggvt.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<script>/* dentro da página de outra pessoa, o Semo não abre: vai para o endereço dele */if(top!==self&&!window.claude){document.documentElement.style.display='none';try{top.location=location.href}catch{}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<title>Área do responsável | Semo</title>
+<meta name="description" content="Autorizar e acompanhar a conta de um menor de 18 anos no Semo.">
+<meta name="color-scheme" content="only light"><meta name="theme-color" content="#a5e2f7">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="paginas.css">
+<style>.ac{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.ac div{background:#f3f8e8;border-radius:16px;padding:10px 6px;text-align:center;display:grid}.ac b{font-size:24px;line-height:1.2;color:#1c5a35}.ac small{font-size:14px;color:#4c6353}
+.ck{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;margin:16px 0;text-align:justify}.ck input{width:24px;height:24px;margin:2px 0 0;accent-color:#1c5a35}
+.par{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}.par button{flex:0 1 auto}.soft{border:0;cursor:pointer;min-height:44px;padding:6px 22px;border-radius:99px;background:#d8f0cf;color:#1c5a35;font:700 17px/1.25 "Baloo 2",sans-serif}
+select{width:100%;font:500 17px/1.4 "Baloo 2",sans-serif;padding:10px 14px;border:2px solid #d4e3d3;border-radius:14px;background:#fff;color:#17301f}label.l{display:block;font-weight:700;margin:18px 0 6px}button:disabled{opacity:.5}</style>
+</head>
+<body>
+<header><a class="vt" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar ao jogo</a><a class="logo" href="./">Semo</a><h1 id="t">Área do responsável</h1><p id="e">Carregando…</p></header>
+<main>
+<section id="pede" hidden>
+<p id="p1"></p>
+<p>O Semo é um jogo gratuito para aprender Esperanto. Não tem conversa entre jogadores, compras, publicidade de terceiros nem localização. A conta começa com limite de 1 hora de jogo por dia, que você pode mudar nesta página.</p>
+<h2>Dados que serão guardados</h2>
+<ul><li>o nome ou apelido e o que identifica a conta (e-mail ou nome de usuário);</li><li>a faixa de idade, sem a data de nascimento;</li><li>o progresso, as respostas, os dias, os horários e o tempo de jogo, e o tipo de aparelho;</li><li>o seu e-mail, para este contato.</li></ul>
+<p>Usamos esses dados para a conta funcionar, para dar suporte e para melhorar o conteúdo. Eles não são compartilhados com a Liga Brasileira de Esperanto nem usados para propaganda.</p>
+<label class="ck"><input type="checkbox" id="k"><span>Sou pai, mãe ou responsável legal. Autorizo a conta e o uso desses dados, aceito os <a href="termos.html" target="_blank">Termos de Uso</a> e li a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>
+<div class="par"><button class="go" id="sim" disabled>Autorizar</button><button class="soft" id="nao">Não autorizar</button></div>
+</section>
+<section id="ve" hidden>
+<p id="v1"></p>
+<div class="ac"><div><b id="nP"></b><small>plantas de 40</small></div><div><b id="nW"></b><small>palavras</small></div><div><b id="nD"></b><small>dias de jogo</small></div></div>
+<p id="v2"></p>
+<label class="l" for="li">Limite de jogo por dia</label>
+<select id="li"><option value="30">30 minutos</option><option value="60">1 hora</option><option value="120">2 horas</option><option value="0">Sem limite</option></select>
+<div class="par"><button class="soft" id="ap">Apagar a conta</button></div>
+</section>
+<section id="cf" hidden><p id="c1"></p><div class="par"><button class="go" id="cS">Apagar</button><button class="soft" id="cN">Voltar</button></div></section>
+<p id="m" role="status" class="c"></p>
+<noscript><p>Para autorizar, acompanhar ou apagar a conta, escreva para <a href="mailto:suporte@semo.app.br">suporte@semo.app.br</a>.</p></noscript>
+</main>
+<script>
+const $=i=>document.getElementById(i),C=new URLSearchParams(location.search).get('c')||'',V='5.0 (2026-12-30)',CT='Escreva para suporte@semo.app.br e resolvemos para você.';let D=null;
+const rpc=async(f,b)=>{const r=await fetch('https://pxnztbxmgfixhxekggvt.supabase.co/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:'sb_publishable_85XkoLwxSBRJAVE40w45tg_xE4L_YkY','Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw 0;return r.json()};
+const mostra=s=>{for(const k of['pede','ve','cf'])$(k).hidden=k!==s;$('m').textContent=''},min=s=>{const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')},IDADE={c:'menos de 13 anos',a:'de 13 a 15 anos',j:'16 ou 17 anos'};
+const faz=async(f,ok)=>{const B=[...document.querySelectorAll('main button,main select')];B.forEach(x=>x.disabled=true);try{if(!await f())throw 0;ok()}catch{$('m').textContent='Não deu certo agora. '+CT}B.forEach(x=>x.disabled=false);$('sim').disabled=!$('k').checked},
+ fim=t=>{mostra('');$('e').textContent='';$('m').textContent=t},nome=()=>D.nome||'Esta pessoa',
+ ver=()=>{$('t').textContent=D.nome?'Conta de '+D.nome:'Área do responsável';$('e').textContent=D.ok?'Autorizada em '+D.desde.split('-').reverse().join('/'):'Falta a sua autorização';
+  if(!D.ok){mostra('pede');$('p1').textContent=nome()+' criou uma conta, disse ter '+IDADE[D.faixa]+' e informou que você é o responsável legal. A conta só funciona se você autorizar.';return}
+  mostra('ve');$('v1').textContent='Esta página é só sua: guarde o link que chegou por e-mail e não o passe a outras pessoas.';$('nP').textContent=D.plantas;$('nW').textContent=D.palavras;$('nD').textContent=D.dias;$('v2').textContent='Tempo de jogo: '+min(D.hoje)+' hoje e '+min(D.semana)+' nos últimos 7 dias.';$('li').value=D.limite},
+ confirma=()=>{mostra('cf');$('c1').textContent=(D.ok?'A conta, o progresso e o certificado de ':'A conta de ')+(D.nome||'quem você acompanha')+(D.ok?' serão apagados':' será apagada')+' agora, sem volta. Quer continuar?'};
+$('k').onchange=()=>$('sim').disabled=!$('k').checked;
+$('sim').onclick=()=>faz(()=>rpc('responder_menor',{codigo:C,sim:true,versao:V}),async()=>{try{D=await rpc('ver_menor',{codigo:C})}catch{}ver();$('m').textContent='Pronto. '+nome()+' já pode jogar.'});
+$('nao').onclick=$('ap').onclick=confirma;$('cN').onclick=ver;
+$('cS').onclick=()=>faz(()=>rpc('responder_menor',{codigo:C,sim:false,versao:V}),()=>fim('Pronto. A conta foi apagada.'));
+$('li').onchange=()=>faz(()=>rpc('limite_menor',{codigo:C,minutos:+$('li').value}),()=>{D.limite=+$('li').value;$('m').textContent='Limite guardado. Vale a partir da próxima vez que o jogo for aberto com internet.'});
+(async()=>{try{if(/^[0-9a-f-]{36}$/i.test(C))D=await rpc('ver_menor',{codigo:C})}catch{return fim('Não foi possível abrir agora. Confira a internet e tente de novo.')}
+  D?ver():fim('Este link não vale mais. A conta pode ter sido apagada, ou o e-mail do responsável pode ter mudado. '+CT)})();
+</script>
+<footer><a href="./">Jogar</a><a href="privacidade.html">Política de Privacidade</a><a href="termos.html">Termos de Uso</a><a href="excluir-conta.html">Excluir conta</a><a href="mailto:suporte@semo.app.br">Contato</a></footer>
+<script src="hifen.js"></script></body>
+</html>
