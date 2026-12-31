@@ -477,7 +477,7 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:min(176px,100%);paddi
 .bal1.vz{width:min(230px,calc(100% - 92px));min-height:40px;background:#ffeaa0!important;border:2px dashed #b9743a;padding:0}.bal1.vz .vao{opacity:0;width:20px}.bal1.sim{background:#bfe8a9!important}.bal1.nao{background:#ffc79c!important}.bal1:is(.sim,.nao) .vao{background:none;padding:0}.bal1:is(.sim,.nao) .nb{white-space:normal}
 #lesson #q .hint{font-size:15px;line-height:1.350;color:#2f4a37;margin:0}#q .opts.larga{width:100%;gap:9px}#q .opts.larga .opt{font-size:18px;line-height:1.250;min-height:50px;padding:8px 12px}
 .tiles.enc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;min-height:0}.tiles.enc .tile{font-size:calc(var(--p,1)*clamp(17px,4.900vw,20px));padding:9px 4px;min-width:0}
-#gate:not([hidden]):has(+#bGo:not([hidden])){margin-bottom:6px}@media(max-width:359px){#gate:not([hidden]):has(+#bGo:not([hidden])){padding:5px 12px;font-size:15px;white-space:nowrap}}#ask.olhe{background:#ffd23f}#olhe{position:absolute;z-index:4;top:calc(100% - 4px);background:var(--ink);color:#fffbe8;border-radius:14px;padding:8px 15px;font:600 16px/1.250 "Baloo 2",sans-serif;animation:pop .4s}#olhe:before{content:"";position:absolute;right:17px;bottom:100%;border:8px solid transparent;border-bottom-color:var(--ink)}
+#gate:not([hidden]):has(+#bGo:not([hidden])){margin-bottom:6px}@media(max-width:359px){#gate:not([hidden]):has(+#bGo:not([hidden])){padding:5px 12px;font-size:15px;white-space:nowrap}}.plot.adb b{background:#f6dfc0}#ask.olhe{background:#ffd23f}#olhe{position:absolute;z-index:4;top:calc(100% - 4px);background:var(--ink);color:#fffbe8;border-radius:14px;padding:8px 15px;font:600 16px/1.250 "Baloo 2",sans-serif;animation:pop .4s}#olhe:before{content:"";position:absolute;right:17px;bottom:100%;border:8px solid transparent;border-bottom-color:var(--ink)}
 #lesson #q .nvs{gap:3px 12px;background:#fff0c2;border-radius:14px;padding:5px 14px;max-width:100%}.nvs i{font-style:normal;font-weight:700;color:#8a4a1f}#q.fim .nvs{display:none!important}
 #balao{position:fixed;width:max-content;z-index:30;transform:translate(-50%,-100%);background:var(--ink);color:#fffbe8;border-radius:12px;padding:5px 12px;font:600 16px/1.300 "Baloo 2",sans-serif;pointer-events:none;max-width:min(260px,100vw - 24px);text-align:center}
 /* já respondida, a certa está no próprio texto: a repetição sai quando falta espaço */#q.fim:has(.txt,.cv)>h2,#q.fim:has(.txt,.cv) .opt.good{display:none}#q.fim:has(.txt,.cv) .opts:not(:has(.bad)){display:none}#lesson #fb .trd{color:#2f4a37}
@@ -590,9 +590,9 @@ const DV={'sun-flor-o':'girassol','flor-ar-o':'conjunto de flores','libr-ist-o':
 'sub-akv-a':'subaquático','tut-urb-a':'da cidade toda','tut-mond-e':'no mundo todo','sen-dom-ul-o':'pessoa sem casa','rid-ig-i':'fazer rir','dorm-ig-i':'fazer dormir','amik-iĝ-i':'tornar-se amigo','lern-ind-a':'que vale a pena aprender','vent-um-i':'abanar, ventilar','kuk-er-o':'migalha de bolo','libr-aĉ-o':'livro ruim','kant-aĉ-i':'cantar mal','kuir-ebl-a':'que se pode cozinhar','lern-ebl-a':'que se pode aprender','frat-ec-o':'fraternidade','lern-ej-estr-o':'diretor de escola','amik-e':'amigavelmente','san-e':'de modo saudável','ge-amik-o-j':'amigos e amigas','re-kant-i':'cantar de novo','mal-lum-ig-i':'escurecer, tirar a luz','lern-il-o':'material de estudo','lum-ig-il-o':'luminária','am-ant-o':'quem ama','pan-ist-in-o':'padeira','donac-e':'de presente, de graça','donac-em-a':'que gosta de dar presentes','san-iĝ-i':'sarar','kant-ebl-a':'que se pode cantar','lakt-aĵ-o':'laticínio','re-lern-i':'aprender de novo','ge-lern-ant-o-j':'alunos e alunas'};
 /* só exemplos, para a explicação do afixo não gastar uma palavra que será perguntada */
 const EX={'lun-a':'lunar','fajr-er-o':'faísca','patr-ec-o':'paternidade','patr-iĝ-i':'tornar-se pai','amik-um-i':'passar o tempo com amigos','sub-arb-a':'que fica embaixo da árvore','tut-san-a':'completamente saudável','dom-estr-o':'chefe da casa','lern-ej-an-o':'membro da escola','skrib-aĉ-i':'rabiscar','kant-ind-a':'digno de ser cantado','am-ind-ul-o':'pessoa adorável','san-ul-o':'pessoa saudável'};
-/* a escala do aprendizado: uma novidade por vez. Cada lição de plantar traz, no máximo, um afixo ou uma regra de frase, nunca os dois;
+/* a escala do aprendizado: cada lição de plantar traz uma regra de frase ou um afixo, nunca os dois; quatro plantas trazem dois afixos, um de cada vez;
    depois dela vem a de adubar, só para fixar. A planta que abre o canteiro traz a regra, e as outras, os afixos.
-   Cada afixo chega quando já há três palavras, de raízes cultivadas, em que se aplica. Quem tem dois ensina o segundo só depois de fixar o primeiro */
+   Cada afixo chega quando já há três palavras, de raízes cultivadas, em que se aplica. O segundo afixo só aparece depois de três perguntas sobre o primeiro */
 const PLANO={nub:['a'],kant:['et'],libr:['eg'],lern:['ek'],arb:['ar'],lum:['mal'],akv:['sen'],dom:['ej','ul'],danc:['ist'],pan:['in'],donac:['ant','aĉ'],infan:['ind'],lakt:['ig','il'],
 kuk:['er'],bicikl:['iĝ'],dorm:['em','e'],konstru:['re'],frat:['aĵ'],kuir:['ebl'],patr:['ge'],ŝip:['bo'],vojaĝ:['estr'],mont:['an'],stel:['ec'],vent:['um'],parol:['sub'],mond:['tut']};
 const LIT={
@@ -801,7 +801,7 @@ const limpa=s=>s.replace(/\{([^=}]+)[^}]*\}/g,'$1'),lac=s=>/\{([^}]+)\}/.exec(s)
   if(L.length===2&&(/^(kiam|se) /i.test(s)||/ \/ (kiam|ĉar) /.test(s)))r.push(...J([L[1],L[0]]));return new Set(r)};
 const easy=w=>w.split('-').length>2&&!w.includes('-um-');
 /* peças (afixos e finais) que já apareceram nas palavras aprendidas */
-const pecas=()=>new Set([...IDS.flatMap(W).filter(w=>S.w[w]).flatMap(w=>w.split('-')),...Object.keys(S.k||{}).filter(k=>k[0]==='-').map(k=>k.slice(1))]),/* o plural se aprende nas frases */novas=(w,v)=>w.split('-').filter(p=>AF[p]&&p!=='j'&&!v.has(p));
+const pecas=()=>new Set([...IDS.flatMap(W).filter(w=>S.w[w]).flatMap(w=>w.split('-')),/* um erro só, sem acerto, pode ser de afixo que apareceu numa opção e ainda não foi ensinado */...Object.keys(S.k||{}).filter(k=>k[0]==='-'&&(S.k[k][2]||S.k[k][0]>1)).map(k=>k.slice(1))]),/* o plural se aprende nas frases */novas=(w,v)=>w.split('-').filter(p=>AF[p]&&p!=='j'&&!v.has(p));
 const nomeP=p=>PRE.includes(p)?p+'-':'-'+p+(END.includes(p)?'':'-');
 /* textos: lacunas (certas), sobras e o texto corrido, para a voz, a ajuda e o relato */
 const TEXTO=(r,i)=>{const [tipo,s,pt,pq,x]=TEXTOS[r][i],certas=[...s.matchAll(/\{([^}]+)\}/g)].map(m=>m[1]);return {tipo,s,pt,pq,certas,sobra:x.split('|'),eo:s.replace(/[{}]/g,'').split('|').map(l=>tipo==='d'?l.replace(/^\S+: /,''):l).join(' ')}},
@@ -1327,7 +1327,7 @@ const junta=(a,b)=>{a={...fresh(),...a};b={...fresh(),...b};if((a.r||0)!==(b.r||
    u: última atividade; m: quando murchou; g: quando foi regada. Só se confere depois de baixar o progresso,
    para não murchar o jardim de quem andou jogando em outro aparelho */
 const UMDIA=864e5,/* com o curso concluído, quem murcha são as flores do buquê (b0 a b9), e não mais as plantas */
- cheio=x=>IDS.every(r=>x.p[r]?.l),seca=(r,x=S)=>(x.m?.[r]||0)>(x.g?.[r]||0)&&(/^b\d$/.test(r)||!cheio(x)),secas=()=>IDS.filter(r=>isDone(r)&&seca(r));let visto=0;
+ cheio=x=>IDS.every(r=>x.p[r]?.l)&&!!(x.f||x.ce||BEDS[9].every(r=>x.p[r].l>1)),seca=(r,x=S)=>(x.m?.[r]||0)>(x.g?.[r]||0)&&(/^b\d$/.test(r)||!cheio(x)),secas=()=>IDS.filter(r=>isDone(r)&&seca(r));let visto=0;
 function murchar(x){const t=Date.now();let n=0;/* na conta de quem tem menos de 14 anos, nada murcha */if(JV?.f==='c'){x.u=t;visto=1;return 0}if(x.u&&t-x.u>UMDIA&&cheio(x)){const v=[...Array(10).keys()].filter(i=>!seca('b'+i,x));if(v.length){(x.m??={})['b'+mix(v)[0]]=t;n=1}}
   else if(x.u&&t-x.u>UMDIA)for(const b of BEDS){const c=b.filter(r=>x.p[r]?.l);if(c.length&&!c.some(r=>seca(r,x))){(x.m??={})[mix(c)[0]]=t;n++}}
   x.u=t;visto=1;return n}
@@ -1347,11 +1347,12 @@ addEventListener('online',()=>sync());document.addEventListener('visibilitychang
 
 
 const learn=w=>{S.w[w]=1;save()},isDone=r=>!!S.p[r]?.l,done=()=>IDS.filter(isDone),COST=25,opened=()=>S.b||(S.b=done().length?curBed()+1:1),gated=()=>!full(9)&&curBed()>=opened(),
- /* etapas de cada planta: plantar e adubar; com dois afixos, mais duas; sem novidade, só plantar */
- passos=r=>PLANO[r]?PLANO[r].length*2:r in REGRA?2:1,
- /* a última planta cultivada, se ainda falta fixar o que ela ensinou: a seguinte só abre depois */
- pend=()=>{const r=done().at(-1);return r&&S.p[r].l<passos(r)?r:undefined},pronto=i=>full(i)&&!BEDS[i].includes(pend()),
- nextRoot=()=>pend()||(gated()?undefined:IDS.find(r=>!isDone(r))),full=i=>BEDS[i].every(isDone),curBed=()=>{const f=pend();if(f)return CANT(f);const i=BEDS.findIndex(b=>!b.every(isDone));return i<0?9:i};
+ /* cada planta tem duas lições: plantar (4 sementes) e adubar (1). Dentro do canteiro aberto, a planta seguinte não espera o adubo;
+    para abrir o próximo canteiro, as 4 precisam estar adubadas. No último, é isso que conclui o curso (quem já concluiu continua concluído) */
+ porAdubar=i=>BEDS[i].filter(r=>S.p[r]?.l===1),full=i=>BEDS[i].every(isDone)&&(i<9||!!S.f||!!S.ce||!porAdubar(9).length),
+ /* canteiro completo: com as 4 adubadas, ou de quem já tinha aberto o seguinte */
+ pronto=i=>full(i)&&(i<opened()-1||i===9||!porAdubar(i).length),
+ nextRoot=()=>gated()?undefined:IDS.find(r=>!isDone(r)),curBed=()=>{const i=BEDS.findIndex(b=>!b.every(isDone));return i<0?9:i};
 let after=null;
 /* o botão de voltar do aparelho fecha o que está aberto por cima do jardim, em vez de sair do site e perder a partida */
 const aberto=()=>$('dlg').open||$('home').hidden&&(!$('lesson').hidden||atual()!=='menu'),
@@ -1386,7 +1387,7 @@ $('dlg').addEventListener('close',()=>{if($('dlg').open)return;$('dlg').classNam
 
 /* ---------- jardim: tela principal ---------- */
 /* [jogo, nome, cores, sementes que rende] */
-const MENU=[['pair','Pares','#7cc8fa','#4fa9e6',1],['build','Montar','#ffa3c0','#ff85ab',3],['mem','Memória','#ffd84d','#f3b61f',2],['phr','Frases','#c9b5fb','#a98cf0',4]],WEIGHT={cult:5};MENU.forEach(m=>WEIGHT[m[0]]=m[4]);
+const MENU=[['pair','Pares','#7cc8fa','#4fa9e6',1],['build','Montar','#ffa3c0','#ff85ab',3],['mem','Memória','#ffd84d','#f3b61f',2],['phr','Frases','#c9b5fb','#a98cf0',4]],WEIGHT={cult:4};MENU.forEach(m=>WEIGHT[m[0]]=m[4]);
 const SEED='<svg class="sd" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1q9 8 6 16-6 7-12 0Q1 9 10 1Z" fill="#c98235"/></svg>';
 /* número e semente nunca se separam na quebra de linha */
 const sds=n=>`<span class="nb">${n}&nbsp;${SEED}</span>`;
@@ -1439,24 +1440,26 @@ function buque(sec=[],viva=[]){const pe=x=>200+(x-200)*.2;
   ${sec.map(i=>{const [x,y]=RAMO[i],[a,b,s]=cai(x,y);return `<path d="M${pe(x)} 250Q${200+(x-200)*.6} ${y+30} ${x-s*4} ${y-4} ${x+s*14} ${y-20} ${a} ${b-14}" stroke="#8d9440" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(${a} ${b}) rotate(${s*24}) scale(1.900) translate(-20 -20)">${FMUR}</g><path class="gt" d="M${a+s*16} ${b+34}q7 9 0 14-7-5 0-14Z" fill="#2196f3"/>`}).join('')}
   <path d="M150 232H250Q244 252 256 276 270 326 232 332H168Q130 326 144 276 156 252 150 232Z" fill="#7b5be0"/><path d="M141 284Q200 300 259 284 262 296 261 306 200 322 139 306 138 296 141 284Z" fill="#a98cf0"/><rect x="142" y="222" width="116" height="18" rx="9" fill="#a98cf0"/><rect x="62" y="328" width="276" height="17" rx="8.500" fill="#b9743a"/><g transform="rotate(-7 200 282)"><path d="M168 254 232 253 233 284 232 313 169 314 167 284Z" fill="#fff"/><path d="M167 284 233 284 232 313 169 314Z" fill="#edf3f4"/><path d="M178 266h44M178 275h36M178 294h40M178 303h26" stroke="#9fb4bd" stroke-width="3" stroke-linecap="round"/><rect x="184" y="245" width="32" height="13" rx="2" fill="#ffe27a"/></g>`}
 const vaso=(sec,viva)=>`<svg class="vaso" viewBox="0 0 400 374" aria-hidden="false"><g class="vz" role="button" tabindex="0" aria-label="Buquê com dez flores${sec.length?`, ${sec.length} com sede`:''}. Abrir o bilhete">${buque(sec,viva)}</g></svg>`;
+const SACO='<svg class="pg" viewBox="0 0 20 22" aria-hidden="true"><path d="M6 5Q0 12 2 18 3 21 10 21T18 18Q20 12 14 5Z" fill="#b9743a"/><path d="M5 1Q10 4 15 1L13.500 6H6.500Z" fill="#8a4a1f"/><path d="M10 18V12M10 14Q5.500 14 5.500 10 10 10 10 14ZM10 12.500Q14.500 12.500 14.500 8.500 10 8.500 10 12.500Z" fill="#c9f2bd" stroke="#c9f2bd" stroke-width="1.200"/></svg>';
 let VIVAS=[];function home(){presente();BUQ=full(9)&&!VIS;$('menu').classList.toggle('buq',BUQ);
-  const b=BEDS[bed],n=nextRoot(),cur=curBed(),nm=r=>flat(W(r)[0]);
+  const b=BEDS[bed],n=nextRoot(),cur=curBed(),nm=r=>flat(W(r)[0]),ad=r=>S.p[r]?.l===1&&!full(9),/* o balão aparece só numa planta; as outras à espera de adubo levam o saquinho no nome */pri=b.find(r=>ad(r)&&!seca(r));
   if(BUQ){$('plots').innerHTML=`${vaso(MURCHAS(),VIVAS)}<div class="par"><button class="go" id="bC">Revisar</button></div>`;VIVAS=[];$('bC').onclick=()=>play('flor')}
-  else $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:r===n&&isDone(r)?`aria-label="${nm(r)}: ${S.p[r].l===2?'continuar':'adubar'}"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?'<span class="tip" style="--y:26%">Me regue!</span>':r===n&&!done().length?'<span class="tip" style="--y:44%">Toque aqui</span>':r===n&&isDone(r)?`<span class="tip" style="--y:${(28.6-15.6*W(r).filter(w=>S.w[w]).length/W(r).length).toFixed(1)}%">${S.p[r].l===2?'Tem mais!':'Me adube!'}</span>`:''}${plant(r,ok)}<b lang="eo">${sd?PINGO:''}${ok?r+'-':LOCK}</b></button>`}).join('');
+  else $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':ad(r)?'sede adb':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:ad(r)?`aria-label="${nm(r)}: adubar"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?'<span class="tip" style="--y:26%">Me regue!</span>':r===n&&!done().length?'<span class="tip" style="--y:44%">Toque aqui</span>':r===pri?`<span class="tip" style="--y:${(28.6-15.6*W(r).filter(w=>S.w[w]).length/W(r).length).toFixed(1)}%">Me adube!</span>`:''}${plant(r,ok)}<b lang="eo">${sd?PINGO:ad(r)?SACO:''}${ok?r+'-':LOCK}</b></button>`}).join('');
   $('bT').hidden=BUQ;$('bT').textContent=`Canteiro ${bed+1} de 10`;$('steps').hidden=full(9);$('vT').hidden=BUQ||!full(9);$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${pronto(i)?'on':i===cur?'cur':''}"></i>`).join('');
   $('pv').hidden=full(9)||bed===0;$('nx').hidden=full(9)||bed>=cur;
   const g=$('bGo'),lock=bed===cur&&gated(),miss=COST-(S.s||0),last=opened()>9||full(9);
-  /* canteiro novo só se abre com o jardim em dia: adubar já é exigido, porque a planta seguinte espera por isso (pend); regar é exigido aqui.
-     Nos canteiros já abertos, a sede não impede de seguir */
-  const sd0=lock?secas().length:0;$('gate').hidden=!lock||miss<=0&&!sd0;$('rule1').hidden=false;g.hidden=!lock||miss>0&&!sd0;
-  if(lock)$('gate').innerHTML=`<b>${sd0?`${miss>0?'Regue':'Para abrir, regue'} ${sd0>1?sd0+' plantas':'1 planta'}${miss>0?` e junte ${sds(miss)}`:''}.`:`Pratique e junte mais ${sds(miss)} para abrir este canteiro.`}</b>`;
-  if(sd0){g.innerHTML='Regar';g.onclick=irAgua}
-  else if(lock){g.innerHTML=`Abrir canteiro: ${sds(COST)}`;g.onclick=()=>{if(!full(cur-1)||S.s<COST||secas().length)return home();S.s-=COST;S.b=opened()+1;save();home();som('abre')}}
+  /* canteiro novo só se abre com o jardim em dia: as 4 plantas do anterior adubadas e nenhuma com sede.
+     Nos canteiros já abertos, isso não impede de seguir */
+  const cd=lock?[cur?porAdubar(cur-1):[],secas()]:[[],[]],[pa,ps]=cd,falta=pa.length+ps.length;$('gate').hidden=!lock||miss<=0&&!falta;$('rule1').hidden=false;g.hidden=!lock||miss>0&&!falta;
+  if(lock){const L=[pa.length&&['adube',pa.length],ps.length&&['regue',ps.length]].filter(Boolean),x=L.map(([v,q])=>`${v} ${q}`+(L.length<2?q>1?' plantas':' planta':''));if(miss>0)x.push(`junte ${sds(miss)}`);
+    $('gate').innerHTML=`<b>${!falta?`Pratique e junte mais ${sds(miss)} para abrir este canteiro.`:x.length<2?`Para abrir, ${x[0]}.`:cap(x.slice(0,-1).join(', ')+' e '+x.at(-1))+'.'}</b>`}
+  if(falta){g.innerHTML=pa.length?'Adubar':'Regar';g.onclick=pa.length?()=>play('cult',pa[0]):irAgua}
+  else if(lock){g.innerHTML=`Abrir canteiro: ${sds(COST)}`;g.onclick=()=>{if(!full(cur-1)||S.s<COST||porAdubar(cur-1).length||secas().length)return home();S.s-=COST;S.b=opened()+1;save();home();som('abre')}}
   /* certificado por emitir: o botão do mapa fica dourado e chama para lá; depois de emitido, ele está no mapa e no menu da conta */
   {const o=full(9)&&!S.ce,m=$('mapBtn');m.classList.toggle('ouro',o);m.setAttribute('aria-label',o?'Ver a trajetória e emitir o certificado':'Ver a trajetória')}
   /* as sementes servem para abrir canteiros; com todos abertos, saem da tela */
   $('pts').hidden=last;$('pts').innerHTML=sds(S.s||0);$('pts').setAttribute('aria-label',`${S.s||0} sementes`);
-  const kn=known().length;$('rule1').innerHTML=lock?'Cada prática rende sementes.':n&&n===pend()&&bed===cur?'Adube a planta para fixar o que aprendeu.':last?`Com as ${kn} palavras que você já aprendeu.`:`4 plantas e ${sds(COST)} abrem o próximo canteiro.`;
+  const kn=known().length;$('rule1').innerHTML=lock?'Cada prática rende sementes.':b.some(ad)?'Adube as plantas para fixar o que aprendeu.':last?`Com as ${kn} palavras que você já aprendeu.`:`4 plantas e ${sds(COST)} abrem o próximo canteiro.`;
   const sc=secas(),fora=sc.filter(r=>!b.includes(r)),aq=$('agua');aq.hidden=full(9)||!sc.length;$('rule1').hidden||=!aq.hidden;aq.innerHTML=`${PINGO}<span>${sc.length===1?'1 planta com sede':sc.length+' plantas com sede'}</span>`;
   $('games').innerHTML=MENU.map(([k,t,c,x,v])=>`<button class="game" data-k="${k}" style="--c:${c};--d:${x}">${GI[k]}<span><b>${t}</b>${last?'':`<small>${sds('+'+v)}</small>`}</span></button>`).join('');
   $('menuBtn').innerHTML=avatar();screen('menu')}
@@ -1762,7 +1765,7 @@ const culpa=()=>{if(ehT(cur))return [idT(cur)];if(ehF(cur))return [regraDe(cur),
   if(!Z.includes(root(w)))return [w];const A=afs(w).filter(p=>!Z.includes(p)),B=Z.filter(p=>AF[p]&&!'oij'.includes(p)&&!P.includes(p)),junto=[...A,...B];
   return [w,...(junto.length?junto:Z.length===P.length&&[...Z].sort().join()===[...P].sort().join()?afs(w):[]).map(p=>'-'+p)]},
  registra=ok=>{if(cur.k==='mem')return;if(cur.ws)return cur.ws.forEach(w=>anota(w,!st.err?.has(w)));
-   if(!ok){for(const k of culpa()){anota(k,0);if(/^[-§]/.test(k))ERR.add(k)}cur.mal=culpa().find(k=>k[0]==='-')}else for(const k of[chave(cur),...temas(cur)])anota(k,1)};
+   if(!ok){const V=pecas();for(const p of cur.w?afs(cur.w):[])V.add(p);for(const k of culpa()){if(k[0]==='-'&&!V.has(k.slice(1)))continue;anota(k,0);if(/^[-§]/.test(k))ERR.add(k)}cur.mal=culpa().find(k=>k[0]==='-')}else for(const k of[chave(cur),...temas(cur)])anota(k,1)};
 /* errou a frase: em vez de repeti-la, entra outra que treina a mesma regra e ainda não apareceu nesta lição */
 const outra=q=>{const b=CANT(q.r),t=regraDe(q),G=[...new Set([q.r,...(game==='cult'?[gr]:[]),...done().reverse()])],L=[...G,...BEDS[b].filter(r=>!G.includes(r))].flatMap(r=>mix([0,1,2]).map(i=>phrase(q.k,r,i))).filter(x=>!USA.has(idF(x)));
   return L.find(x=>regraDe(x)===t&&G.includes(x.r))||L[0]||q};
@@ -1810,24 +1813,24 @@ const QTD=r=>{const b=CANT(r);return b?8+Math.floor((b-1)/2):[4,5,7,7][IDS.index
 const reforco=(p,k)=>{const v=pecas(),L=[...new Set([...known(),...pool()])].filter(w=>!PAL.has(w)&&!novas(w,v).length&&(k!=='build'||easy(w)||!NIVEL())&&(!p||w.split('-').includes(p))),w=choice(L,1)[0];if(!w)return;PAL.add(w);busca(w);return k==='build'?{k,w}:pergunta(w,rnd(4),DIF())};
 /* que tarefa a frase pede: entender, completar e, aos poucos, montar inteira */
 const tarefa=(i,b)=>(b<2?['phr','phr','fill']:b<4?['phr','fill','fill','mon']:b<7?['fill','mon','phr','mon']:['mon','fill','mon','mon','phr'])[i%(b<2?3:b<7?4:5)];
-/* a lição da planta. Plantar (l=0): a palavra nova e uma novidade. Adubar: só fixação do que foi ensinado por último.
-   Quem tem dois afixos repete o par. Depois disso, a planta só serve para revisar. Fora da novidade, quem manda é o que a pessoa precisa treinar */
+/* a lição da planta. Plantar (l=0): a palavra nova e uma novidade. Adubar (l=1): só fixação do que foi ensinado.
+   Depois disso, a planta só serve para revisar. Fora da novidade, quem manda é o que a pessoa precisa treinar */
 const raiz0=(r,ant)=>[r,...ant].flatMap(W);
 function licao(r){
-  const l=S.p[r]?.l||0,[a,...o]=W(r),b=CANT(r),v=pecas(),fora=new Set,nova=!l,extra=l===2&&passos(r)===4,ensina=nova||extra,n=ensina?QTD(r):QTA(r),ant=done().filter(x=>x!==r),i0=IDS.indexOf(r);
+  const l=S.p[r]?.l||0,[a,...o]=W(r),b=CANT(r),v=pecas(),fora=new Set,nova=!l,fixar=l===1,meus=PLANO[r]||[],n=nova?QTD(r)+3*Math.max(0,meus.length-1):QTA(r),ant=done().filter(x=>x!==r),i0=IDS.indexOf(r);
   if(nova){fora.add(a);a.split('-').forEach(p=>v.add(p))}
   /* do terceiro canteiro em diante, textos ocupam o lugar de parte das frases: o da planta e, mais adiante, também um de revisão */
-  const tx=[];if(TEXTOS[r]){tx.push(l<passos(r)?trecho(r,ensina?0:1):trechos([r],1)[0]);if(b>(ensina?7:4))tx.push(...trechos(ant,1));
+  const tx=[];if(TEXTOS[r]){tx.push(l<2?trecho(r,l):trechos([r],1)[0]);if(b>(nova?7:4))tx.push(...trechos(ant,1));
     for(const x of tx)for(const g of gabarito(x))for(const w of[...raiz0(r,ant),...DVK])if(flat(w)===g&&w!==a)fora.add(w)}
   /* uma novidade só; quem trocou de percurso no meio recebe aos poucos os afixos que faltam */
-  let bl=null;if(ensina&&!(nova&&r in REGRA)||!ensina&&!(l<passos(r)))for(const p of[...IDS.slice(0,i0).flatMap(x=>PLANO[x]||[]),...(PLANO[r]||[]).slice(0,nova?1:2)])if(!v.has(p)&&!bl)bl=bloco(p,v,fora,r,b);
+  const bls=[];if(!fixar&&!(nova&&r in REGRA))for(const p of[...IDS.slice(0,i0).flatMap(x=>PLANO[x]||[]),...meus])if(!v.has(p)&&bls.length<(nova&&meus.length||1)){const x=bloco(p,v,fora,r,b);if(x)bls.push(x)}
   const pode=w=>!fora.has(w)&&!novas(w,v).length,raiz=[r,...ant],regra=nova&&r in REGRA;
   /* o que se fixa ao adubar: o afixo, em palavras de preferência ainda não acertadas, ou a regra, em outra tarefa */
-  let nuc=[];if(!ensina){const p=l<passos(r)?(PLANO[r]||[])[l>>1]:0;
-    if(p&&v.has(p)){nuc=choice([...raiz.flatMap(W),...DVK.filter(w=>raiz.includes(root(w)))].filter(w=>pode(w)&&w.split('-').includes(p)),3);nuc.forEach(w=>fora.add(w));nuc=nuc.map((w,i)=>({k:easy(w)&&(b>2||i%2)?'build':'rev',w}))}
-    else if(l<passos(r))nuc=[phrase(b<2?'fill':'mon',r,0),phrase('phr',r,1),phrase(b?'mon':'phr',r,2)].slice(0,2);
+  let nuc=[];if(!nova){const af=fixar?meus.filter(p=>v.has(p)):[];
+    if(af.length){for(const p of af){const x=choice([...new Set([...raiz.flatMap(W),...DVK.filter(w=>raiz.includes(root(w)))])].filter(w=>pode(w)&&w.split('-').includes(p)),af.length>1?2:3);x.forEach(w=>fora.add(w));nuc.push(...x)}nuc=mix(nuc).map((w,i)=>({k:easy(w)&&(b>2||i%2)?'build':'rev',w}))}
+    else if(fixar)nuc=[phrase(b<2?'fill':'mon',r,0),phrase('phr',r,1)];
     else nuc=[phrase(tarefa(rnd(5),b),r,rnd(3)),...W(r).filter(pode).slice(0,1).map(w=>(fora.add(w),pergunta(w,1,b)))]}
-  const R=n-(nova?4:0)-(bl?3:0)-nuc.length,falta=raiz.flatMap(x=>W(x).filter(w=>pode(w)&&!S.w[w])),nf=Math.min(falta.length,Math.ceil(R*.6)),novasW=falta.slice(0,nf);novasW.forEach(w=>fora.add(w));
+  const R=n-(nova?4:0)-3*bls.length-nuc.length,falta=raiz.flatMap(x=>W(x).filter(w=>pode(w)&&!S.w[w])),nf=Math.min(falta.length,Math.ceil(R*.6)),novasW=falta.slice(0,nf);novasW.forEach(w=>fora.add(w));
   /* a revisão junta palavras e frases já treinadas, na ordem do que esta pessoa mais precisa */
   const vF=new Set(nuc.filter(ehF).map(idF)),P=[...raiz.flatMap(W).filter(w=>pode(w)&&S.w[w]),...DVK.filter(w=>raiz.includes(root(w))&&pode(w)&&S.k?.[w])],F=ant.flatMap(x=>[0,1,2].map(i=>phrase('',x,i))).filter(x=>!vF.has(idF(x)));
   /* ao plantar, o texto troca de lugar com a frase de completar; onde há regra nova, ela fica, e o texto entra na revisão */
@@ -1837,10 +1840,9 @@ function licao(r){
   const meio=mix([...novasW,...rev,...lidos]).map((x,i)=>typeof x==='string'?pergunta(x,i,b):ehT(x)?x:{...x,k:tarefa(rnd(5)+i,b)}),m=Math.ceil(meio.length/2);
   if(par)meio.splice(m,0,par);
   if(nova)return [{k:'meet',w:a},{k:'rev',w:a},...(regra?[{k:'reg',r},phrase('phr',r,0),...meio.slice(0,m),phrase('fill',r,1),...meio.slice(m),phrase('mon',r,2)]
-    :[phrase('phr',r,0),...(bl||[]),...meio.slice(0,m),troca||phrase('fill',r,1),...meio.slice(m),phrase('mon',r,2)])];
-  if(extra)return [...meio.splice(0,1),...(bl||[]),...meio];
+    :[phrase('phr',r,0),...(bls[0]||[]),...meio.slice(0,m),troca||phrase('fill',r,1),...(bls[1]||[]),...meio.slice(m),phrase('mon',r,2)])];
   /* ao adubar, o que se fixa aparece espalhado, e não de uma vez */
-  const S0=[...(bl||[])];nuc.forEach((x,i)=>{S0.push(x);S0.push(...meio.splice(0,Math.ceil(meio.length/(nuc.length-i))))});return [...S0,...meio]}
+  const S0=bls.flat();nuc.forEach((x,i)=>{S0.push(x);S0.push(...meio.splice(0,Math.ceil(meio.length/(nuc.length-i))))});return [...S0,...meio]}
 function play(g,r){if(JV&&!JV.ok)return espera();if(acabouTempo())return fimDoDia();
   game=g;gr=r;miss=MAIS1=0;ERR=new Set;jaLeu();
   if(g==='cult')Q=licao(r);
@@ -2033,10 +2035,10 @@ document.addEventListener('click',e=>{semBalao();const p=e.target.closest?.('#q 
   const r=p.getClientRects()[0],X=e.clientX||r.left+r.width/2,Y=e.clientY||r.top,w=b.offsetWidth/2+10,alto=Y-20-b.offsetHeight>6;b.style.left=Math.max(w,Math.min(innerWidth-w,X))+'px';b.style.top=(alto?Y-20:Y+24+b.offsetHeight)+'px'});
 const BACK=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V18" stroke="#c9f2bd" stroke-width="3.500" stroke-linecap="round"/><path d="M20 25Q8 26 7 13q13-1 13 12ZM20 19q1-13 14-13 0 13-14 13Z" fill="#c9f2bd"/></svg>`;
 function finish(){
-  let h='<h2>Muito bem!</h2>';let rega=0;const g=game,pay=opened()<10,l0=g==='cult'?S.p[gr]?.l||0:0,rev=!!l0,fixa=rev&&l0<passos(gr),pt=rev?1:WEIGHT[g];/* planta já cultivada vale só um ponto de revisão */if(pay)S.s=(S.s||0)+pt;(S.j??={})[g]=(S.j[g]||0)+1;save();
+  let h='<h2>Muito bem!</h2>';let rega=0;const g=game,pay=opened()<10,l0=g==='cult'?S.p[gr]?.l||0:0,rev=!!l0,fixa=l0===1,pt=fixa?1:rev?0:WEIGHT[g];/* cada planta rende 5 ao todo: 4 ao plantar e 1 ao adubar. Rever ou regar não rende: o resto vem das práticas */if(pay)S.s=(S.s||0)+pt;(S.j??={})[g]=(S.j[g]||0)+1;save();
   if(g==='cult'){
     const i=BEDS.findIndex(b=>b.includes(gr)),was=pronto(i);S.p[gr]={l:(S.p[gr]?.l||0)+1};rega=seca(gr);if(rega)(S.g??={})[gr]=Date.now();save();const now=!was&&pronto(i);bed=i;
-    h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(125 0) scale(1.500)">${grow(gr,W(gr).filter(w=>S.w[w]).length/W(gr).length,1)}</g>${rega?`<g transform="translate(262 34) scale(1.700)"><g class="rega">${DR['akv-um-i']}</g></g>`:''}`)}</div>${rega?'<h2>Planta regada!</h2>':fixa&&l0!==2?'<h2>Planta adubada!</h2>':h}`;
+    h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(125 0) scale(1.500)">${grow(gr,W(gr).filter(w=>S.w[w]).length/W(gr).length,1)}</g>${rega?`<g transform="translate(262 34) scale(1.700)"><g class="rega">${DR['akv-um-i']}</g></g>`:''}`)}</div>${rega?'<h2>Planta regada!</h2>':fixa?'<h2>Planta adubada!</h2>':h}`;
     after=()=>now?openMap(i):menu()}
   else if(g==='flor'){VIVAS=MURCHAS();for(const i of VIVAS)(S.g??={})['b'+i]=Date.now();save();
     h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(118 2) scale(.415)">${buque([],VIVAS)}</g>`)}</div><h2>${VIVAS.length>1?'Flores regadas!':VIVAS.length?'Flor regada!':'Muito bem!'}</h2><p>${VIVAS.length?'O seu buquê está vivo de novo.':miss?'O seu buquê continua vivo.':'Você acertou tudo.'}</p>`}
@@ -2044,7 +2046,8 @@ function finish(){
   if(full(9)&&!S.f){S.f=ymd();save()}
   /* o que as próximas lições vão treinar mais, porque a pessoa errou aqui e ainda não firmou */
   const tr=[...ERR].filter(k=>dif(k)>=FRACO).sort((a,b)=>dif(b)-dif(a)).slice(0,2);if(tr.length)h+=`<p>Você vai treinar mais: ${tr.map(k=>k[0]==='-'?`<b class="nb" lang="eo">${nomeP(k.slice(1))}</b>`:`“${REG[+k.slice(1)][0]}”`).join(' e ')}.</p>`;
-  if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,sd=f?0:secas().length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):'',sd?`regar ${sd>1?sd+' plantas':'1 planta'}`:''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev&&!rega&&!fixa?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
+  if(pay){const m=COST-S.s,B=BEDS[opened()-1],q=[['plantar',B.filter(r=>!isDone(r)).length],['adubar',B.filter(r=>S.p[r]?.l===1).length],['regar',secas().length]].filter(x=>x[1]).map(x=>x.join(' '));if(m>0)q.push('juntar '+sds(m));
+    h+=`${pt?`<p class="w" style="font-size:24px">${sds('+'+pt)}</p>`:''}${q.length?`<p>Para abrir o próximo canteiro:<br><b>${q.length>1?q.slice(0,-1).join(', ')+' e '+q.at(-1):q[0]}</b></p>`:''}`}
   $('lesson').hidden=true;document.documentElement.style.overflow='';if(g==='cult'&&!full(9))home();else menu();
   box(`${h}<div class="par"><button class="go" data-x>Continuar</button>${g==='cult'?'':`<button class="soft" id="ag">${g==='flor'?'Revisar mais':'Jogar de novo'}</button>`}</div>`);
   som(g==='flor'?VIVAS.length?'rega':'planta':g==='cult'?rega?'rega':'planta':/mem|pair/.test(g)?'semente':'fim');$('dlgB').style.textAlign='center';if($('ag'))$('ag').onclick=()=>{$('dlg').close();play(g)}}
@@ -2096,7 +2099,7 @@ async function recado(){if(!RECS.length||$('menu').hidden||!$('lesson').hidden||
   try{s=await api1('recado_visto',{recado:r.id})||0}catch{return}if(U!==u)return;if(s&&!full(9)&&opened()<10){S.s=(S.s||0)+s;save();home()}else s=0;
   const ok=/^https:\/\//.test(r.destino),b=puro(r.botao||''),ir=b&&(ok||r.destino==='cultivar'||r.destino==='certificado'&&(full(9)||S.ce));
   box(`${recadoHTML(r,s)}<div class="par">${ir?`${ok?`<a class="go" id="rG" href="${puro(r.destino)}" target="_blank" rel="noopener">${b}</a>`:`<button class="go" id="rG">${b}</button>`}<button class="soft" data-x>Fechar</button>`:'<button class="go" data-x>Entendi</button>'}</div>`);$('dlgB').style.textAlign='center';som('carta');
-  if(ir)$('rG').addEventListener('click',()=>{api1('recado_visto',{recado:r.id,clicou:true}).catch(()=>{});$('dlg').close();if(r.destino==='cultivar'){const n=nextRoot();full(9)?play('flor'):n&&play('cult',n)}else if(!ok)openCert()})}
+  if(ir)$('rG').addEventListener('click',()=>{api1('recado_visto',{recado:r.id,clicou:true}).catch(()=>{});$('dlg').close();if(r.destino==='cultivar'){const n=nextRoot()||BEDS.flatMap((_,i)=>porAdubar(i))[0];full(9)?play('flor'):n&&play('cult',n)}else if(!ok)openCert()})}
 /* ---------- página inicial e conta ---------- */
 function enter(u){U=u;visto=0;put('semoU',u);S={...fresh(),...A[u].S};if(SE?.id)A[u].id=SE.id;JV=A[u].jv||null;espera();$('home').hidden=true;/* o formulário sai da página: os campos dele têm os mesmos nomes dos que aparecem dentro do jogo */$('hv').replaceChildren();document.body.classList.remove('out');menu();sync();
   /* quem decide se a conta é de admin é o servidor */

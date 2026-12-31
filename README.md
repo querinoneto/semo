@@ -12,11 +12,11 @@ Cada planta é uma palavra simples, substantivo ou verbo, sem afixos. A pessoa c
 
 ## Progressão
 
-Uma novidade por vez. Cada lição de plantar traz, no máximo, um afixo ou uma regra de frase, e depois dela vem a lição de adubar, que só fixa o que foi ensinado. A planta seguinte abre depois disso. `PLANO` guarda a ordem dos afixos: cada um chega quando já há três palavras, de raízes cultivadas, em que se aplica. Quatro plantas têm dois afixos, e o segundo só aparece depois de fixado o primeiro. `QTD` e `QTA` definem quantas perguntas há ao plantar e ao adubar.
+Cada planta tem duas lições: plantar, que ensina e rende 4 sementes, e adubar, que só fixa e rende 1. A lição de plantar traz um afixo ou uma regra de frase; quatro plantas trazem dois afixos, e o segundo só aparece depois de três perguntas sobre o primeiro. `PLANO` guarda a ordem dos afixos: cada um chega quando já há três palavras, de raízes cultivadas, em que se aplica. `QTD` e `QTA` definem quantas perguntas há ao plantar e ao adubar.
 
 Nada é cobrado sem ter sido ensinado: quando uma frase para completar ou montar traz palavra que a pessoa ainda não viu, `dica()` mostra o sentido dela antes da tarefa. O botão ? fica amarelo depois de um erro, e um balão o aponta no segundo erro da partida.
 
-Para abrir um canteiro novo é preciso ter as 4 plantas do anterior adubadas, 25 sementes e nenhuma planta com sede. Nos canteiros já abertos, a sede não impede de seguir plantando.
+Em todos os canteiros, as 4 plantas rendem 20 sementes, e as 5 que faltam para as 25 vêm das práticas. Rever ou regar uma planta não rende. Para abrir um canteiro novo é preciso ter as 4 plantas do anterior adubadas, 25 sementes e nenhuma planta com sede. Nos canteiros já abertos, nada disso impede de seguir plantando. No último, adubar as 4 conclui o curso.
 
 As frases crescem com o jardim. Do terceiro canteiro em diante, parte dos exercícios dá lugar a `TEXTOS`: textos de duas ou três frases com uma lacuna (canteiros 3 a 5), conversas em que falta uma palavra e, depois, uma fala inteira (6 a 8), e parágrafos e cartas com duas ou três lacunas (9 e 10). São dois por planta: um aparece ao plantar e o outro, ao adubar. Tocar em uma palavra mostra o sentido dela; a tradução completa só vem depois da resposta. Quem erra recebe outro texto, e não o mesmo.
 
