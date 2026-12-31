@@ -503,7 +503,7 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:min(176px,100%);paddi
 /* práticas que descansam ou esperam a hora: apagadas, com o tempo que falta */
 .game.fec{background:#c9dcc6;background:color-mix(in srgb,var(--c) 45%,#dfe7d6)}.game.fec>svg{filter:grayscale(.75);opacity:.55}.game.fec b{opacity:.75}.tmp9{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}.tmp9 svg{width:15px!important;height:15px!important;min-height:0!important;background:none!important;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}.game small{white-space:nowrap;font-variant-numeric:tabular-nums}@media(max-width:379.980px){.game.lar small{font-size:12.500px}}#dlgB .lem9{display:grid;gap:7px;border-top:2px dashed #e2d9b8;padding-top:12px}.lem9 p{font-size:16px}.lem9 a{min-width:0;padding-inline:20px;display:grid;place-items:center;text-decoration:none}#dlg.prt h2{font-size:22px}#oF label{width:100%}#oF>label>input{text-align:left;font:500 16px/1.4 "Baloo 2",sans-serif;padding:7px 14px;border-radius:14px}.rel9{justify-self:center;font:800 23px/1.100 "Semo Titulo","Baloo 2",sans-serif;font-variant-numeric:tabular-nums;background:#e3f3f0;border-radius:14px;padding:8px 16px}
 /* ---------- enfeites, cenários, dias de sol e desafios ---------- */
-#scene>svg#fds,.prv .fds{inset:0 0 auto;height:62%}#scene>svg.solA{pointer-events:none;z-index:1}#sol{cursor:pointer;pointer-events:auto;outline-offset:4px}#menu.noi .steps .on{background:#7fe08a}#menu.noi :is(#bT,h3,#rule1,#ape,#ape button,.lg){color:#eef3ff}#menu.noi :is(#pv,#nx) svg{stroke:#eef3ff}#menu.noi :is(.go,.plot.now b){background:#2b8a4e}
+#scene>svg#fds,.prv .fds{inset:0 0 auto;height:62%}#scene>svg.solA{pointer-events:none;z-index:1}#sol{cursor:pointer;pointer-events:auto;outline-offset:4px}#menu.noi .steps .on{background:#7fe08a}#menu.noi :is(#bT,h3,#rule1,#ape,#ape button,.lg){color:#eef3ff}#menu.noi :is(#pv,#nx) svg{stroke:#eef3ff}#menu.noi :is(.go,.plot.now b){background:#8fe39a;color:var(--ink)}#menu.noi .go:hover{background:#a9edb1}
 /* em pé, o sol fica no meio da linha do logotipo; embaixo dela, o canteiro à esquerda e a volta ao buquê à direita. O resto do céu fica livre */
 @media(max-width:559.980px),(max-width:899.980px) and (min-height:540.020px){#menu #scene>svg.solA:not(#z){top:8px;height:72px;left:-64px}
 #menu .head{display:grid;grid-template-columns:1fr auto auto;row-gap:0}#menu .head>div{display:contents}#menu .head .lg{grid-area:1/1}#menu .head>.rd{grid-row:1}#menu #bT{grid-area:2/1;margin:7px 0 5px}#menu .steps{grid-area:3/1}#menu.vta #bT{align-self:center;margin:14px 0 0;white-space:nowrap}#menu #vT{grid-area:2/1/auto/-1;justify-self:end;margin-top:14px;white-space:nowrap}}
@@ -1393,7 +1393,10 @@ let AC=null;const mudo=()=>!!get('semoM'),hz=n=>440*2**((n-69)/12),
   return v=>{const t=c.currentTime;e.gain.cancelScheduledValues(t);e.gain.setTargetAtTime(v,t,v?.05:.07);if(!v)o.stop(t+.6)}},
  /* som longo que se pode cortar: devolve a função que o cala */
  solto=k=>{const c=audio();if(!c)return()=>{};const m=saida(c),g=c.createGain();g.connect(m);c.saida=g;try{EFEITO[k](c,c.currentTime+.01)}catch{}c.saida=m;return()=>{try{g.gain.setTargetAtTime(0,c.currentTime,.018);setTimeout(()=>g.disconnect(),250)}catch{}}},
- som=(k,x)=>{const c=audio();if(c)try{EFEITO[k](c,c.currentTime+.01,x)}catch{}};
+ /* o toque dos botões tem saída própria, para não ser cortado junto com os sons da atividade */
+ som=(k,x)=>{const c=audio();if(!c)return;const m=c.saida,t=k==='toque';if(t)c.saida=c.leve;try{EFEITO[k](c,c.currentTime+.01,x)}catch{}if(t){c.leve=c.saida;c.saida=m}},
+ /* silêncio: cala a voz e corta os efeitos que ainda soam. Vale ao responder e seguir, ao terminar, ao sair e ao esconder o jogo */
+ corta=()=>{cala();const c=AC,g=c?.saida;if(!g)return;c.saida=null;try{g.gain.setTargetAtTime(0,c.currentTime,.015);setTimeout(()=>g.disconnect(),200)}catch{}};
 /* ---------- voz: Spomenka, do RHVoice (sintetizador livre, com fonética própria do Esperanto) ----------
    um arquivo por palavra em voz/ e um por frase: '#sun0' é a primeira frase da planta sun
    toca sozinha quando a palavra ou a frase aparece (se os sons estiverem ligados) e de novo a cada toque no alto-falante */
@@ -1410,7 +1413,7 @@ let VEZ=0,TOCA=null,FAL=null;
 document.addEventListener('click',e=>{const b=e.target.closest?.('.alto');if(b)ouve(b.dataset.v)});
 /* toque geral; peças, cartas e respostas têm som próprio */
 document.addEventListener('click',e=>{const b=e.target.closest?.('button,a[href],[role=button]');if(b&&!b.disabled&&$('adm').hidden&&!b.matches('.opt,.tile,.mc,.alto,#mt,.gE button')&&!ENFEITE(e))som('toque')},true);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)AC?.suspend?.()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){corta();AC?.suspend?.()}});
 /* tela larga (computador): mapa, mesa e lições têm arranjo próprio */
 const WIDE=matchMedia('(min-width:900px),(min-width:560px) and (max-height:540px)'),DEIT=matchMedia('(min-width:560px) and (max-height:540px)');/* DEIT: celular deitado */
 const save=()=>{if(A[U]){if(visto)S.u=Date.now();A[U].S=S;A[U].d=(A[U].d||0)+1;put('semoA',A);clearTimeout(tick);tick=setTimeout(sync,1500)}};
@@ -1517,12 +1520,12 @@ new ResizeObserver(()=>{if(view&&!$('home').hidden&&Math.abs($('hv').getBounding
 document.addEventListener('scroll',e=>{const x=e.target;if(/^(home|menu|map|mapA|campo)$/.test(x.id)&&x.scrollLeft)x.scrollLeft=0},true);
 for(const [o,e] of[[window,'resize'],[window,'orientationchange'],[window.visualViewport,'resize']])o?.addEventListener(e,()=>{cabeCaixa();cabeForm()});document.fonts?.ready.then(()=>{cabeCaixa();cabeForm()});
 new MutationObserver(cabeCaixa).observe($('dlgB'),{childList:true,subtree:true});
-function box(h,c=''){$('dlg').className=c;document.querySelectorAll('#dlg .conf,#dlg .estouro').forEach(x=>x.remove());$('dlgB').style.textAlign='';$('dlgB').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();cabeCaixa();guarda();$('dlg').focus();$('dlg').scrollTop=0;frases($('dlgB'))}
+function box(h,c=''){cala();$('dlg').className=c;document.querySelectorAll('#dlg .conf,#dlg .estouro').forEach(x=>x.remove());$('dlgB').style.textAlign='';$('dlgB').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();cabeCaixa();guarda();$('dlg').focus();$('dlg').scrollTop=0;frases($('dlgB'))}
 /* só fecha pelo lado de fora se o toque também começou lá: selecionar um texto e soltar o mouse fora não apaga o que foi escrito */
 let FORA=true;$('dlg').addEventListener('pointerdown',e=>{FORA=e.target===$('dlg')});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg')?FORA:e.target.closest('[data-x]'))$('dlg').close()});
 /* c: aparência da janela. O aviso de que uma janela fechou chega depois; se outra já abriu no lugar, ele não vale para ela */
-$('dlg').addEventListener('close',()=>{if($('dlg').open)return;$('dlg').className='';const f=after;after=null;f?.();if(U&&full(9)&&!BUQ&&!VIS&&!$('menu').hidden&&$('lesson').hidden)menu();if(MUD)setTimeout(mudou,250);if(PER)setTimeout(convite,250);if(RECS.length)setTimeout(recado,400);novidade()});
+$('dlg').addEventListener('close',()=>{if($('dlg').open)return;/* fechou a janela: a voz dela para. Na lição, só a do alto-falante, porque a próxima pergunta pode já estar falando */FAL?.pause();if($('lesson').hidden)cala();$('dlg').className='';const f=after;after=null;f?.();if(U&&full(9)&&!BUQ&&!VIS&&!$('menu').hidden&&$('lesson').hidden)menu();if(MUD)setTimeout(mudou,250);if(PER)setTimeout(convite,250);if(RECS.length)setTimeout(recado,400);novidade()});
 
 /* Só nomes usados fora daqui saem deste bloco */
 const JARDIM=(()=>{
@@ -1661,6 +1664,7 @@ const faixa=(k,c,pau)=>`<div class="${c}" style="background-image:url(&quot;data
    const s=Math.min(o.v.width/400,o.v.height/374),xc=o.v.left+o.v.width/2,yt=o.v.top+(o.v.height-374*s)/2,a=xc+107*s,b=o.x0+o.w+10*z;chao(yt+316*s,(yt+316*s-o.yh)/z*.5,(a+b)/2);if(I.dataset.on)arco(o.yh+3*z,yt+316*s,xc);const F=E.querySelector('.cer');if(F)F.style.cssText+=`;bottom:auto;top:${((yt+350*s-e.top)/z-F.offsetHeight).toFixed(1)}px`;
    if(J)poe(J,(a+b)/2,yt+367*s,Math.min(136*s/z,lim(J,999,(b-a)/z)));if(C){const w=xc-121*s-o.x0+6*z,h=yt+80*s-o.yh,p=poe(C,o.x0-6*z+w/2,o.yh+h,Math.min(h/z-3,lim(C,av?h/z*.6:150,w/z)));{const q=caixa(p);rota(q,q.top,Math.max(q.top,sB+2*z),o.x0+w)}}
    for(const q of E.querySelectorAll('.ex9'))q.style.display='none';return}
+  /* vindo do buquê, a cerca volta para trás do canteiro */{const F=E.querySelector('.cer');if(F)F.style.top=F.style.bottom=''}
   const cx=o.x0+o.w*.205,ny=chao(o.yb-5*z,B,cx);E.parentElement.classList.toggle('aperto',B<90);/* pouco espaço: sem nuvem nem barco */
   
   const T=o.tp??o.yh;if(I.dataset.on)arco(T+Math.min(14,B*.12)*z,o.yb+4*z);
@@ -1672,8 +1676,8 @@ const faixa=(k,c,pau)=>`<div class="${c}" style="background-image:url(&quot;data
   if(C){const a=J?caixa(J).right:o.x0+o.w*.2,sL=sB<T+8*z?o.x0+o.w:S0.left+S0.width/2-rs,h=av?lim(C,hA,Math.max(52,(sL-a)/z-10)):hA,y1=T+(J?2*z:Math.max(2*z,B*.12*z)),y2=Math.max(y1,Math.min(sB+3*z,o.yb+(av?-4:20)*z-h*z)),p=poe(C,(a+sL)/2,(y1+y2)/2+h*z,h),q=caixa(p);
    for(const e of E.querySelectorAll('.ex9'))if(c.ex[e.dataset.i].f&&caixa(e).top<y2+h*z+4*z)e.style.display='none';/* o barco sai do caminho */
    rota(q,y1,y2,a-(J?q.width*.6:0))}},
- /* o sol do jardim conta os dias; a lua, à noite. Aceso: já se jogou hoje */
- solS=(us,n,on)=>{const c=CEN[us.cen]||CEN.dia;return `${on?`<g class="raio9">${Array.from({length:12},(_,i)=>`<path d="M316 9V2" transform="rotate(${i*30} 316 48)" stroke="${c.sol}" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>`:''}<circle cx="316" cy="48" r="32" fill="${c.sol}"/>${c.noi?`<g fill="#e4d79c"><circle cx="298" cy="36" r="5"/><circle cx="335" cy="63" r="6"/><circle cx="300" cy="66" r="3.500"/><circle cx="332" cy="29" r="3"/></g>`:''}${n?`<text x="316" y="${n>99?58:60}" text-anchor="middle" font-family="Semo Titulo,Baloo 2,sans-serif" font-weight="800" font-size="${n>99?28:34}" fill="#17301f">${n}</text>`:''}`},
+ /* o sol do jardim conta os dias; a lua, à noite. Aceso: já se jogou hoje. O sol ganha raios; a lua, só um halo */
+ solS=(us,n,on)=>{const c=CEN[us.cen]||CEN.dia;return `${on&&c.noi?`<circle cx="316" cy="48" r="42" fill="${c.sol}" opacity=".22"/>`:on?`<g class="raio9">${Array.from({length:12},(_,i)=>`<path d="M316 9V2" transform="rotate(${i*30} 316 48)" stroke="${c.sol}" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>`:''}<circle cx="316" cy="48" r="32" fill="${c.sol}"/>${c.noi?`<g fill="#e4d79c"><circle cx="298" cy="36" r="5"/><circle cx="335" cy="63" r="6"/><circle cx="300" cy="66" r="3.500"/><circle cx="332" cy="29" r="3"/></g>`:''}${n?`<text x="316" y="${n>99?58:60}" text-anchor="middle" font-family="Semo Titulo,Baloo 2,sans-serif" font-weight="800" font-size="${n>99?28:34}" fill="#17301f">${n}</text>`:''}`},
  cores=(e,us)=>{const c=CEN[us.cen]||CEN.dia;for(const k of['sky','hill','g'])e.style.setProperty('--'+k,c[k]);e.classList.toggle('noi',!!c.noi);return c};
 /* o arco-íris fica atrás dos morros, numa camada só dele */
 const IR=(e,us)=>{const on=us.ceu==='arcoiris';e.dataset.on=on?1:'';e.innerHTML=''};
@@ -1861,7 +1865,7 @@ for(const [o,e] of[[window,'resize'],[window,'orientationchange'],[window,'pages
    a marca com as medidas evita repetir a conta quando nada mudou */
 {let marca='';const v=new ResizeObserver(()=>{if($('menu').hidden)return;const m=[innerWidth,innerHeight,$('menu').className,...['pe','games','plots','agua','rule1'].map(i=>$(i).offsetHeight),$('pres').hidden].join();if(m===marca)return;
   cabe();trava();marca=[innerWidth,innerHeight,$('menu').className,...['pe','games','plots','agua','rule1'].map(i=>$(i).offsetHeight),$('pres').hidden].join()});for(const i of['menu','pe','games','plots','agua','rule1'])v.observe($(i))}
-function screen(id){for(const k of['menu','map','cert','adm'])$(k).hidden=k!==id;scrollTo(0,0);if(id==='menu')cabe();trava();tema();guarda()}
+function screen(id){cala();for(const k of['menu','map','cert','adm'])$(k).hidden=k!==id;scrollTo(0,0);if(id==='menu')cabe();trava();tema();guarda()}
 /* trava a rolagem no iPhone se a tela inteira couber. O Safari pinta a área atrás da barra de baixo com o fundo da página:
    por isso o fundo é a cor do chão, e um fio fixo no alto (#ceu0) devolve o azul ao topo */
 const IOS=CSS.supports('-webkit-touch-callout','none')||/[?&]ios/.test(location.search),FIM={home:'hv',menu:'ape',map:'mapF',cert:'cM'},
@@ -2321,11 +2325,11 @@ function play(g,r){if(JV&&!JV.ok)return espera();if(acabouTempo())return fimDoDi
     Q.unshift(...[...new Set(Q.flatMap(x=>x.ws||(x.w?[x.w]:[])))].filter(inedita).map(w=>({k:'meet',w})))}
   USA=new Set(Q.filter(ehF).map(idF));TUS=new Set(Q.filter(ehT).map(idT));PAL=new Set(Q.flatMap(x=>x.ws||(x.w?[x.w]:[])));
   total=Q.length;for(const x of Q)for(const w of x.ws||[x.w||(ehF(x)?idF(x):ehT(x)?idT(x):x.k==='reg'?idR(x):'')])busca(w);$('lesson').hidden=false;document.documentElement.style.overflow='hidden';if(IOS)fundo();tema();guarda();step()}
-function stop(){cala();$('q').replaceChildren();/* o que ainda ia aparecer (pares, cartas) não acontece mais */$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'&&!full(9)?home():menu()}
+function stop(){corta();$('q').replaceChildren();/* o que ainda ia aparecer (pares, cartas) não acontece mais */$('lesson').hidden=true;document.documentElement.style.overflow='';game==='cult'&&!full(9)?home():menu()}
 $('quit').onclick=()=>{const ch=game==='chuva';/* a Chuva já respondida vai até o fim, para o prêmio não se perder */if(ch&&ans)return $('next').onclick();if(Q.length===total&&!ans&&!ch)return stop();
   box('<h2>Sair agora?</h2><p>'+(ch&&PAGO?`Quem sai no meio da chuva perde as ${PAGO} sementes da entrada e só joga de novo quando ela voltar a abrir.`:'O que você fez nesta partida não será salvo.')+'</p><div class="par"><button class="go" data-x>Continuar jogando</button><button class="soft" id="lv">Sair</button></div>');$('dlgB').style.textAlign='center';$('lv').onclick=()=>{$('dlg').close();stop()}};
 function step(){
-  PASSO=performance.now();semBalao();cur=Q[0];$('pb').style.width=(total-Q.length)/total*100+'%';if(!cur)return finish();
+  PASSO=performance.now();semBalao();if(ans)corta();cur=Q[0];$('pb').style.width=(total-Q.length)/total*100+'%';if(!cur)return finish();
   st={};ans=0;$('lesson').classList.remove('perdeu');$('olhe')?.remove();$('ask').classList.remove('olhe');$('foot').className='';$('fb').innerHTML='';$('foot').hidden=!/meet|afx|reg/.test(cur.k);if(!$('foot').hidden)som('nova');art();K[cur.k]();if(cur.k==='meet')fala(cur.w,.6);else if(cur.k==='phr')fala(idF(cur),.35);else if(cur.k==='afx')fala(cur.w,.6);else if(cur.k==='reg')fala(idR(cur),.6);else cala();frases($('q'));encaixa();$('lesson').scrollTop=0}
 /* texto centralizado e curto: uma frase por linha, se todas couberem (a letra encolhe um pouco quando falta pouco).
    Se alguma não couber, ou se o texto for alinhado à esquerda, ele corre até o fim da linha, sem vazio à direita */
@@ -2549,7 +2553,7 @@ document.addEventListener('click',e=>{semBalao();const p=e.target.closest?.('#q 
   p.classList.add('on');const b=document.createElement('div');b.id='balao';b.setAttribute('role','status');b.textContent=x;$('lesson').append(b);
   const r=p.getClientRects()[0],X=e.clientX||r.left+r.width/2,Y=e.clientY||r.top,w=b.offsetWidth/2+10,alto=Y-20-b.offsetHeight>6;b.style.left=Math.max(w,Math.min(innerWidth-w,X))+'px';b.style.top=(alto?Y-20:Y+24+b.offsetHeight)+'px'});
 const BACK=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V18" stroke="#c9f2bd" stroke-width="3.500" stroke-linecap="round"/><path d="M20 25Q8 26 7 13q13-1 13 12ZM20 19q1-13 14-13 0 13-14 13Z" fill="#c9f2bd"/></svg>`;
-function finish(){
+function finish(){corta();
   let h='<h2>Muito bem!</h2>';let rega=0;const g=game,pay=opened()<10,ENT=g==='chuva'?PAGO:0,l0=g==='cult'?S.p[gr]?.l||0:0,rev=!!l0,pt=rev||g==='chuva'&&CHVP()?0:vale(g);/* plantar rende 5. Rever ou regar não rende: o resto vem das práticas */S.s=(S.s||0)+pt+(g==='chuva'&&pt?ENT:0);/* na Chuva, a entrada saiu no começo: quem vence a recebe de volta */if(NJ[g])S.pr={k:g,t:Date.now()};(S.j??={})[g]=(S.j[g]||0)+1;const sede0=secas().length;save();
   if(g==='cult'){
     const i=BEDS.findIndex(b=>b.includes(gr)),was=full(i);S.p[gr]={l:l0?l0+1:2};rega=seca(gr);if(rega)(S.g??={})[gr]=Date.now();save();const now=!was&&full(i);bed=i;
