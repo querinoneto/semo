@@ -120,11 +120,11 @@ const pessoa=id=>{const x=P.find(y=>y.id===id);if(!x)return [nada('Conta não en
     at.replaceChildren(h('div.dias1',[...Array(35)].map((_,i)=>{const q=antes(a,-i),v=R[q]||0,k=v?Math.min(4,1+Math.ceil(v/mx*3)):S.has(q)?1:0;return h('i',{st:'background:'+TOM[k],title:`${q.split('-').reverse().join('/')}: ${v?pl(v,'resposta','respostas'):S.has(q)?'jogou':'não jogou'}`})})),h('p.nota','As últimas cinco semanas. Quanto mais escuro, mais respostas no dia.'),
      tj>0&&h('div.brs',Object.keys(JG).filter(k=>j[k]).sort((p,q)=>j[q]-j[p]).map(k=>h('div',h('span',JG[k]),h('span',pl(j[k],'partida','partidas')),h('i',h('i',{st:`width:${j[k]/Math.max(...Object.values(j))*100}%`}))))))};
   poe(null);base().then(b=>poe(b.por.get(id)||{})).catch(()=>at.replaceChildren(h('p.vazio','Não foi possível abrir agora.')));PAG.pessoa.t=x.nome;
-  /* a Estrela verde aparece no jardim da pessoa na próxima vez que ela entrar */
-  const col=chave('Colaborador do Semo',x.col,async v=>{await rpc('admin_enfeite',{alvo:x.id,enfeite:'estrela',dar:v});x.col=v},'#d8f0cf',ESTRELA);
+  /* o Pavão aparece no jardim da pessoa na próxima vez que ela entrar */
+  const col=chave('Colaborador do Semo',x.col,async v=>{await rpc('admin_enfeite',{alvo:x.id,enfeite:'pavao',dar:v});x.col=v},'#d8f0cf',ESTRELA);
   return [[h('section.cx1.ficha1',rosto(x,'.gr1'),h('div',h('b',x.nome),h('p',x.email),h('i.prg',h('i',{st:`width:${Math.min(100,x.n/40*100)}%`})))),nm,
    h('div.duo1',cartao('Atividade',at),cartao('Conta',fat)),
-   h('section.cx1',col,h('p.nota','Quem colabora ganha a Estrela verde, um enfeite que ninguém consegue de outro jeito. Ela aparece no jardim da pessoa na próxima vez que ela entrar.')),
+   h('section.cx1',col,h('p.nota','Quem colabora ganha o Pavão, o enfeite mais bonito do jogo, que ninguém consegue de outro jeito. Ele aparece no jardim da pessoa na próxima vez que ela entrar.')),
    h('div.acoes.fim1',/^[^\s@]+@[^\s@]+$/.test(x.email)&&!x.eu&&h('a.lk',{href:`mailto:${encodeURIComponent(x.email)}`},'Escrever e-mail'),!x.eu&&h('button.lk.mal',{onclick:()=>apaga(x)},'Apagar conta'))]]};
 
 /* ---------- relatos ---------- */
