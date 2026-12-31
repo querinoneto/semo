@@ -494,7 +494,7 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:min(176px,100%);paddi
 #scene>svg#fds,.prv .fds{inset:0 0 auto;height:62%}#scene>svg.solA{pointer-events:none;z-index:1}#sol{cursor:pointer;pointer-events:auto;outline-offset:4px}#menu.noi .steps .on{background:#7fe08a}#menu.noi :is(#bT,h3,#rule1,#ape,#ape button,.lg){color:#eef3ff}#menu.noi :is(#pv,#nx) svg{stroke:#eef3ff}#menu.noi :is(.go,.plot.now b){background:#2b8a4e}
 @media(max-width:559.980px),(max-width:899.980px) and (min-height:540.020px){#menu.buq #scene>svg.solA{top:2px;height:80px;left:-64px}}
 .enf{position:absolute;inset:0 -16px 90px;pointer-events:none}.enf>*{position:absolute;display:block}
-.enf>svg{overflow:visible}.enf .cer{left:0;right:0;bottom:0;height:34px;background-size:auto 100%;background-repeat:round}
+.enf>svg{overflow:visible;width:0;height:0}.enf .cer{left:0;right:0;bottom:0;height:34px;background-size:auto 100%;background-repeat:round}
 [data-ceu] .e-ave,:has(>.wrap .aperto) #ceuS,[data-nuv="0"] #ceuS,.prv[data-nuv="0"] .nv9{display:none}#ceuS,.nv9{transition:transform .5s}[data-nuv="1"] #ceuS,.prv[data-nuv="1"] .nv9{transform:translate(92px,-10px)}@media(min-width:900px),(min-width:560px) and (max-height:540px){[data-nuv="1"] #ceuS{transform:translate(12px,-6px)}}
 /* o avião atravessa o céu, some e volta; o caminho é calculado em rota() */
 .enf>style{display:none}.enf .aviao{animation:e-voa 19s linear infinite}.prv .aviao{animation-name:e-voaP;animation-duration:12s}
@@ -1588,7 +1588,7 @@ let JAR='';
 function enfeita(){const us=meus(),s=solDe(),M=$('menu'),c=cores(M,us);M.classList.toggle('travado',!$('gate').hidden||!$('bGo').hidden);/* com algo no céu, a nuvem sai; só com o enfeite do jardim, ela vai para o meio */M.toggleAttribute('data-ceu',!!us.ceu);M.dataset.nuv=us.ceu&&us.ceu!=='aviao'?'0':us.jar?'1':'';$('enfB').hidden=aberto()<2&&!dono();
   const r=$('sol');r.setAttribute('aria-label',`Dias de sol: ${s.n}. ${s.hoje?'O de hoje já está aceso':'O de hoje ainda não está aceso'}`);
   const k=JSON.stringify([us.cen,us.ceu,us.jar,us.cer,s.n,s.hoje]);if(k===JAR)return;JAR=k;
-  $('ceuS').innerHTML=c.ceu;$('fds').innerHTML=c.fds||'';$('mor').innerHTML=c.mor||MORRO;$('enf').innerHTML=camada(us);r.innerHTML=solS(us,s.n,s.hoje);tema();if(IOS)fundo()}
+  $('ceuS').innerHTML=c.ceu;$('fds').innerHTML=c.fds||'';$('mor').innerHTML=c.mor||MORRO;$('enf').innerHTML=camada(us);r.innerHTML=solS(us,s.n,s.hoje);assenta();/* a camada nova nasce sem medida: sempre se arruma logo em seguida */tema();if(IOS)fundo()}
 /* mede a tela e arruma a camada: roda a cada mudança de tamanho, depois de cabe() */
 function assenta(){if($('menu').hidden)return;const E=$('enf'),h=document.querySelector('#menu .head').getBoundingClientRect(),w=E.parentElement.getBoundingClientRect(),v=$('plots').querySelector('.vaso'),p=$('plots').querySelector('.plot>svg'),c=CEN[meus().cen]||CEN.dia,o={yh:h.bottom,x0:w.left,w:w.width,sol:$('sol').querySelector('circle').getBoundingClientRect(),tp:document.querySelector('#steps').getBoundingClientRect().bottom+2};
   if(v)arruma(E,$('mor'),c,{...o,v:v.getBoundingClientRect()});else if(p){const q=p.getBoundingClientRect(),z=q.height/(p.clientHeight||q.height);arruma(E,$('mor'),c,{...o,yb:Math.max(h.bottom+46*z,q.top+q.height*.17-2*z)})}}
