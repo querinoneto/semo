@@ -19,16 +19,20 @@ Nada é cobrado sem ter sido ensinado: quando uma frase para completar ou montar
 
 Em todos os canteiros, as 4 plantas rendem 20 sementes, e as 5 que faltam para as 25 vêm das práticas. Rever ou regar uma planta não rende. Para abrir um canteiro novo é preciso ter as 4 plantas do anterior adubadas, 25 sementes e nenhuma planta com sede. Nos canteiros já abertos, nada disso impede de seguir plantando. No último, adubar as 4 conclui o curso.
 
-## Enfeites, dias de sol, visitas e Chuva
+## Práticas, enfeites, dias de sol e desafios
 
-Tudo isso fica no bloco `JARDIM`, em `index.html`, e nenhum deles rende sementes, com exceção da Chuva, que é uma prática como as outras (2 sementes para quem salva pelo menos a metade das gotas).
+Pares e Montar rendem 1 semente; Memória e Frases, 3. A prática que acaba de ser feita descansa 30 minutos e volta antes se a pessoa fizer outra ou abrir um canteiro (`S.pr`, `fechada()`).
 
-- **Enfeites (`ENF`) e cenários (`CEN`):** cada um tem o canteiro a partir do qual vale (`c`, do 2 ao 8) e a conquista que o libera (`q`: abrir o canteiro, dias de sol, visitas atendidas, partidas sem erro, gotas seguidas ou palavras aprendidas; dois dependem da data). Há cinco lugares (cenário, céu, esquerda, direita e cerca), e só cabe um enfeite em cada, para a tela não ficar cheia. O enfeite novo entra sozinho se o lugar estiver vazio. Os nomes em Esperanto são gravados por `ferramentas/grava-enfeites.py`.
+A Chuva abre uma vez por dia, das 18h às 20h no horário de Brasília, seja qual for o fuso do aparelho. A entrada custa 5 sementes e sai no começo da partida (`entra()`): quem vence recebe as 5 de volta e mais 5; quem perde ou sai no meio fica sem elas. `S.ct.pe` soma o que se deixou na Chuva, para a junção entre dois aparelhos não devolver, e `S.ct.cd` é o último dia em que se jogou.
+
+Enfeites, dias de sol e desafios ficam no bloco `JARDIM`, em `index.html`, e não rendem sementes.
+
+- **Enfeites (`ENF`) e cenários (`CEN`):** cada um tem o canteiro a partir do qual vale (`c`, do 2 ao 8) e a conquista que o libera (`q`: abrir o canteiro, dias de sol, desafios cumpridos, partidas sem erro, gotas seguidas ou palavras aprendidas; a fogueira depende da data, e a Estrela verde só é dada pelo admin a quem colabora, em Pessoas). Há cinco lugares (cenário, céu, esquerda, direita e cerca), e só cabe um enfeite em cada, para a tela não ficar cheia. O enfeite novo entra sozinho se o lugar estiver vazio. Os nomes em Esperanto são gravados por `ferramentas/grava-enfeites.py`.
 - **Dias de sol:** `S.di` guarda os dias em que se jogou, e `solDe()` deduz a sequência. A pessoa começa com um guarda-chuva e ganha outro a cada 7 dias (no máximo dois); cada um protege um dia de falta. Para quem tem menos de 14 anos, os dias só se somam e nada se perde.
-- **Visitas:** um pedido por dia, sorteado por `visita()` entre os que a pessoa pode cumprir naquele dia.
-- **Chuva (`K.chuva`):** as quatro respostas são sempre das gotas que caem e das próximas, e por isso a opção que entra não entrega a resposta.
+- **Desafio do dia:** trazido por um personagem e sorteado por `visita()` entre os que a pessoa pode cumprir naquele dia.
+- **Chuva (`K.chuva`):** vence quem junta o total de acertos antes de as gotas acabarem; erro ou gota perdida tira um acerto, e cada gota cai mais depressa do que a anterior. As quatro respostas são sempre das gotas que caem e das próximas, e por isso a opção que entra não entrega a resposta.
 
-`S.en` são os enfeites ganhos, `S.us` os escolhidos, `S.ct` os contadores e `S.vi` a visita do dia. `junta()` diz como cada um se combina entre dois aparelhos.
+`S.en` são os enfeites ganhos, `S.us` os escolhidos, `S.ct` os contadores, `S.vi` o desafio do dia e `S.pr` a última prática. `junta()` diz como cada um se combina entre dois aparelhos.
 
 ## Frases, textos e memória de erros
 

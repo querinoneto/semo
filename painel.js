@@ -27,8 +27,8 @@ const diz=(t,ruim)=>{A.querySelector('.aviso1')?.remove();clearTimeout(relogio);
    const fim=()=>{if($('dlg').open)return;$('dlg').removeEventListener('close',fim);ok(0)};$('dlg').addEventListener('close',fim);
    $('sim').onclick=async()=>{$('sim').disabled=true;try{await f();ok(1);$('dlg').close()}catch(x){if($('mE')){$('sim').disabled=false;$('mE').textContent=falha(x)}}}}),
  /* janela com o e-mail de alguém e o que dá para fazer com ele */
- sobre=(t,d,L)=>{box('<h2></h2><p></p><div class="par"></div>');const B=$('dlgB');B.children[0].textContent=t;B.children[1].textContent=d;B.children[1].style.overflowWrap='anywhere';
-   B.children[2].append(...L.map(([c,r,f])=>h('button.'+c,{onclick:()=>{$('dlg').close();f()}},r)),h('button.soft',{'data-x':true},'Fechar'))},
+ sobre=(t,d,L,extra)=>{box('<h2></h2><p></p><div class="par"></div>');const B=$('dlgB');if(extra)B.children[1].after(h('div.gp',extra));B.children[0].textContent=t;B.children[1].textContent=d;B.children[1].style.overflowWrap='anywhere';
+   B.querySelector('.par').append(...L.map(([c,r,f])=>h('button.'+c,{onclick:()=>{$('dlg').close();f()}},r)),h('button.soft',{'data-x':true},'Fechar'))},
  chave=(t,v,f,cor,d)=>{const b=h('button.ln',{role:'switch','aria-checked':String(!!v),'aria-label':d?null:t,onclick:async()=>{const n=b.getAttribute('aria-checked')!=='true';b.disabled=true;b.setAttribute('aria-checked',String(n));try{if(await f(n)===0)b.setAttribute('aria-checked',String(!n));else diz('Salvo')}catch(e){b.setAttribute('aria-checked',String(!n));diz(falha(e),1)}b.disabled=false}},d&&h('span',{st:'background:'+cor},ico(d)),d&&t,h('i.sw'));return b};
 
 /* ---------- dados ---------- */
@@ -62,7 +62,9 @@ const posta=async b=>J.api('/functions/v1/novidades',{b,at:await token()}),falha
      try{const y=await rpc('admin_convidar',{enderecos:v});if(!y.length){b.disabled=false;return m(v.length===1?'Esta pessoa já tem conta.':'Essas pessoas já têm conta.')}$('dlg').close();await chama(y)}catch(x){b.disabled=false;m(falha(x))}}},
  ponto=x=>x.n>=40?'Concluiu o curso':x.n?`Canteiro ${Math.min(10,Math.floor(x.n/4)+1)}`:'Não começou',
  apaga=async x=>{if(await pede(`Apagar a conta de ${x.nome}?`,'A conta e o progresso somem na hora. Não dá para desfazer.','Apagar',()=>rpc('admin_apagar_conta',{alvo:x.id}))){await refaz();diz('Conta apagada')}},
- gente=x=>h('button.li',{onclick:()=>sobre(x.nome,x.email,x.eu?[]:[['go.dgb','Apagar conta',()=>apaga(x)]])},h('span',h('b',x.nome),h('small',ponto(x))),h('small',x.ult?haD(x.ult):'')),
+ /* a Estrela verde é o enfeite de quem colabora com o Semo: aparece no jardim da pessoa na próxima vez que ela entrar */
+ colab=x=>chave('Estrela verde (colaborador)',x.col,async v=>{await rpc('admin_enfeite',{alvo:x.id,enfeite:'estrela',dar:v});x.col=v;const p=P.find(y=>y.id===x.id);if(p)p.col=v;if(sec==='pessoas')ir('pessoas')},'#d8f0cf','M12 3l2.700 5.800 6.300.8-4.600 4.400 1.200 6.300L12 17.200 6.400 20.300l1.200-6.300L3 9.600l6.300-.8Z'),
+ gente=x=>h('button.li',{onclick:()=>sobre(x.nome,x.email,x.eu?[]:[['go.dgb','Apagar conta',()=>apaga(x)]],colab(x))},h('span',h('b',x.nome),h('small',ponto(x)+(x.col?' · Colaborador':''))),h('small',x.ult?haD(x.ult):'')),
  convite=c=>h('button.li',{onclick:()=>sobre('Convite',c.email,[['go',c.enviado?'Enviar de novo':'Enviar',()=>chama([c.email]).catch(e=>diz(falha(e),1))],['soft','Cancelar convite',async()=>{try{await rpc('admin_convite_remover',{endereco:c.email});await refaz();diz('Convite cancelado')}catch(e){diz(falha(e),1)}}]])},h('span',c.email),h('small',c.enviado?'':'Não enviado'));
 let busca='';
 const pessoas=()=>{const L=h('div.lista'),v=D.convites.lista.filter(c=>!c.conta),mostra=(n=30)=>{const t=busca.trim().toLowerCase(),q=P.filter(x=>(x.nome+' '+x.email).toLowerCase().includes(t));L.replaceChildren(...q.slice(0,n).map(gente),q.length>n?h('button.lk',{onclick:()=>mostra(n+60)},'Mostrar mais'):'')};mostra();
@@ -132,7 +134,7 @@ const livro=()=>{const L={url:'',antes:'R$ 129,90',preco:'R$ 27,90',...J.jogo().
 
 /* ---------- dados: filtros, análises, cruzamentos e planilhas ficam em outro arquivo, baixado só quando esta tela abre ---------- */
 let DA=null;
-const dados=()=>{const e=h('div',DA?DA.box:h('p.vazio','Abrindo…'));setTimeout(async()=>{try{if(!DA){const m=await import('./dados.js?v=2');DA||=m.dados({J,h,ico,rpc,diz,falha,AUTO,pessoas:()=>P})}
+const dados=()=>{const e=h('div',DA?DA.box:h('p.vazio','Abrindo…'));setTimeout(async()=>{try{if(!DA){const m=await import('./dados.js?v=3');DA||=m.dados({J,h,ico,rpc,diz,falha,AUTO,pessoas:()=>P})}
    if(e.isConnected&&sec==='dados'){if(!DA.box.isConnected)e.replaceChildren(DA.box);DA.mostra()}}catch{if(e.isConnected)e.replaceChildren(h('p.vazio','Não foi possível abrir. Confira a internet.'),h('button.lk',{onclick:()=>ir('dados')},'Tentar de novo'))}});return [e]};
 
 const PAG={pessoas:{t:'Pessoas',f:pessoas},dados:{t:'Dados',f:dados},relatos:{t:'Relatos',f:relatos},emails:{t:'E-mails',f:emails},escrever:{t:'Escrever e-mail',f:escrever,v:'emails'},auto:{t:'',f:auto,v:'emails'},recado:{t:'Recado no jogo',f:recado},bilhete:{t:'Bilhete',f:bilhete},livro:{t:'Livro',f:livro}};
