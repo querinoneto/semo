@@ -7,7 +7,8 @@ Cada planta é uma palavra simples, substantivo ou verbo, sem afixos. A pessoa c
 ## Como jogar
 
 - **Cultivar:** toque na planta da vez para aprender palavras novas.
-- **Praticar:** Pares, Montar, Memória e Frases usam tudo o que já foi aprendido.
+- **Praticar:** Pares, Montar, Memória, Frases e Chuva usam tudo o que já foi aprendido.
+- **Enfeitar:** a partir do canteiro 2, conquistas rendem enfeites e cenários para o jardim. Toque em um enfeite para trocar.
 - **Mapa:** mostra a trajetória pelos canteiros.
 
 ## Progressão
@@ -17,6 +18,19 @@ Cada planta tem duas lições: plantar, que ensina e rende 4 sementes, e adubar,
 Nada é cobrado sem ter sido ensinado: quando uma frase para completar ou montar traz palavra que a pessoa ainda não viu, `dica()` mostra o sentido dela antes da tarefa. O botão ? fica amarelo depois de um erro, e um balão o aponta no segundo erro da partida.
 
 Em todos os canteiros, as 4 plantas rendem 20 sementes, e as 5 que faltam para as 25 vêm das práticas. Rever ou regar uma planta não rende. Para abrir um canteiro novo é preciso ter as 4 plantas do anterior adubadas, 25 sementes e nenhuma planta com sede. Nos canteiros já abertos, nada disso impede de seguir plantando. No último, adubar as 4 conclui o curso.
+
+## Enfeites, dias de sol, visitas e Chuva
+
+Tudo isso fica no bloco `JARDIM`, em `index.html`, e nenhum deles rende sementes, com exceção da Chuva, que é uma prática como as outras (2 sementes para quem salva pelo menos a metade das gotas).
+
+- **Enfeites (`ENF`) e cenários (`CEN`):** cada um tem o canteiro a partir do qual vale (`c`, do 2 ao 8) e a conquista que o libera (`q`: abrir o canteiro, dias de sol, visitas atendidas, partidas sem erro, gotas seguidas ou palavras aprendidas; dois dependem da data). Há cinco lugares (cenário, céu, esquerda, direita e cerca), e só cabe um enfeite em cada, para a tela não ficar cheia. O enfeite novo entra sozinho se o lugar estiver vazio. Os nomes em Esperanto são gravados por `ferramentas/grava-enfeites.py`.
+- **Dias de sol:** `S.di` guarda os dias em que se jogou, e `solDe()` deduz a sequência. A pessoa começa com um guarda-chuva e ganha outro a cada 7 dias (no máximo dois); cada um protege um dia de falta. Para quem tem menos de 14 anos, os dias só se somam e nada se perde.
+- **Visitas:** um pedido por dia, sorteado por `visita()` entre os que a pessoa pode cumprir naquele dia.
+- **Chuva (`K.chuva`):** as quatro respostas são sempre das gotas que caem e das próximas, e por isso a opção que entra não entrega a resposta.
+
+`S.en` são os enfeites ganhos, `S.us` os escolhidos, `S.ct` os contadores e `S.vi` a visita do dia. `junta()` diz como cada um se combina entre dois aparelhos.
+
+## Frases, textos e memória de erros
 
 As frases crescem com o jardim. Do terceiro canteiro em diante, parte dos exercícios dá lugar a `TEXTOS`: textos de duas ou três frases com uma lacuna (canteiros 3 a 5), conversas em que falta uma palavra e, depois, uma fala inteira (6 a 8), e parágrafos e cartas com duas ou três lacunas (9 e 10). São dois por planta: um aparece ao plantar e o outro, ao adubar. Tocar em uma palavra mostra o sentido dela; a tradução completa só vem depois da resposta. Quem erra recebe outro texto, e não o mesmo.
 

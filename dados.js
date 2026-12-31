@@ -71,7 +71,7 @@ const fatias=(a,b,g)=>{const L=[];let x=g==='semana'?segunda(a):g==='mes'?a.slic
 const jogou=(c,a,b)=>c.d.some(x=>x>=a&&x<=b),movs=(G,a,b)=>G.flatMap(c=>c.m.filter(m=>m.dia>=a&&m.dia<=b));
 
 /* ---------- análises ---------- */
-const JOGOS={cult:'Cultivar',pair:'Pares',mem:'Memória',build:'Montar',phr:'Frases',flor:'Revisão'},
+const JOGOS={cult:'Cultivar',pair:'Pares',mem:'Memória',build:'Montar',phr:'Frases',chuva:'Chuva',flor:'Revisão'},
  nomeK=k=>{if(k[0]==='-')return [J.nomeP(k.slice(1)),J.AF[k.slice(1)]?.[0]];if(k[0]==='§')return [J.REG[+k.slice(1)]?.[0]];if(k[0]==='#'){const m=/^#(\D+)(\d)$/.exec(k),f=m&&J.FR[m[1]]?.[m[2]]&&J.frase(m[1],+m[2]);return f?[f.eo,f.pt]:[]}return [J.flat(k),J.mean(k)]},
  limpo=x=>new DOMParser().parseFromString(String(x||''),'text/html').body.textContent.trim();
 const quemJoga=()=>B.desde?`Partidas, respostas, tempo e horário são registrados desde ${inteira(B.desde)}.`:'';
