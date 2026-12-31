@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <!-- só entra na página o que é do próprio Semo, do banco de dados e da entrada com Google -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: https://pxnztbxmgfixhxekggvt.supabase.co https://accounts.google.com; frame-src https://accounts.google.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<script>/* a altura do aparelho, antes de o jogo usar o nome "screen" para outra coisa */const TELA=screen.height</script>
 <script>/* dentro da página de outra pessoa, o Semo não abre: vai para o endereço dele */if(top!==self&&!window.claude){document.documentElement.style.display='none';try{top.location=location.href}catch{}}</script>
 <title>Semo: aprenda Esperanto brincando</title>
 <meta name="description" content="Jogo gratuito em português para aprender Esperanto. Cultive palavras em dez canteiros, pratique e ganhe seu certificado.">
@@ -137,7 +138,7 @@ body.out>main{display:none!important}
 <main id="adm" hidden></main>
 
 <style>
-#lesson{position:fixed;inset:0;background:var(--g);z-index:10;overflow:auto;display:flex;flex-direction:column}
+#lesson{overflow-x:clip!important;position:fixed;inset:0;background:var(--g);z-index:10;overflow:auto;display:flex;flex-direction:column}
 #top{background:var(--sky)}#ctl{position:sticky;top:0;z-index:3;background:var(--sky)}@media(max-height:640px){.tag{min-height:48px}#art{height:calc(20*var(--h))!important}#art.sm{height:calc(12*var(--h))!important}}.lt{display:flex;gap:12px;align-items:center;padding:12px 0}#art{position:relative;height:clamp(140px,calc(29*var(--h)),270px)}#art.sm{height:clamp(84px,calc(15*var(--h)),130px)}#art svg{position:absolute;inset:0;width:100%;height:100%}.pop{animation:pop .45s;transform-box:fill-box;transform-origin:center}@keyframes pop{from{transform:scale(.5)}65%{transform:scale(1.12)}}.lt #quit{font-size:28px;line-height:1}
 .bar{flex:1;height:14px;border-radius:9px;background:#ffffff8c;overflow:hidden}.bar b{display:block;height:100%;background:#1f7a33;border-radius:9px;transition:width .4s}
 #q{flex:none;margin:0 auto;padding:clamp(10px,calc(2.500*var(--h)),26px) 0 6px;display:flex;flex-direction:column;gap:14px;text-align:center}
@@ -344,7 +345,7 @@ dialog:not(.pap):not(#ler){width:min(500px,calc(100vw - 32px - 2*var(--sx)));max
 @media(hover:hover) and (pointer:fine){#ape button:hover{color:#d8431f}}
 #dlg#dlg.bil{width:min(366px,calc(100vw - 28px));transform:rotate(-1.500deg);max-height:none}.bil .fita{position:absolute;z-index:1;top:-13px;left:50%;width:104px;height:28px;margin-left:-52px;background:#9bd8f3d9;transform:rotate(2deg);border-radius:2px}
 .agr{position:relative;padding:50px 30px 26px;text-align:left;color:#24324a}.agr p{margin:0;font:500 clamp(14px,3.850vw,16.500px)/1.6 "Baloo 2","Trebuchet MS",sans-serif;text-align:left!important}.agr>svg{display:block;width:150px;height:auto;overflow:visible;margin:20px 0 0 -8px}
-#dlg#dlg.bil{width:min(330px,calc(100vw - 44px))}#dlg#dlg.bvs{transform:rotate(1.200deg)}.bvs .agr{padding:48px 32px 40px}.vz{cursor:pointer;outline-offset:6px}
+#dlg#dlg.bil{width:min(330px,calc(100vw - 44px))}
 @media(max-height:540px){.agr{padding:44px 28px 14px}.agr>svg{width:120px;margin-top:12px}}
 @media(max-width:559.980px) and (max-height:650px){#games{padding-bottom:7px}#ape{padding-bottom:5px;font-size:12px;line-height:1.300}}
 @media(max-width:559.980px) and (min-height:650.020px) and (max-height:700px){#menu .head{padding:10px 0}#menu #plots{padding-top:52px}#prat{margin-top:5px!important}#ape{padding-bottom:8px}}
@@ -493,7 +494,12 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:min(176px,100%);paddi
 .game.fec{background:#c9dcc6;background:color-mix(in srgb,var(--c) 45%,#dfe7d6)}.game.fec>svg{filter:grayscale(.75);opacity:.55}.game.fec b{opacity:.75}.tmp9{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}.tmp9 svg{width:15px!important;height:15px!important;min-height:0!important;background:none!important;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}.game small{white-space:nowrap;font-variant-numeric:tabular-nums}@media(max-width:379.980px){.game.lar small{font-size:12.500px}}#dlgB .lem9{display:grid;gap:7px;border-top:2px dashed #e2d9b8;padding-top:12px}.lem9 p{font-size:16px}.lem9 a{min-width:0;padding-inline:20px;display:grid;place-items:center;text-decoration:none}#dlg.prt h2{font-size:22px}#oF label{width:100%}#oF>label>input{text-align:left;font:500 16px/1.4 "Baloo 2",sans-serif;padding:7px 14px;border-radius:14px}.rel9{justify-self:center;font:800 23px/1.100 "Semo Titulo","Baloo 2",sans-serif;font-variant-numeric:tabular-nums;background:#e3f3f0;border-radius:14px;padding:8px 16px}
 /* ---------- enfeites, cenários, dias de sol e desafios ---------- */
 #scene>svg#fds,.prv .fds{inset:0 0 auto;height:62%}#scene>svg.solA{pointer-events:none;z-index:1}#sol{cursor:pointer;pointer-events:auto;outline-offset:4px}#menu.noi .steps .on{background:#7fe08a}#menu.noi :is(#bT,h3,#rule1,#ape,#ape button,.lg){color:#eef3ff}#menu.noi :is(#pv,#nx) svg{stroke:#eef3ff}#menu.noi :is(.go,.plot.now b){background:#2b8a4e}
-@media(max-width:559.980px),(max-width:899.980px) and (min-height:540.020px){#menu.buq #scene>svg.solA{top:8px;height:72px;left:-64px}}
+/* em pé, o sol fica no meio da linha do logotipo; embaixo dela, o canteiro à esquerda e a volta ao buquê à direita. O resto do céu fica livre */
+@media(max-width:559.980px),(max-width:899.980px) and (min-height:540.020px){#menu #scene>svg.solA:not(#z){top:8px;height:72px;left:-64px}
+#menu .head{display:grid;grid-template-columns:1fr auto auto;row-gap:0}#menu .head>div{display:contents}#menu .head .lg{grid-area:1/1}#menu .head>.rd{grid-row:1}#menu #bT{grid-area:2/1;margin:7px 0 5px}#menu .steps{grid-area:3/1}#menu.vta #bT{align-self:center;margin:14px 0 0;white-space:nowrap}#menu #vT{grid-area:2/1/auto/-1;justify-self:end;margin-top:14px;white-space:nowrap}}
+@media(max-width:559.980px) and (max-height:700px){#menu #vT,#menu.vta #bT{margin-top:9px}}
+/* deitado e no computador, os dois ficam na mesma linha */
+@media(min-width:900px),(min-width:560px) and (max-height:540px){#menu.vta :is(#bT,#vT){display:inline-block;vertical-align:middle}#menu #vT{margin:4px 0 0 16px}#menu.vta #bT{margin:4px 0 0}}
 .enf{position:absolute;inset:0 -16px 90px;pointer-events:none}.enf>*{position:absolute;display:block}
 .enf>svg{overflow:visible;width:0;height:0}.enf .cer{left:0;right:0;bottom:0;height:34px;background-size:auto 100%;background-repeat:round}
 [data-ceu] .e-ave,:has(>.wrap .aperto) #ceuS,[data-nuv="0"] #ceuS,.prv[data-nuv="0"] .nv9{display:none}#ceuS,.nv9{transition:transform .5s}[data-nuv="1"] #ceuS,.prv[data-nuv="1"] .nv9{transform:translate(92px,-10px)}@media(min-width:900px),(min-width:560px) and (max-height:540px){[data-nuv="1"] #ceuS{transform:translate(12px,-6px)}}
@@ -502,6 +508,8 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:min(176px,100%);paddi
 .arc9,#scene>svg.arc9{position:absolute;inset:0 0 auto;width:100%;pointer-events:none}.arc9 circle{stroke-dasharray:1;animation:e-arc 1.800s ease-out backwards}@keyframes e-arc{from{stroke-dasharray:0 1}}
 /* a cauda do pavão se abre em leque e cintila */
 .e-pena{transform-origin:80px 90px;transform:rotate(var(--a));animation:e-abre 1.500s cubic-bezier(.3,1.350,.5,1) backwards}@keyframes e-abre{from{transform:rotate(0) scaleY(.35)}}.e-leq{transform-origin:80px 90px;animation:e-leq 1.200s cubic-bezier(.3,1.200,.5,1) backwards}@keyframes e-leq{from{transform:scale(.15,.6)}}.e-bri{opacity:0;animation:e-bri 3s ease-in-out infinite}@keyframes e-bri{0%,72%,100%{opacity:0}86%{opacity:.75}}.e-dep{animation-delay:-1.800s}
+#pvw{position:fixed;z-index:5;left:50%;translate:-50% 0;bottom:calc(16px + var(--sb));display:flex;align-items:center;gap:14px;background:var(--card);border-radius:99px;padding:7px 7px 7px 20px;white-space:nowrap;font:600 17px/1.2 "Baloo 2",sans-serif;animation:pop .3s}#menu #pvw .go:not(#z#y){position:static;width:auto;min-width:0;min-height:40px;margin:0;padding:4px 20px;font-size:16px}
+.ln9{background:none;color:var(--btn);font:700 1em/1.3 "Baloo 2",sans-serif;text-decoration:underline;text-underline-offset:3px;padding:0;min-height:0;white-space:nowrap;position:relative}.ln9::after{content:"";position:absolute;inset:-10px -6px}
 /* o pavão em tela cheia (ver exibe) */
 #pv0{position:fixed;inset:0;z-index:60;overflow:hidden;background:#ff8c94;cursor:pointer;-webkit-tap-highlight-color:transparent;clip-path:circle(150vmax at var(--x) var(--y));animation:pv-abre .55s cubic-bezier(.4,0,.2,1) backwards}@keyframes pv-abre{from{clip-path:circle(0 at var(--x) var(--y))}}
 #pv0.sai{clip-path:circle(0 at var(--x) var(--y));transition:clip-path .45s cubic-bezier(.5,0,.8,.4);animation:none}
@@ -533,13 +541,18 @@ body:has(#lesson:not([hidden]),#dlg[open]) #menu *{animation-play-state:paused!i
 .sem9{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.sem9 div{display:grid;justify-items:center;gap:3px}.sem9 i{width:36px;height:36px;border-radius:50%;background:#ece9da;display:grid;place-items:center}.sem9 small{font-size:13.500px;line-height:1.200;color:var(--mut)}.sem9 .sol i{background:#ffd23f}.sem9 .sol svg{width:24px;height:24px;fill:none;stroke:#17301f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.sem9 .gua i{background:#d3edfd}.sem9 .hoje i{box-shadow:inset 0 0 0 3px #ffd23f}.gch{width:24px;height:24px}
 .gua9{display:flex;justify-content:center;gap:10px}.gua9>span{flex:1;max-width:150px;background:#f3f8e8;border-radius:16px;padding:7px 8px;font-weight:700;line-height:1.200;min-height:62px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px 3px}.gua9 small{flex:0 0 100%;font-weight:500;font-size:14px;color:var(--mut);text-align:center}.gua9 b{font:800 26px/1 "Semo Titulo","Baloo 2",sans-serif}
 .anda9{height:12px;border-radius:99px;background:#ece9da;overflow:hidden}.anda9 b{display:block;height:100%;background:#ff9130;border-radius:99px}
-@media(max-width:559.980px) and (max-height:780px){#scene>svg.solA{top:82px;height:92px}}@media(max-width:559.980px) and (max-height:700px){#scene>svg.solA{top:70px;height:80px}}@media(max-width:559.980px) and (max-height:600px){#scene>svg.solA{top:60px;height:74px}}
+
 /* ---------- chuva de palavras ---------- */
 .game.lar{grid-column:1/-1;min-height:58px}.game.lar>svg{min-height:58px;height:0}
 .chv{--fg:21px;position:relative;height:clamp(150px,calc(100*var(--h) - 330px - var(--st) - var(--sb)),430px);border-radius:24px;background:#a5e2f7;overflow:hidden;contain:paint}.chv>svg{position:absolute;left:0;width:100%}.nv9{position:absolute;inset:0 0 auto;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44' viewBox='0 0 120 44' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V24Q106 44 90 31 76 47 60 33 45 48 30 31 14 43 0 24Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/120px 100% round}.mo9{bottom:0;height:30%}.ch9{bottom:0;height:20px}.nv9.tr{height:54px;opacity:.5;background-position:-52px 0}
-.ct9{position:absolute;right:10px;top:8px;background:var(--card);border-radius:99px;padding:1px 12px;font-size:16px;z-index:2}
-.gt9{position:absolute;left:50%;top:6px;z-index:1;font-size:var(--fg);display:grid;place-items:center;will-change:transform}.gt9 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.gt9 span{position:relative;color:#fff;font:700 calc(1.120em*var(--k,1))/1 "Baloo 2",sans-serif;white-space:nowrap;top:15%}.gt9.foi{opacity:0;scale:1.250;transition:opacity .22s,scale .22s}.gt9.perd{display:block;font-size:inherit;top:auto;bottom:6px;background:#fff0c2;border-radius:14px;padding:5px 12px;text-align:center;line-height:1.150;white-space:nowrap;animation:pop .3s;z-index:3}.gt9.perd b{font:700 19px/1.100 "Baloo 2",sans-serif}.gt9.perd small{display:block;font-size:15px}
-.fl9.vai{transform:scale(0) rotate(40deg);transition:transform .38s;animation:none!important}.ct9.menos{animation:treme .3s 2}.ct9{transition:none}.fl9{position:absolute;bottom:12px;width:26px;margin-left:-13px;transform-origin:50% 100%;animation:e-nasce .5s cubic-bezier(.3,1.500,.5,1)}.fl9 svg{display:block;width:100%}@keyframes e-nasce{from{transform:scale(0)}}
+.ct9,.vd9{position:absolute;top:8px;background:var(--card);border-radius:99px;z-index:2}.ct9{right:10px;padding:1px 12px;font-size:16px}
+/* as três vidas */
+.vd9{left:10px;display:flex;gap:3px;padding:5px 10px}.vd9 svg{width:17px;height:17px;fill:#e5254f}.vd9 .foi{fill:#e3d9bd;animation:e-vida .6s cubic-bezier(.3,1.500,.5,1)}@keyframes e-vida{0%{fill:#e5254f;transform:none}35%{fill:#e5254f;transform:scale(1.900) rotate(-14deg)}70%{fill:#e3d9bd;transform:scale(.6)}}
+/* a palavra vai em cima, no céu, e a gota pequena pinga dela */
+.gt9{position:absolute;left:50%;top:38px;font-size:var(--fg);display:flex;flex-direction:column;align-items:center;gap:.120em;will-change:transform;animation:e-surge .25s}@keyframes e-surge{from{opacity:0}}.gt9 svg{width:1.150em;height:1.480em;overflow:visible;flex:none}.gt9 span{color:#17301f;font:800 calc(1.180em*var(--k,1))/1.050 "Baloo 2",sans-serif;white-space:nowrap}
+.gt9.foi{opacity:0;transition:opacity .28s}.gt9.foi svg{transform:scale(2) translateY(-10%);transition:transform .28s}.gt9.perd{display:block;font-size:inherit;top:auto;bottom:6px;background:#fff0c2;border-radius:14px;padding:5px 12px;text-align:center;line-height:1.150;white-space:nowrap;animation:pop .3s;z-index:3}.gt9.perd b{font:700 19px/1.100 "Baloo 2",sans-serif}.gt9.perd small{display:block;font-size:15px}
+.fl9{position:absolute;bottom:12px;width:26px;margin-left:-13px;transform-origin:50% 100%;animation:e-nasce .5s cubic-bezier(.3,1.500,.5,1)}.fl9 svg{display:block;width:100%}@keyframes e-nasce{from{transform:scale(0)}}
+@media(min-width:560px) and (max-height:540px){.gt9:not(.perd){flex-direction:row;top:34px;gap:.3em}.chv .nv9{height:32px}.chv .nv9.tr{height:42px}.ct9,.vd9{top:5px}}
 @media(max-width:350px){#menu h3{font-size:18px!important}#enfB{margin-right:5px}#vis{margin-right:7px}}
 @media(max-width:559.980px) and (max-height:650px){.enf{bottom:76px}#gate:not([hidden]){font-size:15px;padding:4px 14px;min-height:40px}.main>.go:not(#z#y){min-height:40px;font-size:16px;padding:5px 16px}:is(#vis,#enfB){width:42px;height:42px;margin-block:-6px}.game.lar,.game.lar>svg{min-height:46px}.enf .cer{height:30px}.chv{--fg:17.500px}}
 @media(max-width:350px){.abE button{font-size:13px;padding-inline:3px}.sem9 i{width:32px;height:32px}}
@@ -555,7 +568,7 @@ body:has(#lesson:not([hidden]),#dlg[open]) #menu *{animation-play-state:paused!i
 @media(min-width:900px) and (min-height:540.020px){#menu.dl #prat{flex-wrap:wrap;row-gap:8px}#menu.dl #prat h3{flex:1 0 100%}}
 @media(min-width:560px) and (max-height:540px){#menu.dl #prat h3{font-size:15px!important}#menu.dl :is(#enfB#enfB,#vis#vis){width:32px;height:32px;margin-right:5px}#menu.dl #pts{font-size:15px;padding:1px 9px}}
 /* 320 pontos de largura */
-@media(max-width:350px){#pe #ape{font-size:11px}#menu:not(.buq) #scene>svg.solA{top:66px;height:62px}}
+@media(max-width:350px){#pe #ape{font-size:11px}}
 </style>
 <section id="lesson" role="dialog" aria-label="Jogo" hidden>
   <div id="ctl"><div class="wrap lt"><button class="rd" id="quit" aria-label="Sair do jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><b id="pb"></b></div><button class="rd" id="ask" aria-label="Entender a regra" style="font-size:26px">?</button></div></div><div id="top"><div id="art" aria-hidden="true"></div></div>
@@ -1441,6 +1454,19 @@ const aberto=()=>$('dlg').open||$('home').hidden&&(!$('lesson').hidden||atual()!
  guarda=()=>{if(aberto()&&!history.state?.g)history.pushState({...history.state,g:1},'')},
  voltar=()=>{if($('dlg').open)$('dlg').close();else if(!$('lesson').hidden)$('quit').click();else if(atual()==='cert')openMap();else if(!(atual()==='adm'&&PN?.volta()))menu();setTimeout(guarda,60)};
 const FX='<button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+/* a altura visível de verdade. O Safari do iPhone às vezes informa a tela inteira como altura útil (svh), sem descontar as barras dele, e o jogo
+   inteiro descia. Aqui a conta do navegador é conferida com o que está mesmo à vista; se não bater, vale a medida real.
+   Se todas as medidas vierem erradas, vale a última certa neste aparelho. Com o teclado aberto, nada muda */
+const altura=(()=>{const N=navigator,mac=CSS.supports('-webkit-touch-callout','none')||/[?&]ios/.test(location.search),raiz=document.documentElement.style,
+  saf=/Version\/.+Safari\//.test(N.userAgent)&&!N.standalone,mede=u=>{const p=document.createElement('i');p.style.cssText=`position:absolute;visibility:hidden;height:100${u}`;document.body.append(p);const h=p.offsetHeight;p.remove();return h};
+  return ()=>{if(!mac||document.activeElement?.matches?.('input:not([type=checkbox]),textarea,select'))return;const v=window.visualViewport,s=mede('svh'),ret=innerHeight>innerWidth,k='semoH'+(ret?'v':'d')+innerWidth;
+    let h=Math.min(innerHeight,v&&Math.abs(v.scale-1)<.01?v.height:1e4);if(h<s*.7)return;
+    if(saf&&ret&&innerWidth<500&&Math.min(h,s)>=TELA-70)h=Math.min(h,get(k)||TELA-180);else if(s<=h+2&&s!==get(k))put(k,s);
+    const novo=s>h+2?(h/100).toFixed(3)+'px':'';if(novo===raiz.getPropertyValue('--h'))return;
+    if(novo){raiz.setProperty('--h',novo);raiz.setProperty('--bar',Math.max(0,TELA-h)+64+'px')}else{raiz.removeProperty('--h');raiz.removeProperty('--bar')}
+    dispatchEvent(new Event('resize'))}})();
+for(const [o,e] of[[window,'resize'],[window,'orientationchange'],[window.visualViewport,'resize']])o?.addEventListener(e,altura);
+for(const e of['pageshow','visibilitychange'])(e==='pageshow'?window:document).addEventListener(e,()=>{for(const q of[0,300,1200])setTimeout(altura,q)});altura();
 /* caixas e formulário de entrada também encolhem até caber; na área do admin, as listas rolam */
 function cabeCaixa(){const d=$('dlg'),b=$('dlgB');b.style.zoom='';if(!d.open||!$('adm').hidden||digitando())return;for(let z=.97;z>=.68&&d.scrollHeight>d.clientHeight+1;z-=.03)b.style.zoom=z.toFixed(2)}
 let formCabe=true,formAlt=0;
@@ -1547,31 +1573,33 @@ inverno:{n:'Inverno',eo:'vintro',sky:'#c4e2f4',hill:'#f3f9fd',g:'#e1eef7',sol:'#
  fds:espalha([[40,60],[98,120],[150,34],[210,96],[270,150],[322,72],[372,130],[180,170],[60,180],[250,40]],(x,y)=>`<circle cx="${x}" cy="${y}" r="3.400" fill="#fff"/>`)}};
 /* ---------- os enfeites ----------
    s: lugar (cen: cenário, ceu: céu, jar: jardim, cer: cerca). Só cabe um por lugar: o jardim nunca fica cheio demais.
-   c: canteiro em que passa a valer, do 2 ao 8. q: a conquista (ver FEITO). Do mais simples ao mais trabalhoso */
+   c: canteiro em que passa a valer, do 2 ao 9. q: a conquista (ver FEITO). Do mais simples ao mais trabalhoso */
 const LUG={cen:'Cenário',ceu:'Céu',jar:'Jardim',cer:'Cerca'},
  ENF={
 cerca:{n:'Cerca branca',eo:'barilo',s:'cer',c:2,q:['c']},casinha:{n:'Casinha',eo:'birdodomo',s:'jar',c:2,q:['vi',2]},aviao:{n:'Avião',eo:'aviadilo',s:'ceu',c:2,q:['sol',3]},
 banco:{n:'Banco',eo:'benko',s:'jar',c:3,q:['c']},espantalho:{n:'Espantalho',eo:'birdotimigilo',s:'jar',c:3,q:['pf',4]},montanhas:{s:'cen',c:3,q:['vi',5]},
-pipa:{n:'Pipa',eo:'kajto',s:'ceu',c:4,q:['c']},balanco:{n:'Balanço',eo:'balancilo',s:'jar',c:4,q:['ch',10]},entardecer:{s:'cen',c:4,q:['sol',5]},
-viva:{n:'Cerca viva',eo:'heĝo',s:'cer',c:5,q:['c']},fonte:{n:'Fonte',eo:'fontano',s:'jar',c:5,q:['vi',9]},noite:{s:'cen',c:5,q:['sol',7]},
-balao:{n:'Balão',eo:'balono',s:'ceu',c:6,q:['c']},moinho:{n:'Moinho',eo:'ventmuelejo',s:'jar',c:6,q:['w',115]},praia:{s:'cen',c:6,q:['pf',15]},
-lanternas:{n:'Lanternas',eo:'lampionoj',s:'cer',c:7,q:['c']},arvore:{n:'Cabana',eo:'arbodomo',s:'jar',c:7,q:['vi',14]},inverno:{s:'cen',c:7,q:['ch',15]},
-arcoiris:{n:'Arco-íris',eo:'ĉielarko',s:'ceu',c:8,q:['c']},carrossel:{n:'Carrossel',eo:'karuselo',s:'jar',c:8,q:['sol',14]},
+pipa:{n:'Pipa',eo:'kajto',s:'ceu',c:4,q:['vc',1]},entardecer:{s:'cen',c:4,q:['sol',5]},
+viva:{n:'Cerca viva',eo:'heĝo',s:'cer',c:5,q:['c']},balanco:{n:'Balanço',eo:'balancilo',s:'jar',c:5,q:['pf',6]},noite:{s:'cen',c:5,q:['sol',7]},
+balao:{n:'Balão',eo:'balono',s:'ceu',c:6,q:['c']},fonte:{n:'Fonte',eo:'fontano',s:'jar',c:6,q:['vi',9]},praia:{s:'cen',c:6,q:['pf',15]},
+lanternas:{n:'Lanternas',eo:'lampionoj',s:'cer',c:7,q:['c']},moinho:{n:'Moinho',eo:'ventmuelejo',s:'jar',c:7,q:['vc',1]},
+arvore:{n:'Cabana',eo:'arbodomo',s:'jar',c:8,q:['vi',12]},inverno:{s:'cen',c:8,q:['sol',10]},
+arcoiris:{n:'Arco-íris',eo:'ĉielarko',s:'ceu',c:9,q:['vc',2]},carrossel:{n:'Carrossel',eo:'karuselo',s:'jar',c:9,q:['sol',14]},
 /* Pavão: só quem colabora com o Semo, e quem o dá é o admin */
 pavao:{n:'Pavão',eo:'pavo',s:'jar',c:2,q:['dado']}};
 for(const k in ENF)if(ENF[k].s==='cen'){ENF[k].n=CEN[k].n;ENF[k].eo=CEN[k].eo}
 const vozE=e=>'#e_'+e.eo.replace(' ','_'),aberto=()=>full(9)?10:opened(),
  /* o que já se conseguiu, em cada tipo de conquista */
- FEITO={c:()=>aberto(),sol:()=>Math.max(S.ct?.sm||0,solDe().n),vi:()=>S.ct?.vi||0,ch:()=>S.ct?.ch||0,pf:()=>S.ct?.pf||0,w:()=>IDS.flatMap(W).filter(w=>S.w[w]).length},
+ FEITO={c:()=>aberto(),sol:()=>Math.max(S.ct?.sm||0,solDe().n),vi:()=>S.ct?.vi||0,vc:()=>S.ct?.vc||0,pf:()=>S.ct?.pf||0},
  conseguiu=k=>{const e=ENF[k],[q,n]=e.q;return aberto()>=e.c&&(q==='c'||(q==='dado'?dados().includes(k):FEITO[q]()>=n))},
  /* enfeites dados pelo admin a quem colabora com o Semo: quem guarda a lista é o servidor; aqui fica a última que chegou */
  dados=()=>A[U]?.en||[],/* o admin usa todos, sem que contem como ganhos */tem=k=>!!ENF[k]&&(dono()||!!S.en?.[k]&&(ENF[k].q[0]!=='dado'||dados().includes(k))),
  /* só vale o que a pessoa tem: enfeite retirado some do jardim */
  meus=()=>{const u={...S.us};/* até dezembro de 2026 havia dois lugares na colina */u.jar??=u.dir||u.esq||'';delete u.esq;delete u.dir;for(const l in LUG)if(u[l]&&!tem(u[l]))u[l]='';return u},
  /* a meta e quanto falta, para quem toca em um enfeite ainda não ganho */
- meta=k=>{const e=ENF[k],[q,n]=e.q,nb=t=>`<span class="nb">${t}</span>`;if(q==='dado')return `${e.n}: presente para quem colabora com o Semo.`;
-  const v=Math.min(n,q==='c'?0:FEITO[q]()),x={sol:`acenda ${nb(n+' dias de sol')}`,vi:`cumpra ${nb(n+' desafios')}`,ch:`salve ${nb(n+' gotas seguidas')} na chuva`,pf:`termine ${nb(n+' partidas')} sem errar`,w:`aprenda ${nb(n+' palavras')}`}[q];
-  return `${e.n}: ${aberto()<e.c?`abra o ${nb('canteiro '+e.c)}${x?` e ${x}`:''}.`:`${x}. ${q==='ch'?`Seu recorde: ${v}.`:`Você tem ${v}.`}`}`};
+ meta=k=>{const e=ENF[k],[q,n]=e.q,nb=t=>`<span class="nb">${t}</span>`,vz=n=>['','uma vez','duas vezes'][n]||n+' vezes';if(q==='dado')return 'Presente para quem colabora com o Semo.';
+  const v=Math.min(n,q==='c'?0:FEITO[q]()),x={sol:`acenda ${nb(n+' dias de sol')}`,vi:`termine ${nb(n+' desafios')}`,vc:`vença o jogo da chuva ${nb(vz(n))}`,pf:`termine ${nb(n+' partidas')} sem errar`}[q];
+  if(aberto()<e.c)return `Abra o ${nb('canteiro '+e.c)}${x?` e ${x}`:''}.`;
+  return x?`${cap(x)}.${q!=='vc'?` Você tem ${v}.`:v?` Você já venceu ${nb(vz(v))}.`:''}`:''};
 /* pau: a cor da cerca onde a branca sumiria, como na neve */
 const faixa=(k,c,pau)=>`<div class="${c}" style="background-image:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FX[k][0]} ${FX[k][1]}" width="${FX[k][0]}" height="${FX[k][1]}" preserveAspectRatio="none">${pau?FX[k][2].replaceAll("#fffbe8",pau):FX[k][2]}</svg>`).replace(/'/g,'%27')}&quot;)"></div>`,
  /* a camada dos enfeites, igual no jardim e na prévia. O tamanho e o lugar de cada um vêm depois, em arruma() */
@@ -1590,9 +1618,9 @@ const faixa=(k,c,pau)=>`<div class="${c}" style="background-image:url(&quot;data
    rota=(p,y1,y2,x1)=>{const u=v=>(v=Math.max(0,Math.min(1,v)),v*v*(3-2*v)),w=p.width,g=Math.max(50*z,sL-w-4*z-x1),x0=Math.min(x1,sL-w-4*z-g),q=E.parentElement.getBoundingClientRect(),fd=E.id==='enf'&&innerWidth>o.x0+o.w+260*z,/* no computador, some antes de chegar aos cartões */D=E.id==='enf'?[0,fd?o.x0+o.w+40*z:innerWidth]:[q.left,q.right],
     on=pi?Math.min(9*z,p.height*.14):0,y=x=>y1+(y2-y1)*(u((x-x0)/g)-u((x-sR+w*.15)/Math.max(80*z,w)))+on*Math.sin((x-D[0])/(26*z)),n=on?48:28,A=D[0]-w-12*z,Z=D[1]+12*z,fim=av?78:90;
     E.querySelector('style').textContent=`@keyframes ${E.id==='enf'?'e-voa':'e-voaP'}{${Array.from({length:n+1},(_,i)=>{const x=A+(Z-A)*i/n;return `${i===n?fim+'%,100':(i*fim/n).toFixed(2)}%{transform:translate(${((x-p.left)/z).toFixed(1)}px,${((y(x)-p.top)/z).toFixed(1)}px)${av?` rotate(${(Math.atan((y(x+3)-y(x-3))/6)*20).toFixed(1)}deg)`:''}${fd?`;opacity:${i>n-3?0:1}`:''}}`}).join('')}}`},
-   /* o arco-íris é o maior que cabe: nasce atrás do morro e para antes do sol. teto: até onde sobe; chao: a linha em que some; meio: o centro, ou nada, para nascer na margem */
-   arco=(teto,chao,meio)=>{I.style.height='10px';const P=I.getBoundingClientRect(),al=(e.bottom-P.top)/z,sx=S0.left+S0.width/2,sy=S0.top+S0.height/2;let m=null;
-    for(let a=1;a>.45;a-=.05)for(let c=o.w*.5;c>40*z;c-=4*z){const H=Math.min((chao-teto)*a,c),R=(c*c+H*H)/(2*H),x=meio??o.x0-4*z+c,y=chao-H+R;if(Math.hypot(sx-x,sy-y)<R+rs+3*z&&sy-rs<chao)continue;if(!m||c*H>m[0])m=[c*H,x,y,R,H];break}
+   /* o arco-íris é o maior que cabe, sempre no meio (no buquê, atrás do vaso): nasce atrás do morro e guarda distância do sol. teto: até onde sobe; chao: a linha em que some; meio: o centro */
+   arco=(teto,chao,meio=o.x0+o.w/2)=>{I.style.height='10px';const P=I.getBoundingClientRect(),al=(e.bottom-P.top)/z,sx=S0.left+S0.width/2,sy=S0.top+S0.height/2;let m=null;
+    for(let a=1;a>.45;a-=.05)for(let c=o.w*.5;c>40*z;c-=4*z){const H=Math.min((chao-teto)*a,c),R=(c*c+H*H)/(2*H),x=meio,y=chao-H+R;if(Math.hypot(sx-x,sy-y)<R+rs+Math.min(12,B*.1)*z&&sy-rs<chao)continue;if(!m||c*H>m[0])m=[c*H,x,y,R,H];break}
     if(!m){I.innerHTML='';return}const[,x,y,R0,H]=m,t=Math.max(3.500*z,Math.min(R0*.045,H*.062,11*z));
     I.setAttribute('viewBox',`0 0 ${(P.width/z).toFixed(1)} ${al.toFixed(1)}`);I.style.height=al.toFixed(1)+'px';I.dataset.a=[x,y,R0,t*6].map(v=>v.toFixed(1));
     I.innerHTML=IRIS.map((c,i)=>`<circle cx="${((x-P.left)/z).toFixed(1)}" cy="${((y-P.top)/z).toFixed(1)}" r="${((R0-(i+.5)*t)/z).toFixed(1)}" pathLength="1" fill="none" stroke="${c}" stroke-width="${(t/z+.5).toFixed(1)}"/>`).join('')},
@@ -1604,13 +1632,13 @@ const faixa=(k,c,pau)=>`<div class="${c}" style="background-image:url(&quot;data
    for(const q of E.querySelectorAll('.ex9'))q.style.display='none';return}
   const cx=o.x0+o.w*.205,ny=chao(o.yb-5*z,B,cx);E.parentElement.classList.toggle('aperto',B<90);/* pouco espaço: sem nuvem nem barco */
   
-  const T=o.tp??o.yh;if(I.dataset.on)arco(T+3*z,o.yb+4*z);
+  const T=o.tp??o.yh;if(I.dataset.on)arco(T+Math.min(14,B*.12)*z,o.yb+4*z);
   /* com o avião, o enfeite alto abaixa um pouco, para ele passar por cima; a pipa e o balão vão mais longe e passam por trás dele */
   const mn=pi?62:48,hA=av?lim(C,Math.min(B*.34,96),o.w/z*.24):C?lim(C,Math.max(mn,Math.min(B*.5,150,Math.max(mn,(o.yb-sB)/z+14))),o.w/z*.24):0;
   if(J){const pv=raz(J)>1,h=lim(J,Math.min(200,B*(pv?.94:.8)),o.w/z*(pv?.42:.3));poe(J,cx,o.yb,av?Math.max(h*.74,Math.min(h,(o.yb-T)/z-hA-6)):h)}
   const X=[];for(const q of E.querySelectorAll('.ex9')){const x=c.ex[q.dataset.i],X0=o.x0+o.w*x.x;if(x.f&&B<90){q.style.display='none';continue}const y=x.f?ny(x.f):Math.min(o.yb,ny(cr(X0))+3*z);let h=Math.min(130,B*x.k);/* embaixo do sol, encolhe até caber; se ficar pequeno demais, sai */if(X0+h*raz(q)*z/2>sL&&X0-h*raz(q)*z/2<sR)h=Math.min(h,(y-sB)/z-3);if(h<15){q.style.display='none';continue}X.push([poe(q,X0,y,h),x.f])}
   /* parado, o do céu fica no vão entre o enfeite do jardim e o sol */
-  if(C){const a=J?caixa(J).right:o.x0+o.w*.2,h=av?lim(C,hA,Math.max(52,(sL-a)/z-10)):hA,y1=T+(J?2*z:Math.max(2*z,B*.12*z)),y2=Math.max(y1,Math.min(sB+3*z,o.yb+(av?-4:20)*z-h*z)),p=poe(C,(a+sL)/2,(y1+y2)/2+h*z,h),q=caixa(p);
+  if(C){const a=J?caixa(J).right:o.x0+o.w*.2,sL=sB<T+8*z?o.x0+o.w:S0.left+S0.width/2-rs,h=av?lim(C,hA,Math.max(52,(sL-a)/z-10)):hA,y1=T+(J?2*z:Math.max(2*z,B*.12*z)),y2=Math.max(y1,Math.min(sB+3*z,o.yb+(av?-4:20)*z-h*z)),p=poe(C,(a+sL)/2,(y1+y2)/2+h*z,h),q=caixa(p);
    for(const e of E.querySelectorAll('.ex9'))if(c.ex[e.dataset.i].f&&caixa(e).top<y2+h*z+4*z)e.style.display='none';/* o barco sai do caminho */
    rota(q,y1,y2,a-(J?q.width*.6:0))}},
  /* o sol do jardim conta os dias; a lua, à noite. Aceso: já se jogou hoje */
@@ -1619,32 +1647,36 @@ const faixa=(k,c,pau)=>`<div class="${c}" style="background-image:url(&quot;data
 /* o arco-íris fica atrás dos morros, numa camada só dele */
 const IR=(e,us)=>{const on=us.ceu==='arcoiris';e.dataset.on=on?1:'';e.innerHTML=''};
 let JAR='';
-function enfeita(){const us=meus(),s=solDe(),M=$('menu'),c=cores(M,us);M.classList.toggle('travado',!$('gate').hidden||!$('bGo').hidden);/* com algo no céu, a nuvem sai; só com o enfeite do jardim, ela vai para o meio */M.toggleAttribute('data-ceu',!!us.ceu);M.dataset.nuv=us.ceu==='arcoiris'?'0':us.jar?'1':'';$('enfB').hidden=aberto()<2&&!dono();
+/* prévia: quem ainda não tem o Pavão pode vê-lo no próprio jardim. Nada é salvo, e a faixa embaixo traz a pessoa de volta à coleção */
+let PRE='';
+const semPrevia=()=>{if(PRE){PRE='';$('pvw')?.remove()}};
+function noJardim(k){$('dlg').close();PRE=k;enfeita();const e=document.createElement('div');e.id='pvw';e.innerHTML=`<span>Prévia: ${ENF[k].n}</span><button class="go">Voltar</button>`;$('menu').append(e);e.lastChild.onclick=()=>{semPrevia();enfeita();colecao(ENF[k].s)}}
+function enfeita(){const us=PRE?{...meus(),[ENF[PRE].s]:PRE}:meus(),s=solDe(),M=$('menu'),c=cores(M,us);M.classList.toggle('travado',!$('gate').hidden||!$('bGo').hidden);/* com enfeite no céu e no jardim, a nuvem sai; só com o enfeite do jardim, ela vai para o meio */M.toggleAttribute('data-ceu',!!us.ceu);M.dataset.nuv=us.ceu==='arcoiris'||us.ceu&&us.jar?'0':us.jar?'1':'';$('enfB').hidden=aberto()<2&&!dono();
   const r=$('sol');r.setAttribute('aria-label',`Dias de sol: ${s.n}. ${s.hoje?'O de hoje já está aceso':'O de hoje ainda não está aceso'}`);
   const k=JSON.stringify([us.cen,us.ceu,us.jar,us.cer,s.n,s.hoje]);if(k===JAR)return;JAR=k;
   $('ceuS').innerHTML=c.ceu;$('fds').innerHTML=c.fds||'';$('mor').innerHTML=c.mor||MORRO;$('enf').innerHTML=camada(us);IR($('arc'),us);r.innerHTML=solS(us,s.n,s.hoje);assenta();/* a camada nova nasce sem medida: sempre se arruma logo em seguida */tema();if(IOS)fundo()}
 /* mede a tela e arruma a camada: roda a cada mudança de tamanho, depois de cabe() */
-function assenta(){if($('menu').hidden)return;const E=$('enf'),h=document.querySelector('#menu .head').getBoundingClientRect(),w=E.parentElement.getBoundingClientRect(),v=$('plots').querySelector('.vaso'),p=$('plots').querySelector('.plot>svg'),c=CEN[meus().cen]||CEN.dia,o={yh:h.bottom,x0:w.left,w:w.width,sol:$('sol').querySelector('circle').getBoundingClientRect(),tp:document.querySelector('#menu .head>div').getBoundingClientRect().bottom+2};
+function assenta(){if($('menu').hidden)return;const E=$('enf'),h=document.querySelector('#menu .head').getBoundingClientRect(),w=E.parentElement.getBoundingClientRect(),v=$('plots').querySelector('.vaso'),p=$('plots').querySelector('.plot>svg'),c=CEN[meus().cen]||CEN.dia,o={yh:h.bottom,x0:w.left,w:w.width,sol:$('sol').querySelector('circle').getBoundingClientRect(),tp:Math.max(...['bT','steps','vT'].map(i=>$(i).getBoundingClientRect().bottom),document.querySelector('#menu .lg').getBoundingClientRect().bottom)+2};
   if(v)arruma(E,$('mor'),c,{...o,v:v.getBoundingClientRect()});else if(p){const q=p.getBoundingClientRect(),z=q.height/(p.clientHeight||q.height);arruma(E,$('mor'),c,{...o,yb:Math.max(h.bottom+46*z,q.top+q.height*.17-2*z)})}}
 /* o mesmo, na prévia da coleção */
-const assentaP=(P,us)=>{const q=P.getBoundingClientRect(),t=P.querySelector('.terra').getBoundingClientRect(),z=q.width/P.offsetWidth||1;arruma(P.querySelector('.enf'),P.querySelector('.mor'),CEN[us.cen]||CEN.dia,{yh:q.top+4*z,yb:t.top+t.height*.08,x0:q.left+10*z,w:q.width-20*z,sol:P.querySelector('.air>circle').getBoundingClientRect()});P.toggleAttribute('data-ceu',!!us.ceu);P.dataset.nuv=us.ceu==='arcoiris'?'0':us.jar?'1':''};
+const assentaP=(P,us)=>{const q=P.getBoundingClientRect(),t=P.querySelector('.terra').getBoundingClientRect(),z=q.width/P.offsetWidth||1;arruma(P.querySelector('.enf'),P.querySelector('.mor'),CEN[us.cen]||CEN.dia,{yh:q.top+4*z,yb:t.top+t.height*.08,x0:q.left+10*z,w:q.width-20*z,sol:P.querySelector('.air>circle').getBoundingClientRect()});P.toggleAttribute('data-ceu',!!us.ceu);P.dataset.nuv=us.ceu==='arcoiris'||us.ceu&&us.jar?'0':us.jar?'1':''};
 /* desenho pequeno, para a coleção e para o prêmio */
 const mini=k=>{const e=ENF[k],c=CEN[k];if(k==='dia'||e.s==='cen')return `<svg viewBox="0 0 120 92" aria-hidden="true"><clipPath id="cn_${k}"><rect width="120" height="92" rx="14"/></clipPath><g clip-path="url(#cn_${k})"><rect width="120" height="92" fill="${c.sky}"/><g transform="translate(-20 -6) scale(.42)">${(c.fds||'').replace(/class="e-pis"[^>]*/g,'')}</g><circle cx="92" cy="22" r="11" fill="${c.sol}"/><g transform="translate(-6 4) scale(.34)">${c.ceu}</g>${(()=>{const L=c.linha||LOMBO,c0=alt(L,82),u=54*(c.a||.21)/c0,q=(c.mor||MORRO).replaceAll('var(--hill)',c.hill).replaceAll('var(--g)',c.g);return `<g transform="translate(0 ${64-c0*u}) scale(.3 ${u})">${q}</g>`+(c.ex||[]).map(e=>{const X=e.x*112+4,y=64-(c0-(e.f||alt(L,X/.3)))*u,h=54*e.k,v=e.v.split(' '),w=h*v[2]/v[3];return `<svg x="${X-w/2}" y="${y-h+(e.f?0:1)}" width="${w}" height="${h}" viewBox="${e.v}">${e.d}</svg>`}).join('')})()}</g></svg>`;
   if(FX[k]){const [w,h,d]=FX[k],n=Math.max(1,Math.round(120/w));return `<svg viewBox="0 -4 ${w*n} ${h+8}" aria-hidden="true">${k==='cerca'?`<rect y="-4" width="${w*n}" height="${h+8}" rx="10" fill="#8fd685"/>`:''}${Array.from({length:n},(_,i)=>`<g transform="translate(${i*w} 0)">${d}</g>`).join('')}</svg>`}
   return `<svg viewBox="${VB[k]||'0 0 100 120'}" aria-hidden="true">${EN[k]}</svg>`};
 /* a coleção: prévia em cima, um lugar por aba e até seis desenhos em cada uma */
 const previa=us=>{const c=CEN[us.cen]||CEN.dia;return `<svg class="fds" viewBox="0 0 400 240" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${c.fds||''}</svg><svg class="air" viewBox="0 0 400 130" aria-hidden="true"><g class="nv9">${c.ceu}</g><circle cx="316" cy="48" r="32" fill="${c.sol}"/></svg><svg class="arc9" aria-hidden="true"></svg><svg class="mor" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">${c.mor||MORRO}</svg><div class="enf">${camada(us)}</div><svg class="terra" viewBox="0 0 320 60" aria-hidden="true"><rect y="24" width="320" height="34" rx="17" fill="#8a5a38"/>${['#ff5c8d','#ffd23f','#7b5be0','#ff9130'].map((q,i)=>`<g transform="translate(${44+i*77} 46)"><path d="M0 0V-22" stroke="#2c7a37" stroke-width="4" stroke-linecap="round"/><path d="M0-6q-9-9-15-3 5 8 15 3ZM0-6q9-9 15-3-5 8-15 3Z" fill="#2fa84a"/>${florz(0,-28,2.300,q,q==='#ffd23f'?'#ff9130':'#ffd23f')}</g>`).join('')}</svg>`};
-function colecao(aba='cen'){const us=meus,emUso=k=>(us()[aba]||(aba==='cen'?'dia':''))===k,frase1=()=>aba==='cen'?'Toque em um cenário para mudar o jardim.':'Toque em um enfeite para pôr ou tirar.';
-  box(`<h2>Meus enfeites</h2><div class="prv"></div><div class="abE" role="tablist">${Object.entries(LUG).map(([k,t])=>`<button role="tab" data-l="${k}">${t}</button>`).join('')}</div><div class="gE"></div><p class="dE" role="status"></p>${temVisita()?'<div class="par"><button class="soft" id="cV">Desafios</button></div>':''}<button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`,'enx');
+function colecao(aba='cen'){if(PRE){semPrevia();enfeita()}let pre='';const us=meus,ve=()=>pre?{...us(),[ENF[pre].s]:pre}:us(),emUso=k=>(us()[aba]||(aba==='cen'?'dia':''))===k,frase1=()=>aba==='cen'?'Toque em um cenário para mudar o jardim.':'Toque em um enfeite para pôr ou tirar.';
+  box(`<h2>Meus enfeites</h2><div class="prv"></div><div class="abE" role="tablist">${Object.entries(LUG).map(([k,t])=>`<button role="tab" data-l="${k}">${t}</button>`).join('')}</div><div class="gE"></div><p class="dE" role="status"></p><div class="par"><button class="go" data-x>Voltar</button>${temVisita()?'<button class="soft" id="cV">Desafios</button>':''}</div>`,'enx');
   const B=$('dlgB'),q=x=>B.querySelector(x),
    /* o que muda a cada toque: a prévia e a marca do que está em uso. Os botões ficam, para o foco e os desenhos não recomeçarem */
-   marca=()=>{const P=q('.prv');P.innerHTML=previa(us());cores(P,us());IR(P.querySelector('.arc9'),us());assentaP(P,us());for(const b of B.querySelectorAll('.gE button:not(.falta)')){const u=emUso(b.dataset.e);b.className=u?'uso':'';b.setAttribute('aria-pressed',u)}},
-   abre=()=>{B.querySelectorAll('.abE button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l===aba));q('.dE').textContent=frase1();
+   marca=()=>{const P=q('.prv');P.innerHTML=previa(ve());cores(P,us());IR(P.querySelector('.arc9'),us());assentaP(P,ve());for(const b of B.querySelectorAll('.gE button:not(.falta)')){const u=emUso(b.dataset.e);b.className=u?'uso':'';b.setAttribute('aria-pressed',u)}},
+   abre=()=>{pre='';B.querySelectorAll('.abE button').forEach(b=>b.setAttribute('aria-selected',b.dataset.l===aba));q('.dE').textContent=frase1();
     q('.gE').classList.toggle('qt',aba==='jar');q('.gE').innerHTML=[...aba==='cen'?['dia']:[],...Object.keys(ENF).filter(k=>ENF[k].s===aba)].map(k=>{const e=ENF[k]||{...CEN.dia,s:'cen'},ok=k==='dia'||tem(k);
      return `<button data-e="${k}"${ok?'':` class="falta${aba==='cen'?' cnr':''}" aria-label="${e.n}, ainda não ganho. Ver a meta"`}>${mini(k)}<small>${e.n}</small></button>`}).join('');marca();umaLinha(q('.gE'));cabeCaixa()};
   if($('cV'))$('cV').onclick=()=>visitou();
   abre();q('.abE').onclick=x=>{const b=x.target.closest('button');if(b){aba=b.dataset.l;abre()}};
-  q('.gE').onclick=x=>{const b=x.target.closest('button');if(!b)return;const k=b.dataset.e;for(const x of B.querySelectorAll('.gE .alvo'))x.classList.remove('alvo');if(b.classList.contains('falta')){b.classList.add('alvo');q('.dE').innerHTML=meta(k);cabeCaixa();return}q('.dE').textContent=frase1();
+  q('.gE').onclick=x=>{const b=x.target.closest('button');if(!b)return;const k=b.dataset.e;for(const x of B.querySelectorAll('.gE .alvo'))x.classList.remove('alvo');const an=pre;pre=ENF[k]?.q[0]==='dado'&&b.classList.contains('falta')?k:'';if(an!==pre)marca();if(b.classList.contains('falta')){b.classList.add('alvo');q('.dE').innerHTML=meta(k)+(pre?' <button class="ln9">Ver no meu jardim</button>':'');if(pre)q('.ln9').onclick=()=>noJardim(k);cabeCaixa();return}q('.dE').textContent=frase1();
     const u={...us()};if(aba==='cen')u.cen=k==='dia'?'':k;else u[aba]=u[aba]===k?'':k;u.t=Date.now();S.us=u;save();marca();enfeita()}}
 /* as legendas da coleção nunca quebram a linha: se uma não couber, a letra de todas diminui por igual */
 const umaLinha=g=>{g.style.setProperty('--z',1);let z=1;for(const t of g.querySelectorAll('small'))z=Math.min(z,t.clientWidth/t.scrollWidth);g.style.setProperty('--z',Math.max(.6,z*.985).toFixed(3))};
@@ -1722,7 +1754,7 @@ function exibe(b){if(PV||$('dlg').open)return;const w=innerWidth,h=innerHeight,R
   PV=fecha;t=setTimeout(fecha,calm()?3200:6200);addEventListener('keydown',tecla,true);som('pavao');
   e.addEventListener('click',k=>{k.stopPropagation();const d=performance.now()-t0;if(d<500)return;if(d>2300&&Math.hypot(k.clientX-w/2,k.clientY-cy)<R){const p=e.querySelector('.pal9');p.classList.remove('outra');p.offsetWidth;p.classList.add('outra');som('plumas');clearTimeout(t);t=setTimeout(fecha,2600)}else fecha()})}
 addEventListener('resize',()=>PV?.());document.addEventListener('visibilitychange',()=>{if(document.hidden)PV?.()});
-return {exibe,presentes,assenta,meta,tem,enfeita,novidade,premia,dias,visitinha,visitou,ganhou,colecao,fimDoJardim,podaDi,anda,aberto,NOV,solDe,ENF,conseguiu}})(),{enfeita,novidade,premia,podaDi,visitinha}=JARDIM;
+return {semPrevia,exibe,presentes,assenta,meta,tem,enfeita,novidade,premia,dias,visitinha,visitou,ganhou,colecao,fimDoJardim,podaDi,anda,aberto,NOV,solDe,ENF,conseguiu}})(),{enfeita,novidade,premia,podaDi,visitinha}=JARDIM;
 
 /* ---------- jardim: tela principal ---------- */
 /* [jogo, nome, cores, sementes que rende] */
@@ -1771,7 +1803,7 @@ function pratica(k){const f=fechada(k),n=NJ[k],ok=t=>`<div class="par"><button c
   if(k!=='chuva')box(`<h2>${n}: já volta</h2><div class="rel9"><span data-t="${k}">${relogio(f)}</span></div><p>Você acabou de fazer esta prática. Faça outra diferente, e ela volta na hora. Abrir um canteiro também a libera.</p>${ok('Entendi')}`,'prt');
   else if(f)box(`<h2>A chuva abre às ${JAN.find(h=>h*3600>hj)??JAN[0]}h</h2><div class="rel9"><span data-t="chuva">${relogio(f)}</span></div><p>${v?'Você já jogou neste horário. ':''}Ela abre todos os dias, das 6h às 8h, das 12h às 14h e das 18h às 20h, no horário de Brasília. Em cada horário, você pode jogar uma vez. A entrada custa ${sds(ENTRADA)}.</p>${LEMB()}${ok('Entendi')}`,'prt');
   else if(!adm&&s<ENTRADA)box(`<h2>Faltam sementes</h2><p>A entrada da chuva custa ${sds(ENTRADA)}, e você tem ${sds(s)}. Junte mais nas outras práticas e volte até as ${JAN[v-1]+2}h.</p>${ok('Entendi')}`,'prt');
-  else{box(`<h2>Chuva de palavras</h2><p>${adm?`Para você, que é admin, a chuva está sempre aberta e não cobra entrada. Quem vence ganha ${sds(ENTRADA)}.`:`A entrada custa ${sds(ENTRADA)}. Quem vence recebe as ${ENTRADA} de volta e ganha mais ${ENTRADA}. Quem perde ou sai no meio fica sem elas. Dá para jogar uma vez em cada horário.`} As gotas caem cada vez mais rápido.</p><div class="par"><button class="go" id="chG">Jogar</button><button class="soft" data-x>Agora não</button></div>${LEMB()}`,'prt');$('chG').onclick=()=>{$('dlg').close();fechada(k)||!adm&&(S.s||0)<ENTRADA?pratica(k):play(k)}}
+  else{box(`<h2>Chuva de palavras</h2><p>${adm?`Para você, que é admin, a chuva está sempre aberta e não cobra entrada. Quem vence ganha ${sds(ENTRADA)}.`:`A entrada custa ${sds(ENTRADA)}. Quem vence recebe as ${ENTRADA} de volta e ganha mais ${ENTRADA}. Quem perde ou sai no meio fica sem elas. Dá para jogar uma vez em cada horário.`} As gotas caem cada vez mais rápido, e três erros encerram o jogo.</p><div class="par"><button class="go" id="chG">Jogar</button><button class="soft" data-x>Agora não</button></div>${LEMB()}`,'prt');$('chG').onclick=()=>{$('dlg').close();fechada(k)||!adm&&(S.s||0)<ENTRADA?pratica(k):play(k)}}
   $('dlgB').style.textAlign='center'}
 /* o presente e os créditos ficam sempre à vista no celular em pé: nada de contar com o tamanho do aparelho.
    Mede o que sobra ou falta na altura visível e tira só o necessário, nesta ordem: céu, vãos, presente e botões */
@@ -1783,7 +1815,7 @@ function umaFila(){const m=$('menu'),R=$('rule1'),g=document.createRange();if(m.
   g.selectNodeContents($('prat').firstElementChild);const b=[...$('prat').children].slice(1).find(e=>e.offsetWidth);if(b&&b.getBoundingClientRect().left-g.getBoundingClientRect().right<10)m.classList.add('dl');
   if(!R.hidden){R.style.whiteSpace='nowrap';g.selectNodeContents(R);const s=getComputedStyle(R),z=R.getBoundingClientRect().width/R.offsetWidth||1,L=R.clientWidth-parseFloat(s.paddingRight),l=g.getBoundingClientRect().width/z;if(l>L)R.style.fontSize=Math.max(12,parseFloat(s.fontSize)*L/l-.1)+'px'}}
 function cabe0(){if($('menu').hidden)return;const m=$('menu'),q=(s,p)=>[...m.querySelectorAll(s)].map(e=>[e,p]),
-   ET=[[q('#plots','paddingTop'),m.classList.contains('buq')?4:44,1],[q('.vaso','height'),190,1],[q('#games','paddingBottom'),4,1],[q('.head','paddingTop'),11,1],[q('.head','paddingBottom'),4,1],[q('#pres','height'),58,1],[q('.game','minHeight'),50,3],[q('#plots','paddingTop'),26,1],[q('.game','minHeight'),40,3],[q('#pe','paddingBottom'),2,1],[q('.vaso','height'),130,1]];
+   ET=[[q('#plots','paddingTop'),m.classList.contains('buq')?4:60,1],[q('.vaso','height'),190,1],[q('#games','paddingBottom'),4,1],[q('.head','paddingTop'),11,1],[q('.head','paddingBottom'),4,1],[q('#pres','height'),58,1],[q('.game','minHeight'),50,3],[q('#plots','paddingTop'),26,1],[q('.game','minHeight'),40,3],[q('#pe','paddingBottom'),2,1],[q('.vaso','height'),130,1]];
   for(const [L] of ET)for(const [e,p] of L){e.style[p]='';if(p==='minHeight')e.firstElementChild.style[p]='';if(e.id==='pres')e.style.width=''}$('pe').style.marginTop='';m.style.zoom='';
   /* no computador, se a página passar da altura da janela, os cartões baixam um pouco */
   if(!EMPE.matches){if(innerHeight>540)for(let i=0;i<3;i++){const f=document.documentElement.scrollHeight-innerHeight;if(f<=0)break;for(const e of m.querySelectorAll('.game')){const v=Math.max(84,e.offsetHeight-f/3-1)+'px';e.style.minHeight=v;if(!e.matches('.lar'))e.firstElementChild.style.minHeight=v}}return}
@@ -1827,13 +1859,13 @@ function buque(sec=[],viva=[]){const pe=x=>200+(x-200)*.2;
   <path d="M172 232Q128 236 104 208q44-14 68 24ZM228 232q44 4 68-24-44-14-68 24Z" fill="#2fa84a"/><path d="M186 226Q150 216 146 186 184 190 186 226ZM214 226q36-10 40-40-38 4-40 40Z" fill="#1f8a3b"/>
   ${RAMO.map(([x,y,f],i)=>sec.includes(i)?'':`<g transform="translate(${x-41} ${y-41}) scale(2.050)"><g class="${viva.includes(i)?'pop':''}">${FLOR[f]}</g></g>`).join('')}
   ${sec.map(i=>{const [x,y]=RAMO[i],[a,b,s]=cai(x,y);return `<path d="M${pe(x)} 250Q${200+(x-200)*.6} ${y+30} ${x-s*4} ${y-4} ${x+s*14} ${y-20} ${a} ${b-14}" stroke="#8d9440" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(${a} ${b}) rotate(${s*24}) scale(1.900) translate(-20 -20)">${FMUR}</g><path class="gt" d="M${a+s*16} ${b+34}q7 9 0 14-7-5 0-14Z" fill="#2196f3"/>`}).join('')}
-  <path d="M150 232H250Q244 252 256 276 270 326 232 332H168Q130 326 144 276 156 252 150 232Z" fill="#7b5be0"/><path d="M141 284Q200 300 259 284 262 296 261 306 200 322 139 306 138 296 141 284Z" fill="#a98cf0"/><rect x="142" y="222" width="116" height="18" rx="9" fill="#a98cf0"/><rect x="100" y="328" width="200" height="17" rx="8.500" fill="#b9743a"/><g transform="rotate(-7 200 282)"><path d="M168 254 232 253 233 284 232 313 169 314 167 284Z" fill="#fff"/><path d="M167 284 233 284 232 313 169 314Z" fill="#edf3f4"/><path d="M178 266h44M178 275h36M178 294h40M178 303h26" stroke="#9fb4bd" stroke-width="3" stroke-linecap="round"/><rect x="184" y="245" width="32" height="13" rx="2" fill="#ffe27a"/></g>`}
-const vaso=(sec,viva)=>`<svg class="vaso" viewBox="0 0 400 374" aria-hidden="false"><g class="vz" role="button" tabindex="0" aria-label="Buquê com dez flores${sec.length?`, ${sec.length} com sede`:''}. Abrir o bilhete">${buque(sec,viva)}</g></svg>`;
-let VIVAS=[];function home(){presente();BUQ=full(9)&&!VIS;$('menu').classList.toggle('buq',BUQ);
+  <path d="M150 232H250Q244 252 256 276 270 326 232 332H168Q130 326 144 276 156 252 150 232Z" fill="#7b5be0"/><path d="M141 284Q200 300 259 284 262 296 261 306 200 322 139 306 138 296 141 284Z" fill="#a98cf0"/><rect x="142" y="222" width="116" height="18" rx="9" fill="#a98cf0"/><rect x="100" y="328" width="200" height="17" rx="8.500" fill="#b9743a"/>`}
+const vaso=(sec,viva)=>`<svg class="vaso" viewBox="0 0 400 374" aria-hidden="false"><g role="img" aria-label="Buquê com dez flores${sec.length?`, ${sec.length} com sede`:''}">${buque(sec,viva)}</g></svg>`;
+let VIVAS=[];function home(){JARDIM.semPrevia();presente();BUQ=full(9)&&!VIS;$('menu').classList.toggle('buq',BUQ);
   const b=BEDS[bed],n=nextRoot(),cur=curBed(),nm=r=>flat(W(r)[0]);
   if(BUQ){$('plots').innerHTML=`${vaso(MURCHAS(),VIVAS)}<div class="par"><button class="go" id="bC">Revisar</button></div>`;VIVAS=[];$('bC').onclick=()=>play('flor')}
   else $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?'<span class="tip" style="--y:26%">Me regue!</span>':r===n&&!done().length?'<span class="tip" style="--y:44%">Toque aqui</span>':''}${plant(r,ok)}<b lang="eo">${sd?PINGO:''}${ok?r+'-':LOCK}</b></button>`}).join('');
-  $('bT').hidden=BUQ;$('bT').textContent=`Canteiro ${bed+1} de 10`;$('steps').hidden=full(9);$('vT').hidden=BUQ||!full(9);$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${full(i)?'on':i===cur?'cur':''}"></i>`).join('');
+  $('bT').hidden=BUQ;$('bT').textContent=`Canteiro ${bed+1} de 10`;$('steps').hidden=full(9);$('vT').hidden=BUQ||!full(9);$('menu').classList.toggle('vta',!$('vT').hidden);$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${full(i)?'on':i===cur?'cur':''}"></i>`).join('');
   $('pv').hidden=full(9)||bed===0;$('nx').hidden=full(9)||bed>=cur;
   const g=$('bGo'),lock=bed===cur&&gated(),miss=COST-(S.s||0),last=opened()>9||full(9);
   /* canteiro novo só se abre com o jardim em dia: as 4 plantas do anterior e nenhuma com sede. Nos canteiros já abertos, isso não impede de seguir */
@@ -1856,8 +1888,7 @@ const BILHETE0=[{r:[['Este projeto não seria possível sem a ajuda de vocês! K
  folha=B=>(Array.isArray(B)&&B.length?B:BILHETE0).map(({a,r})=>`<p${a==='c'?' style="text-align:center!important"':''}>${(r||[]).map(([t,n,i,z])=>t?`<span style="${n?'font-weight:700;':''}${i?'font-style:italic;':''}${z>0&&z!==1?`font-size:${Math.min(2.5,Math.max(.6,+z))}em;line-height:1.35`:''}">${puro(t)}</span>`:'').join('')||'<br>'}</p>`).join(''),
  OBRIGADO=()=>`<div class="agr">${folha(JOGO.bilhete)}`,
  /* a folha branca dobrada, do bilhete do poema */
- FOLHA0='<svg class="sheet" viewBox="0 0 340 430" preserveAspectRatio="none" aria-hidden="true"><path d="M2 3 170 1 338 4 339 143 337 287 339 427 170 429 1 426 3 286 1 144Z" fill="#fff"/><path d="M1 144 339 143 337 287 3 286Z" fill="#f8fafa"/><path d="M1 144 339 143M3 286 337 287" stroke="#dde6e9" stroke-width="1.500"/><path d="M170 1V429" stroke="#e9eff1" stroke-width="1.200"/></svg><button class="px" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>',
- bilhete=()=>{box(FOLHA0+OBRIGADO()+'</div>','pap bil bvs');som('carta')};
+ FOLHA0='<svg class="sheet" viewBox="0 0 340 430" preserveAspectRatio="none" aria-hidden="true"><path d="M2 3 170 1 338 4 339 143 337 287 339 427 170 429 1 426 3 286 1 144Z" fill="#fff"/><path d="M1 144 339 143 337 287 3 286Z" fill="#f8fafa"/><path d="M1 144 339 143M3 286 337 287" stroke="#dde6e9" stroke-width="1.500"/><path d="M170 1V429" stroke="#e9eff1" stroke-width="1.200"/></svg><button class="px" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
 /* o presente leva ao livro. O endereço de compra e o preço vêm do admin; enquanto não houver endereço, só o admin vê o presente */
 const livro=()=>({url:'',antes:'R$ 129,90',preco:'R$ 27,90',ver:true,...JOGO.livro}),/* no computador, o presente fica em cima do último cartão da primeira fila; em pé, ao lado dos créditos */
  presente=()=>{const p=$('pres'),o=p.hidden,c=WIDE.matches?$('pw'):$('pe');if(p.parentNode!==c)c.prepend(p);p.hidden=!!JV||!(livro().url&&livro().ver||ADM);$('menu').classList.toggle('cp',!p.hidden);if(o!==p.hidden){cabe();trava()}};
@@ -1890,15 +1921,14 @@ $('pv').onclick=()=>troca(-1);$('nx').onclick=()=>troca(1);
  /* soltar o dedo depois de arrastar não conta como toque na planta */
  C.addEventListener('click',e=>{if(mexeu&&e.timeStamp-mexeu<350){e.stopPropagation();e.preventDefault()}},true)}
 let ENFEITE=()=>false;
-{const alvo=e=>{const b=e.target.closest('button,a,.head,.vz,#games,#sol');/* a parte vazia do quadro de uma planta não esconde o enfeite que está atrás */if(b&&!(b.matches('.plot')&&/^(svg|button)$/i.test(e.target.tagName)))return'';const em=(q,m=0)=>{const r=q.getBoundingClientRect();return r.width&&e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m};
+{const alvo=e=>{const b=e.target.closest('button,a,.head,#games,#sol');/* a parte vazia do quadro de uma planta não esconde o enfeite que está atrás */if(b&&!(b.matches('.plot')&&/^(svg|button)$/i.test(e.target.tagName)))return'';const em=(q,m=0)=>{const r=q.getBoundingClientRect();return r.width&&e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m};
   for(const [k,c] of[['jar','.jar'],['ceu','.ceu9'],['cer','.cer']])for(const q of $('enf').querySelectorAll(c))if(em(q))return k;
   if($('arc').dataset.on&&$('arc').dataset.a){const[x,y,R,t]=$('arc').dataset.a.split(',').map(Number),d=Math.hypot(e.clientX-x,e.clientY-y);if(d<R+6&&d>R-t-6&&e.clientY<$('enf').getBoundingClientRect().bottom)return'ceu'}return''};
  $('scene').addEventListener('click',e=>{const k=!e.defaultPrevented&&alvo(e);if(!k)return;e.stopPropagation();if(k==='jar'&&$('enf').querySelector('.jar').classList.contains('pavao'))JARDIM.exibe($('enf').querySelector('.jar').getBoundingClientRect());else JARDIM.colecao(k)},true);$('scene').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')$('scene').style.cursor=alvo(e)?'pointer':''});
  $('sol').onclick=()=>JARDIM.dias();$('sol').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();JARDIM.dias()}};$('vis').onclick=()=>JARDIM.visitou();$('enfB').onclick=()=>JARDIM.colecao();
  /* o toque num enfeite do jardim é silencioso */ENFEITE=e=>!!e.target.closest?.('#scene')&&!!alvo(e)}
 $('games').onclick=e=>{const b=e.target.closest('.game');if(b)pratica(b.dataset.k)};
-$('plots').onkeydown=e=>{if(e.target.closest('.vz')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();bilhete()}};
-$('plots').onclick=e=>{const b=e.target.closest('.plot');if(e.target.closest('.vz'))bilhete();else if(b)play('cult',b.dataset.r)};
+$('plots').onclick=e=>{const b=e.target.closest('.plot');if(b)play('cult',b.dataset.r)};
 $('vT').onclick=menu;
 /* avatar: um desenho do jogo, sem pessoas nem rostos, guardado com o progresso como [desenho, quando mudou] */
 const AVS=['','sun','flor','nub','mont','lum','arb','libr','kuk','donac','mond','ŝip','bicikl','dom','X:kaf-o','X:karot-o','X:ombrel-o','X:pilk-o','X:balon-o','X:tambur-o','X:fung-o','X:banan-o','X:ĉapel-o','X:aŭt-o','X:krajon-o'],COR=['#ffe794','#cbe8fd','#ffd3e0','#e3d8ff','#cdeec4'],
@@ -2285,7 +2315,9 @@ function encaixa(){const L=$('lesson'),q=$('q'),A=$('art'),F=$('foot');if(L.hidd
     /* nos textos, a letra volta a crescer até onde couber */if(ehT(cur))for(const e of[q,F])for(let z=+e.style.zoom||1;z<1;){const a=e.style.zoom;z=Math.min(1,z+.03);e.style.zoom=z.toFixed(2);if(falta()>0){e.style.zoom=a;break}}}
   if(liga)st.red?.();st.compoe?.();/* o ajuste das linhas do texto pode acrescentar uma: confere de novo */if(ehT(cur)&&falta()>0){letra(q,.6);letra(F,.7)}if(liga&&ans)letra(F,.6)}
 for(const [o,e] of[[window,'resize'],[window,'orientationchange'],[window.visualViewport,'resize']])o?.addEventListener(e,()=>encaixa());document.fonts?.ready.then(()=>encaixa());
-function result(ok,t,right=''){som(!ok?'errado':/pair|mem|chuva/.test(cur.k)?'fim':'certo');
+/* erro: a tela inteira sacode, com força, e vai parando. f: força */
+function sacode(f=1){if(calm())return;const n=11;for(const e of $('lesson').children)if(e.animate&&e.offsetWidth)e.animate(Array.from({length:n+1},(_,i)=>{const a=i===n?0:(1-i/n)**.7*f*(i%2?-1:1);return {transform:`translate(${(a*17).toFixed(1)}px,${(a*(i%4<2?5:-5)).toFixed(1)}px) rotate(${(a*1.3).toFixed(2)}deg)`}}),{duration:560,easing:'linear'})}
+function result(ok,t,right=''){if(!ok)requestAnimationFrame(()=>sacode());som(!ok?'errado':/pair|mem|chuva/.test(cur.k)?'fim':'certo');
   ans=ok?1:-1;$('foot').hidden=false;$('foot').className=ok?'fd':'fd bad';
   const vz=/rev|build/.test(cur.k)?cur.w:/fill|mon/.test(cur.k)?idF(cur):ehT(cur)?idT(cur):'';if(vz)fala(vz,ok?.75:.9);$('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}${vz?alto(vz):''}</h3>${!ok&&/build|mon/.test(cur.k)?`<p>A resposta é ${cur.k==='mon'?`<b class="rsp" lang="eo">${right}</b>`:`<b>${right}</b>.`}</p>`:''}<p>${t}</p>${ehF(cur)?pron(frase(cur.r,cur.i).eo):ehT(cur)?'':/pair|mem|chuva/.test(cur.k)?pron(t):game!=='cult'?pron(cur.w):''}`;frases($('fb'));
   if(ok&&cur.k==='rev')art();if(ok&&cur.w&&game==='cult'&&W(root(cur.w)).includes(cur.w)&&conhece(root(cur.w)))learn(cur.w);if(!ok){miss++;$('ask').classList.add('olhe');if(miss===2){const b=document.createElement('button');b.id='olhe';b.textContent='Quer rever a regra?';b.style.right=$('ctl').getBoundingClientRect().right-$('ask').getBoundingClientRect().right+'px';b.onclick=()=>$('ask').click();$('ctl').append(b)}}
@@ -2401,7 +2433,7 @@ pair(){const P=cur.ws,L=mix(P),M=mix(P),COR=['#ff5c8d','#ffb020','#7b5be0','#2d8
   const link=(a,b,drawn)=>{pick(null);if(a.dataset.m)[a,b]=[b,a];
     if(a.dataset.w===b.dataset.w){som('cipo');fala(a.dataset.w,.4);const c=COR[n%6];a.classList.add('good');b.classList.add('good');a.disabled=b.disabled=true;a.style.setProperty('--n',c);done.push([a,b,c]);vine(a,b,c,!drawn);
       if(++n===P.length){const x=[...P].sort((a,b)=>b.length-a.length)[0];setTimeout(()=>{if(G.isConnected&&!ans)result(true,`Repare em <b lang="eo">${flat(x)}</b>. ${why(x)}`)},700)}}
-    else{(st.err??=new Set).add(a.dataset.w).add(b.dataset.w);som('naopar');const p=el('path',{class:'nao',d:curve(pt(a),pt(b))});for(const x of[a,b])x.classList.add('bad');setTimeout(()=>{p.remove();for(const x of[a,b])x.classList.remove('bad')},650)}};
+    else{(st.err??=new Set).add(a.dataset.w).add(b.dataset.w);som('naopar');sacode(.7);const p=el('path',{class:'nao',d:curve(pt(a),pt(b))});for(const x of[a,b])x.classList.add('bad');setTimeout(()=>{p.remove();for(const x of[a,b])x.classList.remove('bad')},650)}};
   const tap=b=>{if(!sel||sel===b||sel.dataset.m===b.dataset.m)som('pega');if(!sel)pick(b);else if(sel===b)pick(null);else if(sel.dataset.m===b.dataset.m)pick(b);else link(sel,b)};
   const over=(x,y)=>{const t=document.elementFromPoint(x,y)?.closest?.('.tag');return t&&G.contains(t)&&!t.disabled&&t.dataset.m!==drag.b.dataset.m?t:null};
   G.onpointerdown=e=>{const b=e.target.closest('.tag');if(!b||b.disabled||drag)return;drag={b,x:e.clientX,y:e.clientY,id:e.pointerId};try{G.setPointerCapture(e.pointerId)}catch{}};
@@ -2427,44 +2459,45 @@ mem(){const P=cur.ws,n=P.length,C=mix(P.flatMap(w=>[[w,0],[w,1]])),cols=colunas(
       if(hit===n)setTimeout(()=>{if(!live())return;M.className='achou'+(n<7?' gr':'');M.innerHTML=P.map((w,i)=>`<div style="--d:${i*50}ms"><svg viewBox="0 0 40 40" aria-hidden="true">${pic(w)}</svg><span><b lang="eo">${flat(w)}</b><small>${mean(w)}</small></span></div>`).join('');$('mm').remove();const z=P.find(w=>!X[w]&&w.split('-').length>2)||P[0];result(true,`Repare em <b lang="eo">${flat(z)}</b>. ${why(z)}`)},1450)}
     else setTimeout(()=>{if(live()){som('naopar');down(x);down(y)}busy=0},1100)})}};
 /* Chuva de palavras: cada gota traz uma palavra em Esperanto, e a pessoa toca na tradução antes de a gota chegar ao chão.
-   Vence quem junta N acertos antes de as T gotas acabarem. Resposta errada ou gota perdida tira um acerto, e a barra recua.
-   As quatro respostas são sempre das gotas que caem e das próximas: a opção que entra nunca entrega a resposta.
-   A gota salva faz nascer uma flor; o erro leva uma embora. O tempo para quando uma janela se abre ou o jogo sai da tela */
-K.chuva=function(){const P=cur.ws,v=NIVEL(),N=[6,8,10,15,18][v],T=[10,13,16,24,29][v],M=[1,2,2,3,3][v],T0=[11,10.500,9.500,8.800,8][v],F=[],usos=Object.fromEntries(P.map(w=>[w,0]));
-  /* a gota se ajusta à palavra: as mais longas levam letra um pouco menor */
-  const veste=(e,w)=>{const t=flat(w),n=t.length;e.style.setProperty('--k',n<6?1:n<9?.930:n<11?.850:.780);e.innerHTML=`${PALGOTA}<span>${t}</span>`;const l=e.lastChild.offsetWidth,b=parseFloat(getComputedStyle(e).fontSize),L=Math.max(b*3.500,l+b*1.450);/* a gota cresce inteira, sem se deformar */e.style.width=L+'px';e.style.height=L*1.160+'px'};
+   Vence quem salva N gotas. São três vidas: cada resposta errada ou gota perdida leva uma, e sem vidas o jogo acaba.
+   A cada gota nova, as respostas que não são de nenhuma gota no ar são trocadas todas de uma vez, por sorteio, e a certa cai em um
+   lugar qualquer entre elas: não há ordem a decorar, e o botão que muda não entrega a resposta.
+   A gota salva faz nascer uma flor. O tempo para quando uma janela se abre ou o jogo sai da tela */
+K.chuva=function(){const P=cur.ws,v=NIVEL(),N=[6,8,10,15,18][v],VID=3,T=N+VID-1,RIT=[10,13,16,24,29][v],M=[1,2,2,3,3][v],T0=[11,10.500,9.500,8.800,8][v],F=[],usos=Object.fromEntries(P.map(w=>[w,0]));
+  /* as palavras mais longas levam letra um pouco menor */
+  const veste=(e,w)=>{const t=flat(w),n=t.length;e.style.setProperty('--k',n<9?1:n<12?.920:.840);e.innerHTML=`<span>${t}</span>${PALGOTA}`};
   /* a mesma palavra só volta depois de outras três */
   while(F.length<T){const L=mix(P.filter(w=>!F.slice(-3).includes(w))).sort((a,b)=>usos[a]-usos[b])[0];usos[L]++;F.push(L)}
-  $('q').innerHTML=`<h2>Salve as gotas!</h2><div class="chv"><svg class="mo9" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q110 0 230 34T400 14V100H0Z" fill="#b6e59a"/><path d="M0 66Q190 34 400 60V100H0Z" fill="#8fd685"/></svg><div class="nv9 tr"></div><div class="nv9"></div><svg class="ch9" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5Q100 0 200 5T400 4V20H0Z" fill="#8a5a38"/></svg><b class="ct9" role="status"></b></div><div class="two">${[0,1,2,3].map(()=>'<button class="opt"></button>').join('')}</div>`;
-  const A=$('q').querySelector('.chv'),B=[...$('q').querySelectorAll('.two .opt')],C=A.querySelector('.ct9'),eq=[null,null,null,null],nasc=[0,0,0,0],G=[],perd=[];let prox=0,certas=0,seg=0,rec=0,t0=0,espera=.7,fim=0;
-  const conta=()=>{C.textContent=`${certas} de ${N}`;$('pb').style.width=certas/N*100+'%'},
-   /* a resposta que entra é a da próxima palavra ainda sem botão; no fim da fila, uma já vista */
-   poe=i=>{const w=F.slice(prox).find(w=>!eq.includes(w))||mix(P).find(w=>!eq.includes(w)&&!G.some(g=>g.w===w))||mix(proximas(9)).find(w=>!eq.includes(w)&&!P.some(x=>mean(x)===mean(w)));eq[i]=w;nasc[i]=performance.now();B[i].textContent=w?semTag(mean(w)):'';B[i].classList.remove('bad');B[i].disabled=!w},
-   larga=g=>{G.splice(G.indexOf(g),1);const i=eq.indexOf(g.w);if(!G.some(x=>x.w===g.w)&&i>=0){eq[i]=null;poe(i)}},
-   salva=g=>{larga(g);certas++;seg++;rec=Math.max(rec,seg);som('peca',Math.min(7,seg));fala(g.w,.1);g.e.classList.add('foi');setTimeout(()=>g.e.remove(),260);
+  $('q').innerHTML=`<h2>Salve as gotas!</h2><div class="chv"><svg class="mo9" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q110 0 230 34T400 14V100H0Z" fill="#b6e59a"/><path d="M0 66Q190 34 400 60V100H0Z" fill="#8fd685"/></svg><div class="nv9 tr"></div><div class="nv9"></div><svg class="ch9" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5Q100 0 200 5T400 4V20H0Z" fill="#8a5a38"/></svg><span class="vd9" role="status">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8a5.300 5.300 0 0 1 10-2.500A5.300 5.300 0 0 1 22 8c0 4-3 7.500-10 13Z"/></svg>'.repeat(VID)}</span><b class="ct9" role="status"></b></div><div class="two">${[0,1,2,3].map(()=>'<button class="opt"></button>').join('')}</div>`;
+  const A=$('q').querySelector('.chv'),B=[...$('q').querySelectorAll('.two .opt')],C=A.querySelector('.ct9'),V=A.querySelector('.vd9'),eq=[null,null,null,null],nasc=[0,0,0,0],G=[],perd=[],lug=[];let prox=0,certas=0,seg=0,rec=0,t0=0,espera=.7,fim=0,vidas=VID;
+  const conta=()=>{C.textContent=`${certas} de ${N}`;$('pb').style.width=certas/N*100+'%';V.setAttribute('aria-label',vidas===1?'1 vida':`${vidas} vidas`)},
+   poe=(i,w)=>{eq[i]=w;nasc[i]=performance.now();B[i].textContent=semTag(mean(w));B[i].classList.remove('bad','good');B[i].disabled=false},
+   /* sorteia as respostas livres. A certa nunca fica três vezes seguidas no mesmo botão */
+   sorteia=w=>{const ar=G.map(g=>g.w),L=[0,1,2,3].filter(i=>!ar.includes(eq[i])),k=mix(L).find(i=>L.length<2||lug.at(-1)!==i||lug.at(-2)!==i),fora=[...ar,w],novo=x=>!fora.some(y=>y===x||mean(y)===mean(x));lug.push(k);poe(k,w);
+     for(const i of L)if(i!==k){const x=mix(P).find(novo)||mix(proximas(9)).find(novo);if(x){fora.push(x);poe(i,x)}}},
+   larga=g=>G.splice(G.indexOf(g),1),
+   salva=(g,i)=>{larga(g);nasc[i]=performance.now();B[i].classList.add('good');setTimeout(()=>B[i].classList.remove('good'),300);certas++;seg++;rec=Math.max(rec,seg);som('peca',Math.min(7,seg));fala(g.w,.1);g.e.classList.add('foi');setTimeout(()=>g.e.remove(),300);
      const f=document.createElement('i');f.className='fl9';f.style.left=g.x+'%';f.innerHTML=`<svg viewBox="0 0 40 60" aria-hidden="true">${FLORZINHA(['#ff5c8d','#ffd23f','#7b5be0','#ff9130','#fff','#2d8fdd'][certas%6])}</svg>`;A.append(f);conta();if(certas===N)acaba()},
-   /* erro: menos um acerto, e a última flor vai embora */
-   recua=w=>{seg=0;(st.err??=new Set).add(w);if(certas){certas--;const f=[...A.querySelectorAll('.fl9:not(.vai)')].pop();if(f){f.classList.add('vai');setTimeout(()=>f.remove(),420)}}conta();C.classList.remove('menos');C.offsetWidth;C.classList.add('menos')},
-   perde=g=>{larga(g);perd.push(g.w);recua(g.w);som('plof');g.e.className='gt9 perd';g.e.style.width=g.e.style.height='';g.e.innerHTML=`<b lang="eo">${flat(g.w)}</b><small>${semTag(mean(g.w))}</small>`;const h=g.e.offsetWidth/2/A.clientWidth*100;g.e.style.left=Math.max(h+1,Math.min(99-h,g.x))+'%';g.e.style.transform='translate(-50%,0)';setTimeout(()=>g.e.remove(),1900);
+   /* erro: menos uma vida */
+   erra=w=>{seg=0;(st.err??=new Set).add(w);V.children[--vidas].classList.add('foi');conta();sacode();if(!vidas)acaba()},
+   perde=g=>{larga(g);perd.push(g.w);som('plof');g.e.className='gt9 perd';g.e.innerHTML=`<b lang="eo">${flat(g.w)}</b><small>${semTag(mean(g.w))}</small>`;const h=g.e.offsetWidth/2/A.clientWidth*100;g.e.style.left=Math.max(h+1,Math.min(99-h,g.x))+'%';g.e.style.transform='translate(-50%,0)';setTimeout(()=>g.e.remove(),1900);
      /* a palavra perdida volta mais adiante, se couber sem ficar perto dela mesma */
-     for(let i=prox+3;i<F.length;i++)if(!F.slice(i-3,i+3).includes(g.w)){F.splice(i,0,g.w);F.pop();break}},
-   /* cada gota cai mais depressa do que a anterior: a última leva menos da metade do tempo da primeira */
-   solta=()=>{const w=F[prox++],e=document.createElement('div');e.className='gt9';e.lang='eo';A.append(e);veste(e,w);const h=e.offsetWidth/2/A.clientWidth*100,vz=G.map(g=>g.x);let x=50;for(let k=0,m=-1;k<12;k++){const y=h+2+Math.random()*(96-2*h),d=Math.min(99,...vz.map(q=>Math.abs(q-y)));if(d>m){m=d;x=y}}
-     e.style.left=x+'%';G.push({w,e,x,p:0,t:T0*(1.150-.700*(prox-1)/(T-1))});espera=G.at(-1).t/M*.95;for(let i=0;i<4;i++)if(!eq[i])poe(i);
-     /* a resposta certa está sempre entre as quatro */if(!eq.includes(w))poe(eq.findIndex(x=>!G.some(g=>g.w===x)))},
-   acaba=()=>{fim=1;for(const b of B)b.disabled=true;for(const g of G)g.e.classList.add('foi');const c=S.ct??={};c.ch=Math.max(c.ch||0,rec);CHV=[certas,N,rec];miss=st.err?.size||0;const L=[...new Set([...perd,...st.err||[],...mix(P)])].slice(0,6);
+     for(let i=prox+3;i<F.length;i++)if(!F.slice(i-3,i+3).includes(g.w)){F.splice(i,0,g.w);F.pop();break}erra(g.w)},
+   /* cada gota cai mais depressa do que a anterior */
+   solta=()=>{const w=F[prox++],e=document.createElement('div');e.className='gt9';e.lang='eo';e.style.transform='translate(-50%,0)';A.insertBefore(e,A.querySelector('.nv9'));veste(e,w);const h=e.offsetWidth/2/A.clientWidth*100,vz=G.map(g=>g.x);let x=50;for(let k=0,m=-1;k<12;k++){const y=h+2+Math.random()*(96-2*h),d=Math.min(99,...vz.map(q=>Math.abs(q-y)));if(d>m){m=d;x=y}}
+     e.style.left=x+'%';if(prox>1)sorteia(w);G.push({w,e,x,p:0,t:T0*(1.150-.700*(prox-1)/(RIT-1))});espera=G.at(-1).t/M*.95},
+   acaba=()=>{fim=1;for(const b of B)b.disabled=true;for(const g of G)g.e.classList.add('foi');const c=S.ct??={};c.ch=Math.max(c.ch||0,rec);if(certas===N)c.vc=(c.vc||0)+1;CHV=[certas,N,rec];miss=st.err?.size||0;const L=[...new Set([...perd,...st.err||[],...mix(P)])].slice(0,6);
      setTimeout(()=>{if(!A.isConnected)return;$('q').querySelector('.two').remove();A.className='achou gr'+(L.length>4?' tr9':'');A.innerHTML=L.map((w,i)=>`<div style="--d:${i*50}ms">${pic(w)?`<svg viewBox="0 0 40 40" aria-hidden="true">${pic(w)}</svg>`:''}<span><b lang="eo">${flat(w)}</b><small>${mean(w)}</small></span></div>`).join('');
-      const z=perd[0]||L.find(w=>w.split('-').length>2)||L[0];result(true,`Você ${CHVP()?`chegou a ${certas} de ${N} gotas`:`salvou ${N} gotas`}. Repare em <b lang="eo">${flat(z)}</b>. ${why(z)}`);if(CHVP()){som('errado');$('fb').querySelector('h3').textContent='Quase!'}},A.querySelector('.perd')?1500:900)};
-  for(const i of mix([0,1,2,3]))poe(i);conta();
-  /* a opção que acabou de entrar no lugar da que foi tocada não conta: toque duplo não vira erro */
-  B.forEach((b,i)=>b.onclick=()=>{if(ans||fim||b.disabled||G.length&&performance.now()-nasc[i]<380)return;const L=G.slice().sort((a,b)=>b.p-a.p),g=L.find(g=>g.w===eq[i]);if(g)return salva(g);if(!L.length)return;recua(L[0].w);som('naopar');b.classList.add('bad');b.disabled=true;setTimeout(()=>{b.classList.remove('bad');b.disabled=fim||!eq[i]},650)});
+      const z=perd[0]||L.find(w=>w.split('-').length>2)||L[0];result(true,`Você salvou ${CHVP()?`${certas} de ${N}`:N} gotas. Repare em <b lang="eo">${flat(z)}</b>. ${why(z)}`);if(CHVP()){som('errado');$('fb').querySelector('h3').textContent='Quase!'}},A.querySelector('.perd')?1500:900)};
+  sorteia(F[0]);conta();
+  /* a resposta que acabou de entrar no lugar da que foi tocada não conta: toque duplo não vira erro */
+  B.forEach((b,i)=>b.onclick=()=>{if(ans||fim||b.disabled||performance.now()-nasc[i]<380)return;const L=G.slice().sort((a,b)=>b.p-a.p),g=L.find(g=>g.w===eq[i]);if(g)return salva(g,i);if(!L.length)return;som('naopar');b.classList.add('bad');b.disabled=true;const w=eq[i];setTimeout(()=>{if(eq[i]!==w||fim)return;b.classList.remove('bad');b.disabled=false},650);erra(L[0].w)});
   const passo=t=>{if(!A.isConnected||fim)return;const d=t0&&!$('dlg').open&&!document.hidden?Math.min(.05,(t-t0)/1e3):0;t0=t;
-    const H=A.clientHeight-12;for(const g of[...G]){g.p+=d/g.t;if(g.p>=1){perde(g);continue}g.e.style.transform=`translate(-50%,${(g.p*(H-g.e.offsetHeight)).toFixed(1)}px)`}
-    espera-=d;if(prox<T&&(espera<=0||!G.length&&espera>.35&&prox)&&G.length<M){if(!G.length&&espera>.35)espera=.35;else solta()}
-    /* acabaram as gotas, ou as que restam já não bastam */
-    if(certas+T-prox+G.length<N)return acaba();requestAnimationFrame(passo)};requestAnimationFrame(passo)};
-/* gota d'água: ponta em cima, corpo redondo e um brilho embaixo; estica com a palavra sem engrossar o traço */
-const PALGOTA='<svg viewBox="0 0 100 116" aria-hidden="true"><path d="M50 2C54 2 56.500 4.500 58.500 9 67 28 96 45 96 70A46 44 0 0 1 4 70C4 45 33 28 41.500 9 43.500 4.500 46 2 50 2Z" fill="#2b8fe6"/><path d="M58.500 9C67 28 96 45 96 70A46 44 0 0 1 50 114Q38 114 28 108 84 104 80 62 77 40 58.500 9Z" fill="#1f78cf"/><path d="M43 22Q38 32 30 40" stroke="#d6efff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>';
+    for(const g of[...G]){g.p+=d/g.t;if(g.p>=1){perde(g);if(fim)return;continue}g.e.style.transform=`translate(-50%,${(g.p*(A.clientHeight-12-g.e.offsetTop-g.e.offsetHeight)).toFixed(1)}px)`}
+    espera-=d;if(prox<F.length&&(espera<=0||!G.length&&espera>.35&&prox)&&G.length<M){if(!G.length&&espera>.35)espera=.35;else solta()}
+    requestAnimationFrame(passo)};requestAnimationFrame(passo)};
+/* gota d'água pequena: ponta em cima, corpo redondo e um brilho */
+const PALGOTA='<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 1C21.500 1 22.500 2 23.400 3.600 28 12 38 21 38 32.500A18 18 0 0 1 2 32.500C2 21 12 12 16.600 3.600 17.500 2 18.500 1 20 1Z" fill="#2b8fe6"/><path d="M23.400 3.600C28 12 38 21 38 32.500A18 18 0 0 1 12 48.600C27 46 32 36 29.500 25 28 17 25 10 23.400 3.600Z" fill="#1f78cf"/><path d="M9 31q0 8 6 11.500" stroke="#d6efff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
 /* CHV: [acertos, total a juntar, maior sequência] */
 let CHV=null;const CHVP=()=>!!CHV&&CHV[0]<CHV[1],semTag=x=>x.replace(/<[^>]+>/g,''),
  FLORZINHA=c=>`<path d="M20 60V26" stroke="#2c7a37" stroke-width="4" stroke-linecap="round"/><path d="M20 48q-13-1-14-12 13 0 14 12ZM20 42q12-1 13-11-12 0-13 11Z" fill="#2fa84a"/><g transform="translate(20 17)">${[0,72,144,216,288].map(a=>`<ellipse cy="-8" rx="6" ry="7.500" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="${c==='#ffd23f'?'#ff9130':'#ffd23f'}"/></g>`;
@@ -2482,7 +2515,7 @@ function finish(){
     after=()=>now?openMap(i):menu()}
   else if(g==='flor'){VIVAS=MURCHAS();for(const i of VIVAS)(S.g??={})['b'+i]=Date.now();save();
     h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(118 2) scale(.415)">${buque([],VIVAS)}</g>`)}</div><h2>${VIVAS.length>1?'Flores regadas!':VIVAS.length?'Flor regada!':'Muito bem!'}</h2><p>${VIVAS.length?'O seu buquê está vivo de novo.':miss?'O seu buquê continua vivo.':'Você acertou tudo.'}</p>`}
-  else if(g==='chuva'&&CHV)h=CHVP()?`<h2>Não foi desta vez</h2><p>Você chegou a ${CHV[0]} de ${CHV[1]} gotas.</p>`:`<h2>Muito bem!</h2><p>Você salvou ${CHV[1]} gotas.</p>`;
+  else if(g==='chuva'&&CHV)h=CHVP()?`<h2>Não foi desta vez</h2><p>As três vidas acabaram. Você salvou ${CHV[0]} de ${CHV[1]} gotas.</p>`:`<h2>Muito bem!</h2><p>Você salvou ${CHV[1]} gotas.</p>`;
   else if(!miss)h+='<p>Você acertou tudo.</p>';
   if(full(9)&&!S.f){S.f=ymd();save()}
   JARDIM.fimDoJardim(g,l0,sede0);
@@ -2506,7 +2539,7 @@ est:{t:'Dizer como algo é',x:'<b lang="eo">Estas</b> é “é” ou “está”
 dir:{t:'Preposição com -n',x:'Depois da preposição, o nome fica sem <span class="nb">-n</span>. A exceção é o movimento para dentro de um lugar: aí o <span class="nb">-n</span> aparece.',e:[['Li kuras en la domo','Ele corre dentro da casa','#dir0'],['Li kuras en la domo<mark>n</mark>','Ele corre para dentro da casa','#dir1']]},
 txt:{t:'Textos e conversas',x:'Leia tudo antes de responder. Só uma opção faz sentido naquele contexto. Toque em uma palavra para ver o que ela quer dizer. Quando houver mais de uma lacuna, preencha a que está em destaque. Para tirar uma palavra, toque nela.',e:[]},
 mem:{t:'Memória',x:'Vire duas cartas por vez. Cada par tem um desenho e a palavra em Esperanto para ele. As cartas certas saem da mesa.',e:[]},
-chuva:{t:'Chuva de palavras',get x(){return 'Cada gota traz uma palavra em Esperanto. Toque na tradução antes que a gota chegue ao chão. Resposta errada ou gota que cai tira um acerto. '+'Quem chega ao total recebe de volta as 5 sementes da entrada e ganha mais 5. Quem não chega, ou sai no meio, fica sem elas.'},e:[]}};
+chuva:{t:'Chuva de palavras',get x(){return 'Cada gota traz uma palavra em Esperanto. Toque na tradução antes que a gota chegue ao chão. Você tem três vidas: cada resposta errada ou gota que cai leva uma. '+'Quem chega ao total recebe de volta as 5 sementes da entrada e ganha mais 5. Quem perde as três vidas, ou sai no meio, fica sem elas.'},e:[]}};
 $('ask').onclick=()=>{$('olhe')?.remove();
   const k=cur.k,w=cur.w,lt=letras(w||(cur.ws?cur.ws.join(' '):ehF(cur)?frase(cur.r,cur.i).eo:ehT(cur)?TEXTO(cur.r,cur.i).eo:k==='reg'?REG[REGRA[cur.r]][2]:''),1),rs=RULE[k]?[RULE[k]]:k==='afx'?[piece(cur.p,w)]:k==='reg'?[deREG(REGRA[cur.r])]:ehF(cur)?regra(FR[cur.r][cur.i]):w.split('-').filter(p=>AF[p]).map(p=>piece(p,w));
   box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b,v])=>`<li>${alto(v)}<span><b lang="eo">${a}</b><em>${b}</em></span></li>`).join('')}</ul>`:''}</div>`).join('')}${lt.length?`<div class="rule"><h3>Como se pronuncia</h3><p>${lt.map(somDe).join('.<br>')}.</p></div>`:''}<button class="soft" id="aP">Reportar problema</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
