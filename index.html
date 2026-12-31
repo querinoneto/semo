@@ -563,6 +563,12 @@ body:has(#lesson:not([hidden]),#dlg[open]) #menu *{animation-play-state:paused!i
 .gt9.foi{opacity:0;transition:opacity .28s}.gt9.foi svg{transform:scale(2) translateY(-10%);transition:transform .28s}.gt9.perd{display:block;font-size:inherit;top:auto;bottom:6px;background:#fff0c2;border-radius:14px;padding:5px 12px;text-align:center;line-height:1.150;white-space:nowrap;animation:pop .3s;z-index:3}.gt9.perd b{font:700 19px/1.100 "Baloo 2",sans-serif}.gt9.perd small{display:block;font-size:15px}
 .fl9{position:absolute;bottom:12px;width:26px;margin-left:-13px;transform-origin:50% 100%;animation:e-nasce .5s cubic-bezier(.3,1.500,.5,1)}.fl9 svg{display:block;width:100%}@keyframes e-nasce{from{transform:scale(0)}}
 @media(min-width:560px) and (max-height:540px){.gt9:not(.perd){flex-direction:row;top:34px;gap:.3em}.chv .nv9{height:32px}.chv .nv9.tr{height:42px}.ct9,.vd9{top:5px}}
+/* a gota da vez */
+.gt9 span{padding:.020em .420em;border-radius:99px}.gt9.vez{z-index:1}.gt9.vez span{background:#ffd23f}.gt9:not(.vez):not(.foi) span{background:#ffffff8c}.gt9.olha span{animation:e-olha .5s}@keyframes e-olha{25%{transform:scale(1.28)}50%{transform:scale(.96)}75%{transform:scale(1.14)}}
+.av9{position:absolute;left:50%;bottom:26px;translate:-50% 0;background:#17301f;color:#fffbe8;border-radius:99px;padding:3px 15px;font-weight:600;font-size:16px;white-space:nowrap;z-index:3;opacity:0;pointer-events:none}.av9.on{animation:e-av 1.500s}@keyframes e-av{0%{opacity:0}10%,75%{opacity:1}}
+/* perdeu na Chuva: fundo quente */
+#lesson.perdeu{background:linear-gradient(#cf3f25,#f58a3c)}#lesson.perdeu #foot{background:none}#lesson.perdeu #q>h2{color:#fff}#lesson.perdeu #foot.fd .wrap{background:#fff0dc}
+#dlg#dlg.quase9{background:linear-gradient(165deg,#c23620,#d95a1e);color:#fff}#dlg.quase9 :is(h2,p,b){color:#fff}#dlg.quase9 p{text-align:center}#dlg.quase9 .go{background:#fff3df;color:#8f2412}
 @media(max-width:350px){#menu h3{font-size:18px!important}#enfB{margin-right:5px}#vis{margin-right:7px}}
 @media(max-width:559.980px) and (max-height:650px){.enf{bottom:76px}#gate:not([hidden]){font-size:15px;padding:4px 14px;min-height:40px}.main>.go:not(#z#y){min-height:40px;font-size:16px;padding:5px 16px}:is(#vis,#enfB){width:42px;height:42px;margin-block:-6px}.game.lar,.game.lar>svg{min-height:46px}.enf .cer{height:30px}.chv{--fg:17.500px}}
 @media(max-width:350px){.abE button{font-size:13px;padding-inline:3px}.sem9 i{width:32px;height:32px}}
@@ -1354,6 +1360,8 @@ let AC=null;const mudo=()=>!!get('semoM'),hz=n=>440*2**((n-69)/12),
   carta:(c,t)=>{sopro(c,t,.12,1900,.42);gota(c,t+.05,300,430,.2,.12)},par:(c,t)=>{mad(c,t+.26,79,.25,.3);mad(c,t+.35,84,.27,.42)},naopar:(c,t)=>{mad(c,t,64,.24,.4);mad(c,t+.1,60,.24,.5)},
   cipo:(c,t)=>{gota(c,t,280,760,.14,.17);mad(c,t+.15,84,.23,.36)},
   certo:(c,t)=>{seq([76,79,84],.075,(n,d)=>mad(c,t+.05+d,n,.25,.42));sino(c,t+.2,96,.05,.8)},errado:(c,t)=>{mad(c,t+.05,65,.27,.45);mad(c,t+.19,60,.27,.65)},
+  /* quase lá: sobe como quem vai chegar, para antes do fim e desce de leve */
+  quase:(c,t)=>{seq([64,67,71],.13,(n,d)=>mad(c,t+.05+d,n,.24,.42));mad(c,t+.52,70,.24,.5);mad(c,t+.76,66,.24,.9);mad(c,t+.76,59,.16,.9)},
   nova:(c,t)=>seq([84,88,91],.07,(n,d)=>sino(c,t+.08+d,n,.075,.9)),semente:(c,t)=>seq([79,84,88],.085,(n,d)=>gota(c,t+d,hz(n)*.94,hz(n),.24,.26)),
   fim:(c,t)=>{seq([72,76,79,84],.09,(n,d)=>mad(c,t+.05+d,n,.26,.5));seq([76,79,84],0,n=>mad(c,t+.46,n,.17,.8));sino(c,t+.46,96,.06,1.2)},
   planta:(c,t)=>{gota(c,t,230,640,.14,.34);seq([72,79,84,88],.095,(n,d)=>mad(c,t+.3+d,n,.25,.5));sino(c,t+.68,96,.06,1.2)},
@@ -1846,7 +1854,7 @@ function screen(id){for(const k of['menu','map','cert','adm'])$(k).hidden=k!==id
 const IOS=CSS.supports('-webkit-touch-callout','none')||/[?&]ios/.test(location.search),FIM={home:'hv',menu:'ape',map:'mapF',cert:'cM'},
  atual=()=>['home','menu','map','cert','adm'].find(k=>!$(k).hidden),
  tema=()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=atual()==='menu'&&$('lesson').hidden&&$('menu').style.getPropertyValue('--sky')||'#a5e2f7'},
- fundo=()=>{const a=atual()==='adm'&&$('lesson').hidden,c=$('ceu0'),/* no jardim, o cenário escolhido dá as cores */m=atual()==='menu'&&$('lesson').hidden?$('menu').style:null;document.body.style.background=a?'#f0f6e8':m?.getPropertyValue('--g')||(!$('lesson').hidden||atual()!=='home'||view?'var(--g)':'var(--soil)');if(c)c.style.background=a?'#f0f6e8':m?.getPropertyValue('--sky')||''};
+ fundo=()=>{const a=atual()==='adm'&&$('lesson').hidden,c=$('ceu0'),/* no jardim, o cenário escolhido dá as cores */m=atual()==='menu'&&$('lesson').hidden?$('menu').style:null;document.body.style.background=a?'#f0f6e8':m?.getPropertyValue('--g')||(!$('lesson').hidden&&$('lesson').classList.contains('perdeu')?'#f58a3c':!$('lesson').hidden||atual()!=='home'||view?'var(--g)':'var(--soil)');if(c)c.style.background=a?'#f0f6e8':m?.getPropertyValue('--sky')||''};
 /* com o teclado aberto, o iPhone empurra a página para cima: a trava sai enquanto se digita e, ao terminar, a tela volta ao topo */
 const DIGITA='input:not([type=checkbox]),textarea,select',digitando=()=>!!document.activeElement?.matches?.(DIGITA);
 document.addEventListener('focusin',()=>{if(digitando())document.documentElement.classList.remove('fixo')});
@@ -2288,7 +2296,9 @@ function play(g,r){if(JV&&!JV.ok)return espera();if(acabouTempo())return fimDoDi
     if(g==='mem')Q=[{k:'mem',ws:deck([4,6,8,8,10][v])}];/* uma partida só */
     else if(g==='pair')Q=[{k:'pair',ws:separa(minhas(),[3,4,5,5,6][v])}];/* um ciclo só */
     else if(g==='chuva'){/* palavras curtas e com traduções diferentes entre si, para caberem na gota e no botão */const T=new Set,cu=w=>flat(w).length<13&&semTag(mean(w)).length<20,P=mix(minhas()).filter(w=>cu(w)&&!T.has(mean(w))&&T.add(mean(w)));
-      Q=[{k:'chuva',ws:P.length>3?choice(P,Math.min(P.length,[6,8,10,12,14][v])):[...P,...proximas(4-P.length,w=>cu(w)&&!P.includes(w)&&!T.has(mean(w)))]}]}
+      /* uma palavra para cada gota, sem repetir nenhuma: as que é preciso salvar e mais as que duas vidas deixam cair. Quem tem menos de seis
+         aprende antes as que faltam. ds: as que só aparecem nas respostas erradas */
+      const nv=proximas(99,w=>cu(w)&&!P.includes(w)&&!T.has(mean(w))&&T.add(mean(w))),ws=choice(P,Math.min(P.length,[8,10,12,17,20][v]));ws.push(...nv.splice(0,6-ws.length>0?6-ws.length:0));Q=[{k:'chuva',ws,ds:[...P.filter(w=>!ws.includes(w)),...nv.slice(0,12)]}]}
     else if(g==='build'){/* no começo, só raiz e final; depois, palavras cada vez maiores */
       const n=[4,5,6,7,8][v],c=w=>w.split('-').length,P=pool(),L=P.filter(w=>c(w)>2),G=L.filter(w=>c(w)>3||w.split('-').some(p=>AF[p]&&!END.includes(p)&&!/^(et|eg|ej|ar|ek)$/.test(p)));
       let z=L.length<n?separa(P,n):v>2?[...choice(G,Math.ceil(n*(v-1)/4))]:[];if(L.length>=n)z=mix([...z,...choice(L.filter(w=>!z.includes(w)),n-z.length)]);Q=z.map(w=>({k:'build',w}))}
@@ -2303,7 +2313,7 @@ $('quit').onclick=()=>{const ch=game==='chuva';/* a Chuva já respondida vai at�
   box('<h2>Sair agora?</h2><p>'+(ch&&PAGO?`Quem sai no meio da chuva perde as ${PAGO} sementes da entrada e só joga de novo quando ela voltar a abrir.`:'O que você fez nesta partida não será salvo.')+'</p><div class="par"><button class="go" data-x>Continuar jogando</button><button class="soft" id="lv">Sair</button></div>');$('dlgB').style.textAlign='center';$('lv').onclick=()=>{$('dlg').close();stop()}};
 function step(){
   PASSO=performance.now();semBalao();cur=Q[0];$('pb').style.width=(total-Q.length)/total*100+'%';if(!cur)return finish();
-  st={};ans=0;$('olhe')?.remove();$('ask').classList.remove('olhe');$('foot').className='';$('fb').innerHTML='';$('foot').hidden=!/meet|afx|reg/.test(cur.k);if(!$('foot').hidden)som('nova');art();K[cur.k]();if(cur.k==='meet')fala(cur.w,.6);else if(cur.k==='phr')fala(idF(cur),.35);else if(cur.k==='afx')fala(cur.w,.6);else if(cur.k==='reg')fala(idR(cur),.6);else cala();frases($('q'));encaixa();$('lesson').scrollTop=0}
+  st={};ans=0;$('lesson').classList.remove('perdeu');$('olhe')?.remove();$('ask').classList.remove('olhe');$('foot').className='';$('fb').innerHTML='';$('foot').hidden=!/meet|afx|reg/.test(cur.k);if(!$('foot').hidden)som('nova');art();K[cur.k]();if(cur.k==='meet')fala(cur.w,.6);else if(cur.k==='phr')fala(idF(cur),.35);else if(cur.k==='afx')fala(cur.w,.6);else if(cur.k==='reg')fala(idR(cur),.6);else cala();frases($('q'));encaixa();$('lesson').scrollTop=0}
 /* texto centralizado e curto: uma frase por linha, se todas couberem (a letra encolhe um pouco quando falta pouco).
    Se alguma não couber, ou se o texto for alinhado à esquerda, ele corre até o fim da linha, sem vazio à direita */
 const ajusta=p=>{p.classList.remove('flui','jus');p.style.letterSpacing='';p.style.fontSize='';p.style.width='100%';const f=[...p.querySelectorAll('.frz')],W=p.clientWidth-parseFloat(getComputedStyle(p).paddingLeft)*2;p.style.width='';if(W<=0)return;let k=1,g=getComputedStyle(p).textAlign!=='center';
@@ -2327,9 +2337,9 @@ function encaixa(){const L=$('lesson'),q=$('q'),A=$('art'),F=$('foot');if(L.hidd
 for(const [o,e] of[[window,'resize'],[window,'orientationchange'],[window.visualViewport,'resize']])o?.addEventListener(e,()=>encaixa());document.fonts?.ready.then(()=>encaixa());
 /* erro: a tela inteira sacode, com força, e vai parando. f: força */
 function sacode(f=1){if(calm())return;const n=11;for(const e of $('lesson').children)if(e.animate&&e.offsetWidth)e.animate(Array.from({length:n+1},(_,i)=>{const a=i===n?0:(1-i/n)**.7*f*(i%2?-1:1);return {transform:`translate(${(a*17).toFixed(1)}px,${(a*(i%4<2?5:-5)).toFixed(1)}px) rotate(${(a*1.3).toFixed(2)}deg)`}}),{duration:560,easing:'linear'})}
-function result(ok,t,right=''){if(!ok)requestAnimationFrame(()=>sacode());som(!ok?'errado':/pair|mem|chuva/.test(cur.k)?'fim':'certo');
-  ans=ok?1:-1;$('foot').hidden=false;$('foot').className=ok?'fd':'fd bad';
-  const vz=/rev|build/.test(cur.k)?cur.w:/fill|mon/.test(cur.k)?idF(cur):ehT(cur)?idT(cur):'';if(vz)fala(vz,ok?.75:.9);$('fb').innerHTML=`<h3>${ok?'Isso!':'Quase!'}${vz?alto(vz):''}</h3>${!ok&&/build|mon/.test(cur.k)?`<p>A resposta é ${cur.k==='mon'?`<b class="rsp" lang="eo">${right}</b>`:`<b>${right}</b>.`}</p>`:''}<p>${t}</p>${ehF(cur)?pron(frase(cur.r,cur.i).eo):ehT(cur)?'':/pair|mem|chuva/.test(cur.k)?pron(t):game!=='cult'?pron(cur.w):''}`;frases($('fb'));
+function result(ok,t,right=''){if(!ok)requestAnimationFrame(()=>sacode());const pd=cur.k==='chuva'&&CHVP();/* perder na Chuva: som de quase lá e fundo quente, sem festa */som(!ok?'errado':pd?'quase':/pair|mem|chuva/.test(cur.k)?'fim':'certo');
+  ans=ok?1:-1;$('foot').hidden=false;$('foot').className=ok&&!pd?'fd':'fd bad';$('lesson').classList.toggle('perdeu',pd);if(pd&&IOS)fundo();
+  const vz=/rev|build/.test(cur.k)?cur.w:/fill|mon/.test(cur.k)?idF(cur):ehT(cur)?idT(cur):'';if(vz)fala(vz,ok?.75:.9);$('fb').innerHTML=`<h3>${pd?'Quase lá!':ok?'Isso!':'Quase!'}${vz?alto(vz):''}</h3>${!ok&&/build|mon/.test(cur.k)?`<p>A resposta é ${cur.k==='mon'?`<b class="rsp" lang="eo">${right}</b>`:`<b>${right}</b>.`}</p>`:''}<p>${t}</p>${ehF(cur)?pron(frase(cur.r,cur.i).eo):ehT(cur)?'':/pair|mem|chuva/.test(cur.k)?pron(t):game!=='cult'?pron(cur.w):''}`;frases($('fb'));
   if(ok&&cur.k==='rev')art();if(ok&&cur.w&&game==='cult'&&W(root(cur.w)).includes(cur.w)&&conhece(root(cur.w)))learn(cur.w);if(!ok){miss++;$('ask').classList.add('olhe');if(miss===2){const b=document.createElement('button');b.id='olhe';b.textContent='Quer rever a regra?';b.style.right=$('ctl').getBoundingClientRect().right-$('ask').getBoundingClientRect().right+'px';b.onclick=()=>$('ask').click();$('ctl').append(b)}}
   {const k=cur.ws?cur.ws.filter(w=>!st.err?.has(w)).length:ok?1:0;if(k)JARDIM.anda('ok',k);if(!ok||st.err?.size)JARDIM.anda('sq',0,1);else JARDIM.anda('sq',k)}
   registra(ok);for(const x of cur.ws||[cur.w].filter(Boolean))seen(x);save();encaixa();$('next').focus({preventScroll:true});$('lesson').scrollTo({top:9999,behavior:calm()?'auto':'smooth'})}
@@ -2469,39 +2479,42 @@ mem(){const P=cur.ws,n=P.length,C=mix(P.flatMap(w=>[[w,0],[w,1]])),cols=colunas(
       if(hit===n)setTimeout(()=>{if(!live())return;M.className='achou'+(n<7?' gr':'');M.innerHTML=P.map((w,i)=>`<div style="--d:${i*50}ms"><svg viewBox="0 0 40 40" aria-hidden="true">${pic(w)}</svg><span><b lang="eo">${flat(w)}</b><small>${mean(w)}</small></span></div>`).join('');$('mm').remove();const z=P.find(w=>!X[w]&&w.split('-').length>2)||P[0];result(true,`Repare em <b lang="eo">${flat(z)}</b>. ${why(z)}`)},1450)}
     else setTimeout(()=>{if(live()){som('naopar');down(x);down(y)}busy=0},1100)})}};
 /* Chuva de palavras: cada gota traz uma palavra em Esperanto, e a pessoa toca na tradução antes de a gota chegar ao chão.
+   Nenhuma palavra cai duas vezes na mesma partida. As gotas são salvas na ordem em que caíram: vale a mais antiga, marcada de amarelo.
    Vence quem salva N gotas. São três vidas: cada resposta errada ou gota perdida leva uma, e sem vidas o jogo acaba.
    A cada gota nova, as respostas que não são de nenhuma gota no ar são trocadas todas de uma vez, por sorteio, e a certa cai em um
    lugar qualquer entre elas: não há ordem a decorar, e o botão que muda não entrega a resposta.
    A gota salva faz nascer uma flor. O tempo para quando uma janela se abre ou o jogo sai da tela */
-K.chuva=function(){const P=cur.ws,v=NIVEL(),N=[6,8,10,15,18][v],VID=3,T=N+VID-1,RIT=[10,13,16,24,29][v],M=[1,2,2,3,3][v],T0=[11,10.500,9.500,8.800,8][v],F=[],usos=Object.fromEntries(P.map(w=>[w,0]));
+K.chuva=function(){const P=cur.ws,DS=cur.ds||[],v=NIVEL(),VID=3,N=Math.min([6,8,10,15,18][v],P.length-VID+1),F=mix(P),RIT=[10,13,16,24,29][v],M=[1,2,2,3,3][v],T0=[11,10.500,9.500,8.800,8][v];
   /* as palavras mais longas levam letra um pouco menor */
   const veste=(e,w)=>{const t=flat(w),n=t.length;e.style.setProperty('--k',n<9?1:n<12?.920:.840);e.innerHTML=`<span>${t}</span>${PALGOTA}`};
-  /* a mesma palavra só volta depois de outras três */
-  while(F.length<T){const L=mix(P.filter(w=>!F.slice(-3).includes(w))).sort((a,b)=>usos[a]-usos[b])[0];usos[L]++;F.push(L)}
-  $('q').innerHTML=`<h2>Salve as gotas!</h2><div class="chv"><svg class="mo9" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q110 0 230 34T400 14V100H0Z" fill="#b6e59a"/><path d="M0 66Q190 34 400 60V100H0Z" fill="#8fd685"/></svg><div class="nv9 tr"></div><div class="nv9"></div><svg class="ch9" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5Q100 0 200 5T400 4V20H0Z" fill="#8a5a38"/></svg><span class="vd9" role="status">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8a5.300 5.300 0 0 1 10-2.500A5.300 5.300 0 0 1 22 8c0 4-3 7.500-10 13Z"/></svg>'.repeat(VID)}</span><b class="ct9" role="status"></b></div><div class="two">${[0,1,2,3].map(()=>'<button class="opt"></button>').join('')}</div>`;
-  const A=$('q').querySelector('.chv'),B=[...$('q').querySelectorAll('.two .opt')],C=A.querySelector('.ct9'),V=A.querySelector('.vd9'),eq=[null,null,null,null],nasc=[0,0,0,0],G=[],perd=[],lug=[];let prox=0,certas=0,seg=0,rec=0,t0=0,espera=.7,fim=0,vidas=VID;
+  $('q').innerHTML=`<h2>Salve as gotas!</h2><div class="chv"><svg class="mo9" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q110 0 230 34T400 14V100H0Z" fill="#b6e59a"/><path d="M0 66Q190 34 400 60V100H0Z" fill="#8fd685"/></svg><div class="nv9 tr"></div><div class="nv9"></div><svg class="ch9" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5Q100 0 200 5T400 4V20H0Z" fill="#8a5a38"/></svg><span class="vd9" role="status">${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 15.500 2 12 2 8a5.300 5.300 0 0 1 10-2.500A5.300 5.300 0 0 1 22 8c0 4-3 7.500-10 13Z"/></svg>'.repeat(VID)}</span><b class="ct9" role="status"></b><span class="av9" role="status"></span></div><div class="two">${[0,1,2,3].map(()=>'<button class="opt"></button>').join('')}</div>`;
+  const A=$('q').querySelector('.chv'),B=[...$('q').querySelectorAll('.two .opt')],C=A.querySelector('.ct9'),V=A.querySelector('.vd9'),AV=A.querySelector('.av9'),eq=[null,null,null,null],nasc=[0,0,0,0],G=[],perd=[],lug=[];let prox=0,certas=0,seg=0,rec=0,t0=0,espera=.7,fim=0,vidas=VID;
   const conta=()=>{C.textContent=`${certas} de ${N}`;$('pb').style.width=certas/N*100+'%';V.setAttribute('aria-label',vidas===1?'1 vida':`${vidas} vidas`)},
    poe=(i,w)=>{eq[i]=w;nasc[i]=performance.now();B[i].textContent=semTag(mean(w));B[i].classList.remove('bad','good');B[i].disabled=false},
    /* sorteia as respostas livres. A certa nunca fica três vezes seguidas no mesmo botão */
    sorteia=w=>{const ar=G.map(g=>g.w),L=[0,1,2,3].filter(i=>!ar.includes(eq[i])),k=mix(L).find(i=>L.length<2||lug.at(-1)!==i||lug.at(-2)!==i),fora=[...ar,w],novo=x=>!fora.some(y=>y===x||mean(y)===mean(x));lug.push(k);poe(k,w);
-     for(const i of L)if(i!==k){const x=mix(P).find(novo)||mix(proximas(9)).find(novo);if(x){fora.push(x);poe(i,x)}}},
-   larga=g=>G.splice(G.indexOf(g),1),
+     /* as erradas são palavras que ainda vão cair ou que não caem: uma que já caiu se entregaria */
+     for(const i of L)if(i!==k){const x=mix([...F.slice(prox),...DS]).find(novo)||mix(P).find(novo);if(x){fora.push(x);poe(i,x)}}},
+   /* a gota da vez é a que caiu primeiro */
+   marca=()=>G.forEach((g,i)=>g.e.classList.toggle('vez',!i)),
+   larga=g=>{G.splice(G.indexOf(g),1);marca()},
    salva=(g,i)=>{larga(g);nasc[i]=performance.now();B[i].classList.add('good');setTimeout(()=>B[i].classList.remove('good'),300);certas++;seg++;rec=Math.max(rec,seg);som('peca',Math.min(7,seg));fala(g.w,.1);g.e.classList.add('foi');setTimeout(()=>g.e.remove(),300);
      const f=document.createElement('i');f.className='fl9';f.style.left=g.x+'%';f.innerHTML=`<svg viewBox="0 0 40 60" aria-hidden="true">${FLORZINHA(['#ff5c8d','#ffd23f','#7b5be0','#ff9130','#fff','#2d8fdd'][certas%6])}</svg>`;A.append(f);conta();if(certas===N)acaba()},
    /* erro: menos uma vida */
    erra=w=>{seg=0;(st.err??=new Set).add(w);V.children[--vidas].classList.add('foi');conta();sacode();if(!vidas)acaba()},
    perde=g=>{larga(g);perd.push(g.w);som('plof');g.e.className='gt9 perd';g.e.innerHTML=`<b lang="eo">${flat(g.w)}</b><small>${semTag(mean(g.w))}</small>`;const h=g.e.offsetWidth/2/A.clientWidth*100;g.e.style.left=Math.max(h+1,Math.min(99-h,g.x))+'%';g.e.style.transform='translate(-50%,0)';setTimeout(()=>g.e.remove(),1900);
-     /* a palavra perdida volta mais adiante, se couber sem ficar perto dela mesma */
-     for(let i=prox+3;i<F.length;i++)if(!F.slice(i-3,i+3).includes(g.w)){F.splice(i,0,g.w);F.pop();break}erra(g.w)},
+     erra(g.w)},
    /* cada gota cai mais depressa do que a anterior */
    solta=()=>{const w=F[prox++],e=document.createElement('div');e.className='gt9';e.lang='eo';e.style.transform='translate(-50%,0)';A.insertBefore(e,A.querySelector('.nv9'));veste(e,w);const h=e.offsetWidth/2/A.clientWidth*100,vz=G.map(g=>g.x);let x=50;for(let k=0,m=-1;k<12;k++){const y=h+2+Math.random()*(96-2*h),d=Math.min(99,...vz.map(q=>Math.abs(q-y)));if(d>m){m=d;x=y}}
-     e.style.left=x+'%';if(prox>1)sorteia(w);G.push({w,e,x,p:0,t:T0*(1.150-.700*(prox-1)/(RIT-1))});espera=G.at(-1).t/M*.95},
-   acaba=()=>{fim=1;for(const b of B)b.disabled=true;for(const g of G)g.e.classList.add('foi');const c=S.ct??={};c.ch=Math.max(c.ch||0,rec);if(certas===N)c.vc=(c.vc||0)+1;CHV=[certas,N,rec];miss=st.err?.size||0;const L=[...new Set([...perd,...st.err||[],...mix(P)])].slice(0,6);
+     e.style.left=x+'%';if(prox>1)sorteia(w);G.push({w,e,x,p:0,t:T0*(1.150-.700*(prox-1)/(RIT-1))});marca();espera=G.at(-1).t/M*.95},
+   acaba=()=>{fim=1;for(const b of B)b.disabled=true;for(const g of G)g.e.classList.add('foi');const c=S.ct??={};c.ch=Math.max(c.ch||0,rec);if(certas===N)c.vc=(c.vc||0)+1;CHV=[certas,N,rec];cur.ws=F.slice(0,prox);for(const g of G)cur.ws.splice(cur.ws.indexOf(g.w),1);miss=st.err?.size||0;const L=[...new Set([...perd,...st.err||[],...mix(cur.ws),...mix(P)])].slice(0,6);
      setTimeout(()=>{if(!A.isConnected)return;$('q').querySelector('.two').remove();A.className='achou gr'+(L.length>4?' tr9':'');A.innerHTML=L.map((w,i)=>`<div style="--d:${i*50}ms">${pic(w)?`<svg viewBox="0 0 40 40" aria-hidden="true">${pic(w)}</svg>`:''}<span><b lang="eo">${flat(w)}</b><small>${mean(w)}</small></span></div>`).join('');
-      const z=perd[0]||L.find(w=>w.split('-').length>2)||L[0];result(true,`Você salvou ${CHVP()?`${certas} de ${N}`:N} gotas. Repare em <b lang="eo">${flat(z)}</b>. ${why(z)}`);if(CHVP()){som('errado');$('fb').querySelector('h3').textContent='Quase!'}},A.querySelector('.perd')?1500:900)};
+      const z=perd[0]||L.find(w=>w.split('-').length>2)||L[0];result(true,`Você salvou ${CHVP()?`${certas} de ${N}`:N} gotas. Repare em <b lang="eo">${flat(z)}</b>. ${why(z)}`);},A.querySelector('.perd')?1500:900)};
   sorteia(F[0]);conta();
   /* a resposta que acabou de entrar no lugar da que foi tocada não conta: toque duplo não vira erro */
-  B.forEach((b,i)=>b.onclick=()=>{if(ans||fim||b.disabled||performance.now()-nasc[i]<380)return;const L=G.slice().sort((a,b)=>b.p-a.p),g=L.find(g=>g.w===eq[i]);if(g)return salva(g,i);if(!L.length)return;som('naopar');b.classList.add('bad');b.disabled=true;const w=eq[i];setTimeout(()=>{if(eq[i]!==w||fim)return;b.classList.remove('bad');b.disabled=false},650);erra(L[0].w)});
+  B.forEach((b,i)=>b.onclick=()=>{if(ans||fim||b.disabled||performance.now()-nasc[i]<380)return;const L=G.slice(),g=L.find(g=>g.w===eq[i]);if(!L.length)return;if(g===L[0])return salva(g,i);
+    /* acertou uma gota que veio depois: não vale ainda, mas também não custa uma vida */
+    if(g){som('tira');const e=L[0].e;e.classList.remove('olha');e.offsetWidth;e.classList.add('olha');AV.textContent=`Primeiro: ${flat(L[0].w)}`;AV.classList.remove('on');AV.offsetWidth;AV.classList.add('on');return}som('naopar');b.classList.add('bad');b.disabled=true;const w=eq[i];setTimeout(()=>{if(eq[i]!==w||fim)return;b.classList.remove('bad');b.disabled=false},650);erra(L[0].w)});
   const passo=t=>{if(!A.isConnected||fim)return;const d=t0&&!$('dlg').open&&!document.hidden?Math.min(.05,(t-t0)/1e3):0;t0=t;
     for(const g of[...G]){g.p+=d/g.t;if(g.p>=1){perde(g);if(fim)return;continue}g.e.style.transform=`translate(-50%,${(g.p*(A.clientHeight-12-g.e.offsetTop-g.e.offsetHeight)).toFixed(1)}px)`}
     espera-=d;if(prox<F.length&&(espera<=0||!G.length&&espera>.35&&prox)&&G.length<M){if(!G.length&&espera>.35)espera=.35;else solta()}
@@ -2525,18 +2538,18 @@ function finish(){
     after=()=>now?openMap(i):menu()}
   else if(g==='flor'){VIVAS=MURCHAS();for(const i of VIVAS)(S.g??={})['b'+i]=Date.now();save();
     h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(118 2) scale(.415)">${buque([],VIVAS)}</g>`)}</div><h2>${VIVAS.length>1?'Flores regadas!':VIVAS.length?'Flor regada!':'Muito bem!'}</h2><p>${VIVAS.length?'O seu buquê está vivo de novo.':miss?'O seu buquê continua vivo.':'Você acertou tudo.'}</p>`}
-  else if(g==='chuva'&&CHV)h=CHVP()?`<h2>Não foi desta vez</h2><p>As três vidas acabaram. Você salvou ${CHV[0]} de ${CHV[1]} gotas.</p>`:`<h2>Muito bem!</h2><p>Você salvou ${CHV[1]} gotas.</p>`;
+  else if(g==='chuva'&&CHV)h=CHVP()?`<h2>Quase lá!</h2><p>As três vidas acabaram.<br>Você salvou ${CHV[0]} de ${CHV[1]} gotas.</p>`:`<h2>Muito bem!</h2><p>Você salvou ${CHV[1]} gotas.</p>`;
   else if(!miss)h+='<p>Você acertou tudo.</p>';
   if(full(9)&&!S.f){S.f=ymd();save()}
   JARDIM.fimDoJardim(g,l0,sede0);
   /* o que as próximas lições vão treinar mais, porque a pessoa errou aqui e ainda não firmou */
   const tr=[...ERR].filter(k=>dif(k)>=FRACO).sort((a,b)=>dif(b)-dif(a)).slice(0,2);if(tr.length)h+=`<p>Você vai treinar mais: ${tr.map(k=>k[0]==='-'?`<b class="nb" lang="eo">${nomeP(k.slice(1))}</b>`:`“${REG[+k.slice(1)][0]}”`).join(' e ')}.</p>`;
-  const pe=g==='chuva'&&CHVP()?ENT:0;h+=pt||pe?`<p class="w" style="font-size:24px${pe?';color:#a8321a':''}">${sds(pe?'−'+pe:'+'+pt)}</p>`:'';
+  const pe=g==='chuva'&&CHVP()?ENT:0;h+=pt||pe?`<p class="w" style="font-size:24px">${sds(pe?'−'+pe:'+'+pt)}</p>`:'';
   if(pay){const m=COST-S.s,B=BEDS[opened()-1],q=[['plantar',B.filter(r=>!isDone(r)).length],['regar',secas().length]].filter(x=>x[1]).map(x=>x.join(' '));if(m>0)q.push('juntar '+sds(m));
     h+=`${q.length?`<p>Para abrir o próximo canteiro:<br><b>${q.length>1?q.slice(0,-1).join(', ')+' e '+q.at(-1):q[0]}</b></p>`:''}`}
   $('lesson').hidden=true;document.documentElement.style.overflow='';if(g==='cult'&&!full(9))home();else menu();
-  box(`${h}<div class="par"><button class="go" data-x>Continuar</button>${g==='flor'?'<button class="soft" id="ag">Revisar mais</button>':''}</div>`);
-  som(g==='flor'?VIVAS.length?'rega':'planta':g==='cult'?rega?'rega':'planta':/mem|pair|chuva/.test(g)?'semente':'fim');$('dlgB').style.textAlign='center';if($('ag'))$('ag').onclick=()=>{$('dlg').close();play(g)}}
+  box(`${h}<div class="par"><button class="go" data-x>Continuar</button>${g==='flor'?'<button class="soft" id="ag">Revisar mais</button>':''}</div>`,g==='chuva'&&CHVP()?'quase9':'');
+  som(g==='chuva'&&CHVP()?'quase':g==='flor'?VIVAS.length?'rega':'planta':g==='cult'?rega?'rega':'planta':/mem|pair|chuva/.test(g)?'semente':'fim');$('dlgB').style.textAlign='center';if($('ag'))$('ag').onclick=()=>{$('dlg').close();play(g)}}
 
 /* ---------- ajuda ---------- */
 const hl=(w,p)=>w.split('-').map(x=>x===p?`<mark>${x}</mark>`:x).join('');
@@ -2549,7 +2562,7 @@ est:{t:'Dizer como algo é',x:'<b lang="eo">Estas</b> é “é” ou “está”
 dir:{t:'Preposição com -n',x:'Depois da preposição, o nome fica sem <span class="nb">-n</span>. A exceção é o movimento para dentro de um lugar: aí o <span class="nb">-n</span> aparece.',e:[['Li kuras en la domo','Ele corre dentro da casa','#dir0'],['Li kuras en la domo<mark>n</mark>','Ele corre para dentro da casa','#dir1']]},
 txt:{t:'Textos e conversas',x:'Leia tudo antes de responder. Só uma opção faz sentido naquele contexto. Toque em uma palavra para ver o que ela quer dizer. Quando houver mais de uma lacuna, preencha a que está em destaque. Para tirar uma palavra, toque nela.',e:[]},
 mem:{t:'Memória',x:'Vire duas cartas por vez. Cada par tem um desenho e a palavra em Esperanto para ele. As cartas certas saem da mesa.',e:[]},
-chuva:{t:'Chuva de palavras',get x(){return 'Cada gota traz uma palavra em Esperanto. Toque na tradução antes que a gota chegue ao chão. Você tem três vidas: cada resposta errada ou gota que cai leva uma. '+'Quem chega ao total recebe de volta as 5 sementes da entrada e ganha mais 5. Quem perde as três vidas, ou sai no meio, fica sem elas.'},e:[]}};
+chuva:{t:'Chuva de palavras',get x(){return 'Cada gota traz uma palavra em Esperanto. Toque na tradução antes que a gota chegue ao chão. Quando há mais de uma, salve primeiro a que caiu antes, marcada de amarelo. Você tem três vidas: cada resposta errada ou gota que cai leva uma. '+'Quem chega ao total recebe de volta as 5 sementes da entrada e ganha mais 5. Quem perde as três vidas, ou sai no meio, fica sem elas.'},e:[]}};
 $('ask').onclick=()=>{$('olhe')?.remove();
   const k=cur.k,w=cur.w,lt=letras(w||(cur.ws?cur.ws.join(' '):ehF(cur)?frase(cur.r,cur.i).eo:ehT(cur)?TEXTO(cur.r,cur.i).eo:k==='reg'?REG[REGRA[cur.r]][2]:''),1),rs=RULE[k]?[RULE[k]]:k==='afx'?[piece(cur.p,w)]:k==='reg'?[deREG(REGRA[cur.r])]:ehF(cur)?regra(FR[cur.r][cur.i]):w.split('-').filter(p=>AF[p]).map(p=>piece(p,w));
   box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b,v])=>`<li>${alto(v)}<span><b lang="eo">${a}</b><em>${b}</em></span></li>`).join('')}</ul>`:''}</div>`).join('')}${lt.length?`<div class="rule"><h3>Como se pronuncia</h3><p>${lt.map(somDe).join('.<br>')}.</p></div>`:''}<button class="soft" id="aP">Reportar problema</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
