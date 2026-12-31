@@ -477,7 +477,7 @@ body :is(.go,.soft):not(#z){min-height:var(--bt);min-width:min(176px,100%);paddi
 .bal1.vz{width:min(230px,calc(100% - 92px));min-height:40px;background:#ffeaa0!important;border:2px dashed #b9743a;padding:0}.bal1.vz .vao{opacity:0;width:20px}.bal1.sim{background:#bfe8a9!important}.bal1.nao{background:#ffc79c!important}.bal1:is(.sim,.nao) .vao{background:none;padding:0}.bal1:is(.sim,.nao) .nb{white-space:normal}
 #lesson #q .hint{font-size:15px;line-height:1.350;color:#2f4a37;margin:0}#q .opts.larga{width:100%;gap:9px}#q .opts.larga .opt{font-size:18px;line-height:1.250;min-height:50px;padding:8px 12px}
 .tiles.enc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;min-height:0}.tiles.enc .tile{font-size:calc(var(--p,1)*clamp(17px,4.900vw,20px));padding:9px 4px;min-width:0}
-#ask.olhe{background:#ffd23f}#olhe{position:absolute;z-index:4;top:calc(100% - 4px);background:var(--ink);color:#fffbe8;border-radius:14px;padding:8px 15px;font:600 16px/1.250 "Baloo 2",sans-serif;animation:pop .4s}#olhe:before{content:"";position:absolute;right:17px;bottom:100%;border:8px solid transparent;border-bottom-color:var(--ink)}
+#gate:not([hidden]):has(+#bGo:not([hidden])){margin-bottom:6px}@media(max-width:359px){#gate:not([hidden]):has(+#bGo:not([hidden])){padding:5px 12px;font-size:15px;white-space:nowrap}}#ask.olhe{background:#ffd23f}#olhe{position:absolute;z-index:4;top:calc(100% - 4px);background:var(--ink);color:#fffbe8;border-radius:14px;padding:8px 15px;font:600 16px/1.250 "Baloo 2",sans-serif;animation:pop .4s}#olhe:before{content:"";position:absolute;right:17px;bottom:100%;border:8px solid transparent;border-bottom-color:var(--ink)}
 #lesson #q .nvs{gap:3px 12px;background:#fff0c2;border-radius:14px;padding:5px 14px;max-width:100%}.nvs i{font-style:normal;font-weight:700;color:#8a4a1f}#q.fim .nvs{display:none!important}
 #balao{position:fixed;width:max-content;z-index:30;transform:translate(-50%,-100%);background:var(--ink);color:#fffbe8;border-radius:12px;padding:5px 12px;font:600 16px/1.300 "Baloo 2",sans-serif;pointer-events:none;max-width:min(260px,100vw - 24px);text-align:center}
 /* já respondida, a certa está no próprio texto: a repetição sai quando falta espaço */#q.fim:has(.txt,.cv)>h2,#q.fim:has(.txt,.cv) .opt.good{display:none}#q.fim:has(.txt,.cv) .opts:not(:has(.bad)){display:none}#lesson #fb .trd{color:#2f4a37}
@@ -1446,9 +1446,12 @@ let VIVAS=[];function home(){presente();BUQ=full(9)&&!VIS;$('menu').classList.to
   $('bT').hidden=BUQ;$('bT').textContent=`Canteiro ${bed+1} de 10`;$('steps').hidden=full(9);$('vT').hidden=BUQ||!full(9);$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${pronto(i)?'on':i===cur?'cur':''}"></i>`).join('');
   $('pv').hidden=full(9)||bed===0;$('nx').hidden=full(9)||bed>=cur;
   const g=$('bGo'),lock=bed===cur&&gated(),miss=COST-(S.s||0),last=opened()>9||full(9);
-  $('gate').hidden=!lock||miss<=0;$('rule1').hidden=false;g.hidden=!lock||miss>0;
-  if(lock)$('gate').innerHTML=`<b>Pratique e junte mais ${sds(miss)} para abrir este canteiro.</b>`;
-  if(lock){g.innerHTML=`Abrir canteiro: ${sds(COST)}`;g.onclick=()=>{if(!full(cur-1)||S.s<COST)return;S.s-=COST;S.b=opened()+1;save();home();som('abre')}}
+  /* canteiro novo só se abre com o jardim em dia: adubar já é exigido, porque a planta seguinte espera por isso (pend); regar é exigido aqui.
+     Nos canteiros já abertos, a sede não impede de seguir */
+  const sd0=lock?secas().length:0;$('gate').hidden=!lock||miss<=0&&!sd0;$('rule1').hidden=false;g.hidden=!lock||miss>0&&!sd0;
+  if(lock)$('gate').innerHTML=`<b>${sd0?`${miss>0?'Regue':'Para abrir, regue'} ${sd0>1?sd0+' plantas':'1 planta'}${miss>0?` e junte ${sds(miss)}`:''}.`:`Pratique e junte mais ${sds(miss)} para abrir este canteiro.`}</b>`;
+  if(sd0){g.innerHTML='Regar';g.onclick=irAgua}
+  else if(lock){g.innerHTML=`Abrir canteiro: ${sds(COST)}`;g.onclick=()=>{if(!full(cur-1)||S.s<COST||secas().length)return home();S.s-=COST;S.b=opened()+1;save();home();som('abre')}}
   /* certificado por emitir: o botão do mapa fica dourado e chama para lá; depois de emitido, ele está no mapa e no menu da conta */
   {const o=full(9)&&!S.ce,m=$('mapBtn');m.classList.toggle('ouro',o);m.setAttribute('aria-label',o?'Ver a trajetória e emitir o certificado':'Ver a trajetória')}
   /* as sementes servem para abrir canteiros; com todos abertos, saem da tela */
@@ -2041,7 +2044,7 @@ function finish(){
   if(full(9)&&!S.f){S.f=ymd();save()}
   /* o que as próximas lições vão treinar mais, porque a pessoa errou aqui e ainda não firmou */
   const tr=[...ERR].filter(k=>dif(k)>=FRACO).sort((a,b)=>dif(b)-dif(a)).slice(0,2);if(tr.length)h+=`<p>Você vai treinar mais: ${tr.map(k=>k[0]==='-'?`<b class="nb" lang="eo">${nomeP(k.slice(1))}</b>`:`“${REG[+k.slice(1)][0]}”`).join(' e ')}.</p>`;
-  if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev&&!rega&&!fixa?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
+  if(pay){const m=COST-S.s,c=opened()-1,f=BEDS[c].filter(r=>!isDone(r)).length,sd=f?0:secas().length,need=[f?`${f} ${f>1?'plantas':'planta'}`:'',m>0?sds(m):'',sd?`regar ${sd>1?sd+' plantas':'1 planta'}`:''].filter(Boolean).join(' e ');h+=`<p class="w" style="font-size:24px">${sds('+'+pt)}${rev&&!rega&&!fixa?' de revisão':''}</p>${need?`<p>Para abrir o próximo canteiro:<br><b class="nb">${need}</b></p>`:''}`}
   $('lesson').hidden=true;document.documentElement.style.overflow='';if(g==='cult'&&!full(9))home();else menu();
   box(`${h}<div class="par"><button class="go" data-x>Continuar</button>${g==='cult'?'':`<button class="soft" id="ag">${g==='flor'?'Revisar mais':'Jogar de novo'}</button>`}</div>`);
   som(g==='flor'?VIVAS.length?'rega':'planta':g==='cult'?rega?'rega':'planta':/mem|pair/.test(g)?'semente':'fim');$('dlgB').style.textAlign='center';if($('ag'))$('ag').onclick=()=>{$('dlg').close();play(g)}}

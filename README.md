@@ -16,6 +16,8 @@ Uma novidade por vez. Cada lição de plantar traz, no máximo, um afixo ou uma 
 
 Nada é cobrado sem ter sido ensinado: quando uma frase para completar ou montar traz palavra que a pessoa ainda não viu, `dica()` mostra o sentido dela antes da tarefa. O botão ? fica amarelo depois de um erro, e um balão o aponta no segundo erro da partida.
 
+Para abrir um canteiro novo é preciso ter as 4 plantas do anterior adubadas, 25 sementes e nenhuma planta com sede. Nos canteiros já abertos, a sede não impede de seguir plantando.
+
 As frases crescem com o jardim. Do terceiro canteiro em diante, parte dos exercícios dá lugar a `TEXTOS`: textos de duas ou três frases com uma lacuna (canteiros 3 a 5), conversas em que falta uma palavra e, depois, uma fala inteira (6 a 8), e parágrafos e cartas com duas ou três lacunas (9 e 10). São dois por planta: um aparece ao plantar e o outro, ao adubar. Tocar em uma palavra mostra o sentido dela; a tradução completa só vem depois da resposta. Quem erra recebe outro texto, e não o mesmo.
 
 O jogo acompanha o que cada pessoa erra. `S.k` guarda, por palavra, afixo, regra e frase, a quantidade de respostas, a dificuldade (os erros recentes pesam mais) e a hora de revisar. `culpa()` compara a resposta com a certa para saber se o erro foi da palavra, do afixo ou da regra. `peso()` ordena os exercícios: primeiro o que a pessoa mais erra, depois o que está na hora de revisar, e só então o resto. O que ela acertou volta em intervalos cada vez maiores. O erro volta na mesma lição de outro jeito, no máximo duas vezes, ou três se a palavra ainda não foi aprendida.
