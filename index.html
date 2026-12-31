@@ -577,7 +577,7 @@ body:has(#lesson:not([hidden]),#dlg[open]) #menu *{animation-play-state:paused!i
 @media(min-width:1500px) and (min-height:800px){.enf{bottom:166px}#gate:not([hidden]){font-size:23px;min-height:60px}.main>.go:not(#z#y){font-size:23px;min-height:60px}.enf .cer{height:74px}:is(#vis,#enfB){width:66px;height:66px}.game.lar{min-height:clamp(110px,calc(15*var(--h)),160px)}.chv{--fg:33px}}
 .enx .par{margin-top:-4px}
 /* "Para praticar": os botões contam na altura da linha, e nada encosta neles. sr: sem frase embaixo, a linha fica à mesma distância dos cartões que eles têm entre si */
-#enfB#enfB,#vis#vis{margin-block:0}#rule1#rule1{margin-top:5px}#menu.sr #prat{margin-bottom:4px}
+#enfB#enfB,#vis#vis{margin-block:0}#prat:has(#pts[hidden])>#vis#vis#vis{margin-right:0}#rule1#rule1{margin-top:5px}#menu.sr #prat{margin-bottom:4px}
 @media(max-width:559.980px) and (max-height:650px){#rule1#rule1{margin-top:3px}#menu.sr #prat{margin-bottom:5px}}
 @media(min-width:900px),(min-width:560px) and (max-height:540px){#menu.sr #prat{margin-bottom:16px}}@media(min-width:560px) and (max-height:540px){#rule1#rule1{margin-top:3px}#menu.sr #prat{margin-bottom:8px}}@media(min-width:1500px) and (min-height:800px){#menu.sr #prat{margin-bottom:22px}}
 @media(min-width:900px) and (min-height:540.020px){#menu.dl #prat{flex-wrap:wrap;row-gap:8px}#menu.dl #prat h3{flex:1 0 100%}}
@@ -1477,8 +1477,9 @@ function sync(){if(busy)return busy;const u=U;if(!A[u]||JV&&!JV.ok)return Promis
 addEventListener('online',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden){visto=0;if(U&&!$('menu').hidden&&$('lesson').hidden&&!$('dlg').open){enfeita();visitinha()}/* voltou ao jogo: de novo no buquê */if(VIS&&U&&$('home').hidden&&!$('menu').hidden&&$('lesson').hidden&&!$('dlg').open)menu()}if(A[U]&&(!document.hidden||A[U].d))sync()});
 
 
-const learn=w=>{S.w[w]=1;save()},isDone=r=>!!S.p[r]?.l,done=()=>IDS.filter(isDone),/* quantas sementes abrem cada canteiro, do 1 ao 10. PAGOU: a soma do que já se gastou para chegar ao canteiro b; CUSTA: o preço do próximo */
- CUSTO=[0,25,25,30,30,35,35,35,40,40],PAGOU=b=>CUSTO.slice(0,b||1).reduce((a,c)=>a+c,0),CUSTA=()=>CUSTO[opened()]||0,opened=()=>S.b||(S.b=done().length?curBed()+1:1),gated=()=>!full(9)&&curBed()>=opened(),
+/* livre: quem já emitiu o certificado. Para essa pessoa não há sementes: nada custa, nada rende e toda prática fica aberta */
+const livre=()=>!!S.ce,learn=w=>{S.w[w]=1;save()},isDone=r=>!!S.p[r]?.l,done=()=>IDS.filter(isDone),/* quantas sementes abrem cada canteiro, do 1 ao 10. PAGOU: a soma do que já se gastou para chegar ao canteiro b; CUSTA: o preço do próximo */
+ CUSTO=[0,25,25,30,30,35,35,35,40,40],PAGOU=b=>CUSTO.slice(0,b||1).reduce((a,c)=>a+c,0),CUSTA=()=>CUSTO[opened()]||0,opened=()=>livre()?curBed()+1:S.b||(S.b=done().length?curBed()+1:1),gated=()=>!livre()&&!full(9)&&curBed()>=opened(),
  /* cada planta se faz numa lição só, que rende 5 sementes. Canteiro completo: com as 4 plantas; o último conclui o curso */
  full=i=>BEDS[i].every(isDone),
  nextRoot=()=>gated()?undefined:IDS.find(r=>!isDone(r)),curBed=()=>{const i=BEDS.findIndex(b=>!b.every(isDone));return i<0?9:i};
@@ -1741,11 +1742,11 @@ const crianca=()=>JV?.f==='c',solDe=(di=S.di,h=DIA())=>{const D=Object.keys(di||
  /* só os dias da sequência atual e os das duas últimas semanas precisam ficar guardados */
  podaDi=di=>{const h=DIA();if(!di||crianca())return di;const i=Math.min(solDe(di,h).ini??h,h-14);for(const d in di)if(+d<i)delete di[d];return di},
  GCH=()=>`<svg class="gch" viewBox="0 0 40 40" aria-hidden="true">${X['ombrel-o'][2]}</svg>`;
-function dias(novo){const s=solDe(),h=DIA(),seg=h-(h+3)%7,c=crianca(),n=s.n,am=SOLS[n+1],rg=`O 2º, o 3º e o 7º dia${c?'':' seguidos'} rendem 1, 2 e ${sds(3)}.`;if(novo)som('semente');
+function dias(novo){const s=solDe(),h=DIA(),seg=h-(h+3)%7,c=crianca(),n=s.n,am=!livre()&&SOLS[n+1],rg=livre()?'':`O 2º, o 3º e o 7º dia${c?'':' seguidos'} rendem 1, 2 e ${sds(3)}.`;if(novo)som('semente');
   const prot=novo&&s.guarda.includes(h-1),ganha=novo&&!c&&n%7===0,{[h]:_,...antes}=S.di||{},cheios=ganha&&solDe(antes,h-1).g>1;
   box(`<div class="solz${s.hoje?' on':''}"><svg viewBox="268 0 96 96" aria-hidden="true">${solS({},n,s.hoje)}</svg></div><h2>${novo?n===1?'O sol nasceu!':`${n} dias de sol!`:'Dias de sol'}</h2>
    <div class="sem9">${['seg','ter','qua','qui','sex','sáb','dom'].map((t,i)=>{const d=seg+i,k=S.di?.[d]?'sol':s.guarda.includes(d)?'gua':d===h?'hoje':'';return `<div class="${k}"><i>${k==='sol'?'<svg viewBox="0 0 24 24"><path d="M6.500 12.500l4 4 7-8"/></svg>':k==='gua'?GCH():''}</i><small>${t}</small></div>`}).join('')}</div>
-   <p>${novo?prot?'O guarda-chuva protegeu o dia em que você faltou.':ganha?cheios?'Você completou mais uma semana. Os guarda-chuvas já estão completos.':'Você ganhou um guarda-chuva!':am?`${c?'No próximo dia em que jogar, você ganha':'Volte amanhã e ganhe'} ${sds(am)}.`:c?'Mais um sol no seu jardim.':'Volte amanhã para acender mais um.':c?'Cada dia em que você joga acende um sol. Nenhum deles se apaga. '+rg:'Uma lição ou prática por dia acende o sol. '+rg+' A cada 7 dias, você ganha um <span class="nb">guarda-chuva</span>, que protege um dia de falta.'}</p>${novo&&SOLS[n]?`<p class="w" style="font-size:24px">${sds('+'+SOLS[n])}</p>`:''}
+   <p>${novo?prot?'O guarda-chuva protegeu o dia em que você faltou.':ganha?cheios?'Você completou mais uma semana. Os guarda-chuvas já estão completos.':'Você ganhou um guarda-chuva!':am?`${c?'No próximo dia em que jogar, você ganha':'Volte amanhã e ganhe'} ${sds(am)}.`:c?'Mais um sol no seu jardim.':'Volte amanhã para acender mais um.':c?'Cada dia em que você joga acende um sol. Nenhum deles se apaga. '+rg:'Uma lição ou prática por dia acende o sol. '+rg+(rg?' ':'')+'A cada 7 dias, você ganha um <span class="nb">guarda-chuva</span>, que protege um dia de falta.'}</p>${novo&&SOLS[n]&&!livre()?`<p class="w" style="font-size:24px">${sds('+'+SOLS[n])}</p>`:''}
    ${c?'':`<div class="gua9"><span>${s.g?GCH().repeat(s.g):'Nenhum'}<small>${s.g===1?'guarda-chuva':'guarda-chuvas'}</small></span><span><b>${Math.max(S.ct?.sm||0,n)}</b><small>recorde</small></span></div>`}<div class="par"><button class="go" data-x>${novo?'Continuar':'Fechar'}</button></div>`,'solD');$('dlgB').style.textAlign='center'}
 /* ---------- desafio do dia: um personagem o traz ao jardim, a partir do canteiro 2 ----------
    S.vi: {d: dia, k: desafio, n: quanto já fez, m: quanto é preciso fazer, u: práticas do dia, ok}. Cumprir rende enfeites, e não sementes.
@@ -1768,7 +1769,7 @@ function visitou(fim){const v=visita();if(!v||fim&&!v.ok)return;const n=S.ct?.vi
 function visitinha(){const b=$('vis'),v=visita();b.hidden=!v;if(!v)return;b.classList.toggle('tem',!v.ok&&get('semoV')!==U+v.d);b.setAttribute('aria-label',`Desafio do dia: ${v.ok?'cumprido':pedido(v)}`);
   b.innerHTML=`<span>${busto('querino')}</span>${v.ok?'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="39" cy="39" r="9" fill="#1f7a33"/><path d="M34.800 39.300l3 3 5.200-6" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}`}
 /* chamadas no fim de cada partida */
-function fimDoJardim(g,l0,sede0){const d=DIA(),novo=!S.di?.[d];(S.di??={})[d]=1;podaDi(S.di);const c=S.ct??={};{const n=solDe().n;c.sm=Math.max(c.sm||0,n);if(novo)S.s=(S.s||0)+(SOLS[n]||0)}
+function fimDoJardim(g,l0,sede0){const d=DIA(),novo=!S.di?.[d];(S.di??={})[d]=1;podaDi(S.di);const c=S.ct??={};{const n=solDe().n;c.sm=Math.max(c.sm||0,n);if(novo&&!livre())S.s=(S.s||0)+(SOLS[n]||0)}
   if(novo)NOV.push(()=>dias(1));
   if(!miss&&g!=='mem'&&!st.err?.size){c.pf=(c.pf||0)+1;anda('pf')}anda('g:'+g);if(g==='cult'&&!l0)anda('cul');if(g==='flor')anda('rev');if(sede0&&!secas().length)anda('agua');
   const v=S.vi;if(v&&v.k==='var'&&!v.ok&&NJ[g]&&v.d===d&&!(v.u||[]).includes(g)){v.u=[...v.u||[],g];anda('var')}save();premia()}
@@ -1793,7 +1794,7 @@ return {semPrevia,exibe,presentes,assenta,meta,tem,enfeita,novidade,premia,dias,
 
 /* ---------- jardim: tela principal ---------- */
 /* [jogo, nome, cores, sementes que rende]. Memória e Frases valem 3 até o canteiro 4 e 2 a partir do 5 (vale) */
-const MENU=[['pair','Pares','#7cc8fa','#4fa9e6',1],['build','Montar','#ffa3c0','#ff85ab',1],['mem','Memória','#ffd84d','#f3b61f',3],['phr','Frases','#c9b5fb','#a98cf0',3],['chuva','Chuva','#8fded0','#5cc4b3',5]],WEIGHT={cult:5},vale=g=>/^(mem|phr)$/.test(g)&&opened()>4?2:WEIGHT[g]||0;MENU.forEach(m=>WEIGHT[m[0]]=m[4]);
+const MENU=[['pair','Pares','#7cc8fa','#4fa9e6',1],['build','Montar','#ffa3c0','#ff85ab',1],['mem','Memória','#ffd84d','#f3b61f',3],['phr','Frases','#c9b5fb','#a98cf0',3],['chuva','Chuva','#8fded0','#5cc4b3',5]],WEIGHT={cult:5},vale=g=>livre()?0:/^(mem|phr)$/.test(g)&&opened()>4?2:WEIGHT[g]||0;MENU.forEach(m=>WEIGHT[m[0]]=m[4]);
 const SEED='<svg class="sd" viewBox="0 0 20 24" aria-hidden="true"><path d="M10 1q9 8 6 16-6 7-12 0Q1 9 10 1Z" fill="#c98235"/></svg>';
 /* número e semente nunca se separam na quebra de linha */
 const sds=n=>`<span class="nb">${n}&nbsp;${SEED}</span>`;
@@ -1808,13 +1809,13 @@ const NJ=Object.fromEntries(MENU.map(m=>[m[0],m[1]])),DESCANSO=18e5,ENTRADA=5,JA
  /* dia (20261231) e segundos desde a meia-noite em Brasília, seja qual for o fuso do aparelho */
  brasilia=()=>{const [d,h]=new Date().toLocaleString('sv-SE',{timeZone:'America/Sao_Paulo'}).split(' '),[a,b,c]=h.split(':').map(Number);return [+d.replaceAll('-',''),a*3600+b*60+c]},
  /* quanto falta, em milissegundos, para a prática abrir; zero: aberta */
- fechada=k=>{if(k!=='chuva'){const p=S.pr,d=p?.k===k?Date.now()-p.t:-1;return d>=0&&d<DESCANSO?DESCANSO-d:0}
+ fechada=k=>{if(livre())return 0;if(k!=='chuva'){const p=S.pr,d=p?.k===k?Date.now()-p.t:-1;return d>=0&&d<DESCANSO?DESCANSO-d:0}
    if(dono())return 0;const [d,s]=brasilia(),i=vez(s);return i&&S.ct?.cd!==d*10+i?0:((JAN.find(h=>h*3600>s)??JAN[0]+24)*3600-s)*1e3},
  /* em qual das aberturas do dia se está: 1, 2, 3 ou 0, entre uma e outra */
  vez=(s=brasilia()[1])=>JAN.findIndex(h=>s>=h*3600&&s<(h+2)*3600)+1,
  relogio=ms=>{const s=Math.max(0,Math.ceil(ms/1e3)),z=n=>String(n).padStart(2,'0'),h=Math.floor(s/3600);return (h?z(h)+':':'')+z(Math.floor(s/60)%60)+':'+z(s%60)},
  RELO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5.500l3.500 2M12 3.500a8.500 8.500 0 1 1 0 17 8.500 8.500 0 0 1 0-17"/></svg>',
- entra=()=>{PAGO=0;if(dono())return;const c=S.ct??={},[d,s]=brasilia();PAGO=Math.min(ENTRADA,S.s||0);S.s=(S.s||0)-PAGO;c.pe=(c.pe||0)+PAGO;c.cd=d*10+vez(s);save()};
+ entra=()=>{PAGO=0;if(dono()||livre())return;const c=S.ct??={},[d,s]=brasilia();PAGO=Math.min(ENTRADA,S.s||0);S.s=(S.s||0)-PAGO;c.pe=(c.pe||0)+PAGO;c.cd=d*10+vez(s);save()};
 let PAGO=0;/* a entrada da partida em curso */
 /* ---------- lembrete da chuva ----------
    Um site não escreve nos Lembretes do iPhone nem no relógio do Android: o que ele pode é abrir a agenda do aparelho com o evento pronto.
@@ -1826,7 +1827,7 @@ const lembrete=h=>{const z=n=>String(n).padStart(2,'0');if(/iPhone|iPad|iPod|Mac
  LEMB=()=>`<div class="lem9"><p>Criar um lembrete diário:</p><div class="par">${JAN.map(h=>`<a class="soft" ${lembrete(h)} aria-label="Criar um lembrete diário para as ${h} horas">${h}h</a>`).join('')}</div></div>`;
 /* os cartões das práticas, com o que cada uma rende ou o tempo que falta */
 function praticas(){$('games').innerHTML=MENU.map(([k,t,c,x])=>{const v=vale(k),f=fechada(k),ch=k==='chuva';
-  return `<button class="game${ch?' lar':''}${f?' fec':''}" data-k="${k}" style="--c:${c};--d:${x}">${GI[k]}<span><b>${t}</b><small>${ch?sds('+'+v)+'&ensp;'+(f?`Abre em <span data-t="${k}">${relogio(f)}</span>`:dono()?'sempre aberta':`até as ${JAN[vez()-1]+2}h`):f?`<span class="tmp9">${RELO}<span data-t="${k}">${relogio(f)}</span></span>`:sds('+'+v)}</small></span></button>`}).join('')}
+  return `<button class="game${ch?' lar':''}${f?' fec':''}" data-k="${k}" style="--c:${c};--d:${x}">${GI[k]}<span><b>${t}</b>${livre()?'':`<small>${ch?sds('+'+v)+'&ensp;'+(f?`Abre em <span data-t="${k}">${relogio(f)}</span>`:dono()?'sempre aberta':`até as ${JAN[vez()-1]+2}h`):f?`<span class="tmp9">${RELO}<span data-t="${k}">${relogio(f)}</span></span>`:sds('+'+v)}</small>`}</span></button>`}).join('')}
 /* o relógio anda de segundo em segundo; quando chega a zero, ou quando a hora da Chuva acaba, os cartões se refazem */
 setInterval(()=>{if(!U||document.hidden||$('menu').hidden||!$('lesson').hidden)return;let muda=0;
   for(const b of $('games').children){const f=fechada(b.dataset.k),e=b.querySelector('[data-t]');if(!!f!==!!e)muda=1;else if(e)e.textContent=relogio(f)}
@@ -1837,6 +1838,7 @@ function pratica(k){const f=fechada(k),n=NJ[k],ok=t=>`<div class="par"><button c
   const [,hj]=brasilia(),v=vez(hj),adm=dono();
   if(k!=='chuva')box(`<h2>${n}: já volta</h2><div class="rel9"><span data-t="${k}">${relogio(f)}</span></div><p>Você acabou de fazer esta prática. Faça outra diferente, e ela volta na hora. Abrir um canteiro também a libera.</p>${ok('Entendi')}`,'prt');
   else if(f)box(`<h2>A chuva abre às ${JAN.find(h=>h*3600>hj)??JAN[0]}h</h2><div class="rel9"><span data-t="chuva">${relogio(f)}</span></div><p>${v?'Você já jogou neste horário. ':''}Ela abre todos os dias, das 6h às 8h, das 12h às 14h e das 18h às 20h, no horário de Brasília. Em cada horário, você pode jogar uma vez. A entrada custa ${sds(ENTRADA)}.</p>${LEMB()}${ok('Entendi')}`,'prt');
+  else if(livre()){box(`<h2>Chuva de palavras</h2><p>Você concluiu o curso: jogue quando quiser, quantas vezes quiser. As gotas caem cada vez mais rápido, e três erros encerram o jogo.</p><div class="par"><button class="go" id="chG">Jogar</button><button class="soft" data-x>Agora não</button></div>`,'prt');$('chG').onclick=()=>{$('dlg').close();play(k)}}
   else if(!adm&&s<ENTRADA)box(`<h2>Faltam sementes</h2><p>A entrada da chuva custa ${sds(ENTRADA)}, e você tem ${sds(s)}. Junte mais nas outras práticas e volte até as ${JAN[v-1]+2}h.</p>${ok('Entendi')}`,'prt');
   else{box(`<h2>Chuva de palavras</h2><p>${adm?`Para você, que é admin, a chuva está sempre aberta e não cobra entrada. Quem vence ganha ${sds(ENTRADA)}.`:`A entrada custa ${sds(ENTRADA)}. Quem vence recebe as ${ENTRADA} de volta e ganha mais ${ENTRADA}. Quem perde ou sai no meio fica sem elas. Dá para jogar uma vez em cada horário.`} As gotas caem cada vez mais rápido, e três erros encerram o jogo.</p><div class="par"><button class="go" id="chG">Jogar</button><button class="soft" data-x>Agora não</button></div>${LEMB()}`,'prt');$('chG').onclick=()=>{$('dlg').close();fechada(k)||!adm&&(S.s||0)<ENTRADA?pratica(k):play(k)}}
   $('dlgB').style.textAlign='center'}
@@ -1902,7 +1904,7 @@ let VIVAS=[];function home(){JARDIM.semPrevia();presente();BUQ=full(9)&&!VIS;$('
   else $('plots').innerHTML=b.map(r=>{const ok=isDone(r)||r===n;const sd=isDone(r)&&seca(r);return `<button class="plot ${r===n?'now':''} ${sd?'sede':''}" data-r="${r}" ${ok?sd?`aria-label="${nm(r)}: planta murcha. Regar"`:'':'disabled aria-label="Bloqueada: complete a planta anterior"'}>${sd?'<span class="tip" style="--y:26%">Me regue!</span>':r===n&&!done().length?'<span class="tip" style="--y:44%">Toque aqui</span>':''}${plant(r,ok)}<b lang="eo">${sd?PINGO:''}${ok?r+'-':LOCK}</b></button>`}).join('');
   $('bT').hidden=BUQ;$('bT').textContent=`Canteiro ${bed+1} de 10`;$('steps').hidden=full(9);$('vT').hidden=BUQ||!full(9);$('menu').classList.toggle('vta',!$('vT').hidden);$('steps').innerHTML=BEDS.map((_,i)=>`<i class="${full(i)?'on':i===cur?'cur':''}"></i>`).join('');
   $('pv').hidden=full(9)||bed===0;$('nx').hidden=full(9)||bed>=cur;
-  const g=$('bGo'),lock=bed===cur&&gated(),custa=CUSTA(),miss=custa-(S.s||0),last=opened()>9||full(9);
+  const g=$('bGo'),lock=bed===cur&&gated(),custa=CUSTA(),miss=custa-(S.s||0),last=opened()>9||full(9)||livre();
   /* canteiro novo só se abre com o jardim em dia: as 4 plantas do anterior e nenhuma com sede. Nos canteiros já abertos, isso não impede de seguir */
   const falta=lock?secas().length:0;$('gate').hidden=!lock||miss<=0&&!falta;$('rule1').hidden=lock||last;g.hidden=!lock||miss>0&&!falta;
   if(lock){const x=[falta&&`regue ${falta} ${falta>1?'plantas':'planta'}`,miss>0&&`junte ${sds(miss)}`].filter(Boolean);
@@ -1912,7 +1914,7 @@ let VIVAS=[];function home(){JARDIM.semPrevia();presente();BUQ=full(9)&&!VIS;$('
   /* certificado por emitir: o botão do mapa fica dourado e chama para lá; depois de emitido, ele está no mapa e no menu da conta */
   {const o=full(9)&&!S.ce,m=$('mapBtn');m.classList.toggle('ouro',o);m.setAttribute('aria-label',o?'Ver a trajetória e emitir o certificado':'Ver a trajetória')}
   /* as sementes servem para abrir canteiros e para a entrada da Chuva */
-  $('pts').innerHTML=sds(S.s||0);$('pts').setAttribute('aria-label',`${S.s||0} sementes`);
+  $('pts').hidden=livre();$('pts').innerHTML=sds(S.s||0);$('pts').setAttribute('aria-label',`${S.s||0} sementes`);
   /* a frase só aparece quando diz algo útil: o que falta para o próximo canteiro */$('rule1').innerHTML=`4 plantas e ${sds(custa)} abrem o próximo canteiro.`;
   const sc=secas(),fora=sc.filter(r=>!b.includes(r)),aq=$('agua');aq.hidden=full(9)||!sc.length;$('rule1').hidden||=!aq.hidden;$('menu').classList.toggle('sr',$('rule1').hidden&&aq.hidden);aq.innerHTML=`${PINGO}<span>${sc.length===1?'1 planta com sede':sc.length+' plantas com sede'}</span>`;
   praticas();
@@ -1979,7 +1981,7 @@ $('menuBtn').onclick=()=>{const n=IDS.flatMap(W).filter(w=>S.w[w]).length;
   $('mN').textContent=A[U]?.n||'';const lA=()=>$('mA').setAttribute('aria-checked',!calm());lA();$('mA').onclick=()=>{put('semoC',calm()?0:1);document.documentElement.classList.toggle('calm');lA()};$('mO').onclick=async()=>{$('mO').disabled=true;await leave();$('dlg').close()};
   const lS=()=>$('mS').setAttribute('aria-checked',!mudo());lS();$('mS').onclick=()=>{put('semoM',mudo()?0:1);lS();if(!mudo())som('certo')};$('mW').onclick=async()=>{const b=$('mW'),v=b.getAttribute('aria-checked')!=='true';b.disabled=true;b.setAttribute('aria-checked',v);$('mE').textContent='';try{await novidades(v)}catch(x){b.setAttribute('aria-checked',!v);if($('mE'))$('mE').textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':'Não deu certo agora. Tente de novo.'}b.disabled=false};
   pinga();$('mG').onclick=()=>{$('dlg').close();admin()};$('mV').onclick=avatares;$('mL').onclick=pessoais;$('mJ').onclick=()=>acompanha();$('mC').onclick=()=>{$('dlg').close();openCert()};$('mP').onclick=reportar;
-  $('mR').onclick=()=>{box(`<h2>Apagar meu progresso</h2><p>Suas plantas, palavras, sementes e enfeites serão apagados. A conta continua${S.ce?', e o certificado também':''}.</p><div class="par"><button class="go dgb" id="rS">Apagar</button><button class="soft" data-x>Cancelar</button></div>`);
+  $('mR').onclick=()=>{box(`<h2>Apagar meu progresso</h2><p>Suas plantas, palavras${livre()?'':', sementes'} e enfeites serão apagados. A conta continua${S.ce?', e o certificado também':''}.</p><div class="par"><button class="go dgb" id="rS">Apagar</button><button class="soft" data-x>Cancelar</button></div>`);
     $('rS').onclick=()=>{S={...fresh(),...S.av&&{av:S.av},...S.ce&&{ce:S.ce},r:Date.now()};save();$('dlg').close();menu()}};
   $('mD').onclick=()=>{box(`<h2>Apagar minha conta</h2><p>Para confirmar, digite a frase:</p><div class="kabl"><div><p class="kab" lang="eo">mi volas kabei</p><p class="kbt">“Eu quero abandonar o movimento esperantista.”</p></div>${MURCHA}</div><form id="kF" class="kf"><input id="kI" aria-label="Digite a frase mi volas kabei" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><p id="mE" role="alert"></p><div class="par"><button class="go dgb" disabled>Apagar conta</button><button type="button" class="soft" data-x>Cancelar</button></div></form>`);
     const b=$('kF').querySelector('button'),ok=()=>$('kI').value.toLowerCase().replace(/[^a-z]+/g,' ').trim()==='mi volas kabei';$('kI').oninput=()=>{b.disabled=!ok()};
@@ -2174,7 +2176,7 @@ function revisar(){const n=$('cN').value.replace(/\s+/g,' ').trim();if(n.length<
   $('cS').onclick=async()=>{if(S.ce)return;const u=U,say=x=>{if(U===u)$('cM').textContent=x};S.c=n;save();$('dlg').close();$('cD').disabled=true;say('Emitindo…');
     let ce;try{ce=await emitir(n)}catch{if(U!==u||!SE)return;$('cD').disabled=false;return say('Não foi possível emitir agora. Confira a internet e tente de novo.')}
     if(U!==u)return;if(!ce){$('cD').disabled=false;return say('Ainda não deu para emitir. Pratique mais um pouco e tente de novo.')}
-    S.ce=ce;save();telaCert();say('Certificado emitido!');if(!$('cert').hidden){som('formatura');confete($('cert'))}}}
+    S.ce=ce;save();telaCert();say('Certificado emitido! Agora todas as práticas estão liberadas.');if(!$('cert').hidden){som('formatura');confete($('cert'))}}}
 /* o servidor confere o percurso, põe a data e devolve o certificado; sem ele na resposta, não foi emitido */
 async function emitir(n){if(!A[U])return{n,d:ymd(),w:known().length,t:Date.now()};
   while(busy)await busy;if(!await sync())throw 0;if(S.ce)return S.ce;const at=await token();
@@ -2554,7 +2556,7 @@ document.addEventListener('click',e=>{semBalao();const p=e.target.closest?.('#q 
   const r=p.getClientRects()[0],X=e.clientX||r.left+r.width/2,Y=e.clientY||r.top,w=b.offsetWidth/2+10,alto=Y-20-b.offsetHeight>6;b.style.left=Math.max(w,Math.min(innerWidth-w,X))+'px';b.style.top=(alto?Y-20:Y+24+b.offsetHeight)+'px'});
 const BACK=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34V18" stroke="#c9f2bd" stroke-width="3.500" stroke-linecap="round"/><path d="M20 25Q8 26 7 13q13-1 13 12ZM20 19q1-13 14-13 0 13-14 13Z" fill="#c9f2bd"/></svg>`;
 function finish(){corta();
-  let h='<h2>Muito bem!</h2>';let rega=0;const g=game,pay=opened()<10,ENT=g==='chuva'?PAGO:0,l0=g==='cult'?S.p[gr]?.l||0:0,rev=!!l0,pt=rev||g==='chuva'&&CHVP()?0:vale(g);/* plantar rende 5. Rever ou regar não rende: o resto vem das práticas */S.s=(S.s||0)+pt+(g==='chuva'&&pt?ENT:0);/* na Chuva, a entrada saiu no começo: quem vence a recebe de volta */if(NJ[g])S.pr={k:g,t:Date.now()};(S.j??={})[g]=(S.j[g]||0)+1;const sede0=secas().length;save();
+  let h='<h2>Muito bem!</h2>';let rega=0;const g=game,pay=!livre()&&opened()<10,ENT=g==='chuva'?PAGO:0,l0=g==='cult'?S.p[gr]?.l||0:0,rev=!!l0,pt=rev||g==='chuva'&&CHVP()?0:vale(g);/* plantar rende 5. Rever ou regar não rende: o resto vem das práticas */S.s=(S.s||0)+pt+(g==='chuva'&&pt?ENT:0);/* na Chuva, a entrada saiu no começo: quem vence a recebe de volta */if(NJ[g])S.pr={k:g,t:Date.now()};(S.j??={})[g]=(S.j[g]||0)+1;const sede0=secas().length;save();
   if(g==='cult'){
     const i=BEDS.findIndex(b=>b.includes(gr)),was=full(i);S.p[gr]={l:l0?l0+1:2};rega=seca(gr);if(rega)(S.g??={})[gr]=Date.now();save();const now=!was&&full(i);bed=i;
     h=`<div class="pan">${land(CLOUD+SUN+`<g transform="translate(125 0) scale(1.500)">${grow(gr,W(gr).filter(w=>S.w[w]).length/W(gr).length,1)}</g>${rega?`<g transform="translate(262 34) scale(1.700)"><g class="rega">${DR['akv-um-i']}</g></g>`:''}`)}</div>${rega?'<h2>Planta regada!</h2>':h}`;
@@ -2585,7 +2587,7 @@ est:{t:'Dizer como algo é',x:'<b lang="eo">Estas</b> é “é” ou “está”
 dir:{t:'Preposição com -n',x:'Depois da preposição, o nome fica sem <span class="nb">-n</span>. A exceção é o movimento para dentro de um lugar: aí o <span class="nb">-n</span> aparece.',e:[['Li kuras en la domo','Ele corre dentro da casa','#dir0'],['Li kuras en la domo<mark>n</mark>','Ele corre para dentro da casa','#dir1']]},
 txt:{t:'Textos e conversas',x:'Leia tudo antes de responder. Só uma opção faz sentido naquele contexto. Toque em uma palavra para ver o que ela quer dizer. Quando houver mais de uma lacuna, preencha a que está em destaque. Para tirar uma palavra, toque nela.',e:[]},
 mem:{t:'Memória',x:'Vire duas cartas por vez. Cada par tem um desenho e a palavra em Esperanto para ele. As cartas certas saem da mesa.',e:[]},
-chuva:{t:'Chuva de palavras',get x(){return 'Cada gota traz uma palavra em Esperanto. Toque na tradução antes que a gota chegue ao chão. Quando há mais de uma, salve primeiro a que caiu antes, marcada de amarelo. Você tem três vidas: cada resposta errada ou gota que cai leva uma. '+'Quem chega ao total recebe de volta as 5 sementes da entrada e ganha mais 5. Quem perde as três vidas, ou sai no meio, fica sem elas.'},e:[]}};
+chuva:{t:'Chuva de palavras',get x(){return 'Cada gota traz uma palavra em Esperanto. Toque na tradução antes que a gota chegue ao chão. Quando há mais de uma, salve primeiro a que caiu antes, marcada de amarelo. Você tem três vidas: cada resposta errada ou gota que cai leva uma.'+(livre()?'':' Quem chega ao total recebe de volta as 5 sementes da entrada e ganha mais 5. Quem perde as três vidas, ou sai no meio, fica sem elas.')},e:[]}};
 $('ask').onclick=()=>{$('olhe')?.remove();
   const k=cur.k,w=cur.w,lt=letras(w||(cur.ws?cur.ws.join(' '):ehF(cur)?frase(cur.r,cur.i).eo:ehT(cur)?TEXTO(cur.r,cur.i).eo:k==='reg'?REG[REGRA[cur.r]][2]:''),1),rs=RULE[k]?[RULE[k]]:k==='afx'?[piece(cur.p,w)]:k==='reg'?[deREG(REGRA[cur.r])]:ehF(cur)?regra(FR[cur.r][cur.i]):w.split('-').filter(p=>AF[p]).map(p=>piece(p,w));
   box(`<h2>${RULE[k]?'Como jogar':'Entenda a regra'}</h2>${(k==='build'?mix(rs):rs).map(x=>rs.length>2?{...x,e:x.e.slice(0,1)}:x).map(x=>`<div class="rule"><h3>${x.t}</h3><p>${x.x}</p>${x.e.length?`<ul>${x.e.map(([a,b,v])=>`<li>${alto(v)}<span><b lang="eo">${a}</b><em>${b}</em></span></li>`).join('')}</ul>`:''}</div>`).join('')}${lt.length?`<div class="rule"><h3>Como se pronuncia</h3><p>${lt.map(somDe).join('.<br>')}.</p></div>`:''}<button class="soft" id="aP">Reportar problema</button><button class="cx" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`);
@@ -2619,7 +2621,7 @@ const parado=()=>{let e=$('para0');const t=JOGO.pausa&&!ADM?puro(JOGO.pausa):'';
 const recadoHTML=(r,s=r.sementes)=>`${I[r.desenho]?`<svg viewBox="0 0 40 40" style="width:92px;height:92px;margin:0 auto" aria-hidden="true">${I[r.desenho]}</svg>`:''}<h2>${puro(r.titulo)}</h2>${puro(r.texto).split(/\n+/).map(x=>`<p>${x}</p>`).join('')}${s?`<p class="w" style="font-size:24px">${sds('+'+s)}</p>`:''}`;
 /* um recado por vez, só no jardim e sem nada por cima. As sementes entram uma vez: quem confere é o servidor */
 async function recado(){if(!RECS.length||$('menu').hidden||!$('lesson').hidden||$('dlg').open||MUD||PER||$('para0'))return;const r=RECS.shift(),u=U;let s=0;
-  try{s=await api1('recado_visto',{recado:r.id})||0}catch{return}if(U!==u)return;if(s){S.s=(S.s||0)+s;save();home()}
+  try{s=await api1('recado_visto',{recado:r.id})||0}catch{return}if(U!==u)return;if(livre())s=0;if(s){S.s=(S.s||0)+s;save();home()}
   const ok=/^https:\/\//.test(r.destino),b=puro(r.botao||''),ir=b&&(ok||r.destino==='cultivar'||r.destino==='certificado'&&(full(9)||S.ce));
   box(`${recadoHTML(r,s)}<div class="par">${ir?`${ok?`<a class="go" id="rG" href="${puro(r.destino)}" target="_blank" rel="noopener">${b}</a>`:`<button class="go" id="rG">${b}</button>`}<button class="soft" data-x>Fechar</button>`:'<button class="go" data-x>Entendi</button>'}</div>`);$('dlgB').style.textAlign='center';som('carta');
   if(ir)$('rG').addEventListener('click',()=>{api1('recado_visto',{recado:r.id,clicou:true}).catch(()=>{});$('dlg').close();if(r.destino==='cultivar'){const n=nextRoot();full(9)?play('flor'):n&&play('cult',n)}else if(!ok)openCert()})}
