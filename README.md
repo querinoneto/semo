@@ -68,7 +68,7 @@ A tela Dados fica em `dados.js`. O banco manda uma linha por conta (`admin_base`
 
 Os e-mails automáticos (7 dias sem jogar, repetido a cada semana, e o agradecimento pelo certificado) são escolhidos pelo banco e enviados por `banco/funcoes/automaticos.ts`. O relógio do banco chama a função de hora em hora, com uma senha que serve uma vez só. Só recebe quem autorizou as novidades, e toda mensagem leva o link de cancelamento.
 
-As novidades são enviadas pela área do admin, por meio da função `banco/funcoes/novidades.ts` e do Brevo (`banco/08-envio.sql`). As chaves do serviço ficam nos segredos do Supabase, nunca aqui.
+A lista de inscritos fica na área do admin, em “E-mails” e “Inscritos”, com busca, filtro por origem, retirada e planilha (`admin_novidades`). As novidades são enviadas pela área do admin, por meio da função `banco/funcoes/novidades.ts` e do Brevo (`banco/08-envio.sql`). As chaves do serviço ficam nos segredos do Supabase, nunca aqui.
 
 “Esqueci minha senha” usa a função `banco/funcoes/senha.ts`, com os limites de pedidos em `banco/14-senha.sql`. O modelo visual de todos os e-mails está em `banco/funcoes/carta.ts`, publicado junto com cada função.
 
