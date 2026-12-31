@@ -1438,8 +1438,9 @@ const outraConta=()=>!!(U&&A[U]?.id&&SE?.id&&A[U].id!==SE.id),
  recomeca=()=>{if(A[U]?.d){const g=get('semoA')||{};g[U]=A[U];put('semoA',g)}location.reload()};
 addEventListener('storage',e=>{if(e.key!=='semoU')return;const n=get('semoU')||'';if(n!==U&&(U||n&&!view))recomeca()});
 /* junta dois progressos sem perder nada; r marca quando a pessoa apagou tudo */
-/* a: este aparelho; b: servidor. O certificado é um só e quem o emite é o servidor: vale o que ele guardou */
-const join=(a,b)=>{const o={...junta(a,b)};delete o.ce;if(b?.ce)o.ce=b.ce;return o};
+/* a: este aparelho; b: servidor. O certificado é um só e quem o emite é o servidor: vale o que ele guardou.
+   Se este aparelho traz um recomeço mais novo (r), o certificado do servidor é de antes dele e não volta */
+const join=(a,b)=>{const o={...junta(a,b)};delete o.ce;if(b?.ce&&(o.r||0)===(b.r||0))o.ce=b.ce;return o};
 /* até dezembro de 2026, a planta nascia com 4 sementes (l: 1) e ganhava a quinta ao ser adubada (l: 2). A adubação acabou:
    quem parou no meio recebe a semente que faltava, só no canteiro mais novo, porque para abrir os outros já era preciso adubar */
 const semAdubo=x=>{for(const r in x?.p||{})if(x.p[r]?.l===1){x.p[r]={...x.p[r],l:2};if(BEDS[(x.b||0)-1]?.includes(r))x.s=(x.s||0)+1}return x};
@@ -1981,8 +1982,8 @@ $('menuBtn').onclick=()=>{const n=IDS.flatMap(W).filter(w=>S.w[w]).length;
   $('mN').textContent=A[U]?.n||'';const lA=()=>$('mA').setAttribute('aria-checked',!calm());lA();$('mA').onclick=()=>{put('semoC',calm()?0:1);document.documentElement.classList.toggle('calm');lA()};$('mO').onclick=async()=>{$('mO').disabled=true;await leave();$('dlg').close()};
   const lS=()=>$('mS').setAttribute('aria-checked',!mudo());lS();$('mS').onclick=()=>{put('semoM',mudo()?0:1);lS();if(!mudo())som('certo')};$('mW').onclick=async()=>{const b=$('mW'),v=b.getAttribute('aria-checked')!=='true';b.disabled=true;b.setAttribute('aria-checked',v);$('mE').textContent='';try{await novidades(v)}catch(x){b.setAttribute('aria-checked',!v);if($('mE'))$('mE').textContent=x.off?'Sem internet. Tente de novo daqui a pouco.':'Não deu certo agora. Tente de novo.'}b.disabled=false};
   pinga();$('mG').onclick=()=>{$('dlg').close();admin()};$('mV').onclick=avatares;$('mL').onclick=pessoais;$('mJ').onclick=()=>acompanha();$('mC').onclick=()=>{$('dlg').close();openCert()};$('mP').onclick=reportar;
-  $('mR').onclick=()=>{box(`<h2>Apagar meu progresso</h2><p>Suas plantas, palavras${livre()?'':', sementes'} e enfeites serão apagados. A conta continua${S.ce?', e o certificado também':''}.</p><div class="par"><button class="go dgb" id="rS">Apagar</button><button class="soft" data-x>Cancelar</button></div>`);
-    $('rS').onclick=()=>{S={...fresh(),...S.av&&{av:S.av},...S.ce&&{ce:S.ce},r:Date.now()};save();$('dlg').close();menu()}};
+  $('mR').onclick=()=>{box(`<h2>Apagar meu progresso</h2><p>${S.ce?'Suas plantas, palavras, enfeites e o certificado emitido':'Suas plantas, palavras, sementes e enfeites'} serão apagados, e o jogo recomeça do zero. A conta continua.${S.ce?' Se quiser guardar o certificado, baixe a imagem antes.':''}</p><div class="par"><button class="go dgb" id="rS">Apagar</button><button class="soft" data-x>Cancelar</button></div>`);
+    $('rS').onclick=()=>{S={...fresh(),...S.av&&{av:S.av},r:Date.now()};save();$('dlg').close();menu()}};
   $('mD').onclick=()=>{box(`<h2>Apagar minha conta</h2><p>Para confirmar, digite a frase:</p><div class="kabl"><div><p class="kab" lang="eo">mi volas kabei</p><p class="kbt">“Eu quero abandonar o movimento esperantista.”</p></div>${MURCHA}</div><form id="kF" class="kf"><input id="kI" aria-label="Digite a frase mi volas kabei" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><p id="mE" role="alert"></p><div class="par"><button class="go dgb" disabled>Apagar conta</button><button type="button" class="soft" data-x>Cancelar</button></div></form>`);
     const b=$('kF').querySelector('button'),ok=()=>$('kI').value.toLowerCase().replace(/[^a-z]+/g,' ').trim()==='mi volas kabei';$('kI').oninput=()=>{b.disabled=!ok()};
     $('kF').onsubmit=async e=>{e.preventDefault();if(b.disabled||!ok())return;b.disabled=true;$('mE').textContent='';try{await api('/rest/v1/rpc/apagar_minha_conta',{b:{},at:await token()});delete A[U];put('semoA',A);put('semoT',SE=null);out();$('dlg').close()}

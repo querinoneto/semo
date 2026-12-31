@@ -25,7 +25,7 @@ Pares e Montar rendem 1 semente; Memória e Frases, 3 até o canteiro 4 e 2 a pa
 
 A chuva abre três vezes por dia (`JAN`), das 6h às 8h, das 12h às 14h e das 18h às 20h, no horário de Brasília, seja qual for o fuso do aparelho, com uma partida em cada vez. A entrada custa 5 sementes e sai no começo da partida (`entra()`): quem vence recebe as 5 de volta e mais 5; quem perde ou sai no meio fica sem elas. `S.ct.pe` soma o que se deixou na chuva, para a junção entre dois aparelhos não devolver, e `S.ct.cd` guarda o dia e a vez da última partida. Para o admin (`dono()`), ela não fecha nem cobra. A janela da chuva oferece um lembrete diário: nos aparelhos da Apple, abre um arquivo de `lembretes/`; nos outros, a Agenda do Google já preenchida.
 
-Com o certificado emitido (`livre()`), as sementes deixam de existir para a pessoa: o contador some, nada custa nem rende, as práticas não descansam e a Chuva fica sempre aberta, sem entrada. Enfeites e desafios seguem como antes.
+Com o certificado emitido (`livre()`), as sementes deixam de existir para a pessoa: o contador some, nada custa nem rende, as práticas não descansam e a Chuva fica sempre aberta, sem entrada. Enfeites e desafios seguem como antes. Quem apaga o próprio progresso perde também o certificado e recomeça do zero, com sementes: o servidor reconhece o recomeço por `estado.r` (`banco/27-recomeco.sql`).
 
 Enfeites, dias de sol e desafios ficam no bloco `JARDIM`, em `index.html`. Enfeites e desafios não rendem sementes. Dos dias de sol, rendem o 2º (1 semente), o 3º (2) e o 7º (3), conforme `SOLS`.
 
