@@ -1678,7 +1678,7 @@ function screen(id){for(const k of['menu','map','cert','adm'])$(k).hidden=k!==id
 const IOS=CSS.supports('-webkit-touch-callout','none')||/[?&]ios/.test(location.search),FIM={home:'hv',menu:'ape',map:'mapF',cert:'cM'},
  atual=()=>['home','menu','map','cert','adm'].find(k=>!$(k).hidden),
  tema=()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=atual()==='menu'&&$('lesson').hidden&&$('menu').style.getPropertyValue('--sky')||'#a5e2f7'},
- fundo=()=>{const a=atual()==='adm'&&$('lesson').hidden,c=$('ceu0'),/* no jardim, o cenário escolhido dá as cores */m=atual()==='menu'&&$('lesson').hidden?$('menu').style:null;document.body.style.background=a?'#fff':m?.getPropertyValue('--g')||(!$('lesson').hidden||atual()!=='home'||view?'var(--g)':'var(--soil)');if(c)c.style.background=a?'#fff':m?.getPropertyValue('--sky')||''};
+ fundo=()=>{const a=atual()==='adm'&&$('lesson').hidden,c=$('ceu0'),/* no jardim, o cenário escolhido dá as cores */m=atual()==='menu'&&$('lesson').hidden?$('menu').style:null;document.body.style.background=a?'#f0f6e8':m?.getPropertyValue('--g')||(!$('lesson').hidden||atual()!=='home'||view?'var(--g)':'var(--soil)');if(c)c.style.background=a?'#f0f6e8':m?.getPropertyValue('--sky')||''};
 /* com o teclado aberto, o iPhone empurra a página para cima: a trava sai enquanto se digita e, ao terminar, a tela volta ao topo */
 const DIGITA='input:not([type=checkbox]),textarea,select',digitando=()=>!!document.activeElement?.matches?.(DIGITA);
 document.addEventListener('focusin',()=>{if(digitando())document.documentElement.classList.remove('fixo')});
@@ -2487,7 +2487,7 @@ function assinar(){box(`<h2>Novidades do Semo</h2><p>Receba notícias e promoç�
    à conta autorizada, e não ficam guardados no aparelho */
 let PN=null;
 async function admin(){const u=U;screen('adm');if(!PN){$('adm').innerHTML='<p style="text-align:center;padding:36vh 20px 0">Abrindo…</p>';
-   try{const m=await import('./painel.js?v=9');PN||=m.painel({$,api,token,box,menu,put,flat,mean,nomeP,frase,AF,FR,REG,IDS,UFS,paises,nomeRaiz:r=>flat(W(r)[0]),trocar:aplica,
+   try{const m=await import('./painel.js?v=10');PN||=m.painel({$,api,token,box,menu,put,flat,mean,nomeP,frase,AF,FR,REG,IDS,UFS,paises,nomeRaiz:r=>flat(W(r)[0]),trocar:aplica,
      eu:()=>U,vivo:()=>!$('adm').hidden,avi:()=>AVI,visto:(aba,ate)=>{AVI[aba]=0;pinga();api1('admin_visto_marcar',{aba,ate}).catch(()=>{})},jogo:()=>JOGO,bilhete:()=>JOGO.bilhete?.length?JOGO.bilhete:BILHETE0})}
    catch{if(U===u&&!$('adm').hidden){$('adm').innerHTML='<div style="text-align:center;padding:32vh 20px 0;display:grid;gap:14px;justify-items:center"><p>Não foi possível abrir. Confira a internet.</p><div class="par"><button class="go" id="aT">Tentar de novo</button><button class="soft" id="aV0">Voltar ao jogo</button></div></div>';$('aT').onclick=admin;$('aV0').onclick=menu}return}}
   if(U===u&&!$('adm').hidden)PN.abre()}

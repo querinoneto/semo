@@ -60,7 +60,7 @@ A [Política de Privacidade](privacidade.html), os [Termos de Uso](termos.html) 
 
 O banco guarda uma cópia diária das contas e do progresso (`banco/07-copia.sql`). `select copia.restaurar()` traz de volta só o que falta, sem mexer no que existe. Quem apaga a conta sai também dessa cópia.
 
-A área do admin fica em `painel.js` e `painel.css`, carregados só quando ela é aberta. É um menu curto, com uma coisa por tela: Pessoas, Dados, Relatos, E-mails, Recado no jogo, Bilhete e Livro, mais duas chaves (jogo no ar e criação de contas). Tudo passa por funções do banco que conferem quem está pedindo (`banco/10` e `15` a `19`).
+A área do admin fica em `painel.js` e `painel.css`, carregados só quando ela é aberta. Abre no Início, com os números do dia, o que está esperando o admin, dois gráficos e quem jogou por último; no celular, o Início fica na mesma tela do menu. As outras telas são Pessoas (busca, filtros, ordem e uma ficha para cada conta, onde também se dá a Estrela verde aos colaboradores), Dados, Relatos, E-mails, Recado no jogo, Bilhete e Livro, mais duas chaves (jogo no ar e criação de contas). Tudo passa por funções do banco que conferem quem está pedindo (`banco/10` e `15` a `19`).
 
 A tela Dados fica em `dados.js`. O banco manda uma linha por conta (`admin_base`), e o aparelho do admin filtra, cruza e desenha: resumo, lugares, uso, retorno, curso, dificuldades, cruzamento livre e planilha. Todo quadro pode ser baixado em CSV. A planilha para a Liga Brasileira de Esperanto traz só quem aceitou a versão 4.0 dos Termos, com as colunas previstas na cláusula 8.9 da Política.
 

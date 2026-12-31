@@ -1,10 +1,12 @@
-/* Semo: área do admin. Um menu curto e uma coisa por tela. Só mostra e pede; quem decide se a conta pode é o banco, em cada função
+/* Semo: área do admin. A página inicial mostra como o jogo está e leva a cada tela. Só mostra e pede; quem decide se a conta pode é o banco, em cada função
    (banco/10 e 15 a 19). J é o que o jogo empresta: janelas, a conexão, o bilhete e os nomes das palavras.
    Nada do que chega do servidor vira código: entra sempre como texto. */
 export function painel(J){
 const {$,token,box}=J,A=$('adm'),rpc=async(f,b={})=>J.api('/rest/v1/rpc/'+f,{b,at:await token()});
 /* h('p.classe',{atributos},filhos…) */
 const h=(t,p,...k)=>{const [g,...c]=t.split('.'),e=document.createElement(g||'div');if(c.length)e.className=c.join(' ');if(g==='button')e.type='button';
+  /* legendas curtas dos quadros: quebram só entre palavras, sem hífen (hifen.js) */
+  if(/^(tls|nums|fat1|bv1|capa1)$/.test(c[0]))e.setAttribute('data-livre','');
   if(p!==null&&(typeof p!=='object'||p?.nodeType||Array.isArray(p))){k.unshift(p);p=null}
   for(const a in p||{}){const v=p[a];if(v===undefined||v===null||v===false)continue;if(a.startsWith('on')||['value','checked','disabled','hidden','selected'].includes(a))e[a]=v;else if(a==='st')e.style.cssText=v;else e.setAttribute(a,v===true?'':v)}
   e.append(...k.flat(9).filter(x=>x!==null&&x!==undefined&&x!==false&&x!==''));return e};
@@ -27,31 +29,61 @@ const diz=(t,ruim)=>{A.querySelector('.aviso1')?.remove();clearTimeout(relogio);
    const fim=()=>{if($('dlg').open)return;$('dlg').removeEventListener('close',fim);ok(0)};$('dlg').addEventListener('close',fim);
    $('sim').onclick=async()=>{$('sim').disabled=true;try{await f();ok(1);$('dlg').close()}catch(x){if($('mE')){$('sim').disabled=false;$('mE').textContent=falha(x)}}}}),
  /* janela com o e-mail de alguém e o que dá para fazer com ele */
- sobre=(t,d,L,extra)=>{box('<h2></h2><p></p><div class="par"></div>');const B=$('dlgB');if(extra)B.children[1].after(h('div.gp',extra));B.children[0].textContent=t;B.children[1].textContent=d;B.children[1].style.overflowWrap='anywhere';
+ sobre=(t,d,L)=>{box('<h2></h2><p></p><div class="par"></div>');const B=$('dlgB');B.children[0].textContent=t;B.children[1].textContent=d;B.children[1].style.overflowWrap='anywhere';
    B.querySelector('.par').append(...L.map(([c,r,f])=>h('button.'+c,{onclick:()=>{$('dlg').close();f()}},r)),h('button.soft',{'data-x':true},'Fechar'))},
  chave=(t,v,f,cor,d)=>{const b=h('button.ln',{role:'switch','aria-checked':String(!!v),'aria-label':d?null:t,onclick:async()=>{const n=b.getAttribute('aria-checked')!=='true';b.disabled=true;b.setAttribute('aria-checked',String(n));try{if(await f(n)===0)b.setAttribute('aria-checked',String(!n));else diz('Salvo')}catch(e){b.setAttribute('aria-checked',String(!n));diz(falha(e),1)}b.disabled=false}},d&&h('span',{st:'background:'+cor},ico(d)),d&&t,h('i.sw'));return b};
 
 /* ---------- dados ---------- */
-async function carrega(){const x=await rpc('admin_tudo');if(!x||!Array.isArray(x.pessoas))throw 0;D=x;DA?.velho();const hj=dia(Date.now());
+/* admin_base traz a atividade de cada conta: vem depois da tela, e a mesma cópia serve à página inicial, à ficha e aos dados */
+let BS=null,BSP=null;
+const base=()=>BS?Promise.resolve(BS):BSP||=rpc('admin_base').then(x=>{if(!Array.isArray(x?.contas))throw 0;x.por=new Map(x.contas.map(c=>[c.id,c]));return BS=x}).finally(()=>BSP=null);
+async function carrega(){BS=null;const x=await rpc('admin_tudo');if(!x||!Array.isArray(x.pessoas))throw 0;D=x;DA?.velho();const hj=dia(Date.now());
   P=x.pessoas.map(c=>({...c,email:c.email?c.email.replace(/^jogador\+(.+)@semo\.app\.br$/,'usuário $1 (menor de 14 anos)'):`E-mail protegido (${c.jv==='c'?'menor de 14 anos':'14 a 17 anos'})`,nome:c.nome||'Sem nome',eu:(c.email||'').toLowerCase()===J.eu().toLowerCase(),fora:entre(c.ult||dia(c.criada),hj)})).sort((a,b)=>b.ult.localeCompare(a.ult)||b.criada.localeCompare(a.criada))}
 const refaz=async()=>{const y=scrollY;await carrega();ir(sec,arg);scrollTo(0,y)};
 
 /* ---------- moldura: o menu e a tela escolhida. No celular aparece um de cada vez; no computador, lado a lado ---------- */
-const ITENS=[['pessoas','Pessoas','#cbe8fd','M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4.500 20q1-6 7.500-6t7.500 6'],['dados','Dados','#c9ebe6','M5 20v-8M12 20V4M19 20v-5'],['relatos','Relatos','#e3d8ff','M5 5h14v11h-8l-4 4v-4H5Z'],['emails','E-mails','#ffd3e0','M4 6h16v12H4ZM4 7l8 6 8-6'],
+const ITENS=[['inicio','Início','#ffe794','M4 11.500 12 5l8 6.500M6.500 10v9h11v-9M10.500 19v-5h3v5'],['pessoas','Pessoas','#cbe8fd','M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4.500 20q1-6 7.500-6t7.500 6'],['dados','Dados','#c9ebe6','M5 20v-8M12 20V4M19 20v-5'],['relatos','Relatos','#e3d8ff','M5 5h14v11h-8l-4 4v-4H5Z'],['emails','E-mails','#ffd3e0','M4 6h16v12H4ZM4 7l8 6 8-6'],
  ['recado','Recado no jogo','#ffe794','M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15ZM10 21h4'],['bilhete','Bilhete','#d8f0cf','M6 4h12v16H6ZM9 9h6M9 13h6'],['livro','Livro','#ffe0c4','M12 6.500Q9 4.500 4 5v13q5-.5 8 1.500 3-2 8-1.500V5q-5-.5-8 1.500ZM12 6.500v13']],
  selos=()=>{const v=J.avi();for(const [k,n,a,b] of[['pessoas',v.contas,'conta nova','contas novas'],['relatos',v.relatos,'relato','relatos']]){const e=menu1?.querySelector(`[data-k=${k}] b`);if(e){e.hidden=!n;e.textContent=n;e.setAttribute('aria-label',pl(n,a,b))}}},
  topo=(t,v,a,n)=>h('header',h('button.ib',{'aria-label':v[0],onclick:v[1]},ico(VOLTA)),h('h1',{tabindex:-1},t,n!==undefined&&h('small',nn(n))),a);
 const muda=async(m,acao)=>{const x=await rpc('admin_jogo',{mudanca:m,acao});J.trocar(x);J.put('semoJ',x)},PAUSA='Estamos melhorando o Semo. Volte daqui a pouco.';
 const faixa=()=>{const s=D.sistema,L=[];if(s.falhas.length||s.copia&&Date.now()-new Date(s.copia)>36*36e5)L.push('A cópia de segurança está atrasada.');if(s.hora>=20)L.push(`${nn(s.hora)} contas foram criadas numa hora só.`);return L.map(t=>h('p.alerta',t))},
- fazMenu=()=>{menu1.replaceChildren(topo('Admin',['Voltar ao jogo',J.menu]),...faixa(),
-   h('nav',{'aria-label':'Admin'},ITENS.map(([k,t,c,d])=>h('button.ln',{'data-k':k,'aria-current':(PAG[sec]?.v||sec)===k?'page':null,onclick:()=>ir(k)},h('span',{st:'background:'+c},ico(d)),t,h('b',{hidden:true}),ico(SETA)))),
+ fazMenu=()=>{menu1.replaceChildren(...[topo('Admin',['Voltar ao jogo',J.menu]),...faixa(),
+   !LARGA.matches&&h('div.vis1',capa(),numeros(),pendente()),
+   h('nav',{'aria-label':'Admin'},ITENS.map(([k,t,c,d])=>h('button.ln',{'data-k':k,'aria-current':(PAG[sec]?.v||sec)===k?'page':null,onclick:()=>ir(k)},h('span',{st:'background:'+c},ico(d)),h('span.tx1',t,h('small',resumo(k))),h('b',{hidden:true}),ico(SETA)))),
    h('div.gp1',chave('Jogo no ar',!J.jogo().pausa,async v=>v?muda({pausa:''},'Reabriu o jogo'):pede('Parar o jogo para todos?','Só você vai conseguir jogar até ligar de novo.','Parar o jogo',()=>muda({pausa:PAUSA},'Parou o jogo')),'#d8f0cf','M8 5l11 7-11 7Z'),
-    chave('Criação de contas',D.convites.aberto,async v=>{await rpc('admin_cadastro',{aberto:v});D.convites.aberto=v},'#cbe8fd','M10 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8M3 20q.7-6 7-6 2 0 3.500.7M18 14v6M15 17h6')));selos()};
-const ir=(k='',x)=>{if(!k&&LARGA.matches)k='pessoas';sec=k;arg=x;A.dataset.tela=k;fazMenu();
+    chave('Criação de contas',D.convites.aberto,async v=>{await rpc('admin_cadastro',{aberto:v});D.convites.aberto=v},'#cbe8fd','M10 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8M3 20q.7-6 7-6 2 0 3.500.7M18 14v6M15 17h6')),!LARGA.matches&&h('div.vis1',graficos())].filter(Boolean));selos()};
+const ir=(k='',x)=>{if(!k&&LARGA.matches)k='inicio';if(k==='inicio'&&!LARGA.matches)k='';sec=k;arg=x;A.dataset.tela=k;fazMenu();
   if(k){const p=PAG[k],mesma=tela1.dataset.k===k;tela1.dataset.k=k;const y=scrollY;const [c,acao,n]=p.f(x),v=p.v||'';tela1.replaceChildren(topo(p.t,['Voltar',()=>ir(v)],acao,n),h('div.corpo',c));tela1.dataset.v=v;if(k==='pessoas'&&J.avi().contas){const u=P.reduce((a,x)=>x.criada>a?x.criada:a,'');if(u)J.visto('contas',u);selos()}
    if(mesma)return scrollTo(0,y)}else delete tela1.dataset.k;
   scrollTo(0,0);(k?tela1:menu1).querySelector('h1').focus({preventScroll:true})};
 LARGA.addEventListener('change',()=>{if(D&&J.vivo())ir(sec,arg)});
+
+/* ---------- página inicial: como o jogo está hoje ---------- */
+const ESTRELA='M12 3l2.700 5.800 6.300.8-4.600 4.400 1.200 6.300L12 17.200 6.400 20.300l1.200-6.300L3 9.600l6.300-.8Z',
+ CORES=['#ffd9a8','#cbe8fd','#d8f0cf','#ffd3e0','#e3d8ff','#c9ebe6','#ffe794'],
+ antes=(x,n)=>{const d=new Date(x+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-n);return d.toISOString().slice(0,10)},pct=(a,b)=>b?Math.round(a/b*100)+'%':'0%',
+ /* círculo com a inicial: a cor é sempre a mesma para a mesma pessoa */
+ rosto=(x,g='')=>h('i.av1'+g,{st:`background:${CORES[[...x.id].reduce((a,c)=>a+c.charCodeAt(0),0)%7]}`,'aria-hidden':'true'},(x.nome.trim()[0]||'?').toUpperCase()),
+ cartao=(t,...k)=>h('section.cx1',t&&h('h2',t),k),
+ nada=(t,d,ic,c)=>h('div.nada1',h('span',{st:'background:'+c},ico(ic)),h('b',t),h('p',d)),
+ /* colunas com o número em cima. L = [rótulo, valor, nome por extenso, destaque] */
+ colunasV=L=>{const mx=Math.max(1,...L.map(x=>x[1]));return h('div.bv1',{role:'img','aria-label':L.map(x=>`${x[2]}: ${x[1]}`).join('; ')},L.map(([r,v,t,on])=>h(on?'div.on':'div',{title:`${t}: ${nn(v)}`},h('b',v?nn(v):''),h('i',{st:`height:${v?Math.max(4,v/mx*100):0}%`}),h('small',r))))},
+ capa=()=>{const e=h('section.capa1'),eu=P.find(x=>x.eu);e.innerHTML='<svg viewBox="0 0 400 130" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="368" cy="47" r="18" fill="#ffd23f"/><path d="M318 68q5-14 19-10 8-12 21-3 14-2 14 13Z" fill="#fff"/><path d="M0 92Q110 60 230 88T400 72V130H0Z" fill="#b6e59a"/><path d="M0 110Q190 88 400 106V130H0Z" fill="#8fd685"/><g transform="translate(14 0)"><g stroke="#2c7a37" stroke-width="3" stroke-linecap="round"><path d="M300 112V94M330 114V100M362 112V92"/></g><g fill="#ff5c8d"><circle cx="300" cy="83" r="4.500"/><circle cx="292.500" cy="88.500" r="4.500"/><circle cx="307.500" cy="88.500" r="4.500"/><circle cx="295.500" cy="97" r="4.500"/><circle cx="304.500" cy="97" r="4.500"/></g><circle cx="300" cy="91" r="4" fill="#ffd23f"/><g fill="#fff"><circle cx="330" cy="91" r="3.800"/><circle cx="323.500" cy="95.500" r="3.800"/><circle cx="336.500" cy="95.500" r="3.800"/><circle cx="326" cy="103" r="3.800"/><circle cx="334" cy="103" r="3.800"/></g><circle cx="330" cy="97.500" r="3.500" fill="#ff9130"/><g fill="#7b5be0"><circle cx="362" cy="81" r="4.500"/><circle cx="354.500" cy="86.500" r="4.500"/><circle cx="369.500" cy="86.500" r="4.500"/><circle cx="357.500" cy="95" r="4.500"/><circle cx="366.500" cy="95" r="4.500"/></g><circle cx="362" cy="89" r="4" fill="#ffd23f"/></g></svg>';
+   e.append(h('div',h('p',new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:TZ})),h('h2',`Olá, ${pri(eu?.nome)||'admin'}!`),h('p',h('b',pl(P.length,'pessoa','pessoas')),' no Semo')));return e},
+ numeros=()=>{const hj=dia(Date.now()),t=P.length,sem=P.filter(x=>x.ult>=antes(hj,6)).length,nova=(a,b)=>P.filter(x=>{const c=dia(x.criada);return c>=a&&c<=b}).length,a=nova(antes(hj,6),hj),b=nova(antes(hj,13),antes(hj,7)),fim=P.filter(x=>x.n>=40).length,hoje=P.filter(x=>x.ult===hj).length,
+   tl=(n,x,d,c,i,f)=>h('button.tl1',{st:'background:'+c,onclick:()=>{filtro=f;ir('pessoas')}},h('span',ico(i)),h('b',nn(n)),h('span.t1',x),h('small',d));
+   return h('div.tls',tl(hoje,hoje===1?'jogou hoje':'jogaram hoje',`${pct(hoje,t)} das contas`,'#fff0b8','M12 7.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400','hoje'),tl(sem,'em 7 dias',`${pct(sem,t)} das contas`,'#d9f0cf','M4 17l5-6 4 3 7-8M15 6h5v5','ativas'),
+    tl(a,a===1?'conta nova':'contas novas',`7 dias antes: ${nn(b)}`,'#d6ecfb','M10 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8M3 20q.7-6 7-6 2 0 3.500.7M18 14v6M15 17h6','novas'),tl(fim,fim===1?'concluiu o curso':'concluíram o curso',`${pct(fim,t)} das contas`,'#e9e0fd','M5 4h14v10H5ZM8 8h8M9 14v6l3-2 3 2v-6','fim'))},
+ /* o que espera uma ação do admin; sem nada pendente, o quadro nem aparece */
+ pendente=()=>{const L=[],c=D.convites.lista.filter(x=>!x.conta&&!x.enviado).length,f=D.envio?.faltam||0;if(D.relatos.length)L.push([pl(D.relatos.length,'relato para ler','relatos para ler'),'relatos','#e3d8ff','M5 5h14v11h-8l-4 4v-4H5Z']);if(c)L.push([pl(c,'convite sem enviar','convites sem enviar'),'pessoas','#cbe8fd','M4 6h16v12H4ZM4 7l8 6 8-6']);if(f)L.push([f===1?'Falta 1 e-mail do último envio':`Faltam ${nn(f)} e-mails do último envio`,'emails','#ffd3e0','M4 6h16v12H4ZM4 7l8 6 8-6']);
+   return L.length?cartao('Precisa de você',h('div.lista.solta',L.map(([t,k,c,i])=>h('button.li.pss',{onclick:()=>ir(k)},h('i.av1',{st:'background:'+c},ico(i)),h('span.tx1',h('b',t)),ico(SETA))))):null},
+ graficos=()=>{const hj=dia(Date.now()),q=h('div',h('p.vazio','Abrindo…')),et=[...Array(12)].map((_,i)=>P.filter(x=>i===11?x.n>=40:i===0?!x.n:x.n<40&&x.n>0&&Math.floor(x.n/4)+1===i).length);
+   base().then(b=>{const L=[...Array(14)].map((_,i)=>{const d=antes(hj,13-i),s=new Date(d+'T12:00:00Z');return [+d.slice(8),b.contas.filter(c=>c.d?.includes(d)).length,s.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}),i===13]});q.replaceChildren(colunasV(L))}).catch(()=>q.replaceChildren(h('p.vazio','Não foi possível abrir agora.')));
+   return h('div.duo1',cartao('Pessoas que jogaram por dia',q),cartao('Em que canteiro estão',colunasV(et.map((v,i)=>[i===0?'–':i===11?'fim':i,v,i===0?'Não começou':i===11?'Concluiu o curso':`Canteiro ${i}`,i===11]))),
+    cartao('Jogaram por último',h('div.lista.solta',P.filter(x=>x.ult).slice(0,5).map(gente)),h('button.lk',{onclick:()=>{filtro='';ir('pessoas')}},'Ver todas as pessoas')))},
+ /* uma linha sobre cada tela, no menu */
+ resumo=k=>({inicio:'Como o jogo está',pessoas:pl(P.length,'conta','contas'),dados:'Gráficos e planilhas',relatos:D.relatos.length?pl(D.relatos.length,'para ler','para ler'):'Nenhum para ler',emails:pl(D.inscritos,'inscrito','inscritos'),recado:D.recados.length?pl(D.recados.length,'no ar','no ar'):'Nenhum no ar',bilhete:'Para os apoiadores',livro:J.jogo().livro?.url?'À venda':'Sem endereço'})[k];
 
 /* ---------- pessoas ---------- */
 const posta=async b=>J.api('/functions/v1/novidades',{b,at:await token()}),falhaE=x=>x.off?'Sem internet. Tente de novo daqui a pouco.':({'falta configurar':'O serviço de e-mail ainda não foi ligado.',limite:'O limite de envios de hoje acabou. Continue amanhã.',chave:'O Brevo não aceitou a chave de acesso.',remetente:'Falta confirmar o remetente no Brevo.',ativar:'O Brevo ainda não liberou o envio desta conta.',ip:'O Brevo bloqueou o acesso. Desligue lá o bloqueio de IP para chaves de API.',texto:'Escreva o assunto e a mensagem.'})[x.msg]||'Não deu certo agora. Tente de novo.',
@@ -61,19 +93,44 @@ const posta=async b=>J.api('/functions/v1/novidades',{b,at:await token()}),falha
      if(!v.length)return m('Escreva pelo menos um e-mail.');if(ruim)return m('Confira este e-mail: '+ruim);if(v.length>50)return m('Convide até 50 pessoas por vez.');b.disabled=true;
      try{const y=await rpc('admin_convidar',{enderecos:v});if(!y.length){b.disabled=false;return m(v.length===1?'Esta pessoa já tem conta.':'Essas pessoas já têm conta.')}$('dlg').close();await chama(y)}catch(x){b.disabled=false;m(falha(x))}}},
  ponto=x=>x.n>=40?'Concluiu o curso':x.n?`Canteiro ${Math.min(10,Math.floor(x.n/4)+1)}`:'Não começou',
- apaga=async x=>{if(await pede(`Apagar a conta de ${x.nome}?`,'A conta e o progresso somem na hora. Não dá para desfazer.','Apagar',()=>rpc('admin_apagar_conta',{alvo:x.id}))){await refaz();diz('Conta apagada')}},
- /* a Estrela verde é o enfeite de quem colabora com o Semo: aparece no jardim da pessoa na próxima vez que ela entrar */
- colab=x=>chave('Estrela verde (colaborador)',x.col,async v=>{await rpc('admin_enfeite',{alvo:x.id,enfeite:'estrela',dar:v});x.col=v;const p=P.find(y=>y.id===x.id);if(p)p.col=v;if(sec==='pessoas')ir('pessoas')},'#d8f0cf','M12 3l2.700 5.800 6.300.8-4.600 4.400 1.200 6.300L12 17.200 6.400 20.300l1.200-6.300L3 9.600l6.300-.8Z'),
- gente=x=>h('button.li',{onclick:()=>sobre(x.nome,x.email,x.eu?[]:[['go.dgb','Apagar conta',()=>apaga(x)]],colab(x))},h('span',h('b',x.nome),h('small',ponto(x)+(x.col?' · Colaborador':''))),h('small',x.ult?haD(x.ult):'')),
+ apaga=async x=>{if(await pede(`Apagar a conta de ${x.nome}?`,'A conta e o progresso somem na hora. Não dá para desfazer.','Apagar',()=>rpc('admin_apagar_conta',{alvo:x.id}))){await carrega();ir('pessoas');diz('Conta apagada')}},
+ gente=x=>h('button.li.pss',{onclick:()=>ir('pessoa',x.id)},rosto(x),h('span.tx1',h('b',x.nome,x.col&&'\u00a0',x.col&&h('i.est1',{title:'Colaborador'},ico(ESTRELA)),x.jv&&' ',x.jv==='c'&&h('i.tag1','menor de 14'),x.jv==='a'&&h('i.tag1','14 a 17')),h('small',ponto(x)+(x.ult?' · '+haD(x.ult):'')),h('i.prg',h('i',{st:`width:${Math.min(100,x.n/40*100)}%`}))),h('small.qt1',`${Math.min(40,x.n)}/40`),ico(SETA)),
  convite=c=>h('button.li',{onclick:()=>sobre('Convite',c.email,[['go',c.enviado?'Enviar de novo':'Enviar',()=>chama([c.email]).catch(e=>diz(falha(e),1))],['soft','Cancelar convite',async()=>{try{await rpc('admin_convite_remover',{endereco:c.email});await refaz();diz('Convite cancelado')}catch(e){diz(falha(e),1)}}]])},h('span',c.email),h('small',c.enviado?'':'Não enviado'));
-let busca='';
-const pessoas=()=>{const L=h('div.lista'),v=D.convites.lista.filter(c=>!c.conta),mostra=(n=30)=>{const t=busca.trim().toLowerCase(),q=P.filter(x=>(x.nome+' '+x.email).toLowerCase().includes(t));L.replaceChildren(...q.slice(0,n).map(gente),q.length>n?h('button.lk',{onclick:()=>mostra(n+60)},'Mostrar mais'):'')};mostra();
-  return [[P.length>30&&h('input',{type:'search',placeholder:'Nome ou e-mail','aria-label':'Nome ou e-mail',value:busca,oninput:e=>{busca=e.target.value;mostra()}}),L,v.length>0&&[h('h2','Convites'),h('div.lista',v.map(convite))]],h('button.lk',{onclick:convidar},'Convidar'),P.length]};
+let busca='',filtro='',ordem='ult';
+/* [nome, quem entra] */
+const FIL={'':['Todas',()=>true],hoje:['Hoje',x=>x.ult&&x.fora<1],ativas:['Jogando',x=>x.ult&&x.fora<7],paradas:['Paradas',x=>x.fora>14&&x.n<40],novas:['Novas',x=>entre(dia(x.criada),dia(Date.now()))<7],fim:['Concluíram',x=>x.n>=40],col:['Colaboradores',x=>x.col],menor:['Menores de idade',x=>x.jv]},
+ ORDENS={ult:['Quem jogou por último',(a,b)=>b.ult.localeCompare(a.ult)||b.criada.localeCompare(a.criada)],nome:['Nome',(a,b)=>a.nome.localeCompare(b.nome,'pt-BR')],n:['Mais adiantadas',(a,b)=>b.n-a.n],criada:['Contas mais novas',(a,b)=>b.criada.localeCompare(a.criada)]};
+const pessoas=()=>{const L=h('div.lista'),Z=h('div.fch',{role:'group','aria-label':'Mostrar'}),v=D.convites.lista.filter(c=>!c.conta),
+  mostra=(n=30)=>{const t=busca.trim().toLowerCase(),q=P.filter(x=>FIL[filtro][1](x)&&(x.nome+' '+x.email).toLowerCase().includes(t)).sort(ORDENS[ordem][1]);
+   L.replaceChildren(...q.length?q.slice(0,n).map(gente):[h('p.vazio','Ninguém aqui.')],q.length>n?h('button.lk',{onclick:()=>mostra(n+60)},'Mostrar mais'):'');
+   Z.replaceChildren(...Object.entries(FIL).map(([k,[r,f]])=>[k,r,P.filter(f).length]).filter(([k,,m])=>m||!k||k===filtro).map(([k,r,m])=>h('button.fi1',{'aria-pressed':String(k===filtro),onclick:()=>{filtro=k;mostra()}},r,h('small',nn(m)))))};mostra();
+  return [[h('input',{type:'search',placeholder:'Buscar por nome ou e-mail','aria-label':'Buscar por nome ou e-mail',value:busca,oninput:e=>{busca=e.target.value;mostra()}}),Z,
+   h('label.ord1','Ordenar por',h('select',{onchange:e=>{ordem=e.target.value;mostra()}},Object.entries(ORDENS).map(([k,[r]])=>h('option',{value:k,selected:k===ordem},r)))),L,
+   v.length>0&&[h('h2','Convites'),h('div.lista',v.map(convite))]],h('button.lk',{onclick:convidar},'Convidar'),P.length]};
+
+/* ---------- ficha de uma pessoa ---------- */
+const JG={cult:'Cultivar',pair:'Pares',build:'Montar',mem:'Memória',phr:'Frases',chuva:'Chuva',flor:'Revisão'};
+const pessoa=id=>{const x=P.find(y=>y.id===id);if(!x)return [nada('Conta não encontrada','Ela pode ter sido apagada.','M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4.500 20q1-6 7.500-6t7.500 6','#cbe8fd')];
+  const hj=dia(Date.now()),data=d=>d?dia(d).split('-').reverse().join('/'):'–',nm=h('div.tls.tl3'),at=h('div',h('p.vazio','Abrindo…')),fat=h('dl.fat1'),
+   n1=(n,t,c)=>h('div.tl1',{st:'background:'+c},h('b',n),h('span.t1',t)),fato=(t,v)=>v&&h('div',h('dt',t),h('dd',v)),
+   poe=c=>{const d=c?.d||[],j=c?.j||{},tj=Object.values(j).reduce((a,b)=>a+b,0);
+    nm.replaceChildren(n1(`${Math.min(40,x.n)}/40`,'plantas','#d9f0cf'),n1(c?nn(c.w):'…','palavras','#d6ecfb'),n1(c?nn(d.length):'…',d.length===1?'dia de jogo':'dias de jogo','#fff0b8'));
+    fat.replaceChildren(...[fato('Onde está',ponto(x)),fato('Entrou em',data(x.criada)),fato('Última vez',x.ult?haD(x.ult):'Ainda não jogou'),fato('Mora em',c?.ci&&`${c.ci}${c.uf&&c.uf!=='EX'?', '+c.uf:''}`),fato('Entra com',c&&(c.g?'Conta Google':'E-mail e senha')),fato('Idade',{c:'Menos de 14 anos',a:'14 a 17 anos'}[x.jv]||'18 anos ou mais'),fato('E-mails',x.novidades?'Recebe':'Não recebe'),fato('Sementes',c&&nn(c.s)),fato('Certificado',c?.ce&&'Emitido em '+c.ce.split('-').reverse().join('/'))].filter(Boolean));
+    if(!c)return;const S=new Set(d),R=Object.fromEntries((c.m||[]).map(m=>[m[0],+m[2]||0])),mx=Math.max(1,...Object.values(R)),a=antes(hj,34),TOM=['#e9f0e2','#c4e3bd','#8cc98c','#4c9a5f','#1c5a35'];
+    at.replaceChildren(h('div.dias1',[...Array(35)].map((_,i)=>{const q=antes(a,-i),v=R[q]||0,k=v?Math.min(4,1+Math.ceil(v/mx*3)):S.has(q)?1:0;return h('i',{st:'background:'+TOM[k],title:`${q.split('-').reverse().join('/')}: ${v?pl(v,'resposta','respostas'):S.has(q)?'jogou':'não jogou'}`})})),h('p.nota','As últimas cinco semanas. Quanto mais escuro, mais respostas no dia.'),
+     tj>0&&h('div.brs',Object.keys(JG).filter(k=>j[k]).sort((p,q)=>j[q]-j[p]).map(k=>h('div',h('span',JG[k]),h('span',pl(j[k],'partida','partidas')),h('i',h('i',{st:`width:${j[k]/Math.max(...Object.values(j))*100}%`}))))))};
+  poe(null);base().then(b=>poe(b.por.get(id)||{})).catch(()=>at.replaceChildren(h('p.vazio','Não foi possível abrir agora.')));PAG.pessoa.t=x.nome;
+  /* a Estrela verde aparece no jardim da pessoa na próxima vez que ela entrar */
+  const col=chave('Colaborador do Semo',x.col,async v=>{await rpc('admin_enfeite',{alvo:x.id,enfeite:'estrela',dar:v});x.col=v},'#d8f0cf',ESTRELA);
+  return [[h('section.cx1.ficha1',rosto(x,'.gr1'),h('div',h('b',x.nome),h('p',x.email),h('i.prg',h('i',{st:`width:${Math.min(100,x.n/40*100)}%`})))),nm,
+   h('div.duo1',cartao('Atividade',at),cartao('Conta',fat)),
+   h('section.cx1',col,h('p.nota','Quem colabora ganha a Estrela verde, um enfeite que ninguém consegue de outro jeito. Ela aparece no jardim da pessoa na próxima vez que ela entrar.')),
+   h('div.acoes.fim1',/^[^\s@]+@[^\s@]+$/.test(x.email)&&!x.eu&&h('a.lk',{href:`mailto:${encodeURIComponent(x.email)}`},'Escrever e-mail'),!x.eu&&h('button.lk.mal',{onclick:()=>apaga(x)},'Apagar conta'))]]};
 
 /* ---------- relatos ---------- */
 const relatos=()=>[D.relatos.length?D.relatos.map(x=>{const cx=(x.tela||'').split('\n').map(l=>{const i=l.indexOf(': ');return i>0?[l.slice(0,i),l.slice(i+2)]:['Onde',l]}).filter(l=>l[1]);
-  return h('article',h('p.li',h('b',x.nome||'Sem nome'),h('small',haD(dia(x.criado)))),h('blockquote',{'data-livre':true},x.texto),cx.length?h('dl',cx.map(([a,b])=>h('div',h('dt',a),h('dd',b)))):null,
-   h('div.acoes',x.email&&!/@semo\.app\.br$/.test(x.email)&&h('a.lk',{href:`mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Sobre o seu relato no Semo')}&body=${encodeURIComponent(`Olá, ${pri(x.nome)}!\n\n\n\nVocê escreveu:\n${x.texto}`)}`},'Responder'),bt('lk','Resolver',async()=>{await rpc('admin_resolver',{relato:x.id});J.avi().relatos=Math.max(0,J.avi().relatos-1);await refaz();diz('Relato resolvido e apagado')})))}):h('p.vazio','Nenhum relato.')];
+  return h('article',h('p.li',rosto({id:x.nome||'?',nome:x.nome||'?'}),h('b.nm9',x.nome||'Sem nome'),h('small',haD(dia(x.criado)))),h('blockquote',{'data-livre':true},x.texto),cx.length?h('dl',cx.map(([a,b])=>h('div',h('dt',a),h('dd',b)))):null,
+   h('div.acoes',x.email&&!/@semo\.app\.br$/.test(x.email)&&h('a.lk',{href:`mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent('Sobre o seu relato no Semo')}&body=${encodeURIComponent(`Olá, ${pri(x.nome)}!\n\n\n\nVocê escreveu:\n${x.texto}`)}`},'Responder'),bt('lk','Resolver',async()=>{await rpc('admin_resolver',{relato:x.id});J.avi().relatos=Math.max(0,J.avi().relatos-1);await refaz();diz('Relato resolvido e apagado')})))}):nada('Nenhum relato para ler','Quando alguém reportar um problema no jogo, ele aparece aqui, com a tarefa em que a pessoa estava.','M5 5h14v11h-8l-4 4v-4H5Z','#e3d8ff')];
 
 /* ---------- e-mails ---------- */
 /* os mesmos grupos da função admin_envio_criar, no banco. {nome} vira o primeiro nome de quem recebe */
@@ -134,11 +191,11 @@ const livro=()=>{const L={url:'',antes:'R$ 129,90',preco:'R$ 27,90',...J.jogo().
 
 /* ---------- dados: filtros, análises, cruzamentos e planilhas ficam em outro arquivo, baixado só quando esta tela abre ---------- */
 let DA=null;
-const dados=()=>{const e=h('div',DA?DA.box:h('p.vazio','Abrindo…'));setTimeout(async()=>{try{if(!DA){const m=await import('./dados.js?v=3');DA||=m.dados({J,h,ico,rpc,diz,falha,AUTO,pessoas:()=>P})}
+const dados=()=>{const e=h('div',DA?DA.box:h('p.vazio','Abrindo…'));setTimeout(async()=>{try{if(!DA){const m=await import('./dados.js?v=4');DA||=m.dados({J,h,ico,rpc,diz,falha,AUTO,pessoas:()=>P,base})}
    if(e.isConnected&&sec==='dados'){if(!DA.box.isConnected)e.replaceChildren(DA.box);DA.mostra()}}catch{if(e.isConnected)e.replaceChildren(h('p.vazio','Não foi possível abrir. Confira a internet.'),h('button.lk',{onclick:()=>ir('dados')},'Tentar de novo'))}});return [e]};
 
-const PAG={pessoas:{t:'Pessoas',f:pessoas},dados:{t:'Dados',f:dados},relatos:{t:'Relatos',f:relatos},emails:{t:'E-mails',f:emails},escrever:{t:'Escrever e-mail',f:escrever,v:'emails'},auto:{t:'',f:auto,v:'emails'},recado:{t:'Recado no jogo',f:recado},bilhete:{t:'Bilhete',f:bilhete},livro:{t:'Livro',f:livro}};
-const estilo=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='painel.css?v=6';l.onload=ok;l.onerror=()=>{l.remove();no({off:1})};document.head.append(l)});
+const PAG={inicio:{t:'Início',f:()=>[[capa(),numeros(),pendente(),graficos()]]},pessoas:{t:'Pessoas',f:pessoas},pessoa:{t:'Pessoa',f:pessoa,v:'pessoas'},dados:{t:'Dados',f:dados},relatos:{t:'Relatos',f:relatos},emails:{t:'E-mails',f:emails},escrever:{t:'Escrever e-mail',f:escrever,v:'emails'},auto:{t:'',f:auto,v:'emails'},recado:{t:'Recado no jogo',f:recado},bilhete:{t:'Bilhete',f:bilhete},livro:{t:'Livro',f:livro}};
+const estilo=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='painel.css?v=7';l.onload=ok;l.onerror=()=>{l.remove();no({off:1})};document.head.append(l)});
 async function abre(){const u=J.eu();try{await estilo;if(!D||!tela1||!A.contains(tela1))A.replaceChildren(h('p.carrega','Abrindo…'));await carrega();if(J.eu()!==u||!J.vivo())return;if(!tela1||!A.contains(tela1))A.replaceChildren(menu1=h('div.menu1'),tela1=h('section.tela1'));ir()}
   catch(x){if(J.eu()!==u||!J.vivo())return;A.replaceChildren(h('div.carrega',h('p',falha(x)),h('div.acoes',h('button.go',{onclick:abre},'Tentar de novo'),h('button.lk',{onclick:()=>J.menu()},'Voltar ao jogo'))))}}
 
