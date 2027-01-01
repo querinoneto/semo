@@ -1,0 +1,22 @@
+/* páginas /livro e /doe: o mesmo céu, as mesmas colinas e a mesma letra do jogo */
+:root{color-scheme:only light;--ceu:#a5e2f7;--col:#b6e59a;--g:#8fd685;--terra:#8a5a38;--cr:#fffbe8;--ink:#17301f;--mut:#4c6353;--btn:#1c5a35}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--g);color:var(--ink);font:500 18px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}h1,h2,h3{font-weight:800;line-height:1.1}h1{font-size:clamp(38px,6vw,62px);line-height:1.02}h2{font-size:clamp(27px,3.600vw,38px);text-wrap:balance}h3{font-size:22px;font-weight:700}
+svg{display:block}a{color:var(--btn);font-weight:600}button,input{font:inherit;color:inherit;margin:0;-webkit-appearance:none;appearance:none}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w{width:min(1080px,100% - 48px);margin-inline:auto}
+.topo{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px 0 8px}.topo .mk{width:118px;height:42px;overflow:visible}.topo a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.go,.sv{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 28px;border:0;border-radius:99px;background:var(--btn);color:var(--cr);font-size:19px;font-weight:700;line-height:1.2;text-decoration:none}.sv{background:var(--cr);color:var(--ink)}
+.go:disabled{opacity:.55;cursor:default}@media(hover:hover){.go:not(:disabled):hover{background:#164a2b}.sv:hover{background:#fff}}
+.par{display:flex;flex-wrap:wrap;gap:12px}
+.ceu{position:relative;background:var(--ceu);overflow:hidden}.ceu>.fundo{position:absolute;inset:auto 0 -1px;width:100%;height:46%}.ceu>.nuvens{position:absolute;inset:0 0 auto;width:100%;height:60%}
+.nv{animation:nv 26s ease-in-out infinite alternate}.nv.b{animation-duration:34s;animation-direction:alternate-reverse}@keyframes nv{from{transform:translateX(-26px)}to{transform:translateX(34px)}}
+.faixa{padding:clamp(44px,6vw,76px) 0}
+/* avise-me */
+.avise{display:grid;gap:8px;width:min(400px,100%)}.avise label{font-weight:600;font-size:17px;line-height:1.3}.avise .l{display:flex;background:#fff;border-radius:99px;padding:4px}.avise input[type=email]{flex:1;border:0;background:none;outline-offset:-2px;border-radius:99px;padding:4px 8px 4px 18px;font-size:17px;min-height:44px}.avise .go{padding-inline:20px;min-height:44px;font-size:17px}.avise small{font-size:14px;line-height:1.35;color:var(--mut)}.avise small a{color:inherit}.er{color:#a8321a;font-weight:700;font-size:16px;line-height:1.3}.er:empty{display:none}.feito{background:var(--cr);border-radius:20px;padding:12px 20px;font-weight:600}
+/* perguntas */
+details{border-top:2px solid #17301f1f}details:last-of-type{border-bottom:2px solid #17301f1f}summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:10px 0;font-size:20px;font-weight:700;line-height:1.25;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:11px;height:11px;margin:0 6px 5px 0;border:solid var(--btn);border-width:0 3.500px 3.500px 0;border-radius:2px;transform:rotate(45deg);transition:transform .2s}details[open] summary::after{transform:translateY(5px) rotate(225deg)}details p{padding:0 0 18px;max-width:64ch}
+footer{background:var(--terra);color:var(--cr);padding:22px 0 26px;font-size:16px}footer .w{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:500;text-decoration:none}footer p{flex-basis:100%;text-align:center;font-size:15px;line-height:1.4;padding-top:8px}
+@media(max-width:760px){body{font-size:17px}.topo{padding-top:12px}.topo .mk{width:96px;height:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

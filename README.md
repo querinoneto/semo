@@ -95,3 +95,7 @@ Projeto criado e mantido por José Querino de Macêdo Neto.
 Os áudios de `voz/` saem do RHVoice (voz Spomenka) com a correção de `ferramentas/voz-acento.patch`. No original, a regra de sílabas não reconhece as vogais do Esperanto: cada palavra vira uma sílaba só, e a força cai na primeira. A correção divide as sílabas e, com `SEMO_ACENTO="4.5,5,1.7,2.5,0.8"`, deixa a penúltima mais aguda, mais longa e mais intensa do que as outras.
 
 Os textos e as conversas são gravados por `ferramentas/grava-textos.py`, em arquivos como `voz/g_amikt0.mp3`. Nas conversas, a voz é a mesma, com um tom um pouco diferente para cada personagem.
+
+## Páginas /livro e /doe
+
+`livro/index.html` apresenta o livro digital e leva ao pagamento; `doe/index.html` recebe doações. As duas usam `loja.css` e `loja.js` e leem do banco (`vitrine()`, em `banco/28-vitrine.sql`) o que o admin salvou em Livro e em Doações. Sem endereço de compra ou sem chave Pix, a página troca o botão por uma inscrição de aviso por e-mail. O código Pix é montado no próprio aparelho, no padrão do Banco Central, e vira QR Code com `qr.js` (qrcode-generator, licença MIT).
