@@ -96,17 +96,6 @@ Os áudios de `voz/` saem do RHVoice (voz Spomenka) com a correção de `ferrame
 
 Os textos e as conversas são gravados por `ferramentas/grava-textos.py`, em arquivos como `voz/g_amikt0.mp3`. Nas conversas, a voz é a mesma, com um tom um pouco diferente para cada personagem.
 
-## Páginas /livro e /doe
+## Páginas /livro e /doe (retiradas em 2 de janeiro de 2027)
 
-`livro/index.html` apresenta o livro digital e leva ao pagamento; `doe/index.html` recebe doações. As duas usam `loja.css` e `loja.js` e leem do banco (`vitrine()`) o que o admin salvou em Livro e em Doações. Sem endereço de compra ou sem chave Pix, a página oferece uma inscrição de aviso por e-mail. O código Pix é montado no próprio aparelho, no padrão do Banco Central, e vira QR Code com `qr.js` (qrcode-generator, licença MIT).
-
-### Doações (`banco/29-doacoes.sql`)
-
-Quem doa cria uma doação pendente (`doacao_criar`) e recebe um código, que segue no identificador do Pix. Só as pagas entram na meta, e só aparece na lista quem autorizou. A página busca a meta de novo sozinha. Uma doação vira paga de dois jeitos: o admin toca em "Recebi", ou o serviço de pagamento avisa a função `doacao` (`banco/funcoes/doacao.ts`).
-
-Para ligar a API de pagamento:
-
-1. em `banco/funcoes/doacao.ts`, acrescentar o serviço em `PROVEDORES`: `cobra` cria a cobrança e `le` confere a assinatura e traduz o aviso. Publicar sem verificação de JWT;
-2. gravar os segredos da função: `DOACAO_PROVEDOR`, `DOACAO_SEGREDO` (24 caracteres ou mais) e as chaves do serviço;
-3. cadastrar no serviço o endereço de aviso `https://pxnztbxmgfixhxekggvt.supabase.co/functions/v1/doacao/aviso`;
-4. gravar `doar.api = true` nos ajustes do jogo, para a página passar a usar a cobrança do serviço.
+As duas páginas saíram do site. A última versão está no commit `4b12f35`. O que elas usavam no banco (`banco/28-vitrine.sql`, `banco/29-doacoes.sql` e a função `doacao`) continua lá, sem uso.
